@@ -146,6 +146,14 @@ The palettes are in the same positions as in section 5.1.
 
 The richer versions drift toward full-color painting in the door scenes, and the limited set of inks is less evident there than in the portraits. The portraits of Nilda Voss keep the flat printed look best, so they are the better reference for a style guide.
 
+### 5.6 Nilda Voss in 3D
+
+Josh asked for a three second 3D rendering of Nilda Voss presenting her vacuum cleaner. GPT-6.3 Astra received the approved portrait and wrote a Blender script that builds the character from code. The script rendered three preview frames, Astra looked at those frames and revised the script once, and the revised script rendered the final 72 frames here on a processor in about 20 minutes. The two requests cost 2.14 dollars, which brings the total to 6.30 dollars.
+
+![Three frames from the animation](visual-directions/voss-3d/nilda-voss-3d-frames.jpg)
+
+The video is [nilda-voss-3d.mp4](visual-directions/voss-3d/nilda-voss-3d.mp4), and the script is `tools/visual-directions/nilda_voss_3d.py`. The revision improved the curls of the hair, the neck, and the earrings. The stars in the dress are present and faint, and a later pass could strengthen them.
+
 ## 6. Sources
 
 - [Introducing GPT-6.3 Astra, OpenAI Developer Community](https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732)
