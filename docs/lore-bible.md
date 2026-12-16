@@ -103,6 +103,7 @@ The Principals fill the role that the Olympian gods fill in Hades. Each one offe
 | Mortimer Lott | The first Chance | Life insurance | Soft, kind, and aware of the exact day that every customer will die, which makes him very gentle about premiums | Gifts about risk, such as stronger wagers and protection for Standing |
 | Dot Lidgate | The first Container, the idea that some things belong together | Sealed food containers, sold at living room parties | Sociable, organized, and the host of every gathering the Principals have ever had | Gifts about groups, such as clusters that count as one stop |
 | Tick Meridian | The first Moment | Wristwatches, sold from the lining of a long coat | Hurried, apologetic, and never able to stay | Gifts about time, such as rewinds and appointment bonuses |
+| Solomon Wick | The first Wonder, the first time anything looked up and asked why | Faith, fitted to the customer, with candles, beads, small household shrines, and pamphlets | Gentle, scholarly, and able to recommend the one belief that each customer has been missing | Gifts of grace, such as forgiving one overrun or turning a failed wager into a small blessing |
 | Madame Vesper | The first Appearance, the difference between how a thing is and how it looks | Cosmetics and hand mirrors | Glamorous, perceptive, and honest in a way that surprises people | Gifts that change what the map shows, such as folds |
 
 ### Relationships among the Principals
@@ -112,18 +113,19 @@ The Principals have known each other since before time was reliable, and their h
 - **Halloway and Finch** are business partners whose joint company supplies the Rookie's first sample case. They bicker with the rhythm of a very long marriage. Neither of them can say whether they are married, and both find the question impertinent.
 - **Cass Severin and the Long Way** worked together at the beginning, because the first distance required a first cut. Severin stayed in the Middle Distance when the Long Way kept going. The other Principals have never decided whether Severin stayed out of love for the world or as an agent.
 - **Nilda Voss** is the eldest of them all and the least proud. The Void existed before the Home Office had anything in it. She regards the whole conflict as a dispute between younger relatives.
-- **Auntie Thermidor and Big Dale Odom** are the most frightened of the Widening, because they can feel it directly. Her flasks cool faster each year, and his yardsticks disagree with each other.
+- **Auntie Thermidor and Big Dale Odom** are the most frightened of the Expansion, because they can feel it directly. Her flasks cool faster each year, and his yardsticks disagree with each other.
 - **Mortimer Lott** knows how the story ends for every individual and has never been able to see how it ends for the world. He finds this restful.
 - **Everett Britt** has a volume for every letter and has been unable to finish the entry on the Long Way for several thousand years. The entry currently reads "see Home."
+- **Solomon Wick** carries every faith that has ever comforted anyone, including many that have been forgotten and many that have yet to be founded. He listens at each door until he knows which one the customer would love, and he recommends it with complete conviction. He has believed each of them in turn. The other Principals have noticed that he has never chosen one to keep, and Auntie Thermidor worries about him.
 - **Dot Lidgate's parties** are the neutral ground of the setting. Every Principal attends. The Long Way was invited to the first one and has been a little farther away at each one since.
 
 ---
 
 ## 6. The stakes: two ways for the world to end
 
-### 6.1 The Widening
+### 6.1 The Expansion
 
-The Long Way gives room, and it has never learned when to stop. Roads lengthen by small amounts that the public blames on construction. Towns with few visitors slide off the edges of maps. If the Widening completes, every home will be infinitely far from every other home. Nothing will be destroyed. Every kitchen will still have a light on. Nobody will ever arrive at one again.
+The Long Way gives room, and it has never learned when to stop. Roads lengthen by small amounts that the public blames on construction. Towns with few visitors slide off the edges of maps. If the Expansion completes, every home will be infinitely far from every other home. Nothing will be destroyed. Every kitchen will still have a light on. Nobody will ever arrive at one again.
 
 The Long Way does this out of love, and the game reveals that love slowly. A figure called the Customer appears at doors across the whole game and signs every order form offered. The Customer is the Long Way. It adores being visited, and it has concluded that a visit from farther away is a greater compliment. It keeps moving every door a little farther from the Depot so that each arrival will mean more.
 
@@ -135,7 +137,7 @@ The Consolidation has a human face in a competing firm called Straightline Direc
 
 ### 6.3 Why both threats matter to the game
 
-The two threats correspond to the two pressures that the player already feels. A wasteful route feeds the Widening. A shrinking allowance is the Consolidation tightening its grip, and in the late game the allowance falls below the cost of any honest route because the Home Office is asking for a world with less distance in it than a world can have. The reality-bending powers that the player uses to keep up are borrowed from both sides, which is the reason that those powers add Drift.
+The two threats correspond to the two pressures that the player already feels. A wasteful route feeds the Expansion. A shrinking allowance is the Consolidation tightening its grip, and in the late game the allowance falls below the cost of any honest route because the Home Office is asking for a world with less distance in it than a world can have. The reality-bending powers that the player uses to keep up are borrowed from both sides, which is the reason that those powers add Drift.
 
 The Syndicate's goal is balance, and balance is never finished. This is the story's reason for a game with no final level. Each completed circuit holds the Middle Distance for one more season.
 
@@ -161,6 +163,10 @@ The Depot is a roadside motel that stands at the exact center of the Middle Dist
 
 **Ignatius, the night clerk.** Ignatius runs the motel desk between midnight and six. He is the only resident who has never been on a route, and he keeps the keys to rooms that have not been built yet.
 
+**Wendell Plunkett, the optimist.** Wendell is a mortal seller who joins a new multi-level marketing scheme on every run. One week it is mineral tonic, the next it is knife-sharpening subscriptions, and after that it is shares in an alpaca. Every scheme collapses, and Wendell is certain that the next one will work out. The Syndicate has tried to let him go several times and cannot manage it, because he is a kind man who completes his routes, and his sincerity is so complete that even his worthless products create real Reasons. He offers the Rookie one strange item on each run, and each item has a real benefit and a catch.
+
+**Winona Plunkett, the upline.** Winona is Wendell's older sister and the person who recruits him into each scheme. She is charming, calculating, and fully aware of how the arithmetic works. Her schemes are shaped like pyramids, in which every sale flows upward to a single point, and that shape is the Consolidation in miniature. She offers the Rookie contracts that pay generously at once and take a share of every later sale. Her story asks whether she knows whom she ultimately works for. Wendell's story asks whether he can finally refuse her.
+
 **Sterling Vance, the rival.** Sterling is the top earner at Straightline Direct. He is funny, well dressed, and faster than the Rookie for most of the game. He has never knocked on a door, and the first time he does is one of the game's major scenes.
 
 ---
@@ -175,12 +181,29 @@ The stops on a map are homes, and people live in them. Most doors open on a shor
 | Biscuit | Act 1, the suburb | A small dog who hates salespeople | Biscuit can be befriended over many runs with patience and one specific brush. |
 | The Pruitt twins | Act 1, the suburb | Two children with a lemonade stand who sell to the Rookie | They are better at selling than the Rookie is, and Finch wants to recruit them. |
 | Barbara Stint | Acts 1 and 2 | A homeowners' association president who posts "No Soliciting" signs | She has accidentally warded an entire neighborhood against the gods and has no idea why her street is so quiet. |
-| Gerald Ames | Every act | A man who has not moved house and yet keeps turning up in new towns | His home is being rezoned by the Widening. He is the first ordinary person to notice the truth. |
+| Gerald Ames | Every act | A man who has not moved house and yet keeps turning up in new towns | His home is being rezoned by the Expansion. He is the first ordinary person to notice the truth. |
 | Lorraine | Act 2, every toll booth | A toll collector who is somehow on duty at each one | She is the mortal voice of the Toll Authority and is saving for a house that keeps getting farther away. |
 | Pathfinder Troop 88 | Acts 2 and 3 | A scout troop that sells cookies with terrifying efficiency | They are a rival seller on shared maps and become the Rookie's fiercest allies. |
 | The Keeper | Act 3, a lighthouse | A lighthouse keeper whose island used to be a peninsula | He orders one volume of the encyclopedia at each visit and is reading his way toward an answer. |
 | Commander Yusuf Adeyemi | Act 5, orbit | An astronaut who has been waiting a very long time for a delivery | He wants a brush more sincerely than anyone else in the game. |
 | The Customer | Every act | A polite figure who signs at every door | The Customer is the Long Way. |
+
+### The Fellow Travelers
+
+The Depot stands at the center of the Middle Distance, and its clock has never been set. Everyone who ever thought hard about roads passes through its diner sooner or later. These guests are the Fellow Travelers. A Fellow Traveler appears at the diner counter or at a rest stop, offers one gift that expresses their best-known idea, and gives a piece of advice that the player is free to doubt.
+
+| Guest | Known for | Gift to the Rookie | Advice |
+|---|---|---|---|
+| Robert Frost | A poem about two roads in a wood | A bonus for a leg that the game's solver would have avoided | He insists that the two roads were worn about the same and that everyone misreads him. |
+| Leonhard Euler | The puzzle of the seven bridges, which began the study of networks | The ability to see at a glance whether a set of roads can be walked without repeating one | He is delighted that his bridge puzzle became a profession. |
+| William Rowan Hamilton | The closed circuit that visits every point once, which carries his name | A free closing leg back to the Depot | He once carved an equation into a bridge and recommends writing things down immediately. |
+| Zeno of Elea | The argument that a traveler can never arrive | Each leg costs half of the one before it for a short stretch | He maintains that the Rookie has not technically reached any door yet. |
+| Matsuo Basho | A travel journal about a narrow road to the far north | Pull for stopping to look at something along the way | He advises that the journey itself is home. |
+| Walt Whitman | A song of the open road | Extra Commission on the longest leg of a route | He greets the Rookie as a comrade and approves of everything. |
+| Antonio Machado | The line that the road is made by walking | A new path across open ground wherever the Rookie walks twice | He reminds the Rookie that no road existed before the first traveler. |
+| Laozi | The saying that a long journey begins with a single step | A free first leg on the largest map of the run | He declines to elaborate. |
+
+Every guest in this first list died long ago, and their best-known works are free to quote. The list could grow to include living figures, and each living figure would need that person's permission.
 
 ### Generated customers
 
@@ -225,8 +248,10 @@ This lore suggests the following changes to the game design document.
 
 ## 12. Open questions
 
-1. **The number of Principals.** Eleven are listed here. A first version might ship with six and add the others over time.
+1. **The number of Principals.** Twelve are listed here. A first version might ship with six and add the others over time.
 2. **The Customer.** This draft makes the Customer the Long Way in person. The reveal could come as early as Act 3 or as late as the first completed circuit.
 3. **The Rookie's voice.** The Rookie could speak in full lines, as Zagreus does in Hades, or could stay silent and choose from short responses.
 4. **The balance of comedy and sadness.** Edna, Dutch, and the Rookie's lost home pull toward melancholy. The Principals pull toward comedy. The intended blend is warm and dry, and the proportions are open.
-5. **Period.** The setting reads as a timeless mid-twentieth century with later intrusions. The game could fix a year or stay deliberately vague.
+5. **Real people as guests.** The Fellow Travelers are affectionate portraits of historical figures. A guest who is alive, or whose estate actively manages their name, would need permission before appearing.
+6. **Faith as a product.** Solomon Wick should be warm toward every belief and should never mock one. His samples in play could be invented and long-forgotten faiths, which avoids presenting any living religion as merchandise.
+7. **Period.** The setting reads as a timeless mid-twentieth century with later intrusions. The game could fix a year or stay deliberately vague.

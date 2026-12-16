@@ -74,6 +74,8 @@ The player commits the route one leg at a time. After each leg, the stop is mark
 
 ### 3.2 What a leg costs
 
+A leg follows the roads. The Rookie's figure travels along the actual streets between two stops, and the length of a leg is the length of that path, measured precisely. Travel in a straight line exists only where the fiction provides it, such as a cargo flight or a ley line.
+
 The cost of a leg is its length multiplied by the rate of the transport used on it, plus any fees on that leg. Walking costs 1.0 mile for each mile of length. A sedan costs 0.4 miles for each mile of road. A toll bridge adds a flat fee. The game shows every one of these numbers before the player commits, and the cost of a leg contains no hidden randomness. Uncertainty in the game comes from events that are visible on the map as they arrive.
 
 ### 3.3 Par, allowance, and settlement
@@ -212,10 +214,10 @@ A circuit has five acts. Each act raises the number of stops, introduces new rul
 
 | Act | Name | Setting | Stops | Rules introduced | Slack |
 |---|---|---|---|---|---|
-| 1 | The Route | A suburb and a small town | 6 to 10 | Straight-line distance, then road networks, then parking the car | 1.30 |
+| 1 | The Route | A suburb and a small town | 6 to 10 | Footpaths, then road networks, then parking the car | 1.30 |
 | 2 | The Region | A county and a state | 10 to 16 | One-way roads, tolls, rail lines, optional stops, appointment times | 1.20 |
 | 3 | The Discrepancy | A country whose measurements disagree | 14 to 24 | Hidden stops, pickups that must precede deliveries, roads that lengthen | 1.10 |
-| 4 | The Widening | Continents that are drifting apart | 20 to 40 | The whole map expands after every leg, and stops move | 1.00 |
+| 4 | The Expansion | Continents that are drifting apart | 20 to 40 | The whole map expands after every leg, and stops move | 1.00 |
 | 5 | The Last Mile | Orbit, the stars, and stranger places | 30 to 60 | Curved space, distances that differ by direction, allowance below par | 0.90 |
 
 Each rule in the table corresponds to a known variant of the traveling salesman problem. Appointment times are known as time windows. Optional stops with rewards form the prize-collecting variant. Pickups and deliveries form the precedence variant. The game teaches each variant through play and never names it on screen.
@@ -394,7 +396,7 @@ The game reveals its true subject slowly. The objective on screen stays identica
 
 **Act 3, The Discrepancy.** The Syndicate admits the truth. Distance itself is increasing. An entity that the Syndicate calls the Long Way is slowly widening the space between all places, and if the Long Way succeeds then every place will end up infinitely far from every other place. The Syndicate has held this off for centuries with a ritual. A tight closed route through a set of places, with a signature collected at each one, binds those places together like a drawstring. The brushes were always a pretext, and the order forms were always the point. Wasted miles are slack in the drawstring, which is why head office has always been so strict about expenses.
 
-**Act 4, The Widening.** The stakes become global. Continents drift visibly during a route, and the player holds powers that move cities. The tone remains bureaucratic. A Relocation Order still requires a form, and Priya still audits the mileage for a trip across a folded ocean.
+**Act 4, The Expansion.** The stakes become global. Continents drift visibly during a route, and the player holds powers that move cities. The tone remains bureaucratic. A Relocation Order still requires a form, and Priya still audits the mileage for a trip across a folded ocean.
 
 **Act 5, The Last Mile.** The stops are observatories, satellites, stars, and finally ideas such as Tuesday and the Concept of Home. The player bargains with the Long Way directly. The Long Way turns out to be patient and reasonable, and it makes a fair point that the Detourists have been making all along, which is that a world with no distance in it would have nowhere to go.
 
@@ -434,7 +436,7 @@ The Thread Table is a round table on which the player strings a real thread arou
 | Component | Description | What it does in play |
 |---|---|---|
 | The surface | A stretchable fabric membrane, 1.2 meters across, printed with light from below | It displays roads, rail lines, and events for the current territory. |
-| The expanding frame | A ring of sliding segments that widens the table from 1.2 meters to 1.8 meters | It performs the Widening. The frame stretches the membrane during play, and the stretch pulls real thread off the spool. |
+| The expanding frame | A ring of sliding segments that widens the table from 1.2 meters to 1.8 meters | It performs the Expansion. The frame stretches the membrane during play, and the stretch pulls real thread off the spool. |
 | City pegs | Up to 60 brass pegs on small magnetic carriages that travel beneath the membrane | They mark the stops. The table positions them for each new territory and moves them during events. |
 | The spool | A spool of conductive, light-emitting thread at the table's edge, with a sensor that measures thread to the millimeter and a small motor | It is the depot. The sensor reads cost, and the motor tugs gently when the Long Way acts. |
 | The terrain bed | A grid of motorized pins under the membrane | It raises hills and mountains. Thread that climbs over a ridge is longer, so terrain cost is physically real. |

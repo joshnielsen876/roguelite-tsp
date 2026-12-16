@@ -1,6 +1,6 @@
 # Last Mile: Visual Directions, First Pass
 
-**Status:** four candidate directions for review. The four images in section 2 were written directly as code and cost nothing to produce. Section 4 shows the results of the paid run with GPT-6.3 Astra, which cost 3.28 dollars.
+**Status:** four candidate directions for review. The four images in section 2 were written directly as code and cost nothing to produce. Section 4 shows the results of the paid run with GPT-6.3 Astra, which cost 3.28 dollars. Section 5 shows a second round in the chosen mid-century style.
 
 Every direction shows the same moment so that the directions can be compared fairly. The moment is the territory of Maple Hollow in Act 1, with four stops committed, four stops planned, one optional key account, and an offer from Philippa Finch, who is the Principal of brushes in the [lore bible](lore-bible.md).
 
@@ -95,7 +95,44 @@ Each scene reached the limit of 14,000 output tokens before it was complete, and
 
 The remaining plan is one short Blender shot written by Astra for the favorite direction, which fits in the 1.72 dollars that remain under the limit.
 
-## 5. Sources
+## 5. Second round: the mid-century style and the player character
+
+Josh chose the leftmost column of the portrait sheet, which is the printed mid-century style of Atlas Offset, and compared it to the retro-futurist look of a recent superhero film set in the 1960s. He asked for variations on that style, and he asked that the work focus on the character the player controls and on that character's meetings with the world. He set the Thread Table aside for now and asked that the Rookie's figure follow the roads precisely. This round used image generation only and cost 0.55 dollars, which brings the total to 3.82 dollars.
+
+### 5.1 One encounter in four palettes
+
+The same scene appears in four sets of inks. The scene is the Rookie at Edna Kowalczyk's door, with Biscuit the dog behind her.
+
+![The door encounter in four palettes](visual-directions/round2/sheet-doors.jpg)
+
+| Position | Palette | Character |
+|---|---|---|
+| Top left | Teal, vermilion, and mustard | The original Atlas Offset inks, warm and saturated |
+| Top right | Powder blue, tangerine, and warm white | A space-age palette, the closest to the retro-futurist comparison |
+| Bottom left | Avocado, burnt orange, and dusty rose | A softer palette from later in the decade |
+| Bottom right | Indigo, coral, and pale gold | A twilight version for night scenes and the later acts |
+
+### 5.2 The Rookie and the world
+
+![Three Rookie candidates, the Rookie on the road, Nilda Voss at work, and the Depot](visual-directions/round2/sheet-world.jpg)
+
+The top left image offers three candidate designs for the Rookie. The top right image shows the Rookie following a curving street, which is the view that route-following play would use. The bottom left image shows Nilda Voss demonstrating a vacuum cleaner over a patch of starless space. The bottom right image shows the Depot at dusk in the twilight palette.
+
+### 5.3 The cast
+
+![Nilda Voss in two palettes, Solomon Wick, Wendell Plunkett, Winona Plunkett, and Robert Frost](visual-directions/round2/sheet-cast.jpg)
+
+The top row shows Nilda Voss in the space-age palette and in the softer palette, followed by Solomon Wick, who sells faith fitted to the customer. The bottom row shows Wendell Plunkett, his sister Winona Plunkett, and Robert Frost as a guest at the diner.
+
+### 5.4 Observations
+
+1. The style holds across portraits, encounters, and environments from a text description alone, which makes it practical for a large cast.
+2. The door encounters came out more detailed and painterly than the portraits. A final style guide should choose one level of detail and state it.
+3. The twilight palette keeps the printed look at night, so the later acts can change inks instead of changing styles.
+4. The image of Solomon Wick's sample case shows symbols of real religions, although the prompt asked for invented faiths. A final asset should correct that.
+5. The script for this round is `tools/visual-directions/paint.py`.
+
+## 6. Sources
 
 - [Introducing GPT-6.3 Astra, OpenAI Developer Community](https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732)
 - [GPT-6.3 Astra Demos: Games and 3D Films Made With Code, Mayhemcode](https://www.mayhemcode.com/2026/12/gpt-63-astra-demos-games-and-3d-films.html)
