@@ -3,7 +3,7 @@ Usage: python paint.py <work_dir> <batch.json>   (batch: list of {name, prompt, 
 import json, os, ssl, sys, base64, threading, urllib.request, pathlib
 from concurrent.futures import ThreadPoolExecutor
 
-LIMIT = 4.50
+LIMIT = 8.00  # raised after the owner lifted the first 5 dollar limit
 work = pathlib.Path(sys.argv[1]); work.mkdir(parents=True, exist_ok=True)
 batch = json.loads(pathlib.Path(sys.argv[2]).read_text())
 ledger_path = work / "ledger.json"
@@ -19,6 +19,7 @@ def paint(item):
             return f"{item['name']}: skipped, spending limit"
         ledger.append({"label": "reserve-" + item["name"], "cost": 0.08})
     body = {"model": "gpt-image-2.6-flare", "prompt": item["prompt"], "size": item.get("size", "1024x1024"), "quality": "medium", "n": 1}
+    body.update(item.get("extra", {}))
     req = urllib.request.Request("https://api.openai.com/v1/images/generations", json.dumps(body).encode(),
         {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"], "Content-Type": "application/json"})
     cost, msg = 0.0, ""
