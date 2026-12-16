@@ -1,6 +1,6 @@
 # Last Mile: Visual Directions, First Pass
 
-**Status:** four candidate directions for review. All four images in this document were written directly as code and cost nothing to produce. The paid run with GPT-6.3 Astra is planned in section 4 and has not started, because this workspace cannot yet reach the OpenAI service.
+**Status:** four candidate directions for review. The four images in section 2 were written directly as code and cost nothing to produce. Section 4 shows the results of the paid run with GPT-6.3 Astra, which cost 3.28 dollars.
 
 Every direction shows the same moment so that the directions can be compared fairly. The moment is the territory of Maple Hollow in Act 1, with four stops committed, four stops planned, one optional key account, and an offer from Philippa Finch, who is the Principal of brushes in the [lore bible](lore-bible.md).
 
@@ -53,18 +53,47 @@ The directions can be combined. Triplicate could serve as the interface and the 
 | `tools/visual-directions/render.js` | A script that writes directions A, B, and C as vector drawings and captures them with a headless browser. The fonts are open-source typefaces from the Fontsource project. |
 | `tools/visual-directions/thread_table.py` | A script that builds direction D with Blender 5.3 as a Python module and renders it with the Cycles renderer on a processor. |
 
-## 4. Plan for the paid run with GPT-6.3 Astra
+## 4. Results of the paid run with GPT-6.3 Astra
 
-The run needs two things that only the owner of the workspace can provide, which are network access to `api.openai.com` and an OpenAI API key stored in the environment. The spending limit is 5 dollars, and the plan below targets about 3 dollars so that a retry is affordable.
+The run cost 3.28 dollars against the limit of 5 dollars.
 
-| Step | Model | Work | Estimated cost |
-|---|---|---|---|
-| 1 | `gpt-6.3-astra` | For each of the four directions, write one animated scene as a single web page: the route being drawn, a stop lighting up, and the direction's signature supernatural effect. | About 0.35 dollars each, 1.40 dollars in total |
-| 2 | `gpt-image-2.6-flare` | For each direction, paint two Principals as portraits at medium quality: Philippa Finch and Nilda Voss. | About 0.05 dollars each, 0.40 dollars in total |
-| 3 | `gpt-6.3-astra` | For the favorite direction only, write a Blender script for a five second animated shot, and render it here. | About 0.60 dollars |
-| Reserve | | One retry of the weakest result. | Up to 0.60 dollars |
+### 4.1 Animated scenes written by Astra
 
-The script for the run will add up the cost reported by each response and will stop before the total reaches 4.50 dollars.
+Astra received the same brief for each direction and wrote one self-contained web page for each, with a ten second loop in which the route is drawn and the direction's supernatural effect arrives and recedes. The image below shows one frame from each scene at the moment of the supernatural effect. The videos and the playable pages are in [`visual-directions/astra/`](visual-directions/astra/).
+
+![One frame from each Astra scene](visual-directions/astra/scenes-sheet.jpg)
+
+| Direction | Video | Playable page |
+|---|---|---|
+| A, Atlas Offset | [a-atlas-offset.mp4](visual-directions/astra/a-atlas-offset.mp4) | [a-atlas-offset.html](visual-directions/astra/a-atlas-offset.html) |
+| B, Triplicate | [b-triplicate.mp4](visual-directions/astra/b-triplicate.mp4) | [b-triplicate.html](visual-directions/astra/b-triplicate.html) |
+| C, Vacancy | [c-vacancy.mp4](visual-directions/astra/c-vacancy.mp4) | [c-vacancy.html](visual-directions/astra/c-vacancy.html) |
+| D, Thread Table | [d-thread-table.mp4](visual-directions/astra/d-thread-table.mp4) | [d-thread-table.html](visual-directions/astra/d-thread-table.html) |
+
+Astra chose an eye as the supernatural motif in three of the four scenes without being asked for one. The lore describes the Long Way as a polite customer, so a final style would replace the eye with something closer to that character.
+
+### 4.2 Portraits painted by the image model
+
+The model `gpt-image-2.6-flare` painted Philippa Finch in the top row and Nilda Voss in the bottom row, once for each direction, in the order A, B, C, D from left to right.
+
+![Eight portraits, two Principals in four directions](visual-directions/astra/portraits-sheet.jpg)
+
+The portraits kept each character recognizable across all four styles from a text description alone. The Triplicate portrait of Nilda Voss contains a real brand name in its handwriting, which a final asset would need to avoid.
+
+### 4.3 What the run cost
+
+| Item | Model | Cost |
+|---|---|---|
+| Eight portraits at medium quality | `gpt-image-2.6-flare` | 0.36 dollars |
+| Four animated scenes, first request | `gpt-6.3-astra` | 2.25 dollars |
+| Four requests to finish the scenes | `gpt-6.3-astra` | 0.67 dollars |
+| Total | | 3.28 dollars |
+
+Each scene reached the limit of 14,000 output tokens before it was complete, and a second request finished each one. A future run should allow about 18,000 output tokens for a scene of this ambition, at about 0.72 dollars each. The script for the run is `tools/visual-directions/astra_run.py`.
+
+### 4.4 Next step
+
+The remaining plan is one short Blender shot written by Astra for the favorite direction, which fits in the 1.72 dollars that remain under the limit.
 
 ## 5. Sources
 
