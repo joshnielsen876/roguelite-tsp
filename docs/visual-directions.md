@@ -132,6 +132,20 @@ The top row shows Nilda Voss in the space-age palette and in the softer palette,
 4. The image of Solomon Wick's sample case shows symbols of real religions, although the prompt asked for invented faiths. A final asset should correct that.
 5. The script for this round is `tools/visual-directions/paint.py`.
 
+### 5.5 Third round: richer color and more Rookies
+
+Josh asked for the same styles with less of the faded look, and for all of the Rookie candidates to become options for a future character customization screen. This round describes a freshly printed page with saturated inks on bright white paper, and it removes the aged paper. It cost 0.34 dollars, which brings the total to 4.16 dollars.
+
+![The door encounter in four palettes with richer color](visual-directions/round3/sheet-doors.jpg)
+
+The palettes are in the same positions as in section 5.1.
+
+![Six more Rookie options and the Rookie on the road](visual-directions/round3/sheet-rookies.jpg)
+
+![Nilda Voss: the earlier faded version, then two versions with richer color](visual-directions/round3/sheet-voss.jpg)
+
+The richer versions drift toward full-color painting in the door scenes, and the limited set of inks is less evident there than in the portraits. The portraits of Nilda Voss keep the flat printed look best, so they are the better reference for a style guide.
+
 ## 6. Sources
 
 - [Introducing GPT-6.3 Astra, OpenAI Developer Community](https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732)
