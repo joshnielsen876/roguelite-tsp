@@ -19,6 +19,8 @@
 
 ---
 
+The [world history](world-history.md) fixes the dates, nations, and institutions that these characters lived through, and [Edna Kowalczyk's file](regulars/edna-kowalczyk.md) shows the depth intended for every Regular. The present day is the spring of 1968.
+
 ## 1. What is actually happening
 
 The universe is held at a livable size by people visiting each other. Two enormous forces pull on it. One force keeps adding distance between all places. The other force keeps trying to remove distance entirely. The world that people live in exists in the narrow band between those two forces, and that band is maintained by door-to-door salespeople.
@@ -147,9 +149,9 @@ The Syndicate's goal is balance, and balance is never finished. This is the stor
 
 The Depot is a roadside motel that stands at the exact center of the Middle Distance. Its residents are mostly mortal, and each of them has a history that the player uncovers over many runs.
 
-**Marge Okonkwo-Bell, the dispatcher.** Marge joined the Syndicate in 1961 and was its greatest seller. She once walked a route so perfect that the binding has never loosened, and the town that she bound has had the same weather ever since. She has been unable to repeat it. She took the dispatcher's desk because a person who has walked the perfect route can read any map at a glance, and she stopped aging because the Depot's clock has never been set. Her story asks what a person does after their best work.
+**Marge Okonkwo-Bell, the dispatcher.** Marge joined the Syndicate in 1929 and was its greatest seller. In 1937 she walked a route through the town of Evenfall so perfect that the binding has never loosened, and Evenfall has had the same weather ever since. She has been unable to repeat it. She took the dispatcher's desk because a person who has walked the perfect route can read any map at a glance, and she stopped aging because the Depot's clock has never been set. Her story asks what a person does after their best work.
 
-**Dutch Vandermeer, the veteran.** Dutch began a route in 1954 and has never completed it. One stop remains, and it is his daughter's front door. A salesperson with an open route does not age and cannot rest, so Dutch has spent seventy years giving cheerful advice at the diner and avoiding one address. The player can eventually carry his last order form for him, or persuade him to knock.
+**Dutch Vandermeer, the veteran.** Dutch began a route in 1934 and has never completed it. One stop remains, and it is his daughter's front door. A salesperson with an open route does not age and cannot rest, so Dutch has spent thirty-four years giving cheerful advice at the diner and avoiding one address. The player can eventually carry his last order form for him, or persuade him to knock.
 
 **Priya Raman, the auditor.** Priya works for head office and believes in thrift with her whole heart. She audits the Rookie's expenses on behalf of the Consolidation and has no idea what the Consolidation is. Her story is a slow discovery that her employer wants something monstrous and that her own love of an elegant route was never the same thing as her employer's hatred of distance.
 
@@ -183,9 +185,9 @@ The stops on a map are homes, and people live in them. Most doors open on a shor
 | Barbara Stint | Acts 1 and 2 | A homeowners' association president who posts "No Soliciting" signs | She has accidentally warded an entire neighborhood against the gods and has no idea why her street is so quiet. |
 | Gerald Ames | Every act | A man who has not moved house and yet keeps turning up in new towns | His home is being rezoned by the Expansion. He is the first ordinary person to notice the truth. |
 | Lorraine | Act 2, every toll booth | A toll collector who is somehow on duty at each one | She is the mortal voice of the Toll Authority and is saving for a house that keeps getting farther away. |
-| Pathfinder Troop 88 | Acts 2 and 3 | A scout troop that sells cookies with terrifying efficiency | They are a rival seller on shared maps and become the Rookie's fiercest allies. |
+| Pathfinder Troop 88 | Acts 2 and 3 | A scout troop that sells cookies with terrifying efficiency | They are a rival seller on shared maps and become the Rookie's fiercest allies. Philippa Finch founded their organization in 1911. |
 | The Keeper | Act 3, a lighthouse | A lighthouse keeper whose island used to be a peninsula | He orders one volume of the encyclopedia at each visit and is reading his way toward an answer. |
-| Commander Yusuf Adeyemi | Act 5, orbit | An astronaut who has been waiting a very long time for a delivery | He wants a brush more sincerely than anyone else in the game. |
+| Commander Stefan Kowalczyk | Act 5, orbit | The commander of the orbital station *Lantern*, who has been waiting a long time for a delivery | He wants one particular brush more sincerely than anyone else in the game. He is Edna's youngest son, and the game reveals that only to a player who has come to know one of them well. |
 | The Customer | Every act | A polite figure who signs at every door | The Customer is the Long Way. |
 
 ### The Fellow Travelers
@@ -252,6 +254,6 @@ This lore suggests the following changes to the game design document.
 2. **The Customer.** This draft makes the Customer the Long Way in person. The reveal could come as early as Act 3 or as late as the first completed circuit.
 3. **The Rookie's voice.** The Rookie could speak in full lines, as Zagreus does in Hades, or could stay silent and choose from short responses.
 4. **The balance of comedy and sadness.** Edna, Dutch, and the Rookie's lost home pull toward melancholy. The Principals pull toward comedy. The intended blend is warm and dry, and the proportions are open.
-5. **Real people as guests.** The Fellow Travelers are affectionate portraits of historical figures. A guest who is alive, or whose estate actively manages their name, would need permission before appearing.
-6. **Faith as a product.** Solomon Wick should be warm toward every belief and should never mock one. His samples in play could be invented and long-forgotten faiths, which avoids presenting any living religion as merchandise.
-7. **Period.** The setting reads as a timeless mid-twentieth century with later intrusions. The game could fix a year or stay deliberately vague.
+5. **Period.** The present day is now fixed as the spring of 1968 in an invented world, as the world history describes.
+6. **Real people as guests.** The Fellow Travelers are affectionate portraits of historical figures. A guest who is alive, or whose estate actively manages their name, would need permission before appearing.
+7. **Faith as a product.** Solomon Wick should be warm toward every belief and should never mock one. His samples in play could be invented and long-forgotten faiths, which avoids presenting any living religion as merchandise.

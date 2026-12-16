@@ -7,3 +7,5 @@ This repository holds the design of Last Mile, a roguelite puzzle game built on 
 - [Game design document](docs/game-design-document.md)
 - [Lore bible](docs/lore-bible.md)
 - [Visual directions, first pass](docs/visual-directions.md)
+- [World history](docs/world-history.md)
+- [Regular: Edna Kowalczyk](docs/regulars/edna-kowalczyk.md)
