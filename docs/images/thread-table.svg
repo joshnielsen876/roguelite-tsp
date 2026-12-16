@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Top view of the Thread Table</title>
+  <rect width="760" height="560" fill="#f7f3ea"/>
+
+  <!-- expanding frame, widened position -->
+  <circle cx="300" cy="280" r="245" fill="none" stroke="#b08d57" stroke-width="2" stroke-dasharray="8 6"/>
+  <!-- frame -->
+  <circle cx="300" cy="280" r="205" fill="#8a6a3b"/>
+  <!-- membrane surface -->
+  <circle cx="300" cy="280" r="190" fill="#1f2a33"/>
+
+  <!-- faint roads on the surface -->
+  <g stroke="#3d5363" stroke-width="2" fill="none">
+    <path d="M130 250 Q 250 200 300 280 T 470 300"/>
+    <path d="M220 130 L 260 420"/>
+    <path d="M180 380 Q 300 340 440 400"/>
+  </g>
+  <!-- rail line -->
+  <path d="M170 190 L 430 170" stroke="#6fb6c9" stroke-width="3" stroke-dasharray="10 5" fill="none"/>
+
+  <!-- terrain ridge -->
+  <g fill="none" stroke="#56707f" stroke-width="1.5">
+    <ellipse cx="345" cy="315" rx="46" ry="30"/>
+    <ellipse cx="345" cy="315" rx="30" ry="19"/>
+    <ellipse cx="345" cy="315" rx="14" ry="8"/>
+  </g>
+
+  <!-- thread: committed portion -->
+  <path d="M300 470 L 200 400 L 160 290 L 190 190 L 300 150" fill="none" stroke="#ffcf5c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- thread: planned portion -->
+  <path d="M300 150 L 420 175 L 445 290 L 400 395 L 300 470" fill="none" stroke="#ffcf5c" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>
+
+  <!-- city pegs -->
+  <g fill="#d9b36c" stroke="#5a431f" stroke-width="2">
+    <circle cx="200" cy="400" r="9"/>
+    <circle cx="160" cy="290" r="9"/>
+    <circle cx="190" cy="190" r="9"/>
+    <circle cx="300" cy="150" r="9"/>
+    <circle cx="420" cy="175" r="9"/>
+    <circle cx="445" cy="290" r="9"/>
+    <circle cx="400" cy="395" r="9"/>
+    <circle cx="270" cy="290" r="9" fill="#8d99a3"/>
+  </g>
+
+  <!-- spool at the depot -->
+  <circle cx="300" cy="478" r="20" fill="#c9973f" stroke="#5a431f" stroke-width="3"/>
+  <circle cx="300" cy="478" r="7" fill="#5a431f"/>
+
+  <!-- bell -->
+  <circle cx="395" cy="462" r="11" fill="#e3c27a" stroke="#5a431f" stroke-width="2"/>
+  <circle cx="395" cy="462" r="3" fill="#5a431f"/>
+
+  <!-- receipt printer -->
+  <rect x="178" y="452" width="40" height="18" rx="3" fill="#3a3a3a" transform="rotate(28 198 461)"/>
+  <rect x="172" y="470" width="24" height="34" fill="#ffffff" stroke="#999" transform="rotate(28 184 487)"/>
+
+  <!-- fold clip -->
+  <rect x="455" y="218" width="12" height="26" rx="3" fill="#e3c27a" stroke="#5a431f" stroke-width="2"/>
+
+  <!-- widening arrows -->
+  <g stroke="#b08d57" stroke-width="2.5" fill="#b08d57">
+    <line x1="300" y1="72" x2="300" y2="42"/><path d="M300 34 l-6 12 h12 z"/>
+    <line x1="92" y1="280" x2="62" y2="280"/><path d="M54 280 l12 -6 v12 z"/>
+  </g>
+
+  <!-- labels -->
+  <g fill="#2b2b2b">
+    <g stroke="#f7f3ea" stroke-width="3.5" stroke-linecap="round">
+      <line x1="560" y1="60" x2="476" y2="112"/>
+      <line x1="560" y1="110" x2="432" y2="172"/>
+      <line x1="560" y1="160" x2="352" y2="170"/>
+      <line x1="560" y1="210" x2="470" y2="228"/>
+      <line x1="560" y1="260" x2="235" y2="165"/>
+      <line x1="560" y1="310" x2="376" y2="315"/>
+      <line x1="560" y1="360" x2="430" y2="345"/>
+      <line x1="560" y1="410" x2="408" y2="458"/>
+      <line x1="560" y1="460" x2="322" y2="480"/>
+      <line x1="560" y1="510" x2="200" y2="492"/>
+    </g>
+    <g stroke="#2b2b2b" stroke-width="1.2">
+      <line x1="560" y1="60" x2="476" y2="112"/>
+      <line x1="560" y1="110" x2="432" y2="172"/>
+      <line x1="560" y1="160" x2="352" y2="170"/>
+      <line x1="560" y1="210" x2="470" y2="228"/>
+      <line x1="560" y1="260" x2="235" y2="165"/>
+      <line x1="560" y1="310" x2="376" y2="315"/>
+      <line x1="560" y1="360" x2="430" y2="345"/>
+      <line x1="560" y1="410" x2="408" y2="458"/>
+      <line x1="560" y1="460" x2="322" y2="480"/>
+      <line x1="560" y1="510" x2="200" y2="492"/>
+    </g>
+    <g>
+      <rect x="556" y="44" width="200" height="484" fill="#f7f3ea"/>
+      <text x="566" y="65">Expanding frame</text>
+      <text x="566" y="115">City peg</text>
+      <text x="566" y="165">Rail line on the surface</text>
+      <text x="566" y="215">Clip for the Fold power</text>
+      <text x="566" y="265">Committed thread (lit)</text>
+      <text x="566" y="315">Raised terrain</text>
+      <text x="566" y="365">Planned thread (dim)</text>
+      <text x="566" y="415">Bell to commit a leg</text>
+      <text x="566" y="465">Spool at the depot</text>
+      <text x="566" y="515">Receipt printer</text>
+    </g>
+  </g>
+</svg>
