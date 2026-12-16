@@ -1,0 +1,7 @@
+# Roguelite TSP
+
+This repository holds the design of Last Mile, a roguelite puzzle game built on the traveling salesman problem. The player joins a syndicate of door-to-door salespeople and looks for the cheapest route through every stop on each map, while the maps, the tools, and the stakes grow without limit.
+
+## Documents
+
+- [Game design document](docs/game-design-document.md)
