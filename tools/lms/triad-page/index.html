@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name the differences you see</title>
+<meta name="claude:search" content="A repertory grid elicitation page: three game screens at a time; the viewer picks the odd one out, names how the other two are alike and how the odd one differs, and says which side they want for the game Last Mile. Exports a code of all answers.">
+<style>
+:root{--bg:#F4F1EA;--ink:#1D2230;--mut:#5A6070;--acc:#B0412A;--line:#D6CFC0;--card:#FBF9F4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:20px 28px 48px}
+h1{font-size:26px;margin:0 0 6px}
+.mut{color:var(--mut)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.opt{background:var(--card);border:3px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;text-align:center}
+.opt:hover,.opt:focus-visible{border-color:#8E8574;outline:none}
+.opt.odd{border-color:var(--acc)}
+.opt img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+.opt span{display:block;font-size:14px;color:var(--mut);margin-top:4px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.q label{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text],textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.radios{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}
+.radios label{font-weight:400;display:flex;gap:6px;align-items:center;margin:0}
+button{font:inherit;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button.pri{background:var(--ink);color:#F4F1EA;border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+textarea#code{height:120px;font:12px ui-monospace,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>What differences do you notice?</h1>
+<p class="mut">Each set shows three versions of the same moment in Last Mile. Click the one that is most different from the other two. Then say, in your own words, how the two are alike and how the odd one differs. Any kind of difference counts: feeling, people, color, drawing, mood, or something you can only describe vaguely. Then say which side you want for this game. You can stop at any point and copy your code.</p>
+<p class="mut" id="prog"></p>
+<div class="tri" id="tri"></div>
+<div class="q">
+<label for="alike">The two are alike because they are…</label>
+<input type="text" id="alike" placeholder="for example: people caught in the middle of a real moment">
+<label for="diff">…whereas the odd one is…</label>
+<input type="text" id="diff" placeholder="for example: people posing for the camera">
+<label>For Last Mile, which side do you want?</label>
+<div class="radios" id="want">
+<label><input type="radio" name="want" value="pair"> More like the two</label>
+<label><input type="radio" name="want" value="odd"> More like the odd one</label>
+<label><input type="radio" name="want" value="none"> Doesn't matter for this game</label>
+</div>
+</div>
+<div class="bar">
+<button class="pri" id="next" disabled>Save and show the next set</button>
+<button id="back">Back</button>
+<span class="mut" id="hint">Pick the odd one out first.</span>
+</div>
+<div class="q" style="margin-top:24px">
+<label for="code">Your code (paste it into the project thread)</label>
+<textarea id="code" readonly></textarea>
+<div class="bar" style="margin-top:8px"><button id="copy">Copy code</button></div>
+</div>
+</div>
+<script>
+window.TRI={"items": [{"k": 0, "src": "toy-run2", "id": 5, "img": "img/t00.jpg"}, {"k": 1, "src": "toy-run3", "id": 71, "img": "img/t01.jpg"}, {"k": 2, "src": "toy-run4", "id": 28, "img": "img/t02.jpg"}, {"k": 3, "src": "toy", "id": 1, "img": "img/t03.jpg"}, {"k": 4, "src": "toy-run2", "id": 4, "img": "img/t04.jpg"}, {"k": 5, "src": "toy-run3", "id": 69, "img": "img/t05.jpg"}, {"k": 6, "src": "toy-run4", "id": 19, "img": "img/t06.jpg"}, {"k": 7, "src": "toy-run4", "id": 2, "img": "img/t07.jpg"}, {"k": 8, "src": "toy-run2", "id": 7, "img": "img/t08.jpg"}, {"k": 9, "src": "toy", "id": 10, "img": "img/t09.jpg"}, {"k": 10, "src": "toy-run3", "id": 49, "img": "img/t10.jpg"}, {"k": 11, "src": "toy-run4", "id": 14, "img": "img/t11.jpg"}, {"k": 12, "src": "toy-run2", "id": 19, "img": "img/t12.jpg"}, {"k": 13, "src": "toy-run4", "id": 17, "img": "img/t13.jpg"}, {"k": 14, "src": "toy-run4", "id": 6, "img": "img/t14.jpg"}, {"k": 15, "src": "toy", "id": 5, "img": "img/t15.jpg"}, {"k": 16, "src": "toy-run3", "id": 28, "img": "img/t16.jpg"}, {"k": 17, "src": "toy-run4", "id": 41, "img": "img/t17.jpg"}, {"k": 18, "src": "toy-run3", "id": 34, "img": "img/t18.jpg"}, {"k": 19, "src": "toy-run2", "id": 11, "img": "img/t19.jpg"}, {"k": 20, "src": "toy", "id": 9, "img": "img/t20.jpg"}, {"k": 21, "src": "toy-run2", "id": 13, "img": "img/t21.jpg"}, {"k": 22, "src": "toy-run2", "id": 20, "img": "img/t22.jpg"}, {"k": 23, "src": "toy-run4", "id": 21, "img": "img/t23.jpg"}], "triads": [[14, 2, 5], [9, 19, 22], [9, 21, 17], [11, 13, 1], [21, 18, 16], [16, 0, 8], [20, 15, 10], [10, 22, 23], [12, 11, 5], [17, 20, 3], [13, 6, 19], [12, 18, 4], [2, 3, 8], [23, 15, 7], [4, 6, 1], [7, 14, 0]]};
+const D=window.TRI,KEY='lms-triads-1';
+let st={i:0,ans:{}};try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let odd=null;
+const $=id=>document.getElementById(id);
+function code(){const lines=Object.keys(st.ans).sort((a,b)=>a-b).map(t=>{const a=st.ans[t],tr=D.triads[t];
+ const nm=k=>D.items[k].src+'#'+D.items[k].id;
+ return 'T'+t+' ['+tr.map(nm).join(' ')+'] odd='+nm(tr[a.odd])+' | alike: '+a.alike+' | odd is: '+a.diff+' | want: '+a.want});
+ $('code').value='LMSG1\n'+lines.join('\n')}
+function show(){const t=st.i;if(t>=D.triads.length){$('prog').textContent='All '+D.triads.length+' sets done. Thank you. Copy the code below.';$('tri').innerHTML='';$('next').disabled=true;return}
+ $('prog').textContent='Set '+(t+1)+' of '+D.triads.length;
+ const a=st.ans[t]||{};odd=(a.odd!==undefined)?a.odd:null;
+ $('tri').innerHTML=D.triads[t].map((k,j)=>'<div class="opt'+(odd===j?' odd':'')+'" tabindex="0" role="button" data-j="'+j+'"><img src="'+D.items[k].img+'" alt="Option '+(j+1)+'"><span>'+(odd===j?'Odd one out':'Option '+(j+1))+'</span></div>').join('');
+ document.querySelectorAll('.opt').forEach(el=>{const f=()=>{odd=+el.dataset.j;show2()};el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+ $('alike').value=a.alike||'';$('diff').value=a.diff||'';
+ document.querySelectorAll('input[name=want]').forEach(r=>r.checked=(r.value===a.want));check()}
+function show2(){document.querySelectorAll('.opt').forEach(el=>{const j=+el.dataset.j;el.classList.toggle('odd',j===odd);el.querySelector('span').textContent=j===odd?'Odd one out':'Option '+(j+1)});check()}
+function check(){const w=document.querySelector('input[name=want]:checked');const ok=odd!==null&&$('alike').value.trim()&&$('diff').value.trim()&&w;
+ $('next').disabled=!ok;$('hint').textContent=odd===null?'Pick the odd one out first.':ok?'':'Fill in both descriptions and choose a side.'}
+['alike','diff'].forEach(id=>$(id).addEventListener('input',check));
+document.querySelectorAll('input[name=want]').forEach(r=>r.addEventListener('change',check));
+$('next').onclick=()=>{st.ans[st.i]={odd,alike:$('alike').value.trim(),diff:$('diff').value.trim(),want:document.querySelector('input[name=want]:checked').value};st.i++;save();code();show();window.scrollTo(0,0)};
+$('back').onclick=()=>{if(st.i>0){st.i--;save();show()}};
+$('copy').onclick=()=>{$('code').select();try{navigator.clipboard.writeText($('code').value)}catch(e){document.execCommand('copy')}};
+code();show();
+</script>
+</body>
+</html>
