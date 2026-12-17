@@ -1,0 +1,6 @@
+{"code":"LMS1:24>6,4>8,24>6,3>25,23>28,14>21,28>16,6>16,5>1,23>6,24>28,24>16,4>2,8>22,24>23,2>9,23>16,25>15,28>6,6>22",
+ "agree_with_panel_majority":{"all":"14/20","final_round_robin":"8/11 (24 vs 6 shown twice)","earlier_pairs":"6/9"},
+ "repeat_check":"24 vs 6 shown twice, Josh chose 24 both times",
+ "josh_order_finalists":[24,23,28,6,16],"panel_order_finalists":[24,23,6,28,16],"kendall_tau":0.8,
+ "disagreements":["24>6 (panel 4-2 for 6, twice)","4>8 (panel 6-0)","4>2 (panel 6-0)","25>15 (panel 6-0)","28>6 (panel 4-2)"],
+ "note":"Josh preferred artifact 4 (1990s point-and-click era, flat vector, monochrome plus accent) in both of its pairs; all three personas disliked that era."}
