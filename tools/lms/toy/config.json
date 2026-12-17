@@ -1,0 +1,25 @@
+{
+  "goal": "An art direction for 'Last Mile', a browser roguelite about a door-to-door salesperson in an alternate 1968. Each map is a traveling-salesman routing puzzle. The surface is mundane and warm (suburbs, diners, motels, the people met while selling are the heart of the game); cosmic, world-ending strangeness creeps in over many runs while the dry tone of sales reports never changes. The art must work for character portraits, a route map, and small icons.",
+  "test_subject": "A traveling saleswoman in her twenties, holding a sample case, standing at a stranger's front door at dusk. The porch light is on. Through the screen door an older woman is just visible. Behind the saleswoman, the suburban street, and above it, a sky that is very slightly wrong.",
+  "parameters": [
+    {"name": "Era of reference", "values": ["1930s travel poster", "1960s paperback cover", "1970s public television illustration", "1990s point-and-click adventure game"]},
+    {"name": "Medium", "values": ["gouache", "woodcut", "ink and watercolor", "flat vector"]},
+    {"name": "Palette strategy", "values": ["two inks only", "a limited, muted set", "a full, saturated set", "monochrome with one accent color"]},
+    {"name": "Line quality", "values": ["no outlines", "thin, even line", "loose, brushy line", "heavy outline"]},
+    {"name": "Character proportion", "values": ["realistic", "slightly elongated", "chunky and round", "caricature"]},
+    {"name": "Texture", "values": ["clean", "paper grain", "halftone print", "visible brushwork"]}
+  ],
+  "rubric": [
+    "Tone: the image feels mundane and warm, with room for a quiet strangeness.",
+    "People: the characters feel like specific people you would want to talk to.",
+    "Readability: the scene and figures read clearly, and the style would still read at small sizes.",
+    "Distinctiveness: the look would stand out among other games.",
+    "Mood: light, color, and atmosphere make you want to be in this world.",
+    "Range: the style could plausibly stretch from a suburban porch to a world-ending vista.",
+    "Craft: the image is coherent and well made, with no confusing or broken elements."
+  ],
+  "held_out": [
+    "Which image would make you click on the game's store page?",
+    "Which image better suggests that something cosmic is hiding under an ordinary world?"
+  ]
+}

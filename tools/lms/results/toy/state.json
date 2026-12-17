@@ -1,0 +1,622 @@
+{
+ "artifacts": [
+  {
+   "id": 0,
+   "chromosome": [
+    1,
+    1,
+    1,
+    3,
+    2,
+    1
+   ],
+   "round": 0,
+   "brief": "**Last Mile** should look like a 1960s paperback cover filtered through a woodcut print: warm, intimate, and slightly ominous. Use a **limited, muted palette** of tobacco brown, mustard, faded teal, brick red, cream, and sooty black, with one sickly cosmic accent reserved for late-run anomalies. Keep **line work heavy and decisive**, with thick outer contours, compressed interior marks, and minimal delicate detail. Forms should be **chunky, round, and compact**: broad shoulders, short limbs, boxy cars, swollen diner signs, domed motels, and map symbols that read instantly at small scale. The **paper grain** must be visible everywhere, like ink pressed into rough stock, with dry, uneven fills and slight misregistration. Lighting should feel **flat but directional**, as if sun-bleached afternoon pages are being carved in shadow. Faces are **simple and human**, with large cheek shapes, small eyes, blunt noses, and restrained mouths\u2014expressive through posture and silhouette, not realism.",
+   "image": "img/a000.jpg"
+  },
+  {
+   "id": 1,
+   "chromosome": [
+    2,
+    0,
+    3,
+    3,
+    1,
+    3
+   ],
+   "round": 0,
+   "brief": "Anchor the game in 1970s public television illustration: earnest, handmade, and slightly uncanny. Paint everything in gouache with visible brushwork, matte pooling, and soft edges. Use a monochrome base\u2014warm gray, tobacco brown, or soot green\u2014then reserve one accent color only: insurance-red, sodium-amber, or electric teal, used for route lines, sale tags, alert icons, and rare cosmic intrusions. Linework is heavy, dark, and unwavering, like marker over poster paint. Shapes are simplified and blocky, with slightly elongated figures and long hands, giving every porch conversation a mild, awkward grace. Faces are readable at icon size: broad foreheads, narrow noses, small mouths, eyes set with a calm, tired sincerity; expressions are understated but specific. Lighting is flat and broadcast-like, with limited shading and strong silhouette contrast. The mundane world should feel warm and lived-in; the strange world should arrive as a hard, geometric disruption inside the same painterly frame.",
+   "image": "img/a001.jpg"
+  },
+  {
+   "id": 2,
+   "chromosome": [
+    1,
+    2,
+    2,
+    0,
+    0,
+    3
+   ],
+   "round": 0,
+   "brief": "Last Mile should look like a 1960s paperback cover brought to life in ink and watercolor: warm, approachable, and quietly uncanny. Use a full, saturated palette\u2014sunburnt oranges, motel turquoise, avocado green, diner red, late-afternoon gold\u2014then let cosmic intrusions bloom in bruised violets, sickly blues, and strange silver whites. Draw without outlines; forms are built from ink shadows, color edges, and value shifts. Shapes stay simple and readable for routes and icons: blocky cars, low ranch houses, sharp diner roofs, rounded faces, clean road curves. Texture must stay visible everywhere: dry brush streaks, paper tooth, watercolor blooms, pooling washes, and slight registration wobble. Lighting is natural but heightened, with long suburban shadows, neon reflections, and occasional impossible glows on the horizon. Faces are realistic and human, with plain features, heavy eyelids, soft mouths, and expressive brows; portraits should feel observed, not idealized, while each person carries a small, memorable sales-pitch geometry.",
+   "image": "img/a002.jpg"
+  },
+  {
+   "id": 3,
+   "chromosome": [
+    0,
+    1,
+    2,
+    2,
+    1,
+    0
+   ],
+   "round": 0,
+   "brief": "Use a 1930s travel-poster spirit filtered through woodcut graphics: bold, optimistic, and slightly uncanny. Build every scene from clean, flat planes with loose, brushy contour lines that wobble like ink pulled fast from a carved block. Keep shapes simple and readable for routes, portraits, and tiny icons: rounded diners, boxy motels, looping highways, crisp stars, exaggerated doorframes. Characters are slightly elongated, with long coats, narrow torsos, and hands that feel practical and tired. Faces are simplified into carved planes: high cheekbones, sharp noses, small mouths, and direct eyes, often framed by hard side light. Use a fully saturated palette\u2014sunset oranges, mustard yellows, diner reds, teal shadows, highway blues, motel greens\u2014balanced by cream paper and near-black linework. Texture should stay clean, with only selective grain and carved bite marks. Lighting is warm and directional on the surface, then gradually admits sickly dusk, eclipse tones, and impossible glows beneath the same sales-report calm.",
+   "image": "img/a003.jpg"
+  },
+  {
+   "id": 4,
+   "chromosome": [
+    3,
+    3,
+    3,
+    1,
+    2,
+    0
+   ],
+   "round": 0,
+   "brief": "**Last Mile** should look like a lost 1990s point-and-click adventure game: flat vector art, clean and readable at browser scale. Use a **monochrome base**\u2014warm grays, paper beige, soot black\u2014plus **one accent color** that carries the whole game: a faded roadside teal or sales-brochure orange. Keep the **linework thin, even, and unbroken**, with no sketchiness or brush variation. Shapes should be **chunky, round, and simplified**: boxy sedans, bulbous motel signs, soft shoulders, big hands, rounded knees. Texture stays **clean and graphic**, with almost no grain; use only flat fills, small cutout shadows, and simple inset details. Lighting is mild and documentary, like overcast afternoon or fluorescent diner glow. Faces are drawn with minimal features: heavy brows, small eyes, straight noses, blunt mouths, and readable expressions built from eyebrow angle and cheek shape. Portraits should feel intimate, ordinary, and slightly funny.",
+   "image": "img/a004.jpg"
+  },
+  {
+   "id": 5,
+   "chromosome": [
+    0,
+    3,
+    0,
+    3,
+    3,
+    2
+   ],
+   "round": 0,
+   "brief": "**Last Mile** should look like a faded **1930s travel poster** printed on cheap office stock: **flat vector** shapes, **two-ink palette only**\u2014warm cream plus a muted salesman\u2019s blue, with the occasional black line reserved for text and vital accents. Use **heavy, confident outlines** everywhere, like signage paint, with simplified silhouettes that read instantly on a route map and as tiny icons. Build the world from broad blocks: boxy diners, rounded motels, oversized cars, telephone poles, and suburban roofs cut into clean geometric planes. **Halftone texture** should carry all material richness: sky gradients, skin shadows, upholstery, smoke, and the creeping cosmic distortions. Lighting stays poster-bright and directional, as if everything is seen under a hard afternoon sun, even at night. Faces are caricatured: long noses, square jaws, soft jowls, small eyes, deep laugh lines, and unmistakable mouths. Expressions should be readable, friendly, and slightly worn down by the road.",
+   "image": "img/a005.jpg"
+  },
+  {
+   "id": 6,
+   "chromosome": [
+    2,
+    0,
+    2,
+    1,
+    0,
+    1
+   ],
+   "round": 0,
+   "brief": "\u201cLast Mile\u201d should look like 1970s public television illustration translated into gouache: sincere, approachable, and slightly institutional. Use a full, saturated palette\u2014pumpkin orange, motel aqua, mustard, avocado, brick red, twilight blue\u2014kept clean and warm on the surface, with only occasional bruised cosmic purples and sickly greens leaking in later runs. Lines are thin, even, and economical, never sketchy; they define forms without hardening them. Shapes are simple and legible at map scale: boxy cars, rounded houses, soft diner curves, clean icon silhouettes, with surreal distortions arriving as quiet geometry shifts rather than splashes. Preserve realistic human proportions, with modest shoulders, believable hands, and grounded posture. Faces are drawn with small, readable features: calm eyes, slightly overworked mouths, subtle cheek planes, and a dry, observational expression. Keep paper grain visible through every layer, with matte gouache buildup and gentle edge pooling. Lighting is flat, domestic, and noon-clear, turning uncanny only through contrast and color drift.",
+   "image": "img/a006.jpg"
+  },
+  {
+   "id": 7,
+   "chromosome": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2
+   ],
+   "round": 0,
+   "brief": "**Last Mile** looks like a 1930s travel poster dragged through a 1968 sales ledger. Paint it in gouache, but hold the palette to two inks only: warm cream and a deep petrol black, with the paper doing the third color. Suburban roofs, chrome diners, and motel signs should feel sun-faded, friendly, and slightly overpromised. Forms are built from flat shapes and soft overlaps, never outlines; edges are cut by color changes and shadow blocks. Characters are chunky and round, with short limbs, broad torsos, and hands like stacked pebbles. Faces are simple and readable at icon size: large cheeks, small noses, heavy brows, tiny mouths, eyes as dark dots or half-moons. Use halftone texture for skies, walls, and shadows, with visible print grain and occasional misregistration. Lighting is broad and poster-like, from one side, creating bold, graphic shadows. As the cosmic wrongness grows, keep the same cheerful print language, only warping the shapes.",
+   "image": "img/a007.jpg"
+  },
+  {
+   "id": 8,
+   "chromosome": [
+    2,
+    1,
+    1,
+    0,
+    3,
+    0
+   ],
+   "round": 0,
+   "brief": "**Last Mile** should look like a 1970s public television illustration carved into woodcut blocks: earnest, slightly odd, and warmly domestic. Use a limited, muted palette of tobacco brown, faded avocado, mustard, rust, slate blue, cream, and one restrained signal color for cosmic anomalies. Keep surfaces clean and flat, with fine grain only in shadows and large color fields; no painterly noise. Avoid outlines entirely. Build forms from cut shapes, hard edges, and interlocking masses of tone. Characters are caricatured: long torsos, small shoulders, oversized hands, expressive noses, and slightly too-wide smiles. Faces are simple and readable at thumbnail size\u2014brow ridge, nose wedge, mouth notch, eye sockets carved as shadow shapes. Lighting is indirect and matte, like overcast afternoon or fluorescent diner glow, with minimal highlights. The route map should feel like a printed board game diagram: crisp roads, compact icons, and symbolic neighborhoods. As strangeness grows, distort scale, tilt horizons, and let impossible geometry seep in without changing the dry sales-report tone.",
+   "image": "img/a008.jpg"
+  },
+  {
+   "id": 9,
+   "chromosome": [
+    3,
+    0,
+    1,
+    1,
+    3,
+    3
+   ],
+   "round": 0,
+   "brief": "Last Mile looks like a lost 1990s point-and-click adventure game painted in gouache: flat, hand-made, slightly stained. The palette stays limited and muted, built from nicotine cream, motel teal, asphalt blue, diner red, mustard, faded olive, and dust-brown, with rare cosmic accents of bruised violet and sickly cyan. Lines are thin, even, and patient, with no sketchiness; contours stay clean enough for route maps and tiny icons to read instantly. Shapes are simple and slightly exaggerated: boxy houses, rounded cars, broad shoulders, long hands, and oversized heads that keep a caricatured human warmth. Brushwork must remain visible in every surface, especially skies, wallpaper, suits, and linoleum, giving the world a worn, tactile softness. Lighting is subdued and practical: porch bulbs, neon signs, office fluorescents, late-afternoon sun. Faces are built from readable planes, heavy brows, narrow noses, and expressive mouths, with eyes small but sharp, carrying exhaustion, salesmanship, and unease.",
+   "image": "img/a009.jpg"
+  },
+  {
+   "id": 10,
+   "chromosome": [
+    2,
+    2,
+    0,
+    1,
+    1,
+    2
+   ],
+   "round": 0,
+   "brief": "Use 1970s public television illustration as the north star: friendly, civic, slightly off. Draw everything in thin, even ink lines, with no expressive line weight. Forms are simple and legible: rounded cars, boxy motels, shallow diner booths, map streets as clean ribbons and nodes. Characters are slightly elongated, with narrow shoulders, long coats, and subtle gestures. Faces are built from a few confident marks: almond eyes, small noses, modest mouths, and calm, readable expressions; portraits should feel candid, not heroic. Use only two inks: a warm rust brown and a deep blue-black, with watercolor washes between them to create amber skin tones, dusty beige suburbs, faded greens, and stormy grays. Keep lighting soft and diffuse, like overcast afternoon or interior fluorescents. Texture comes from halftone print, visible paper grain, and light watercolor bloom. As strangeness grows, distort scale, horizon, and shadow before adding overt surreal forms.",
+   "image": "img/a010.jpg"
+  },
+  {
+   "id": 11,
+   "chromosome": [
+    3,
+    1,
+    3,
+    3,
+    0,
+    2
+   ],
+   "round": 0,
+   "brief": "**Last Mile** should look like a lost 1990s point-and-click adventure rendered as a **woodcut print**. Use **monochrome black, bone, and warm gray**, with **one accent color only**\u2014a sickly motel-teal or salesman-red reserved for route highlights, warnings, and the first hints of the cosmic rupture. Draw everything with **heavy outer outlines**, thick contour breaks, and simplified interior lines that keep the image readable at portrait, map, and icon scale. Shapes should be **realistic but slightly compressed**, with boxy cars, square diners, long roads, and suburban homes built from clean geometric masses. Texture should be **visible halftone**, grainy and stamped, as if printed from aging newsprint. Lighting is flat and stage-like, with hard shadows and minimal gradients. Faces are realistic and memorable: large brows, tired eyes, sharp noses, thin mouths, and subtle asymmetry. People feel human first, strange second. Cosmic elements should remain faint, diagrammatic, and increasingly wrong.",
+   "image": "img/a011.jpg"
+  },
+  {
+   "id": 12,
+   "chromosome": [
+    0,
+    2,
+    3,
+    2,
+    2,
+    3
+   ],
+   "round": 0,
+   "brief": "Use 1930s travel-poster optimism filtered through ink and watercolor: warm suburbia, diner chrome, motel neon, and endless roads rendered as hand-painted brochures for a hopeful America that no longer exists. Keep the palette monochrome in smoky grays, paper creams, and tea-stained browns, with one accent color only\u2014an urgent sales red for route highlights, stamps, deadlines, and the slow intrusions of the cosmic. Linework should be loose, brushy, and slightly uneven, with wobbling contours and calligraphic taps rather than hard outlines. Shapes are chunky, round, and readable at icon scale: bulbous cars, square porches, plump arms, soft hats, simple map blocks. Show visible brushwork everywhere\u2014dry-brush grain, watery blooms, uneven washes, paper texture, and frayed edges. Lighting is flat poster light with selective glow on faces, signs, and windows. Faces are simplified and sincere: heavy cheeks, small eyes, clear noses, expressive mouths, and calm salesman smiles that gradually strain under strange skies.",
+   "image": "img/a012.jpg"
+  },
+  {
+   "id": 13,
+   "chromosome": [
+    1,
+    3,
+    3,
+    0,
+    3,
+    1
+   ],
+   "round": 0,
+   "brief": "Last Mile should feel like a 1960s paperback cover flattened into a clean browser game. Use flat vector shapes with no outlines, built from simple blocks, hard curves, and cropped silhouettes. Keep the world mostly monochrome: warm creams, tobacco browns, charcoal, faded olive, and one piercing accent color reserved for danger, leads, alerts, and cosmic bleed. Let that accent slowly spread into the suburbs as runs accumulate. Add paper grain across every screen, like printed stock that has aged in a glove compartment. Lighting is graphic and poster-like: broad shadow masses, no soft glow, no realistic gradients except subtle color steps. Characters are caricatured\u2014big brows, compressed torsos, long hands, slightly too-small heads\u2014expressive but ordinary. Faces should be readable in portrait size: heavy lids, sharp noses, thin smiles, weary eyes, and salesman's polish. Shapes stay clean and modular for route maps, portraits, and tiny icons.",
+   "image": "img/a013.jpg"
+  },
+  {
+   "id": 14,
+   "chromosome": [
+    2,
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "round": 0,
+   "brief": "**Last Mile** should look like a 1970s public television illustration pulled through a salesman\u2019s ledger: ink and watercolor on rough paper, warm but slightly stale. Use a limited, muted palette\u2014mustard, avocado, rust, tobacco brown, faded teal, cream, and soot black\u2014with rare acid accents reserved for cosmic intrusions. Lines are loose, brushy, and a little nervous, like quick field notes made from the driver\u2019s seat. Shapes should be simple and readable: rounded suburban massing, blocky diners, tapered motel signs, and clean route lines over a gridded map. Keep characters slightly elongated, with narrow shoulders, long coats, and stretched hands that suggest constant motion and polite exhaustion. Faces should be plain, expressive, and human: small eyes, soft noses, lightly indicated mouths, with cheek and brow planes built from wash rather than detail. Texture matters everywhere\u2014visible paper tooth, dry-brush breaks, watercolor blooms, and faded edges. Lighting is flat daylight with occasional shop-window glow or sodium streetlamp warmth.",
+   "image": "img/a014.jpg"
+  },
+  {
+   "id": 15,
+   "chromosome": [
+    0,
+    3,
+    1,
+    2,
+    0,
+    0
+   ],
+   "round": 0,
+   "brief": "**Last Mile** uses flat-vector illustration with the optimism of a 1930s travel poster, filtered through 1968 suburbia. The palette is limited and muted: tobacco brown, diner red, faded teal, mustard, cream, asphalt gray, and one sickly cosmic accent used sparingly as the world unravels. Shapes are bold and readable at map scale: simplified houses, boxy cars, motel signs, clipboards, and route lines that snap into clean geometry. Line work is loose and brushy, hand-drawn but controlled, with slightly uneven edges that give every portrait and icon a lived-in, printed feel. Texture stays clean overall, with only subtle paper grain and flat color fields\u2014no heavy noise, no painterly blending. Lighting is poster-like and stylized: large shadow shapes, minimal gradients, strong warm afternoon light, and occasional cold night contrasts. Faces are realistic in proportion, with small, expressive eyes, tired mouths, and practical hairstyles; people look ordinary, specific, and human.",
+   "image": "img/a015.jpg"
+  },
+  {
+   "id": 16,
+   "chromosome": null,
+   "round": null,
+   "baseline": true,
+   "brief": "Look to late-1960s American editorial illustration: midcentury ads, pulp paperbacks, road-atlas graphics, and WPA poster clarity. Use gouache and ink on paper, with visible brush drag, halftone grain, and slightly faded offset-print color. Palette should feel sun-warmed and provincial\u2014mustard, avocado, teal, nicotine cream, burnt orange, motel aqua\u2014then slowly admit sickly cosmic accents: bruise violet, black-green, ultraviolet pink. Characters are human and readable, slightly elongated with modest hands and heads, expressive but not caricatured; portraits should center on eyes, posture, and salesman polish. Line work is clean, economical, and dry, with confident contour and sparse interior detail. The route map should read like a vintage highway diagram crossed with a sales ledger, while icons are bold, simple, and legible at tiny size. Texture should suggest paper age, coffee stains, and the lingering unease of something impossible just outside the frame. Keep compositions calm, factual, and slightly overlit, like a salesman\u2019s memory.",
+   "image": "img/a016.jpg"
+  }
+ ],
+ "verdicts": [],
+ "excluded": [
+  [
+   1,
+   1,
+   5,
+   3,
+   "Visible brushwork clashes with woodcut's carved, relief-printed logic; it blurs two distinct making processes."
+  ],
+  [
+   1,
+   3,
+   5,
+   3,
+   "Visible brushwork contradicts flat vector's hard-edge, uniform treatment and breaks the style's core clarity."
+  ]
+ ],
+ "strained": [
+  [
+   0,
+   0,
+   1,
+   3,
+   "Flat vector can borrow the poster layout and color blocking, but it leans more modern than the era reference."
+  ],
+  [
+   0,
+   1,
+   1,
+   1,
+   "Woodcut is stylistically older and rougher than most paperback cover art, but could work for a retro pulp interpretation."
+  ],
+  [
+   0,
+   2,
+   1,
+   1,
+   "Woodcut is possible if stylized for educational graphics, but it is more severe than the usual public-TV visual language."
+  ],
+  [
+   0,
+   3,
+   1,
+   1,
+   "Woodcut is not typical for 1990s point-and-click art, but can be made coherent as a deliberate retro-artifact choice."
+  ],
+  [
+   0,
+   0,
+   2,
+   2,
+   "A full saturated set can work, but it pushes away from the restrained vintage print look."
+  ],
+  [
+   0,
+   2,
+   2,
+   2,
+   "Full saturation is less typical of public television art, but not impossible."
+  ],
+  [
+   0,
+   0,
+   3,
+   2,
+   "Brushy linework pushes against the clean, designed clarity of a 1930s travel poster, but it can work if stylized and limited."
+  ],
+  [
+   0,
+   0,
+   3,
+   3,
+   "Heavy outlines are less typical of 1930s poster design, though still possible if the art leans more graphic than painterly."
+  ],
+  [
+   0,
+   1,
+   3,
+   2,
+   "Loose, brushy line can appear in paperback art, but it is less canonical than controlled illustrative line or painted form."
+  ],
+  [
+   0,
+   2,
+   3,
+   3,
+   "Heavy outlines are a little too aggressive for the gentle, informative tone typical of 1970s public television illustration."
+  ],
+  [
+   0,
+   0,
+   4,
+   2,
+   "Chunky, round bodies fight the sleek, vertical, streamlined feel typical of travel posters."
+  ],
+  [
+   0,
+   0,
+   4,
+   3,
+   "Caricature can work, but it pushes against the dignified promotional tone of the reference."
+  ],
+  [
+   0,
+   1,
+   4,
+   2,
+   "Chunky, round proportions are less typical, but still possible in a stylized pulp-cover idiom."
+  ],
+  [
+   0,
+   1,
+   4,
+   3,
+   "Caricature is a bit off from the usual paperback-cover balance of drama and legibility."
+  ],
+  [
+   0,
+   2,
+   4,
+   3,
+   "Caricature is possible, but it risks becoming too overtly comic for the educational/public-service tone."
+  ],
+  [
+   0,
+   3,
+   4,
+   2,
+   "Chunky, round figures can work, but they skew more cartoonish than many adventure-game styles."
+  ],
+  [
+   0,
+   0,
+   5,
+   3,
+   "Visible brushwork is less typical of travel posters, but can work if the style is more painterly than strictly graphic."
+  ],
+  [
+   0,
+   2,
+   5,
+   2,
+   "Halftone is plausible, but public television illustration more often feels broadcast or flat than heavily printed."
+  ],
+  [
+   0,
+   3,
+   5,
+   1,
+   "Paper grain can be used, but it slightly fights the crisp digital clarity typical of the era."
+  ],
+  [
+   0,
+   3,
+   5,
+   2,
+   "Halftone can evoke scans or magazine overlays, but it is less native to the core point-and-click look."
+  ],
+  [
+   0,
+   3,
+   5,
+   3,
+   "Visible brushwork can fit painted adventure backgrounds, but it is less typical for icons and UI-heavy presentation."
+  ],
+  [
+   1,
+   0,
+   2,
+   0,
+   "Gouache can be reduced to two inks, but it loses some of the medium\u2019s typical layered softness and painterly color mixing."
+  ],
+  [
+   1,
+   1,
+   2,
+   2,
+   "Woodcut can use saturated color, but a full bright palette pushes against its traditional starkness."
+  ],
+  [
+   1,
+   2,
+   2,
+   0,
+   "Ink and watercolor can be restricted to two inks, but the combination usually benefits from a little more tonal range."
+  ],
+  [
+   1,
+   2,
+   2,
+   3,
+   "Monochrome with one accent is possible, but it underuses the watercolor half of the medium."
+  ],
+  [
+   1,
+   0,
+   3,
+   3,
+   "Heavy outlines can coexist with gouache, but they push the style toward poster art and away from the medium\u2019s natural softness."
+  ],
+  [
+   1,
+   1,
+   3,
+   0,
+   "Woodcut usually depends on carved line and contour; a completely no-outline version is possible but less characteristic and less readable for portraits/icons."
+  ],
+  [
+   1,
+   3,
+   3,
+   2,
+   "Loose brushy line clashes somewhat with the precision of flat vector, though it could work if the vector shapes are softened stylistically."
+  ],
+  [
+   1,
+   0,
+   4,
+   3,
+   "Caricature is possible, but gouache\u2019s gentle, atmospheric look may fight the sharper exaggeration if pushed too far."
+  ],
+  [
+   1,
+   1,
+   4,
+   2,
+   "Chunky and round proportions are doable, but they sit a bit against woodcut\u2019s typically firm, planar character."
+  ],
+  [
+   1,
+   0,
+   5,
+   0,
+   "Gouache usually benefits from some surface presence; fully clean can work for interface pieces, but it fights the tactile suburban illustration feel."
+  ],
+  [
+   1,
+   0,
+   5,
+   2,
+   "Halftone print can echo midcentury ephemera, but it pulls gouache toward reproduction rather than paint."
+  ],
+  [
+   1,
+   1,
+   5,
+   0,
+   "Woodcut is inherently textured; a perfectly clean finish softens its carved character too much."
+  ],
+  [
+   1,
+   3,
+   5,
+   1,
+   "Paper grain adds warmth, but it can weaken the crispness that flat vector relies on if overused."
+  ],
+  [
+   2,
+   0,
+   3,
+   2,
+   "Loose brushy lines can work, but they tend to fight the discipline of only two inks and may read inconsistent in small UI art."
+  ],
+  [
+   2,
+   0,
+   4,
+   3,
+   "Caricature is possible, but two inks can make it read overly harsh or simplistic unless handled carefully."
+  ],
+  [
+   2,
+   0,
+   5,
+   3,
+   "Visible brushwork can work, but it pulls against the hard-edged discipline implied by only two inks."
+  ],
+  [
+   2,
+   2,
+   5,
+   2,
+   "Halftone can work, but it tends to fight the clarity and richness of a fully saturated palette."
+  ],
+  [
+   2,
+   2,
+   5,
+   3,
+   "Visible brushwork can coexist with saturation, but it risks making the style feel too painterly for small icons and route-map clarity."
+  ],
+  [
+   2,
+   3,
+   5,
+   3,
+   "Brushwork can work, but it may blur the stark graphic clarity that monochrome plus accent usually wants."
+  ],
+  [
+   3,
+   0,
+   4,
+   2,
+   "Chunky, round bodies usually benefit from some contour definition; without outlines the forms may read soft or muddled at small sizes."
+  ],
+  [
+   3,
+   0,
+   4,
+   3,
+   "Caricature needs strong silhouette control, so outline-free treatment can work but is less stable across portraits and map icons."
+  ],
+  [
+   3,
+   2,
+   4,
+   3,
+   "Caricature plus loose brushy line risks visual noise, which is harder to keep clear in route maps and small icons."
+  ],
+  [
+   3,
+   3,
+   4,
+   0,
+   "Heavy outlines can coexist with realism, but the weight tends to push the style toward graphic simplification."
+  ],
+  [
+   3,
+   0,
+   5,
+   3,
+   "Visible brushwork without outlines is possible, but the painterly surface can make small icons and route-map readability harder."
+  ],
+  [
+   3,
+   1,
+   5,
+   3,
+   "Thin even lines and visible brushwork can work together, but the precision of the line and the looseness of the paint may pull in different directions."
+  ],
+  [
+   3,
+   2,
+   5,
+   0,
+   "Loose brushy line with a clean finish can work, but the style leans more expressive than the game\u2019s dry, report-like interface may prefer."
+  ],
+  [
+   3,
+   2,
+   5,
+   2,
+   "Loose brushy lines and halftone can coexist, but the combination may become visually noisy in small-scale route and icon use."
+  ],
+  [
+   3,
+   3,
+   5,
+   3,
+   "Heavy outlines and visible brushwork can coexist, but the crisp graphic structure and painterly surface need careful balancing to avoid looking inconsistent."
+  ]
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "kind": "covering design",
+   "ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ ]
+}
