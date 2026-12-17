@@ -1,0 +1,1335 @@
+{
+ "artifacts": [
+  {
+   "id": 0,
+   "chromosome": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    3
+   ],
+   "round": 4,
+   "brief": "Clean cel-shaded characters sit on hand-painted suburban streets, diners, and motel fronts, all in soft pastels: dusty peach, mint, powder blue, pale lilac, butter yellow, and warm gray. Thick black outlines define every figure, prop, and icon with graphic clarity. Shapes are simple and legible, slightly rounded, with squared shoulders, boxy cars, chrome edges, and tidy storefront geometry. The saleswoman is always eager, leaning into the frame, one hand extended, the other gesturing mid-pitch; her posture is forward, energetic, and persuasive. The homeowner is wary, arms crossed, chin tucked, weight pulled back, giving a guarded refusal. Faces are drawn large and readable for browser-scale portraits: sharp eyebrows, clear mouth shapes, small nose planes, minimal detail, expressive eyes. Lighting is soft and even, with gentle highlights and restrained shadow blocks. Texture stays smooth and painted, with only subtle brush movement in backgrounds. The overall mood is human, domestic, and dryly procedural, even as the edges of reality begin to fray.",
+   "image": "img/a000.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 1,
+   "chromosome": [
+    0,
+    3,
+    0,
+    3,
+    3,
+    2
+   ],
+   "round": 4,
+   "brief": "Last Mile uses 16-bit pixel art with thick black outlines and a low, wide camera that leaves huge bands of sky and street. The palette is restricted to dusk neon: hot pink, muted teal, deep charcoal, and near-black shadows, with pale pink and pale teal highlights. Shapes are blunt and readable, built from boxy houses, stretched roads, and small, compressed figures. Faces are simplified into a few pixels: heavy lids, flat mouths, tiny eyes, and a constant tired squint. The saleswoman stands with a clipboard, shoulders forward, one foot dragged, expression deadpan. Homeowners appear in door cracks, half-lit, with cautious eyes and tense brows. Texture is clean and crisp, with subtle dithering in skies, pavement, and shadow gradients. Light comes from offscreen dusk and signage, edging roofs, hair, and cheeks in neon rims. Portraits, route maps, and icons all share the same hard outlines and restrained, readable silhouettes everywhere.",
+   "image": "img/a001.jpg",
+   "fidelity": {
+    "seen": [
+     0,
+     3,
+     0,
+     3,
+     3,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "chromosome": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "round": 4,
+   "brief": "**Last Mile** should look like a modern animated-series vector cartoon: clean, bold shapes, crisp edges, and readable silhouettes built for portraits, route maps, and tiny icons. Use a **vivid primary-color palette**\u2014red, blue, yellow\u2014with white and black only as structural support. Outlines are **colored, not black**: red against blue, blue against yellow, yellow against red, shifting by figure and object to keep every scene lively and graphic. Forms are simplified into rounded heads, blocky torsos, tapered limbs, and clear gesture lines. The saleswoman is always drawn **nervous and inward**, shoulders raised, knees angled, **clutching the case to her chest**. The homeowner is open-faced, leaning forward, **delighted and curious**. Faces are spare but expressive: large eyes, small mouths, sharp eyebrow shapes, no texture-heavy detail. Lighting is bright, flat, and legible with minimal shadow. **Camera stays over the shoulder from inside the house**, framing the visitor at the door and the sales pitch as an intimate, human encounter.",
+   "image": "img/a002.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     0,
+     2,
+     3,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "chromosome": [
+    1,
+    0,
+    1,
+    2,
+    3,
+    0
+   ],
+   "round": 4,
+   "brief": "Bold comic ink, thin even outlines, flat fills, and clean silhouette shapes define Last Mile. Build every scene from soft pastels: dusty mint, powder blue, peach, lilac, buttercream, pale teal, rose, and warm gray, lifted by gentle daylight and soft interior spill. No harsh contrast; shadows are simple bands or single-tone shapes. The saleswoman is drawn narrow and tense, shoulders raised, knees angled inward, one hand clutching the case to her chest, the other half-hidden. Her face uses small, precise features: tight mouth, worried brows, eyes slightly too wide, cheeks lightly flushed by emotion, not paint. The homeowner appears in a side-on two-shot at eye level, framed by a door cracked open just enough for one eye, one cheek, and a guarded hand. Routes, icons, and portraits all share the same rounded, economical geometry: modest houses, straight roads, tiny figures, readable at a glance, humane first, then uncanny.",
+   "image": "img/a003.jpg",
+   "fidelity": {
+    "seen": [
+     3,
+     0,
+     1,
+     2,
+     3,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "chromosome": [
+    1,
+    1,
+    2,
+    3,
+    1,
+    3
+   ],
+   "round": 4,
+   "brief": "Bold comic ink with flat color, built for portrait cards, route-map nodes, and tiny browser icons. Use saturated complementary pairs: teal against orange, violet against yellow, crimson against green, pushed hard and clean, with no muddy neutrals. Line work is colored, not black; outlines shift with local color, keeping edges crisp and lively. Shapes are simple, readable, and slightly angular: boxy cars, tidy houses, rounded heads, clipped hands, clear icon silhouettes. Texture stays minimal, only flat fills and occasional halftone-like speckle for emphasis. Lighting is direct and graphic, with hard contrast blocks, but no realism gradients.\n\nThe saleswoman is framed close, face and shoulders filling the image, clipboard tucked in one hand. Her expression is deadpan, tired, and dryly composed; eyes half-lidded, mouth flat. The homeowner mirrors the tight framing, delighted and curious, leaning in with bright eyes and open mouth. Faces are drawn with bold brows, simple noses, and expressive mouths.",
+   "image": "img/a004.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "chromosome": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    0
+   ],
+   "round": 4,
+   "brief": "Clean cel-shaded figures sit over hand-painted suburban streets, diners, motels, and night roads, with the world built from flat planes, crisp edge changes, and simple shadow blocks. Use a vivid primary palette: saturated red, blue, and yellow as the dominant notes, with white and black for contrast, and only small secondary mixes where needed. No outlines; define every form by silhouette, overlap, and hard color breaks. Faces are minimal and readable: small eyes, compact noses, tight mouths, cheek planes, and brows that do the acting. The saleswoman is shown deadpan and tired, clipboard held close, shoulders slightly collapsed, stance squared to the door. The homeowner is half-turned inward, distracted by something inside, caught mid-response. Lighting is direct and clean, creating bright faceted highlights and simple shadows. Texture stays soft and painterly in backgrounds, while characters remain smooth and graphic. Camera framing is side-on, eye-level, always a two-shot.",
+   "image": "img/a005.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     1,
+     3,
+     3,
+     0
+    ],
+    "match": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "chromosome": [
+    1,
+    3,
+    3,
+    1,
+    2,
+    2
+   ],
+   "round": 4,
+   "brief": "Bold comic ink, but built from flat color blocks and hard silhouette shapes, never outlines. The world sits in neon dusk: pink sky gradients against teal streets, teal shadows under porches, pink reflections in windows, and deep charcoal-black voids for tires, hair, and door gaps. Lighting is low and even, with long dusk planes and crisp contrast. Faces are simplified into broad cheeks, small mouths, and sharp brows; eyes are clean almond shapes, readable at thumbnail size. The saleswoman is composed and self-possessed, shoulders square, chin level, sample case open like a stage prop, one hand offering, one hand steadying. The homeowner is caught mid-turn, distracted, torso angled back toward a teal-lit interior, attention pulled inside. The route map uses chunky node shapes, thin teal path lines, and pink location markers. Texture is minimal: solid fills, occasional ink hatching only for emphasis, never grime. Camera stays low and wide, with lots of sky and street.",
+   "image": "img/a006.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     3,
+     1,
+     0,
+     3,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "chromosome": [
+    0,
+    1,
+    2,
+    1,
+    3,
+    1
+   ],
+   "round": 4,
+   "brief": "16-bit pixel art with crisp, readable silhouettes and compact detail. Saturated complementary colors drive every scene: teal shadows against orange light, violet night against gold signage, green lawns against red brick, cobalt interiors against warm amber lamps. Colored outlines replace black, shifting with local light so forms feel alive rather than inked. Shapes are blocky, clean, and slightly rounded: boxy cars, narrow porches, squared handbags, simple suburban roofs, and routes drawn as bright, angular paths across the map. Texture stays minimal and pixel-smooth, with a few dithered gradients in sky, glass, and fabric. Lighting is warm and directional from inside the house, leaving the street cooler and flatter. Faces are small but expressive, built from sharp eyebrows, single-pixel highlights, and clear mouth shapes. The saleswoman is calm, confident, and upright, sample case open in both hands. The homeowner peers through a door opened only a crack. Camera sits over the shoulder, from inside the house.",
+   "image": "img/a007.jpg",
+   "fidelity": {
+    "seen": [
+     0,
+     3,
+     0,
+     0,
+     3,
+     1
+    ],
+    "match": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "chromosome": [
+    3,
+    1,
+    0,
+    2,
+    2,
+    1
+   ],
+   "round": 4,
+   "brief": "Clean cel-shaded characters sit against hand-painted suburbs, diners, and motel exteriors, all rendered with thick black outlines and simplified, readable shapes for portraits, route maps, and tiny icons. The palette is saturated and complementary: teal shadows against orange light, cobalt night against amber windows, magenta signage against green lawns, violet dusk against gold pavement. Surfaces are smooth and graphic, with only minimal brush texture in buildings, hedges, asphalt, and sky. Lighting is hard and directional, creating crisp shadow blocks and bright rim edges without soft bloom. Faces are drawn with a few decisive planes: large eyes, narrow mouths, blunt noses, expressive brows. The saleswoman is nervous, shoulders hunched, clutching her case tight to her chest. The homeowner is distracted, half-turned inward, gaze pulled toward something inside the house. Camera framing is always over the shoulder from inside the doorway, compressing the domestic interior against the threshold and making each visit feel tense, intimate, and immediate.",
+   "image": "img/a008.jpg",
+   "fidelity": {
+    "seen": [
+     3,
+     3,
+     0,
+     2,
+     3,
+     0
+    ],
+    "match": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "chromosome": [
+    2,
+    3,
+    1,
+    1,
+    2,
+    3
+   ],
+   "round": 4,
+   "brief": "**Last Mile** is rendered as a modern animated-series vector cartoon: clean, sharp, and immediate, with thin, even outlines and simplified shapes that read clearly at portrait, map, and icon scale. The world sits in neon dusk: layered pinks, teals, and violet shadows, with bright cyan edge-light and warm magenta bounce. Surfaces are smooth and flat, broken by a few crisp graphic accents; textures are minimal, limited to subtle gradients and soft glow. The saleswoman is composed and self-possessed, shoulders square, one hand holding the sample case open like a display frame. Her face is readable in a few bold planes: steady eyes, small mouth, controlled brows, no excess detail. The homeowner is caught mid-distraction, half-turned toward something inside, attention pulled away, expression vague and interrupted. Framing is tight on both faces, intimate and slightly asymmetrical, with dusk light dividing them into teal shadow and pink highlight.",
+   "image": "img/a009.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     3,
+     1,
+     1,
+     3,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "chromosome": [
+    2,
+    1,
+    3,
+    0,
+    0,
+    0
+   ],
+   "round": 4,
+   "brief": "Modern animated-series vector cartoon, clean and crisp for browser scale. Use saturated complementary pairs: teal against orange, cobalt against amber, magenta against chartreuse, with deep navy as shadow and off-white as highlight. No outlines; build every figure, car, and house from flat, interlocking shapes with hard edges and smooth curves. Faces are simplified planes: brows, eyes, nose, mouth, and cheek set as minimal color blocks; expressions read through eyebrow angle, eyelid tilt, and mouth shape. Lighting is bright, directional, and graphic, with one clear key light and a single shadow color, never muddy. Texture is almost absent, only slight noise or grain if needed for UI clarity. The saleswoman is eager, leaning forward, one hand open, the other presenting brochures. The homeowner is stiff, suspicious, arms crossed. Framing is side-on, eye-level, a two-shot that keeps both figures and their spatial tension clear for portraits, map events, and icons.",
+   "image": "img/a010.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "chromosome": [
+    0,
+    2,
+    0,
+    1,
+    1,
+    0
+   ],
+   "round": 4,
+   "brief": "16-bit pixel art with vivid primary colors: cobalt skies, cherry reds, sunflower yellows, and crisp white highlights against deep black outlines. Shapes stay broad, readable, and slightly blocky, with clean silhouette contrast for portraits, route-map nodes, and tiny icons. Line work is thick and graphic, like inked arcade sprites. The saleswoman stands in a calm, confident side-on two-shot at eye level, posture relaxed, shoulders square, one hand steady on an open sample case. The homeowner leans in with delighted curiosity, head tilted, hands half-raised in friendly surprise. Faces are simple and expressive: large eyes, clear brows, sharp mouth shapes, and minimal nose detail, with emotions stated in a few pixels. Surfaces use flat color fields with light dithering only in shadows. Lighting is bright and direct, creating hard-edged highlights and clean shadow blocks. The overall image feels mundane, humane, and instantly legible, even as the strangeness quietly gathers.",
+   "image": "img/a011.jpg",
+   "fidelity": {
+    "seen": [
+     0,
+     2,
+     0,
+     0,
+     1,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "chromosome": [
+    3,
+    3,
+    1,
+    0,
+    1,
+    1
+   ],
+   "round": 4,
+   "brief": "Clean cel-shaded characters sit against hand-painted suburbs, motels, diners, and night roads. The world is lit by neon dusk: pink sky wash, teal shadows, violet gradients, and white highlights. No muted period browns; every surface stays inside those dusk tones. Thin, even outlines define figures, props, and UI icons with crisp readability. Shapes are simple and readable: boxy houses, rounded faces, angular cars, looping route lines, compact map markers. Textures are soft brush fields in the background, with flat fills and sharp shadow cuts on people and objects. Faces are drawn with clear brows, small noses, and bright eyes; mouths are expressive, but never caricatured. The saleswoman leans forward, torso angled into the doorway, one hand extended, the other gesturing mid-pitch. The homeowner stands inside frame, shoulders open, smiling with delighted curiosity. Camera stays over the saleswoman\u2019s shoulder, inside the house, framing the exchange as intimate, persuasive, and slightly uncanny.",
+   "image": "img/a012.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     3,
+     1,
+     0,
+     3,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "chromosome": [
+    1,
+    0,
+    3,
+    2,
+    0,
+    1
+   ],
+   "round": 4,
+   "brief": "Bold comic-ink rendering with flat color, but no outlines: every figure and object is built from crisp, overlapping shapes with hard edges and negative space. Use a soft pastel palette only\u2014powder blue, muted peach, warm mint, lavender gray, buttercream, dusty coral, pale teal, and soft cocoa\u2014kept low-contrast and slightly desaturated. Lighting is gentle and indirect, like overcast afternoon or shaded porch light, creating broad value shifts rather than dramatic shadows. The saleswoman is seen over the shoulder from inside the house, framed by the doorway and screen, clutching her sample case to her chest, shoulders raised, knees turned inward. The homeowner stands opposite, arms crossed, weight back, face tight and suspicious. Faces are simplified into clean planes, small eyes, thin brows, compressed mouths, and readable cheek angles, with expressions carried by jaw tension and posture. Texture is minimal: flat fills, subtle grain, and occasional ink-block accents only.",
+   "image": "img/a013.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "chromosome": [
+    3,
+    3,
+    2,
+    0,
+    0,
+    2
+   ],
+   "round": 4,
+   "brief": "Last Mile is drawn as contemporary browser art with a 1968 skin: clean cel-shaded characters standing against hand-painted suburbs, diners, and motel strips. The world lives in pink and teal neon dusk, with deep violet shadows and pale cyan highlights; no extra period browns, only muted neutrals under the dusk light. Line work is colored, not black: teal contour on lit sides, pink-violet on shadow edges. Shapes are simple and readable for map icons, portraits, and tiny UI marks\u2014boxy cars, blunt roofs, rounded faces, long street lines. Texture stays soft and brushed in the backgrounds, while characters remain crisp and graphic. Lighting is low, lateral, and luminous, as if signs and windows are the main suns. Faces are built from clean planes: sharp brows, small mouths, wide eyes, and strong nose bridges. The salesperson leans forward, one hand out, eager and coaxing; the homeowner stands closed off, arms crossed, wary.",
+   "image": "img/a014.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     3,
+     1,
+     0,
+     0,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "chromosome": [
+    3,
+    2,
+    1,
+    0,
+    3,
+    2
+   ],
+   "round": 4,
+   "brief": "\u201cLast Mile\u201d is rendered as clean cel-shaded figures over hand-painted suburbs, diners, motels, and parking lots. The palette is vivid primary colors only: hard red, bright blue, and clear yellow, pushed against white highlights and deep blue-black shadow. Lines are thin, even, and restrained, keeping every silhouette crisp for portraits, route-map nodes, and tiny icons. Shapes are simple and readable: squared houses, rounded cars, boxy storefronts, long roads, wide sidewalks, and clean angular gestures. Texture stays soft in the background, with visible brush movement in sky, asphalt, and siding, while characters remain smooth and graphic. Lighting is bright daylight with sharp shadow blocks and high contrast, making faces and hands pop. The saleswoman always leans forward, one foot planted, torso tilted, one arm open in a persuasive sweep. Homeowners are half-seen through a door cracked open just enough for an eye, cheek, or hand. Faces are spare, with clear brows, small mouths, and expressive eyes.",
+   "image": "img/a015.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     2,
+     1,
+     0,
+     3,
+     2
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 16,
+   "chromosome": [
+    0,
+    0,
+    2,
+    0,
+    2,
+    2
+   ],
+   "round": 4,
+   "brief": "**Last Mile** uses crisp 16-bit pixel art with soft pastel color blocks: powder blue sky, mint lawns, peach stucco, pale teal cars, faded coral signage, butter-yellow highlights, and cool lavender shadows. Outlines are colored, not black: slate blue around figures, muted green on foliage, warm rose on skin and clothing edges. Shapes are simple and readable at browser scale\u2014boxy homes, rounded diners, narrow motel signs, compact icons with strong silhouettes. Texture is clean and restrained, with sparse dithering only in skies, asphalt, and shadow bands. Lighting is bright late-afternoon sun, flattening surfaces into gentle planes and casting long, cool shadows. Faces are small but expressive: dot eyes, blocky brows, soft mouths, slight cheek planes, and clear directional gaze. The saleswoman is always leaning forward, one shoulder dropped, hand out in an inviting gesture. The homeowner is half-turned, distracted, peering toward the interior while only partly acknowledging her.",
+   "image": "img/a016.jpg",
+   "fidelity": {
+    "seen": [
+     0,
+     0,
+     0,
+     0,
+     3,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "chromosome": [
+    0,
+    2,
+    0,
+    2,
+    0,
+    3
+   ],
+   "round": 4,
+   "brief": "16-bit pixel art with vivid primary colors only: electric red, cobalt blue, bright yellow, sharp white, and black. Thick black outlines define every form. The saleswoman is drawn in close-up, shoulders hunched, clutch case clamped to her chest, jaw tight, eyes wide and slightly downturned, mouth a small tense line. The homeowner fills the opposite side of frame, arms crossed hard, chin tipped down, brows angled, lips flattened, gaze guarded. Faces are simplified but expressive: blocky cheek planes, clean nose shapes, clear eyebrow silhouettes, and small, readable mouths. Shapes are chunky, rectangular, and slightly exaggerated, with crisp pixel edges and minimal texture. Lighting is flat and bright, with high contrast blocks of color and only a few shadow pixels under brows, noses, and collars. The mood is nervous and humane at street level, while the route map and icons keep the same bold silhouette language.",
+   "image": "img/a017.jpg",
+   "fidelity": {
+    "seen": [
+     0,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 18,
+   "chromosome": [
+    2,
+    1,
+    3,
+    1,
+    3,
+    2
+   ],
+   "round": 4,
+   "brief": "Modern animated-series vector cartoon, crisp and immediate, built from flat shapes with no outlines. Use saturated complementary color pairs: cobalt and orange, magenta and green, cyan and red, held under bright daylight with hard-edged shadows. Surfaces are clean geometry: vinyl siding, chrome trim, asphalt, glass, suit fabric, all simplified into bold color blocks and subtle shape overlaps. No texture beyond a few controlled grain-free gradients for sky, skin, and reflective metal. Faces are minimal but expressive: eyes as simple almond or dot shapes, mouths as compact wedges and curves, brows as clear angular planes. The saleswoman stands calm and confident, body open, one hip set, sample case held open toward the viewer. Homeowners appear guarded, peering through a door opened only a crack, one eye visible, shoulders hidden. Frame everything from a low wide angle with abundant sky, street, and curb, making houses and people feel small against the route and the horizon.",
+   "image": "img/a018.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     2,
+     1,
+     0,
+     3,
+     0
+    ],
+    "match": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 19,
+   "chromosome": [
+    0,
+    2,
+    3,
+    2,
+    1,
+    2
+   ],
+   "round": 4,
+   "brief": "Last Mile uses crisp 16-bit pixel art with bold, readable silhouettes and no outlines; every form is built from flat shapes and sharp pixel edges. The palette is vivid primary color: saturated red jackets, blue houses, yellow signage, with white highlights and deep shadow blues for contrast. Lighting is bright daylight with clean, high-contrast planes, letting sky, street, and facades feel open and spacious. The camera sits low and wide, pushing the horizon down and filling frames with sky, road, curb, and porch. The saleswoman is small in frame, shoulders hunched, clutch clutched to her chest, knees angled inward, face tense and wary. Homeowners lean forward with delighted curiosity, open hands, soft smiles, and round eyes. Faces are simplified into blocky brows, eyes, mouths, and cheek planes, readable at portrait size and icon scale. Texture is minimal: pixel dithering only in shadows, no grime, just suburban surfaces and creeping cosmic shapes.",
+   "image": "img/a019.jpg",
+   "fidelity": {
+    "seen": [
+     0,
+     2,
+     0,
+     0,
+     1,
+     2
+    ],
+    "match": [
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 20,
+   "chromosome": [
+    0,
+    0,
+    1,
+    3,
+    2,
+    3
+   ],
+   "round": 4,
+   "brief": "Last Mile uses 16-bit pixel art with soft pastel color fields: mint, powder blue, dusty rose, pale peach, lavender, warm gray, and subdued cream, all under gentle evening light. Thin, even outlines define every form without heavy contrast. Shapes are clean and slightly rounded: boxy ranch houses, narrow sidewalks, compact cars, motel rectangles, diner awnings, and route nodes built from simple geometric markers. Texture stays minimal, with only pixel grain, small porch-light halos, and flat shadow blocks. The saleswoman is drawn in close-up with a deadpan, tired face, half-lidded eyes, flattened mouth, and a clipboard held tight against her torso; her shoulders sag, her stance is patient but worn. The homeowner is framed beside her, half-turned toward an unseen interior, eyes drifting away, mouth mid-response, one shoulder already pulled back. Faces are small, readable, and expressive through eyebrow angle, eyelid shape, and mouth tilt, never exaggerated. The mood is mundane, humane, and quietly strained.",
+   "image": "img/a020.jpg",
+   "fidelity": {
+    "seen": [
+     0,
+     0,
+     0,
+     1,
+     3,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 21,
+   "chromosome": [
+    2,
+    0,
+    0,
+    3,
+    3,
+    3
+   ],
+   "round": 4,
+   "brief": "Last Mile is a modern animated-series vector cartoon with thick black outlines, clean fills, and simple, readable silhouettes. The palette stays in soft pastels: dusty blue, mint, peach, lilac, pale gold, warm cream, and muted gray, all lifted by flat daylight and soft evening shadow. Shapes are rounded and slightly compressed, with suburban boxes, narrow road lines, and small icon forms that can read at browser scale. Surfaces are smooth, with only minimal grain and a few crisp highlight edges; no heavy texture. Faces are built from large eyes, small mouths, and strong eyebrow angles, with noses simplified to planes. The saleswoman stands squarely, clipboard tucked in one hand, shoulders low, eyelids heavy, expression dry and exhausted. The homeowner is seen close up, peering through a door opened only a crack, face tense, cautious, and curious. Camera stays tight on both faces under soft, even light, with no harsh contrast.",
+   "image": "img/a021.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     0,
+     1,
+     1,
+     3,
+     1
+    ],
+    "match": [
+     1,
+     1,
+     0,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 22,
+   "chromosome": [
+    2,
+    3,
+    1,
+    3,
+    0,
+    2
+   ],
+   "round": 4,
+   "brief": "Modern animated-series vector cartoon with crisp, thin, even outlines and flat color blocks. The world is 1968 suburbia under neon dusk: sidewalks, ranch houses, diners, motel signs, and parking lots rendered in pinks, teals, violet-blue shadows, and soft magenta highlights only. Shapes are simple and graphic: rounded cars, boxy homes, tapered streetlights, oversized sky. Lighting is low and cinematic, with long dusk shadows, glowing window rectangles, and a cool horizon band behind the town. Faces are clean and readable at small sizes: eyes as small shapes, brows clear and angular, mouths minimal, expressions held in deadpan. The saleswoman stands slightly hunched, clipboard tucked close, tired and professional, shoulders heavy. Homeowners are stiff, suspicious, arms crossed in the doorway or on the porch. Texture is nearly absent; only subtle grain and gradient edge-lighting to separate forms. Camera framing is low and wide, with lots of sky and street, making each stop feel isolated, quiet, and watchful.",
+   "image": "img/a022.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     3,
+     1,
+     1,
+     0,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 23,
+   "chromosome": [
+    3,
+    2,
+    2,
+    1,
+    0,
+    0
+   ],
+   "round": 4,
+   "brief": "Clean cel-shaded characters sit against hand-painted suburban streets, diners, and motel lots. The palette is vivid primary color: cobalt sky, fire-engine red signage, sunflower yellow siding, crisp white trim, and deep blue shadows. Line work is colored, not black: blue on cool edges, red on warm edges, yellow on lit contours. Shapes are simple and graphic\u2014boxy cars, rounded faces, tapered limbs, clear silhouettes for easy browser-scale reading. Texture stays smooth on characters and softly brushed in backgrounds, with no grit. Lighting is bright daylight, flattened and readable, with hard shadow blocks and minimal gradients. Faces are drawn with clean planes, small eyes, sharp brows, and mouths that carry emotion through angle, not detail. The saleswoman stands calm and confident, torso open, sample case held wide. The homeowner leans back, arms crossed, suspicious and guarded. Camera framing is a side-on two-shot at eye level, built for portraits, map icons, and route clarity.",
+   "image": "img/a023.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 24,
+   "chromosome": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "round": 4,
+   "brief": "Bold comic ink with flat color, built for browser clarity. Use saturated complementary pairs: teal against orange, violet against gold, cyan against red. Keep backgrounds clean and direct, with broad suburban silhouettes, diners, motels, porches, parking lots, and road lines reduced to simple readable shapes. Line work is thin, even, and constant, with crisp contour and minimal interior detail. Lighting is bright and neutral, flattening volume while allowing sharp color separation; no moody gradients, no texture-heavy shading. Faces are drawn with clear, expressive geometry: large eyes, simple brows, clean mouths, and slightly exaggerated cheek and jaw shapes. The saleswoman always leans forward, shoulders pitched in, one hand out, one hand gesturing, eager and persuasive. The homeowner is side-on in a two-shot at eye level, open posture, amused, delighted, and curious. Icons should be compact, symbolic, and legible at tiny sizes. Cosmic anomalies appear as clean, unsettling shape interruptions, never breaking the report-like visual discipline.",
+   "image": "img/a024.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 25,
+   "chromosome": [
+    1,
+    0,
+    3,
+    1,
+    1,
+    2
+   ],
+   "round": 4,
+   "brief": "Last Mile uses bold comic ink and flat color, with no outline tracing; every figure, car, porch, and map node is built from clean, filled shapes. The palette stays in soft pastels: dusty blue, mint, peach, warm cream, pale lavender, and muted coral, lifted by daylight and shaded only with cooler pastel values. Surfaces are smooth and matte, with tiny graphic texture in windows, siding, and asphalt, never grime-heavy. Lighting is broad noon light or soft evening light, casting simple, crisp shape shadows. Faces are drawn with minimal features: clear brows, small eyes, compact noses, and mouths that read instantly at icon size. The saleswoman stands calm and confident, sample case open in both hands, posture upright and practiced. Homeowners lean forward with delighted curiosity, open palms, bright eyes. Low wide framing gives each scene generous sky, long streets, and a horizon that feels welcoming before it feels strange.",
+   "image": "img/a025.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 26,
+   "chromosome": [
+    3,
+    3,
+    1,
+    2,
+    1,
+    0
+   ],
+   "round": 4,
+   "brief": "Clean cel-shaded characters sit on hand-painted suburban streets, diners, and motel lots, all under a neon dusk wash. The palette holds to pinks, teals, and their deep shadowed violets, with bright edge lights and cool ambient fills. Line work is thin, even, and precise, giving every figure a crisp readable silhouette for portraits, route map icons, and tiny UI moments. Shapes are simple and slightly angular: boxy cars, low roofs, rounded heads, narrow limbs, clean doorframes, clear street grids. Texture is soft and painterly in the background, but restrained; characters stay flat, graphic, and immediate. Light comes from offscreen signage and the last sky glow, splitting forms into smooth cel shadows. Faces are drawn with small eyes, neat brows, compact noses, and simple mouths that carry readable emotion at small size. The salesperson is tense, shoulders lifted, case hugged to the chest. The homeowner leans in, smiling, delighted and curious in a side-on eye-level two-shot.",
+   "image": "img/a026.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     3,
+     1,
+     1,
+     0,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": 27,
+   "chromosome": [
+    1,
+    2,
+    0,
+    0,
+    2,
+    0
+   ],
+   "round": 4,
+   "brief": "Bold comic ink, flat fills, and thick black outlines define every asset. Use vivid primary colors only: red, blue, and yellow, pushed against white space and hard black shadow. Shapes are simplified and legible at thumbnail size: blocky cars, boxy ranch houses, rounded faces, clean route lines, and icon silhouettes with strong negative space. Lighting is crisp and even, with no painterly gradients; highlights are simple flat shapes, shadows are hard-edged color blocks. The saleswoman is always eager: leaning forward, shoulders open, one hand presenting a brochure, the other mid-gesture, posture full of momentum. The homeowner is half-turned, distracted, looking back toward something inside the house, one foot already drifting away. Faces are drawn with compact features, heavy brows, sharp noses, and clear readable mouths that carry dry frustration, curiosity, or cautious politeness. Keep the camera side-on and eye-level in a two-shot, so every encounter reads as a clean, humane exchange under creeping cosmic unease.",
+   "image": "img/a027.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     1,
+     0,
+     0,
+     3,
+     0
+    ],
+    "match": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": 28,
+   "chromosome": [
+    0,
+    0,
+    3,
+    2,
+    0,
+    3
+   ],
+   "round": 4,
+   "brief": "16-bit pixel art with soft pastels and clean, no-outline shapes. Use pale seafoam, dusty rose, buttercream, powder blue, lilac, warm peach, and muted gray for everything. Lighting is gentle afternoon or porch-lamp glow, creating soft value shifts and rounded volumes, never harsh contrast. Surfaces are matte and smooth, with tiny pixel dithers only for shadow transitions. Characters read by silhouette first: the saleswoman is hunched, shoulders drawn up, clutch clutched to her chest, knees angled inward, mouth tight, eyes wide and slightly downcast. The homeowner stands square in frame, arms crossed, chin lifted, brows pinched, lips flattened. Faces are drawn with a few clear pixels for eyes, nose, mouth, and cheek planes; expressions must be instantly legible at small size. Close-up framing on both faces, cropped tightly so posture and reaction dominate. Keep the route map and icons equally simple, geometric, and readable, with the same pastel value language.",
+   "image": "img/a028.jpg",
+   "fidelity": {
+    "seen": [
+     0,
+     0,
+     0,
+     2,
+     0,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 29,
+   "chromosome": [
+    0,
+    3,
+    0,
+    3,
+    1,
+    1
+   ],
+   "round": 4,
+   "brief": "**Last Mile** is rendered in crisp **16-bit pixel art** with **thick black outlines** and clean, readable silhouettes. The world is built from **pink and teal neon dusk**, with deep charcoal shadows and small white highlights only where light catches glass, teeth, and wet pavement. Shapes are simple and legible: boxy suburban houses, rounded diner booths, compact motel signs, narrow roads, and cluttered doorframes. Texture is minimal and pixel-smooth, with just enough dithering to suggest twilight gradients and glow. Lighting is low and directional, coming from porch bulbs, interior lamps, and distant signage, bathing rooms in teal shadow and pink edge light. Faces are drawn with a few hard pixels: heavy lids, small mouths, blunt noses, and clear eyebrow shapes. The saleswoman is seen **over the shoulder from inside the house**, deadpan and tired, clipboard held close. Homeowners lean forward with delighted, curious expressions, bodies open toward the door.",
+   "image": "img/a029.jpg",
+   "fidelity": {
+    "seen": [
+     0,
+     3,
+     0,
+     0,
+     1,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 30,
+   "chromosome": [
+    0,
+    2,
+    1,
+    0,
+    1,
+    0
+   ],
+   "round": 4,
+   "brief": "Last Mile uses crisp 16-bit pixel art with vivid primary colors: red, blue, yellow, plus clean white and black for contrast. Thin, even outlines define every shape, from boxy suburb homes to compact diner booths and motel doors. Forms are simple and readable, built from rounded rectangles, angular limbs, and clear silhouettes that hold up at portrait, route-map, and icon scale. Lighting is bright and flat with slight directional shading, keeping surfaces clean and legible; highlights are small and sharp, shadows are single-step blocks. Faces are drawn with a few decisive pixels: large eyes, small mouths, clear brows, and expressive cheek angles. The saleswoman leans forward, one hand out, the other gesturing mid-pitch, eager and persuasive. Homeowners face her in a side-on two-shot at eye level, delighted and curious, bodies turned open, shoulders relaxed. Mundane details stay human; cosmic strangeness arrives as clean, impossible geometry creeping into the same primary-color world.",
+   "image": "img/a030.jpg",
+   "fidelity": {
+    "seen": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "match": [
+     1,
+     0,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 31,
+   "chromosome": [
+    1,
+    1,
+    0,
+    0,
+    2,
+    3
+   ],
+   "round": 4,
+   "brief": "Bold comic ink and flat color define Last Mile: thick black outlines, clean silhouette shapes, and assertive negative space. Use saturated complementary pairs only\u2014teal against orange, violet against yellow, red against green\u2014kept bright under clear, even daylight with hard-edged shadow blocks. The world is contemporary comic clarity, not nostalgia: crisp suburban facades, diner chrome, motel signs, and route-map nodes rendered as simple geometric forms with strong contrast. The saleswoman is always forward-leaning, eager, one hand extended, the other pinching a brochure or clipboard; her face is animated with lifted brows, open mouth, and direct eye contact. Homeowners are half-turned, distracted, bodies angled toward an unseen interior disturbance, eyes drifting away from her. Frame both faces close, shoulder-to-shoulder, so every exchange feels intimate and tense. Keep textures minimal\u2014flat fills, occasional hatch accents, no grain. As cosmic wrongness grows, let shapes skew and colors clash harder, while the sales-report tone stays clean and matter-of-fact.",
+   "image": "img/a031.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 32,
+   "chromosome": [
+    0,
+    0,
+    3,
+    2,
+    0,
+    3
+   ],
+   "round": 4,
+   "brief": "Last Mile uses 16-bit pixel art with soft pastel color fields and no outlines; every form is built from clean shapes, clipped edges, and readable silhouette alone. The palette stays muted and humane: powder blue, dusty rose, pale mint, warm cream, smoke gray, and gentle lavender, with small touches of charcoal only for eyes and report text. Lighting is diffuse and overcast, with soft interior spill from porch lamps, diner windows, and motel signs; highlights are flat, never glossy. Faces are close-up and expressive through simple pixels: small eyes, shallow brows, compressed mouths, and slight asymmetry. The saleswoman is always nervous, shoulders tucked, one hand clutching the case to her chest. The homeowner is guarded, arms crossed, chin angled back, suspicion visible in the eyes and mouth. Textures are minimal and screen-friendly: smooth fabric blocks, matte skin, tidy hair shapes, and crisp icon-scale details that still read at browser size.",
+   "image": "img/a032.jpg",
+   "fidelity": {
+    "seen": [
+     0,
+     0,
+     0,
+     2,
+     0,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 33,
+   "chromosome": [
+    0,
+    2,
+    2,
+    3,
+    0,
+    1
+   ],
+   "round": 4,
+   "brief": "16-bit pixel art in a crisp browser-ready style, using vivid primary colors only: red, blue, yellow, with black and white for contrast. Colored outlines define every form, replacing heavy ink with saturated edge lines that shift by material and clothing color. Shapes are simple, blocky, and slightly exaggerated: square shoulders, narrow waists, boxy houses, flat cars, clean route nodes. Texture is minimal, built from clustered pixels and hard-edged dithering only where shadows need depth. Lighting is bright but flat, like noon sun, with sharp shadow blocks and no painterly glow. Faces are small, readable portraits: eyes as two pixels or narrow slits, mouths as short lines, brows doing most of the emotion. The saleswoman is framed over the shoulder from inside the house, deadpan and tired, clipboard tucked in hand. The homeowner stands in the doorway, suspicious, arms crossed. The route map and icons use the same bold shapes and primary-color clarity.",
+   "image": "img/a033.jpg",
+   "fidelity": {
+    "seen": [
+     0,
+     2,
+     0,
+     1,
+     0,
+     1
+    ],
+    "match": [
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 34,
+   "chromosome": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    2
+   ],
+   "round": 4,
+   "brief": "Bold comic ink, flat color, and thick black outlines define every surface. Use saturated complementary pairs: teal sky against orange streets, red jackets against green lawns, violet shadows against yellow signage, blue interiors against warm coral light. Shapes stay clear and poster-like, with simplified cars, boxy houses, clipped hedges, and graphic map nodes that read instantly at browser size. Texture is minimal: solid fills, occasional halftone-like specks only where needed for emphasis, never painterly noise. Lighting is clean and directional, creating hard-edged shadow blocks and bright color separations. Faces are stylized with sharp brows, small eyes, and compressed mouths; the salesperson looks eager, leaning forward, arm out, hand open in persuasive gesture. Homeowners hold back, suspicious, shoulders raised, arms crossed, mouth tight. Frame characters from a low wide angle with generous sky and street, making every porch, diner lot, and motel strip feel large, lonely, and slightly uncanny.",
+   "image": "img/a034.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 35,
+   "chromosome": [
+    0,
+    3,
+    3,
+    0,
+    2,
+    2
+   ],
+   "round": 4,
+   "brief": "16-bit pixel art with crisp, contemporary readability. The world is built from flat shapes, no outlines, no sketchy linework: storefronts, split-level houses, chrome cars, and porch rails read as clean silhouettes and hard-edged planes. The palette is restrained to dusk neon: hot pink, electric teal, deep violet shadow, and pale cyan highlights, with skin, concrete, and asphalt pushed toward the same cool-warm split. Lighting is late-evening and artificial, as if the whole suburb is caught under motel signs and streetlamps; shadows are broad, violet, and simple. Camera stays low and wide, with generous sky, long curb lines, and open street. The saleswoman is always angled forward\u2014leaning in, one hand out, one shoulder leading, eager and relentless. Homeowners are half-turned, distracted by something off-frame inside, faces unfinished by focus, eyes small, mouths slightly open. Faces are economical: blocky brows, simple noses, clear cheek planes, expressive mouth pixels. Texture is minimal, mostly smooth surfaces and a few glittering highlights.",
+   "image": "img/a035.jpg",
+   "fidelity": {
+    "seen": [
+     0,
+     3,
+     3,
+     0,
+     2,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 36,
+   "chromosome": [
+    2,
+    1,
+    3,
+    2,
+    2,
+    1
+   ],
+   "round": 4,
+   "brief": "Modern animated-series vector art: clean, flat, high-contrast shapes with no outlines, no sketch, no texture noise. Use saturated complementary pairs\u2014teal against orange, magenta against green, cobalt against amber\u2014kept bright and clipped under simple lighting. Surfaces are smooth and graphic: matte walls, crisp windows, rounded chrome, hard-edged shadows. Faces are built from a few planes: brows, eyes, nose, mouth, cheek shapes, all simplified into readable icons; expressions are immediate and elastic, with the saleswoman anxious, eyes wide, shoulders hunched, case clutched to her chest. The homeowner is half-turned, distracted by something deeper in the house, mouth mid-response, attention pulled away. Frame from inside the doorway, over the saleswoman\u2019s shoulder, making the viewer feel the threshold. Households, route map, and small icons share the same visual grammar: bold silhouettes, clear negative space, and clean color blocks. Cosmic intrusion grows as impossible teal-magenta geometry intrudes at every scale, from portrait to icon, exactly.",
+   "image": "img/a036.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     2,
+     1,
+     2,
+     3,
+     0
+    ],
+    "match": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 37,
+   "chromosome": [
+    0,
+    1,
+    1,
+    0,
+    3,
+    2
+   ],
+   "round": 4,
+   "brief": "Last Mile uses 16-bit pixel art with crisp, thin, even outlines and clean clustered shapes. The palette is saturated and complementary: teal against coral, cobalt against orange, violet against yellow-green, with high-contrast accents reserved for status and UI. Lighting is clear, daytime, and directional, throwing simple hard-edged shadows and bright sky spill across porches, windshields, chrome, and sidewalk. Forms stay readable at small sizes: boxy cars, rounded houses, square suitcases, tapered limbs, and large graphic gestures. The saleswoman is always leaning forward, shoulders pitched, one hand open in invitation, the other lifting a brochure or pointing at a product. Homeowners are half-seen, peering through a door opened only a crack, faces compressed into wary eyes, brows, and mouths. Portraits exaggerate eyes and expressions; routes and icons reduce everything to bold silhouettes, arrows, and miniature landmarks. The mood is mundane, humane, and quietly uncanny, with sky and street dominating every frame.",
+   "image": "img/a037.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     1,
+     0,
+     3,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 38,
+   "chromosome": [
+    3,
+    0,
+    1,
+    0,
+    2,
+    0
+   ],
+   "round": 4,
+   "brief": "Clean cel-shaded characters sit against hand-painted suburban streets, diners, and motel lots, all softened into broad, readable shapes. Use a soft pastel palette: pale teal, dusty rose, buttercream, sage, powder blue, warm peach, and muted lavender, with deeper values only for shadow. Lines are thin, even, and confident, never scratchy. Surfaces feel smooth and matte; background brushwork is visible but restrained, like quiet watercolor or gouache. Lighting is flat daylight with gentle, clean shadow edges, keeping forms legible in browser-scale views. Faces are drawn simply: small eyes, clear brows, compact mouths, subtle cheek planes, and expressions that read instantly at portrait size. The saleswoman leans in, one shoulder forward, one hand open in a persuasive gesture, eager and alert. The homeowner is half-turned toward the interior, distracted, listening while looking away. Frame every conversation side-on, eye level, as a two-shot with balanced negative space and crisp silhouettes.",
+   "image": "img/a038.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     0,
+     1,
+     0,
+     2,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 39,
+   "chromosome": [
+    2,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "round": 4,
+   "brief": "Modern animated-series vector cartoon, crisp and browser-native. Build every scene from bold geometric shapes, thick black outlines, and flat fills pushed to vivid primaries: cobalt, cherry red, sunflower yellow, cyan, grass green, and clean white, with black anchoring shadows and contours. Surfaces are smooth, uncluttered, and graphic; texture is minimal, limited to simple pattern blocks and hard-edged gradients only where needed for form. Lighting is bright and even, with a single clear directional key that creates sharp, readable planes and no atmospheric haze. Faces are simplified but expressive: large eyes, compact noses, clean jawlines, and mouths drawn as precise shapes. The saleswoman is calm, confident, shoulders open, sample case held open like a presentation stage. The homeowner is distracted, half-turned toward something inside the house, attention pulled away from the conversation. Frame them in a close-up two-shot, intimate and tense, with the world beyond implied by color blocks and sparse lines.",
+   "image": "img/a039.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     0,
+     0,
+     3,
+     0
+    ],
+    "match": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "verdicts": [],
+ "excluded": [],
+ "strained": [],
+ "rounds": [
+  {
+   "round": 4,
+   "kind": "covering design, human-only pool",
+   "ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+   ]
+  }
+ ]
+}

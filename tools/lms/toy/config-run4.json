@@ -1,0 +1,75 @@
+{
+ "goal": "An art direction for 'Last Mile', a browser roguelite about a door-to-door salesperson in an alternate 1968. Each map is a traveling-salesman routing puzzle. The surface is mundane and humane (suburbs, diners, motels, the people met while selling are the heart of the game); cosmic, world-ending strangeness creeps in over many runs while the dry tone of sales reports never changes. The art must work for character portraits, a route map, and small icons. The game ships in web browsers today, so the art style is free to be contemporary; only the setting is 1968.",
+ "test_subject": "A screenshot from the game during a conversation at a front door: a traveling saleswoman in her twenties with a sample case, and an older woman who lives in the house. Behind them, a suburban street. Somewhere in the sky is one small detail that is very slightly wrong. Along the bottom, an empty dialogue panel with no words in it. The expressions, body language and camera framing follow the settings listed below.",
+ "parameters": [
+  {
+   "name": "Rendering",
+   "values": [
+    "16-bit pixel art",
+    "bold comic ink with flat color",
+    "modern animated-series vector cartoon",
+    "clean cel-shaded characters over a hand-painted background"
+   ]
+  },
+  {
+   "name": "Palette",
+   "values": [
+    "soft pastels",
+    "saturated complementary colors",
+    "vivid primary colors",
+    "pinks and teals of neon at dusk"
+   ]
+  },
+  {
+   "name": "Line work",
+   "values": [
+    "thick black outlines",
+    "thin, even outlines",
+    "colored outlines",
+    "no outlines, shapes only"
+   ]
+  },
+  {
+   "name": "Saleswoman's expression and body language",
+   "values": [
+    "eager, leaning in and gesturing",
+    "calm and confident, holding the sample case open",
+    "nervous, clutching the case to her chest",
+    "deadpan and tired, clipboard in hand"
+   ]
+  },
+  {
+   "name": "Homeowner's reaction",
+   "values": [
+    "suspicious, arms crossed",
+    "delighted and curious",
+    "distracted, half-turned toward something inside",
+    "peering out from a door opened only a crack"
+   ]
+  },
+  {
+   "name": "Camera framing",
+   "values": [
+    "side-on two-shot at eye level",
+    "over the shoulder from inside the house",
+    "low wide angle with lots of sky and street",
+    "close-up on both faces"
+   ]
+  }
+ ],
+ "rubric": [
+  "Tone: the image feels mundane and warm, with room for a quiet strangeness.",
+  "People: the characters feel like specific people you would want to talk to.",
+  "Readability: the scene and figures read clearly, and the style would still read at small sizes.",
+  "Distinctiveness: the look would stand out among other games.",
+  "Mood: light, color, and atmosphere make you want to be in this world.",
+  "Range: the style could plausibly stretch from a suburban porch to a world-ending vista.",
+  "Craft: the image is coherent and well made, with no confusing or broken elements."
+ ],
+ "held_out": [
+  "Which image would make you click on the game's store page?",
+  "Which image better suggests that something cosmic is hiding under an ordinary world?"
+ ],
+ "brief_rule": " Use only colors that follow from the palette choice and the lighting choice; do not add period colors the choices do not call for. Do not describe aged, yellowed or printed paper unless a choice asks for it.",
+ "image_rule": " Render it as a modern game screenshot. Apply only the texture and color the brief asks for; do not age, yellow or tint the image. These settings must be clearly visible in the image: {settings}."
+}

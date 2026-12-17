@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find your art style, round 4</title>
+<meta name="claude:search" content="An adaptive preference test over 40 game screens that vary in art style, expressions, body language and camera framing. The viewer picks the image they prefer in each pair; a Bayesian preference model in the page learns which style settings they like and chooses the next pair. Shows learned preferences per setting and the current top images, and exports a code of all choices.">
+<style>
+:root{--bg:#F4F1EA;--ink:#1D2230;--mut:#5A6070;--acc:#B0412A;--line:#D6CFC0;--card:#FBF9F4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 28px 8px;max-width:1400px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px}
+header p{margin:0;color:var(--mut);max-width:900px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;max-width:1400px;margin:0 auto;padding:16px 28px 40px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;transition:border-color .12s,transform .12s;text-align:center}
+.opt:hover,.opt:focus-visible{border-color:var(--acc);outline:none}
+.opt:active{transform:scale(.99)}
+.opt img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+.opt span{display:block;margin-top:6px;color:var(--mut);font-size:14px}
+.bar{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+button.s{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button.s:hover{border-color:var(--ink)}
+#count{color:var(--mut)}
+aside h2{font-size:18px;margin:0 0 8px}
+aside section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.pn{font-weight:600;font-size:14px;margin:10px 0 4px}
+.pv{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;font-size:13px;margin:2px 0}
+.track{position:relative;height:12px;background:#ECE6D8;border-radius:6px}
+.track .mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#9C9484}
+.track .ci{position:absolute;top:3px;height:6px;background:#C9BFAC;border-radius:3px}
+.track .dot{position:absolute;top:1px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ink)}
+.track .dot.pos{background:var(--acc)}
+.top{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.top img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block}
+textarea{width:100%;height:70px;font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:6px}
+.note{color:var(--mut);font-size:13px;margin:6px 0 0}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>Which art style would you rather play?</h1>
+<p>Each pair shows the same moment, a saleswoman at an older woman's door, with different art styles, expressions, reactions and framing. Pick the one you prefer as a player; your first reaction is the useful one. The page learns which settings you like from every choice and uses that to pick the next pair. Stop whenever you like. Keys: left arrow, right arrow, S to skip, U to undo.</p>
+</header>
+<main>
+<div>
+<div class="pair">
+<div class="opt" id="L" tabindex="0" role="button"><img id="Li" alt="Left option"><span>Left</span></div>
+<div class="opt" id="R" tabindex="0" role="button"><img id="Ri" alt="Right option"><span>Right</span></div>
+</div>
+<div class="bar">
+<button class="s" id="skip">Can't decide (skip)</button>
+<button class="s" id="undo">Undo last</button>
+<span id="count"></span>
+</div>
+<section style="margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px">
+<h2 style="font-size:18px;margin:0 0 6px">Your code</h2>
+<p class="note" style="margin:0 0 8px">Paste this into the project thread when you stop. It holds every choice, so nothing is lost if you come back later.</p>
+<textarea id="code" readonly></textarea>
+<p class="note" style="margin:10px 0 4px">Optional: what are you noticing? Describe anything that sways you, even vaguely. It is added to the code.</p>
+<textarea id="notes" placeholder="For example: I keep picking the ones where the older woman looks like she has a story."></textarea>
+<button class="s" id="copy" style="margin-top:8px">Copy code</button>
+</section>
+</div>
+<aside>
+<section>
+<h2>What you seem to like</h2>
+<p class="note">Dot: learned preference for each setting (right of the line means you favor it). Grey band: the model's uncertainty. It also learns a separate score for each image, to catch what the settings don't describe.</p>
+<div id="eff"></div>
+</section>
+<section>
+<h2>Your top images so far</h2>
+<div class="top" id="top"></div>
+</section>
+<section>
+<h2>Liked beyond their settings</h2>
+<p class="note">Images you favor more than their six settings predict. Something else in them is working for you.</p>
+<div class="top" id="extra"></div>
+</section>
+</aside>
+</main>
+<script>
+window.LMS={"params": [{"name": "Rendering", "values": ["16-bit pixel art", "bold comic ink with flat color", "modern animated-series vector cartoon", "clean cel-shaded characters over a hand-painted background"]}, {"name": "Palette", "values": ["soft pastels", "saturated complementary colors", "vivid primary colors", "pinks and teals of neon at dusk"]}, {"name": "Line work", "values": ["thick black outlines", "thin, even outlines", "colored outlines", "no outlines, shapes only"]}, {"name": "Saleswoman's expression and body language", "values": ["eager, leaning in and gesturing", "calm and confident, holding the sample case open", "nervous, clutching the case to her chest", "deadpan and tired, clipboard in hand"]}, {"name": "Homeowner's reaction", "values": ["suspicious, arms crossed", "delighted and curious", "distracted, half-turned toward something inside", "peering out from a door opened only a crack"]}, {"name": "Camera framing", "values": ["side-on two-shot at eye level", "over the shoulder from inside the house", "low wide angle with lots of sky and street", "close-up on both faces"]}], "items": [{"id": 0, "x": [3, 0, 0, 0, 0, 3]}, {"id": 1, "x": [0, 3, 0, 3, 3, 2]}, {"id": 2, "x": [2, 2, 2, 2, 1, 1]}, {"id": 3, "x": [1, 0, 1, 2, 3, 0]}, {"id": 4, "x": [1, 1, 2, 3, 1, 3]}, {"id": 5, "x": [3, 2, 3, 3, 2, 0]}, {"id": 6, "x": [1, 3, 3, 1, 2, 2]}, {"id": 7, "x": [0, 1, 2, 1, 3, 1]}, {"id": 8, "x": [3, 1, 0, 2, 2, 1]}, {"id": 9, "x": [2, 3, 1, 1, 2, 3]}, {"id": 10, "x": [2, 1, 3, 0, 0, 0]}, {"id": 11, "x": [0, 2, 0, 1, 1, 0]}, {"id": 12, "x": [3, 3, 1, 0, 1, 1]}, {"id": 13, "x": [1, 0, 3, 2, 0, 1]}, {"id": 14, "x": [3, 3, 2, 0, 0, 2]}, {"id": 15, "x": [3, 2, 1, 0, 3, 2]}, {"id": 16, "x": [0, 0, 2, 0, 2, 2]}, {"id": 17, "x": [0, 2, 0, 2, 0, 3]}, {"id": 18, "x": [2, 1, 3, 1, 3, 2]}, {"id": 19, "x": [0, 2, 3, 2, 1, 2]}, {"id": 20, "x": [0, 0, 1, 3, 2, 3]}, {"id": 21, "x": [2, 0, 0, 3, 3, 3]}, {"id": 22, "x": [2, 3, 1, 3, 0, 2]}, {"id": 23, "x": [3, 2, 2, 1, 0, 0]}, {"id": 24, "x": [1, 1, 1, 0, 1, 0]}, {"id": 25, "x": [1, 0, 3, 1, 1, 2]}, {"id": 26, "x": [3, 3, 1, 2, 1, 0]}, {"id": 27, "x": [1, 2, 0, 0, 2, 0]}, {"id": 28, "x": [0, 0, 3, 2, 0, 3]}, {"id": 29, "x": [0, 3, 0, 3, 1, 1]}, {"id": 30, "x": [0, 2, 1, 0, 1, 0]}, {"id": 31, "x": [1, 1, 0, 0, 2, 3]}, {"id": 32, "x": [0, 0, 3, 2, 0, 3]}, {"id": 33, "x": [0, 2, 2, 3, 0, 1]}, {"id": 34, "x": [1, 1, 0, 0, 0, 2]}, {"id": 35, "x": [0, 3, 3, 0, 2, 2]}, {"id": 36, "x": [2, 1, 3, 2, 2, 1]}, {"id": 37, "x": [0, 1, 1, 0, 3, 2]}, {"id": 38, "x": [3, 0, 1, 0, 2, 0]}, {"id": 39, "x": [2, 2, 0, 1, 2, 3]}], "seed": []};
+const D=window.LMS, P=D.params, IT=D.items, NP=P.length;
+const OFF=[];let dim=0;for(const p of P){OFF.push(dim);dim+=p.values.length}
+const NSET=dim;dim+=IT.length;
+const X=IT.map((it,i)=>{const v=new Float64Array(dim);it.x.forEach((val,k)=>v[OFF[k]+val]=1);v[NSET+i]=1;return v});
+const img=i=>'img/a'+String(i).padStart(3,'0')+'.jpg';
+const KEY='lms-judge-4';
+let st={ch:[],shown:{}};try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const PRI=new Float64Array(dim).map((_,k)=>k<NSET?1.0:0.5);
+function chol(A,n){const L=new Float64Array(n*n);for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let s=A[i*n+j];for(let k=0;k<j;k++)s-=L[i*n+k]*L[j*n+k];L[i*n+j]=i===j?Math.sqrt(Math.max(s,1e-12)):s/L[j*n+j]}return L}
+function solveL(L,b,n){const y=new Float64Array(n);for(let i=0;i<n;i++){let s=b[i];for(let k=0;k<i;k++)s-=L[i*n+k]*y[k];y[i]=s/L[i*n+i]}const x=new Float64Array(n);for(let i=n-1;i>=0;i--){let s=y[i];for(let k=i+1;k<n;k++)s-=L[k*n+i]*x[k];x[i]=s/L[i*n+i]}return x}
+let W=new Float64Array(dim),LH=null;
+function fit(){const rows=D.seed.concat(st.ch).map(([w,l])=>{const d=new Float64Array(dim);for(let k=0;k<dim;k++)d[k]=X[w][k]-X[l][k];return d});
+ const w=new Float64Array(dim);let H;
+ for(let it=0;it<40;it++){const g=new Float64Array(dim);H=new Float64Array(dim*dim);
+  for(let k=0;k<dim;k++){g[k]=-w[k]/PRI[k];H[k*dim+k]=1/PRI[k]}
+  for(const d of rows){let z=0;for(let k=0;k<dim;k++)z+=d[k]*w[k];const p=1/(1+Math.exp(-z));
+   for(let k=0;k<dim;k++){if(!d[k])continue;g[k]+=d[k]*(1-p);for(let m=0;m<dim;m++)if(d[m])H[k*dim+m]+=d[k]*d[m]*p*(1-p)}}
+  const L=chol(H,dim),step=solveL(L,g,dim);let mx=0;for(let k=0;k<dim;k++){w[k]+=step[k];mx=Math.max(mx,Math.abs(step[k]))}if(mx<1e-7)break}
+ W=w;LH=chol(H,dim)}
+function sdOf(k){const e=new Float64Array(dim);e[k]=1;const x=solveL(LH,e,dim);return Math.sqrt(Math.max(x[k],0))}
+function randn(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function draw(){/* sample w ~ N(W, H^-1): solve L^T x = z */const z=new Float64Array(dim);for(let k=0;k<dim;k++)z[k]=randn();const x=new Float64Array(dim);
+ for(let i=dim-1;i>=0;i--){let s=z[i];for(let k=i+1;k<dim;k++)s-=LH[k*dim+i]*x[k];x[i]=s/LH[i*dim+i]}return W.map((m,k)=>m+x[k])}
+const u=(w,i)=>{let s=0;for(let k=0;k<dim;k++)s+=X[i][k]*w[k];return s};
+const pk=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+const seen=i=>st.ch.filter(c=>c[0]===i||c[1]===i).length;
+let cur=null;
+function next(){/* double Thompson sampling, with some forced exploration of rarely shown images */
+ let a;if(Math.random()<0.2){const m=Math.min(...IT.map((_,i)=>seen(i)));const c=IT.map((_,i)=>i).filter(i=>seen(i)===m);a=c[Math.floor(Math.random()*c.length)]}
+ else{const w1=draw();a=0;for(let i=1;i<IT.length;i++)if(u(w1,i)>u(w1,a))a=i}
+ let b=-1;for(let t=0;t<5&&b<0;t++){const w2=draw();let best=-1e9;for(let i=0;i<IT.length;i++){if(i===a||(st.shown[pk(a,i)]||0)>=1)continue;const v=u(w2,i);if(v>best){best=v;b=i}}}
+ if(b<0){do{b=Math.floor(Math.random()*IT.length)}while(b===a)}
+ cur=Math.random()<.5?[a,b]:[b,a];
+ document.getElementById('Li').src=img(IT[cur[0]].id);document.getElementById('Ri').src=img(IT[cur[1]].id)}
+function choose(side){if(!cur)return;const w=cur[side],l=cur[1-side];st.ch.push([w,l]);st.shown[pk(w,l)]=(st.shown[pk(w,l)]||0)+1;save();refresh();next()}
+function skip(){if(!cur)return;st.shown[pk(cur[0],cur[1])]=(st.shown[pk(cur[0],cur[1])]||0)+1;save();next()}
+function undo(){const c=st.ch.pop();if(c){const k=pk(c[0],c[1]);st.shown[k]=Math.max(0,(st.shown[k]||1)-1);save();refresh();cur=Math.random()<.5?[c[0],c[1]]:[c[1],c[0]];document.getElementById('Li').src=img(IT[cur[0]].id);document.getElementById('Ri').src=img(IT[cur[1]].id)}}
+function refresh(){fit();
+ document.getElementById('count').textContent=st.ch.length+' choices made';
+ document.getElementById('code').value='LMS4:'+st.ch.map(c=>IT[c[0]].id+'>'+IT[c[1]].id).join(',')+(st.notes?' NOTES: '+st.notes:'');
+ const S=2.5,pos=v=>Math.max(0,Math.min(100,50+v/S*50));let h='';
+ P.forEach((p,k)=>{h+='<div class="pn">'+p.name+'</div>';p.values.forEach((val,v)=>{const j=OFF[k]+v,m=W[j],sd=sdOf(j);
+  h+='<div class="pv"><span>'+val+'</span><div class="track" title="'+m.toFixed(2)+' ± '+sd.toFixed(2)+'"><div class="ci" style="left:'+pos(m-sd)+'%;width:'+(pos(m+sd)-pos(m-sd))+'%"></div><div class="mid"></div><div class="dot'+(m>0?' pos':'')+'" style="left:'+pos(m)+'%"></div></div></div>'})});
+ document.getElementById('eff').innerHTML=h;
+ const order=IT.map((_,i)=>i).sort((a,b)=>u(W,b)-u(W,a)).slice(0,9);
+ document.getElementById('top').innerHTML=order.map(i=>'<img src="'+img(IT[i].id)+'" alt="Image '+IT[i].id+'" title="Image '+IT[i].id+'">').join('');
+ const ex=IT.map((_,i)=>i).filter(i=>W[NSET+i]>0.05).sort((a,b)=>W[NSET+b]-W[NSET+a]).slice(0,6);
+ document.getElementById('extra').innerHTML=ex.length?ex.map(i=>'<img src="'+img(IT[i].id)+'" alt="Image '+IT[i].id+'" title="Image '+IT[i].id+'">').join(''):'<p class="note">None yet.</p>'}
+document.getElementById('L').onclick=()=>choose(0);document.getElementById('R').onclick=()=>choose(1);
+document.getElementById('skip').onclick=skip;document.getElementById('undo').onclick=undo;
+document.getElementById('copy').onclick=()=>{const t=document.getElementById('code');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}};
+document.addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowLeft')choose(0);else if(e.key==='ArrowRight')choose(1);else if(e.key==='s'||e.key==='S')skip();else if(e.key==='u'||e.key==='U')undo();
+ else if(e.key==='Enter'&&document.activeElement&&document.activeElement.classList.contains('opt'))choose(document.activeElement.id==='L'?0:1)});
+const nt=document.getElementById('notes');nt.value=st.notes||'';nt.addEventListener('input',()=>{st.notes=nt.value;save();document.getElementById('code').value=document.getElementById('code').value.split(' NOTES: ')[0]+(st.notes?' NOTES: '+st.notes:'')});
+refresh();next();
+</script>
+</body>
+</html>
