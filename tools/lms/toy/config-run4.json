@@ -70,6 +70,6 @@
   "Which image would make you click on the game's store page?",
   "Which image better suggests that something cosmic is hiding under an ordinary world?"
  ],
- "brief_rule": " Use only colors that follow from the palette choice and the lighting choice; do not add period colors the choices do not call for. Do not describe aged, yellowed or printed paper unless a choice asks for it.",
- "image_rule": " Render it as a modern game screenshot. Apply only the texture and color the brief asks for; do not age, yellow or tint the image. These settings must be clearly visible in the image: {settings}."
+ "brief_rule": " Use only colors that follow from the palette choice and the lighting choice; do not add period colors the choices do not call for. Do not describe aged, yellowed or printed paper unless a choice asks for it. The image must be crisp and fully saturated: no haze, wash, fog, grain, faded overlay or paper texture.",
+ "image_rule": " Render it as a modern game screenshot. Apply only the texture and color the brief asks for; do not age, yellow or tint the image. These settings must be clearly visible in the image: {settings}. Crisp, clean and full-contrast: no haze, no wash, no grain, no faded or desaturated overlay, no paper texture."
 }

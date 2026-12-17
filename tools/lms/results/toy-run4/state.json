@@ -1279,6 +1279,51 @@
      0
     ]
    }
+  },
+  {
+   "id": 40,
+   "chromosome": [
+    0,
+    2,
+    2,
+    1,
+    1,
+    0
+   ],
+   "round": 5,
+   "brief": "16-bit pixel art with crisp, fully saturated vivid primaries: cobalt, cherry red, canary yellow, grass green, cyan, magenta, and clean white highlights. Use colored outlines instead of black, shifting to darker blues, reds, or greens to define forms. The saleswoman is shown side-on in a two-shot at eye level, calm and confident, shoulders relaxed, one hip set, sample case open toward the homeowner. Her silhouette is sturdy and readable, with simple blocky shapes, straight jacket lines, and a precise hand pose. The homeowner leans forward with delighted curiosity, open mouth, lifted brows, and a bright gaze. Faces are small and expressive, built from clear planes, single-pixel eyes, and firm mouth shapes. Light is flat daylight with sharp edge highlights and vivid shadow accents, no haze. Surfaces are smooth, snappy, and clean: round cheeks, square doorframes, neat shoes, geometric props, and compact icons that remain legible at tiny scale.",
+   "image": "img/a040.jpg",
+   "source": "model picks for Josh"
+  },
+  {
+   "id": 41,
+   "chromosome": [
+    0,
+    3,
+    2,
+    1,
+    2,
+    0
+   ],
+   "round": 5,
+   "brief": "Last Mile is rendered in crisp 16-bit pixel art, with fully saturated neon dusk colors: hot pink, electric teal, deep violet shadows, and bright white highlights. Use colored outlines, not black, so figures and props glow cleanly against the scene. Shapes are simple and sturdy: boxy houses, low cars, straight sidewalks, squared sample cases, and round, readable hands. Lighting is hard-edged evening neon, with pink spill from streetlights and teal fill from windows and porches, carving bold contrast across faces and clothing. The saleswoman is framed side-on in a two-shot at eye level, calm and confident, her stance open, one arm supporting the sample case, the other presenting it. The homeowner is half-turned toward something unseen inside, distracted, caught between attention and departure. Faces are small but expressive: clean pixel planes, sharp brows, minimal mouths, clear eye direction. Texture stays smooth and crisp, with no grain, haze, or softness.",
+   "image": "img/a041.jpg",
+   "source": "model picks for Josh"
+  },
+  {
+   "id": 42,
+   "chromosome": [
+    3,
+    2,
+    2,
+    1,
+    2,
+    2
+   ],
+   "round": 5,
+   "brief": "Clean cel-shaded figures sit against hand-painted suburbs, diners, and motel strips rendered in crisp, saturated blocks. Use vivid primary colors only: cobalt sky, cadmium red signage, lemon highlights, true blue shadows, and saturated yellow asphalt reflections. Line work is colored, not black; contours shift with the local color, keeping edges soft but precise. Shapes are simple and assertive: boxy cars, angular roofs, rounded shoulders, tall windows, clean porch steps. The saleswoman stands low in frame, calm and confident, sample case open like a bright rectangle, one hand presenting, the other steady at her side. The homeowner is half-turned inward, distracted by something unseen inside the house, face caught mid-interruption. Faces are drawn with minimal planes, clear brows, small noses, and direct eyes; emotion reads through eyelids, mouth angle, and posture. Lighting is bright daylight with hard-edged shadows, pure color separation, and no haze, grain, or faded overlay.",
+   "image": "img/a042.jpg",
+   "source": "model picks for Josh"
   }
  ],
  "verdicts": [],
@@ -1329,6 +1374,15 @@
     37,
     38,
     39
+   ]
+  },
+  {
+   "round": 5,
+   "kind": "model picks from Josh's round 4 choices",
+   "ids": [
+    40,
+    41,
+    42
    ]
   }
  ]
