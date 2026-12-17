@@ -1,0 +1,39 @@
+{
+ "ids": [
+  23,
+  24,
+  28,
+  6,
+  16
+ ],
+ "baseline": 16,
+ "wins": {
+  "panel": {
+   "24": 18,
+   "23": 17,
+   "28": 7,
+   "6": 16,
+   "16": 2
+  },
+  "held-out judge (overall)": {
+   "24": 7,
+   "23": 6,
+   "16": 2,
+   "28": 3,
+   "6": 2
+  },
+  "held-out: Which image would make you click on the game's store page?": {
+   "23": 8,
+   "24": 6,
+   "6": 3,
+   "28": 3
+  },
+  "held-out: Which image better suggests that something cosmic is hiding under an ordinary world?": {
+   "24": 6,
+   "23": 6,
+   "16": 6,
+   "28": 1,
+   "6": 1
+  }
+ }
+}

@@ -1,0 +1,643 @@
+{
+ "rule": "Steam Community review pages for each game, sorted by Most Helpful (browsefilter=toprated, English). Scan up to 20 pages of 10. Keep reviews of at least 200 characters with at least the minimum hours on record (10 hours for the genre veteran and story reader games, 2 hours for the newcomer games). Take up to 5 negative reviews and fill the remaining places up to 10 per game with the most helpful positive reviews. Text is stored as an excerpt of up to about 400 characters from the start of each review; a few excerpts drop off-topic sentences. The review id links to the full text at steamcommunity.com/<id>.",
+ "retrieved": "2026-12-17",
+ "retrieved_with": "Built-in browser on the requester's computer, because Steam redirects requests from the cloud container.",
+ "segments": {
+  "genre veteran": [
+   {
+    "id": "profiles/76561197970882419/recommended/1145360/",
+    "game": "Hades",
+    "rec": true,
+    "hours": 39.7,
+    "text": "I don't usually play action rogue-likes... I'm in my 50s and my reflexes aren't the honed blades they used to be. Yet, after all the positive reviews I decided to give this game a go, and, boy, am I having fun. Sure, I suck... 30-odd escape attempts and the furthest I got is the boss-fight in Elysium, but it's such a great game that I don't care. There's always something new to discover or progress"
+   },
+   {
+    "id": "id/Tallkn/recommended/1145360/",
+    "game": "Hades",
+    "rec": true,
+    "hours": 19.3,
+    "text": "This is one of the rare games I struggled to write a review for. I was so close to giving it a negative review, but then I thought that would be unfair to the developers, so I changed it to positive.The biggest reason for this is that I have stayed away from the roguelike genre for years, and I forced myself several times to try it and see whether I could actually enjoy it or not. I was always prejud"
+   },
+   {
+    "id": "id/Omnividente/recommended/1145360/",
+    "game": "Hades",
+    "rec": true,
+    "hours": 139.7,
+    "text": "\"One more run\"\"One more run\"\"Okay, just one more\"\"Well, maybe one more on top of that\"\"Ah screw it, one more and I'm done\"\"That death was so unfair, I want to do another run\"\"Yes I am totally aware I should get some sleep already, just let me do one more run\"\"...aaaaaaaaand another one\"*6 hours later*\"I hate everything I stand for\""
+   },
+   {
+    "id": "profiles/76561198031247827/recommended/1145360/",
+    "game": "Hades",
+    "rec": true,
+    "hours": 37.2,
+    "text": "I thought I didn't like Rougelike's before Hades... This game has completely changed my opinion on the genre.This art is beautifulVoice acting is incredibleThe lore backdrop fits perfectlyThe gameplay is smooth The game is easy to understand and hard to masterThe amount of content in this game is astoundingThe best single player experience I've had in a long time."
+   },
+   {
+    "id": "id/mrelfhelm/recommended/1145360/",
+    "game": "Hades",
+    "rec": true,
+    "hours": 136.5,
+    "text": "136 hours, 49/49 achievements - sounds like just enough for the review.It is indeed complete package. Brilliant characters, neatly constructed plot and enjoyable gameplay with the classic \"easy to play, hard to master\" aspect to it.I really can't pick at the graphics or music - they are just in line with the Supergaint roster, crafted at the level we have come to expect.Is there anything substantial"
+   },
+   {
+    "id": "id/kartoffelchip/recommended/1145360/",
+    "game": "Hades",
+    "rec": true,
+    "hours": 218.8,
+    "text": "I don't know why this Fishing Simulator needed such a deep narrative and ballin' soundtracks. Might as well add a real review now, which I at first refrained from, because there is WAY TOO MUCH to say about this game. 125+ hours in, 49/49 achievements unlocked, and I can hands down say that Hades is the best independent game I have ever played, the greatest rogue-lite game"
+   },
+   {
+    "id": "profiles/76561197978634989/recommended/1145360/",
+    "game": "Hades",
+    "rec": true,
+    "hours": 163.9,
+    "text": "Early Access Review Somehow, some way, SuperGiant managed to accidentally provide the best example of Games as a Service working by virtue of having the most intelligent Early Access schedule I have ever seen.This game's Early Access puts every other game in that state to shame. No feature is half baked. No element is partially done. Every single piece released is polished to the nines and rich"
+   },
+   {
+    "id": "id/chandrila/recommended/1145360/",
+    "game": "Hades",
+    "rec": true,
+    "hours": 332.6,
+    "text": "Early Access Review This is Supergiant Games' magnum opus.I don't usually like roguelikes/roguelites and I don't usually buy games whilst they are still in Early Access, however since I have thoroughly enjoyed all of Supergiant Games' previous titles, I gave this a chance.Boy, am I glad that I did - this game is just fantastic. The art style is beautiful with brilliant character designs. The soundtrack is excellent"
+   },
+   {
+    "id": "id/CarbonCarl/recommended/1145360/",
+    "game": "Hades",
+    "rec": true,
+    "hours": 47,
+    "text": "Hello all.Whilst i'm not a fan of these roguelike, permadeath games usually, I have to say i'm very impressed with this game.It's fast, fun and a little addictive. The runs themselves last about 30-60mins but the story and dialogue just keeps on going. Fail the first time and come back stronger, unlock skills and so much more to make your next run much more easier"
+   },
+   {
+    "id": "id/Delahoy/recommended/1145360/",
+    "game": "Hades",
+    "rec": false,
+    "hours": 174.4,
+    "text": "The game is a masterpiece, but has no colourblind settings. It becomes a visually indistinguishable mess after the second floor for someone like me who has issues differentiating blue/green.If your visual processing is good, I'd recommend it in a heartbeat. The story, characters, and dialogue are all incredible. If your eyes are less decent, maybe skip this game."
+   },
+   {
+    "id": "profiles/76561198105688893/recommended/646570/",
+    "game": "Slay the Spire",
+    "rec": true,
+    "hours": 162.5,
+    "text": "An example to all those stuck in Early Access. These developers set realistic goals. Listened to feedback. Gave weekly updates. and released the game in less than a year with MAJOR improvements. They always responded to comments and made the users feel listened too. The game is just excellent in its pollished form. Each character feels unique and each run feels unique. Endless hours of entertainment."
+   },
+   {
+    "id": "profiles/76561198041605325/recommended/646570/",
+    "game": "Slay the Spire",
+    "rec": true,
+    "hours": 924.9,
+    "text": "In my opinion, this is the best roguelite deckbuilder ever made and also in contention for the best roguelite ever. The design of the game is close to perfect -- every card, relic, and enemy is in for a reason and serves a purpose, and there's almost no additions to the game that serve to just up the item count without offering interesting playstyle consequences. It's very easy to understand"
+   },
+   {
+    "id": "profiles/76561199056482973/recommended/646570/",
+    "game": "Slay the Spire",
+    "rec": true,
+    "hours": 892.4,
+    "text": "With the accessibility mods available for this game, it is completely playable for blind gamers, like myself, who use screen readers. The game play is rich while being easy to learn which leads to hours of entertainment. This is a game I keep returning to play."
+   },
+   {
+    "id": "profiles/76561198112948959/recommended/646570/",
+    "game": "Slay the Spire",
+    "rec": true,
+    "hours": 54.4,
+    "text": "Before You ReadI picked this game up during the Winter Sale last year because it appeared in the historical low price section. Honestly, it was an impulse purchase and I was not even sure if I would ever play it. It turned out to be a complete eye opener.Before playing this game, I had absolutely no experience with card games. Not even in real life. I did not know what deck building meant"
+   },
+   {
+    "id": "profiles/76561198062459543/recommended/646570/",
+    "game": "Slay the Spire",
+    "rec": true,
+    "hours": 872,
+    "text": "This is the best game on Steam, especially if you're an adult. You can stop playing at literally any moment, you don't even need to pause; you don't need internet connection, so you can play on a plane; it's incredibly deep, brilliant, fun, and as immersive as you can afford to be immersed without punishing you for not being able to commit. It's fun to learn"
+   },
+   {
+    "id": "profiles/76561198040766188/recommended/646570/",
+    "game": "Slay the Spire",
+    "rec": true,
+    "hours": 191.1,
+    "text": "My kid got me into this game via the board game. We played that thing to death....well, the heart never really dies... but my son had been playing the digital game, and well, let's just say I have put 120 hours into this game in the last few weeks....Need to get back to work now....or....maybe one more game."
+   },
+   {
+    "id": "id/cook66/recommended/646570/",
+    "game": "Slay the Spire",
+    "rec": true,
+    "hours": 1316.7,
+    "text": "Early Access Review I love card games of all types. I grew up playing traditional card games like Crazy Eights, Solitaire and Uno. I later got into Bridge, Rummy and Poker until Magic the Gathering (MtG) consumed my life for years.These days though its hard to find people to play traditional card games anymore and Magic the Gathering and other CCG's are way too expensive to keep up to date with."
+   },
+   {
+    "id": "profiles/76561198095135453/recommended/646570/",
+    "game": "Slay the Spire",
+    "rec": true,
+    "hours": 827.5,
+    "text": "A while back I tried Darkest Dungeon, and I was constantly googling items and strategies, trying to figure out what does what, and I was always stressed that I was going to do the wrong thing. Slay the Spire is the total opposite of that experience. Everything is intuitive, I have hardly googled anything to find out what it does, it just immediately makes sense."
+   },
+   {
+    "id": "profiles/76561198138014383/recommended/646570/",
+    "game": "Slay the Spire",
+    "rec": true,
+    "hours": 333.6,
+    "text": "This game helped me teach my kid mental math. 100%. You have a set amount of energy. You need to either defend or attack and use your cards wisely. How much damage can you do this round? What did you draw that will help you this round? How much damage could you have done if you had a better hand?"
+   },
+   {
+    "id": "id/athravan/recommended/646570/",
+    "game": "Slay the Spire",
+    "rec": true,
+    "hours": 764.8,
+    "text": "Early Access Review I don't have a lot of time for gaming anymore and with around 1000 games in my library I've never even played, I'm trying to cut back on buying new ones. So when a friend told me I had to play this one, I was skeptical. I do love card games and strategy - but I also have a lot of burnout from poor Early Access experiences"
+   },
+   {
+    "id": "id/ConvexBear/recommended/1092790/",
+    "game": "Inscryption",
+    "rec": true,
+    "hours": 41.9,
+    "text": "I think most of the people who write reviews for this game would back me up on this. PLEASE make a full game based on the rougelike mechanics of the first third of the game.There is so much potential, maybe making different selectable hosts with their own boards and rules, or maybe just combining them all to make an endless Inscryption rougelike. I'm in love with the story they created"
+   },
+   {
+    "id": "id/owonoticesyournewt/recommended/1092790/",
+    "game": "Inscryption",
+    "rec": true,
+    "hours": 42.5,
+    "text": "I played the entire game through in one 10-hour sitting and still wanted more when the credits rolled.I suck at writing reviews, but I knew I had to give this game one. The game keeps throwing new twists and turns at you the whole way through, providing a fun, evolving gameplay experience AND a fun, evolving story.I cannot recommend this enough."
+   },
+   {
+    "id": "id/layuul/recommended/1092790/",
+    "game": "Inscryption",
+    "rec": true,
+    "hours": 15.7,
+    "text": "I'm literally speechless. This game is so amazing. It's also so hard to make a review on it without spoiling it. So if you haven't played this game already, just buy it, don't look anything up, play it, let the magic happen and trust me, your mind will be blown by the end of this game."
+   },
+   {
+    "id": "profiles/76561198131871403/recommended/1092790/",
+    "game": "Inscryption",
+    "rec": true,
+    "hours": 42.9,
+    "text": "This game is just pure amazing. I just wish that this become an actual card game like roguelike or endless mode. I know the point of this game is to focus on the story but the card gameplay was so much fun and thought-provoking. I would gladly buy it as a dlc"
+   },
+   {
+    "id": "id/zhenyee/recommended/1092790/",
+    "game": "Inscryption",
+    "rec": true,
+    "hours": 26.9,
+    "text": "You're locked in a cabin in the woods playing cards for your life against a demented game master who keeps score using extracted teeth. Your cards are talking to you, and then to each other. The pages of the rulebook are covered in ink splotches. Then the rug gets pulled from underneath you. But beneath that rug is another rug, which also gets pulled, etc.It's rugs all the way down."
+   },
+   {
+    "id": "id/bladeling/recommended/1092790/",
+    "game": "Inscryption",
+    "rec": true,
+    "hours": 12.2,
+    "text": "It is not the classic card game. Mullins has once again managed to bring variety to the game.Do not read the other reviews.Do not watch videos.Don't look through the screenshots.Enjoy every single plot twist."
+   },
+   {
+    "id": "id/akisephila/recommended/1092790/",
+    "game": "Inscryption",
+    "rec": true,
+    "hours": 66,
+    "text": ">be me, autistic and stupid>dont really enjoy card games>play this>have lots of fun anyway>understand everything perfectly>memorize every single sigil>start hyperfixating>start making irl version of the game>expand on irl version to include 2 extra campaigns>join the discord>make friends>make music for my irl campaigns>contacted by mod devs>now make music for mod"
+   },
+   {
+    "id": "profiles/76561197963845103/recommended/1092790/",
+    "game": "Inscryption",
+    "rec": true,
+    "hours": 44.3,
+    "text": "Being a gamer since the late 1980s I'd say I've seen a lot.Over the years my focus went more and more towards multiplayer games since anything else seemed to be repetetive to an unbearable extent.Well then along came this game.It confronts you as the player with your own expecations to video games. Expectations that have been created by putting in countless hours into the monotonous content"
+   },
+   {
+    "id": "profiles/76561198059113324/recommended/1092790/",
+    "game": "Inscryption",
+    "rec": true,
+    "hours": 19.8,
+    "text": "While I did love this game, it is not a card game roguelike like the trailers for the game gave off, its a game trying to tell a story with card game elements.If you are looking for a really in depth and expanding card game, I would look elsewhere seeing as this game pretty much ends after 10-12 hours and the story comes to a conclusion and doesn't have a ton of replay value"
+   },
+   {
+    "id": "profiles/76561198846504974/recommended/1092790/",
+    "game": "Inscryption",
+    "rec": true,
+    "hours": 68.3,
+    "text": "Go in blindThe game is better the less you know about itEven looking at the steam page isn't optimal tbhIt's just one of those 'you only get to experience it for the first time once and then you'll wish you could experience it again' games"
+   }
+  ],
+  "story reader": [
+   {
+    "id": "id/insider/recommended/632470/",
+    "game": "Disco Elysium",
+    "rec": true,
+    "hours": 35,
+    "text": "95% of the game is dialogue with other npcs and yourself. So if you don't want to read for 30+ hours this is not the game for you. There is absolutely no combat. The RPG aspect is that you can level up different aspects of yourself like logic, reaction time, composure, endurance, etc. and as those skills come up in conversation you are having not only dialogue with the npcs but also yourself"
+   },
+   {
+    "id": "id/felipepepe/recommended/632470/",
+    "game": "Disco Elysium",
+    "rec": true,
+    "hours": 24.8,
+    "text": "Disco Elysium is one of the best games I've ever played. It's an RPG, but it's a very different one, with no combat and heavy focus on skill checks. It's also a detective story, that feels amazing to slowly unravel until you finally solve the case. If you want to try it, I'll give you three advices:- Don't look for spoilers, be a real detective.- Don't metagame or reload if you fail a check"
+   },
+   {
+    "id": "id/frozn1991/recommended/632470/",
+    "game": "Disco Elysium",
+    "rec": true,
+    "hours": 116.5,
+    "text": "First off: The corpos running ZA/UM, the studio that made this game, have basically gotten rid of half the driving creative forces behind this game and our now just holding the rights hostage. So if there was ever a reason to sail the seven seas or check out dubious keysellers, this is it. No money you spend on this game will reach the people who actually deserve it."
+   },
+   {
+    "id": "id/nocternae/recommended/632470/",
+    "game": "Disco Elysium",
+    "rec": true,
+    "hours": 76.9,
+    "text": "While I highly recommend this game, obtain it from anywhere else except official means. Disco Elysium is a genuine work of art, one which you can tell was lovingly and thoughtfully developed. It is one of the very few video games out there that has made me cry multiple times mid-playthrough. It is profound, somber, and wickedly funny all at once."
+   },
+   {
+    "id": "id/bezkolorowy666/recommended/632470/",
+    "game": "Disco Elysium",
+    "rec": true,
+    "hours": 27.3,
+    "text": "you can spend the entire game saying the most communist thing possible in every single dialogue, read communist books, show sympathy for the revolution, etc. and when you finally meet the most communist person in the game he just calls you a liberal"
+   },
+   {
+    "id": "id/hopeloveandsubmachineguns/recommended/632470/",
+    "game": "Disco Elysium",
+    "rec": false,
+    "hours": 110.7,
+    "text": "This game, truly, is one of its kind. I would not call myself a gaming enthusiast normally, but not only is Disco Elysium an exception and sitting at the very first spot on my rating of all-time favorite games, I also consider it one of my favorite works of art in general and, I do not say this lightly, literature.The story itself is absolutely incredible. It is simultaneously brutally honest and earnestly hopeful"
+   },
+   {
+    "id": "id/sngween/recommended/632470/",
+    "game": "Disco Elysium",
+    "rec": false,
+    "hours": 34.3,
+    "text": "Disco Elysium is one of the greatest games ever made. That is exactly why I cannot recommend giving money to the current ZA/UM.This game is a miracle. The writing, the politics, the sadness, the humor, the humanity, the entire decaying soul of Revachol. All of it came from artists who built something genuinely irreplaceable."
+   },
+   {
+    "id": "id/CushyTush/recommended/632470/",
+    "game": "Disco Elysium",
+    "rec": false,
+    "hours": 21.2,
+    "text": "This game is incredible. Life-changing. Absolutely a 11/10 experience.The original devs do not make money from this game anymore as they were cut from the company, all of them. They have said that they don't want people to buy their game. If you still want to play it you can find it if you really look. Just don't support ZA/UM."
+   },
+   {
+    "id": "id/bird_von_frankreich/recommended/632470/",
+    "game": "Disco Elysium",
+    "rec": false,
+    "hours": 92,
+    "text": "It's the best game I've ever played. I love it. Everything is amazing there from OST to the story...BUT!Do not sponsor ZA/UM corporates. Do not buy the game, do not buy ZA/UM's merch, clothes in their atelier, anything! Not a single euro cent should go to their greedy hands. The art must prevail here, not the money."
+   },
+   {
+    "id": "profiles/76561198823415869/recommended/632470/",
+    "game": "Disco Elysium",
+    "rec": false,
+    "hours": 23.9,
+    "text": "An amazing game, and one i highly recommend all to play. But i am leaving this negative because you SHOULDNT buy the game here or in any legitimate way from the game studio who fired the original creator and stole his game."
+   },
+   {
+    "id": "id/tho545454/recommended/1578650/",
+    "game": "Citizen Sleeper",
+    "rec": true,
+    "hours": 11.4,
+    "text": "Pros: Captivating rendition of a dystopian, spacefaring humanity. Well-written characters that stay consistent, with believable personalities and reactions. Interesting blend of resource management, narrative adventure and tabletop roleplaying. Choice and consequences feel meaningful. Cons: Management / survival aspects become too forgiving later on. RNG dependency can be brutal in the early phases."
+   },
+   {
+    "id": "id/jon-umber/recommended/1578650/",
+    "game": "Citizen Sleeper",
+    "rec": true,
+    "hours": 63.7,
+    "text": "Citizen Sleeper is regularly compared to Disco Elysium and is undoubtedly inspired by the 2019 title, but I'm not so sure the two really benefit from being compared. They share similarities, of course; they are both focused on exploring the pitfalls of post-modern social organization and how human connection can serve to sustain us in times of hardship, and both are strongly inspired by pen-and-paper roleplaying games."
+   },
+   {
+    "id": "id/team_stardust/recommended/1578650/",
+    "game": "Citizen Sleeper",
+    "rec": true,
+    "hours": 15,
+    "text": "Citizen Sleeper, at the start, feels like a ruthless survival sim with a gripping intro. Stuck on a station with nothing to your name, going to sleep starving every cycle. You start to discover opportunities as you explore, and meet people that all have gripping writing associated with them. The setting is drenched in character, and despite the light amount of art I was enamored with the bustle of the Eye"
+   },
+   {
+    "id": "profiles/76561197982853933/recommended/1578650/",
+    "game": "Citizen Sleeper",
+    "rec": true,
+    "hours": 19,
+    "text": "This game is not perfect, but it is damn compelling. It impresses the sense of struggling through in an unfair world as a marginalized caste, while gradually coming to understand that the world is systemically broken in a way that will not be overcome. With this, the game becomes about choosing where to spend your energy, and choosing who you care about -- and finding beautiful (albeit fleeting) moments"
+   },
+   {
+    "id": "id/ten523/recommended/1578650/",
+    "game": "Citizen Sleeper",
+    "rec": true,
+    "hours": 24.6,
+    "text": "Citizen Sleeper is an object lesson in making magic with limited means. The game assets essentially consist of a single 3D model of a space station, two and a half dozen beautifully hand-drawn character portraits, an evocative soundtrack, and lots and lots of text. Yet I found myself gripped by and emotionally invested in this story, this world, and these characters."
+   },
+   {
+    "id": "id/vycid/recommended/1578650/",
+    "game": "Citizen Sleeper",
+    "rec": false,
+    "hours": 13.8,
+    "text": "This game actually managed to upset me. If only if it wasn't breathlessly compared to Disco Elysium. If only if it wasn't tagged \"choices matter\". My expectations were high.I wanted to like it. Heck, at first I did. It's got good bones: the dice rolling system is fun, there's legitimately some tense moments trying to survive at the beginning. The setting seemed interesting, at first.But it's hollow."
+   },
+   {
+    "id": "profiles/76561198320361048/recommended/1578650/",
+    "game": "Citizen Sleeper",
+    "rec": false,
+    "hours": 11.4,
+    "text": "It's an okay game, but I was disappointed. As it was sold to me, it is all about fighting unfair odds and resource management in order to reclaim an existence for yourself. Unfortunately, I think it suffers from two problems. First, it is too easy. Very rarely have I been worried about making it to the next day. And it is difficult to be invested in the narrative struggle and existential dread"
+   },
+   {
+    "id": "profiles/76561197991832218/recommended/1578650/",
+    "game": "Citizen Sleeper",
+    "rec": false,
+    "hours": 13.4,
+    "text": "Man, I really enjoyed this game... Right up until the point where I 'solved' the gameplay and it became a tedious click fest with zero stakes or tension. The game couldn't work out whether it wanted to be a game or a visual novel, and it ended up being the worst of both worlds."
+   },
+   {
+    "id": "profiles/76561198069531304/recommended/1578650/",
+    "game": "Citizen Sleeper",
+    "rec": false,
+    "hours": 21.8,
+    "text": "Citizen Sleeper presents itself as a dice-driven RPG set in a decaying space station, promising survival, branching choices, and weighty consequences. In actuality, it is much closer to a choose-your-own-adventure visual novel where your role is more about deciding how much of a story you want to see. Where Citizen Sleeper shines is in its accessibility."
+   },
+   {
+    "id": "profiles/76561198052755131/recommended/1578650/",
+    "game": "Citizen Sleeper",
+    "rec": false,
+    "hours": 13.2,
+    "text": "While I agree there are things to like here (for me, primarily the art design and gameplay loop, which are both somewhat unique and well executed), I also found this to be a largely frustrating an underwhelming experience. Relationships between the Sleeper and most story characters / NPCs are very poorly developed."
+   },
+   {
+    "id": "profiles/76561198081477001/recommended/231200/",
+    "game": "Kentucky Route Zero",
+    "rec": true,
+    "hours": 14.7,
+    "text": "7.5% of players made it to the end of Act I. Kentucky Route Zero is a game that feels very little like a game. Rather, it's a series of well-animated finely choreographed interactive vignettes generously supplemented by walls of dialogue text."
+   },
+   {
+    "id": "id/fiddynun/recommended/231200/",
+    "game": "Kentucky Route Zero",
+    "rec": true,
+    "hours": 20.7,
+    "text": "Sitting here at 2 am, gazing at the glowing screen, having just finished Kentucky: Route Zero, I blink and hesitate. I retype this paragraph several times. I will not insult this game with such banalities as rating or vulgar list of pros and cons. I can only describe Kentucky: Route Zero as a feeling. Shortness of breath, tightness in the chest, a lump in a throat. A slight vertigo."
+   },
+   {
+    "id": "id/cheeseness/recommended/231200/",
+    "game": "Kentucky Route Zero",
+    "rec": true,
+    "hours": 29.6,
+    "text": "For those who have not previously come upon it, Kentucky Route Zero is a five part point and click/text adventure hybrid described by its creators as a \"magical realist adventure game about a secret highway in the caves beneath Kentucky, and the mysterious folks who travel it.\" The narrative follows the final delivery of a driver whose company is undergoing financial difficulty"
+   },
+   {
+    "id": "id/mrs-trash-wheel/recommended/231200/",
+    "game": "Kentucky Route Zero",
+    "rec": true,
+    "hours": 26.4,
+    "text": "The less you know about Kentucky Route Zero prior to playing it, the richer your experience will be. It couldn't have existed as anything but a video game, perhaps only as a dream. Have you ever woken up from an absolutely spectacular dream and then tried to describe it to someone else? Kentucky Route Zero is a shared, yet at the same time an entirely intimate dream we all once had."
+   },
+   {
+    "id": "profiles/76561198034056898/recommended/231200/",
+    "game": "Kentucky Route Zero",
+    "rec": true,
+    "hours": 17.4,
+    "text": "This most beautiful game I've ever played, and one of the most beautiful things I've ever experienced. After first playing this game I decided that if this was what games could be when I wanted to be part of making them, and since then I have gone and gotten a masters degree. I work in games now, I teach it now, and this is the game that made me passionate enough about the medium to do all that."
+   },
+   {
+    "id": "id/ItsMikul/recommended/231200/",
+    "game": "Kentucky Route Zero",
+    "rec": false,
+    "hours": 22.7,
+    "text": "Though perhaps more aptly described as interactive modern art, it's still one of the most fascinating games I've ever played--but one I struggle to recommend. Gameplay is simple but accessible, presentation is nothing short of stellar across the board, and there's a lot to love in its weird characters and weirder world; but its unconventional design can make it hard to get into"
+   },
+   {
+    "id": "profiles/76561198081228224/recommended/231200/",
+    "game": "Kentucky Route Zero",
+    "rec": false,
+    "hours": 13.1,
+    "text": "I'm not really comfortable reducing my thoughts about this game to a binary yes-or-no recommendation... but overall I feel kind of negative about my experience. I was enthralled by Acts I and II: an interesting absurdist narrative with meaningful themes around capitalism and debt, a lovely graphical presentation, and tightly integrated visual and auditory artistic elements"
+   },
+   {
+    "id": "profiles/76561198036297204/recommended/231200/",
+    "game": "Kentucky Route Zero",
+    "rec": false,
+    "hours": 24.2,
+    "text": "It's hard to rate this game as it's definitely not for everyone. You have to be a rather empathetic, open-minded individual with a feeling for modern avant-garde art. And you also need to be on the same imagination and experience line with the creators, otherwise all of the symbolism and hidden meanings will just pass by you. My experience with the game turned out to be pretty much painful."
+   },
+   {
+    "id": "profiles/76561198012564453/recommended/231200/",
+    "game": "Kentucky Route Zero",
+    "rec": false,
+    "hours": 23.1,
+    "text": "I bought this game when the first episode came out, tried it, really enjoyed the mix of narrative weirdness and loose but interesting gameplay mechanics. Waited patiently for years, tried the 2nd episode somewhere along the way, was left a bit baffled. Replayed and was disappointed again by episode 2, where gameplay started to feel more obscure than satisfying."
+   },
+   {
+    "id": "id/mattmacks/recommended/231200/",
+    "game": "Kentucky Route Zero",
+    "rec": false,
+    "hours": 10.3,
+    "text": "This may be the hardest \"negative\" recommendation I have ever given, because I feel that people should play this game and see if it speaks to them. While the atmosphere remained charming throughout, I found myself rushing through the second half and skimming a lot of the dialog, because it seemed to go nowhere. Plot threads were left dangling."
+   }
+  ],
+  "newcomer": [
+   {
+    "id": "profiles/76561199019397563/recommended/413150/",
+    "game": "Stardew Valley",
+    "rec": true,
+    "hours": 13736.8,
+    "text": "Fun and relaxing game. Always something to do and the updates keep it interesting. I am 72, have tried to play other games, but they cannot compete with Stardew, so I only play Stardew. Thank you, Concerned Ape."
+   },
+   {
+    "id": "profiles/76561198836793817/recommended/413150/",
+    "game": "Stardew Valley",
+    "rec": true,
+    "hours": 158.2,
+    "text": "I play a lot of games you would call \"rage inducing\". My wife introduced me to this game and its a game I didn't know I needed. I deal with a lot of anxiety and PTSD from my military service and other stressors in my life, but there's something about harvesting crops and petting your duck named \"Howard\" that just feels so relaxing. This game is an escape from the everyday stress."
+   },
+   {
+    "id": "id/serephemeral/recommended/413150/",
+    "game": "Stardew Valley",
+    "rec": true,
+    "hours": 2838,
+    "text": "This game got me through a really dark place in my life. I lost my job, spouse, and home in less than a year. I would chop wood and fish when I couldn't find the energy to do anything else and fall asleep on the couch listening to the background music. The little successes I had were the catalyst I needed to think maybe I could have little successes again in life, too."
+   },
+   {
+    "id": "id/Frizzion_/recommended/413150/",
+    "game": "Stardew Valley",
+    "rec": true,
+    "hours": 117.1,
+    "text": "I remember buying this game for my brother a few years back. Didn't think much of it at the time, but I thought it would be a nice gift for him. I remember seeing him playing it from time to time. There was always a certain small pride in seeing that, because to me it meant that he was enjoying my gift. He had played this game to pieces, clocking over 170 hours."
+   },
+   {
+    "id": "id/-toph-bei-fong/recommended/413150/",
+    "game": "Stardew Valley",
+    "rec": true,
+    "hours": 7.2,
+    "text": "Ok so far from my game this is what I got: farming for first week, mayor tells me to socialize with the townfolk, decide to talk to random people, lots of talking, try to interact with trashcan, find a salad in trash, girl sees me digging in trash, give salad to her, she loves it, advance a year or two later, me and girl are married. Is this how true love works?"
+   },
+   {
+    "id": "id/qSenzop/recommended/413150/",
+    "game": "Stardew Valley",
+    "rec": true,
+    "hours": 296.3,
+    "text": "One thing I never realized until I finished the game is that you shouldn't rush it. But when the credit starts rolling, all I feel is emptiness and a void that I can no longer fill up. This is a wonderful game that's just so inviting and calming to play, whether it is by myself or with a friend. If you have got the time to spare, take my advice and enjoy the slow ride."
+   },
+   {
+    "id": "profiles/76561198111477632/recommended/413150/",
+    "game": "Stardew Valley",
+    "rec": true,
+    "hours": 255.6,
+    "text": "Stardew Valley feels like coming home. I've revisited childhood favorites like Zelda and Mario countless times, cherishing each experience. However, as an adult, this happens less frequently. Yet, whenever I boot up Stardew Valley, it hits all the right notes. It feels like a nostalgic return to childhood gaming, a comforting experience I can enjoy every time."
+   },
+   {
+    "id": "profiles/76561199211913536/recommended/413150/",
+    "game": "Stardew Valley",
+    "rec": true,
+    "hours": 1916.6,
+    "text": "So I bought Stardew Valley thinking I'd relax for an hour. That was January 2026. I have no idea what year it is anymore. The game starts innocently enough. You inherit a charming little farm, meet friendly townsfolk, pet some chickens, and think, \"I'll just water my crops and then go to bed.\" That, my friends, was the first lie."
+   },
+   {
+    "id": "id/lilyhammer0709/recommended/413150/",
+    "game": "Stardew Valley",
+    "rec": true,
+    "hours": 257.9,
+    "text": "I grew up playing Harvest Moon with my mom and it is one of my fondest memories. Stardew Valley is complex and simple, heartwarming and detailed. It's complicated enough that so many hours later I still haven't completed most of the achievements or befriended most of the townsfolk, but it's simple and easy enough that I play it almost every night."
+   },
+   {
+    "id": "id/socketeyes/recommended/413150/",
+    "game": "Stardew Valley",
+    "rec": true,
+    "hours": 424.2,
+    "text": "play this game with the characters wiki open because nothing will hurt more than putting all ur hard work into growing a cauliflower and then picking the person u like the most for this special gift and them just saying 'ew'"
+   },
+   {
+    "id": "profiles/76561197973230221/recommended/1055540/",
+    "game": "A Short Hike",
+    "rec": true,
+    "hours": 10.2,
+    "text": "You are a young Bird Girl named Claire who is visiting her Aunt on an Island. First your skills are very bad. You can learn to glide. You have to explore & speak with People & help them. You find a shovel to dig on special places, a Water Bucket to water Flowers that grow, a Pickaxe to open Mines for more Shortcuts."
+   },
+   {
+    "id": "id/xelios/recommended/1055540/",
+    "game": "A Short Hike",
+    "rec": true,
+    "hours": 4.6,
+    "text": "A Short Hike is a relaxing, casual game about exploring an expansive, mountainous island park and eventually making your way to its summit so you can get cell phone reception. Along the path to the mountaintop you'll encounter Animal Crossing-style characters who are friendly, punny, and usually have some minor task for you to solve."
+   },
+   {
+    "id": "id/carmacreator/recommended/1055540/",
+    "game": "A Short Hike",
+    "rec": true,
+    "hours": 4.8,
+    "text": "I've come to realise that I really like short, wholesome, indie games. This is exactly my kind of game. I love games that let me sit down and quickly pick up a controller and explore a little world, finding things, solving things, making little friends. I don't like having to invest 100 hours just to see the end of a storyline, I just never have that kind of time."
+   },
+   {
+    "id": "id/forgivemefatherforihavearrived/recommended/1055540/",
+    "game": "A Short Hike",
+    "rec": true,
+    "hours": 4,
+    "text": "I really liked this game. I felt like I was a kid again playing Super Mario 64. Sometimes I get tired of shooting guns. Or slashing fantasy monsters with some shiny sword. Or saving the magic land from evil. Or following a long and convoluted plot with crazy lore. Sometimes I just wanna run around."
+   },
+   {
+    "id": "id/OofRobloxSounds/recommended/1055540/",
+    "game": "A Short Hike",
+    "rec": true,
+    "hours": 3,
+    "text": "I've struggling with my depression and anxiety for a while. Then I stumble to this game that I've bought for a couple years ago and never played it. I had a ton good time by playing this game. I felt refreshed. The ambience, music, color palette and good vibes from the NPC lift my spirit up."
+   },
+   {
+    "id": "id/Houtworm/recommended/1055540/",
+    "game": "A Short Hike",
+    "rec": true,
+    "hours": 4.7,
+    "text": "A short hike is a very short but relaxing exploring game with a unique pixelated 3D look. Find golden feathers to fly and climb higher, Glide around, solve the little quests and find all the treasure. You play as a little bird named Claire, you start the story in the car, a summer vacation camping with your aunt."
+   },
+   {
+    "id": "profiles/76561198047766717/recommended/1055540/",
+    "game": "A Short Hike",
+    "rec": true,
+    "hours": 5.1,
+    "text": "Was the only game I had available in the hours before a major ear surgery. It was able to keep my mind entertained and distract me enough, preventing the excessive development of dark thoughts. Thanks for that"
+   },
+   {
+    "id": "id/seanux/recommended/1055540/",
+    "game": "A Short Hike",
+    "rec": true,
+    "hours": 10.6,
+    "text": "I bought this game when I was going through a break up, so I was in a particularly fragile state of mind when I completed my first play-through. I found the experience to be quite cathartic. This is a charming and delightful casual game that is both touching and relaxing. You get to explore Hawk Peak at your own pace."
+   },
+   {
+    "id": "profiles/76561199006470812/recommended/1055540/",
+    "game": "A Short Hike",
+    "rec": true,
+    "hours": 16.6,
+    "text": "Hello, I am a 14 year old, and recently, I had my birthday. I decided to spend a measly 8 on this game. this game is a masterpiece. 3D platforming that I desperately need, exploration, to seek out these environment that are given to me, power ups, directly tied to progression, Secret environments, charming dialogue and fantastic Game-play."
+   },
+   {
+    "id": "profiles/76561198006984439/recommended/1055540/",
+    "game": "A Short Hike",
+    "rec": true,
+    "hours": 4.9,
+    "text": "A cute little time waster. Dialogue is always sweet and the characters you meet are lovely. There's not much of an overall story arc to speak of to get in the way of just chilling and enjoying the journey, things feel quite personal and unhurried. The game had less discovering than I was expecting."
+   },
+   {
+    "id": "id/nermz/recommended/1135690/",
+    "game": "Unpacking",
+    "rec": true,
+    "hours": 4.3,
+    "text": "It's a cute and relaxing game but it was surprisingly short. I feel like it ended abruptly. Would be worth waiting and buying it on sale because it's pretty expensive imo for the amount of playtime you get."
+   },
+   {
+    "id": "id/Echoisa/recommended/1135690/",
+    "game": "Unpacking",
+    "rec": true,
+    "hours": 4.3,
+    "text": "Great game but I wish there was a free-play mode with randomized rooms to unpack. As-is, the game feels a bit lacking in content. The story is cute and fun, but when I was through with it, I just felt disappointed, like there should have been more. And the replay value isn't very high."
+   },
+   {
+    "id": "id/gloamrat/recommended/1135690/",
+    "game": "Unpacking",
+    "rec": true,
+    "hours": 3,
+    "text": "The game took less than 3 hours to complete. I've been following the game for years so it's a little disappointing to be finished all the content in one little sitting. Otherwise a great game. Very relaxing. Wonderful music. I really hope that the game will be expanded."
+   },
+   {
+    "id": "profiles/76561198277715255/recommended/1135690/",
+    "game": "Unpacking",
+    "rec": true,
+    "hours": 4.7,
+    "text": "The biggest negative to this game: far too short. Unpacking is relaxing and fun, and tells a sweet story - nothing wild or huge, just the path of one person's life as they move. I enjoyed seeing what objects carried over through the years and what items got left behind or replaced. It was heartwarming to see how the person grew."
+   },
+   {
+    "id": "profiles/76561198357851251/recommended/1135690/",
+    "game": "Unpacking",
+    "rec": true,
+    "hours": 17.7,
+    "text": "It's a nice game that is fun and really satisfying. The music, the story, and the graphics are pretty nice. Big minus, not enough content for this price - after a few hours you will be done. I hope this game gets some free updates at some point! Otherwise ... it's better to buy it when it's on sale."
+   },
+   {
+    "id": "id/Seosaur/recommended/1135690/",
+    "game": "Unpacking",
+    "rec": false,
+    "hours": 31.1,
+    "text": "Definitely a relaxing game, however 20$+ for barely 2-3 hours of gameplay is very overpriced. I wish there was more to it, especially since among the very few levels, some only have a room or two. I'd love to see more levels in the future, or even unpack for a whole new family."
+   },
+   {
+    "id": "id/Delophantae_/recommended/1135690/",
+    "game": "Unpacking",
+    "rec": false,
+    "hours": 6.3,
+    "text": "This game is VERY good, however, you pay too much for too little and the devs also said there are no plans for future updates with new content or mod support so I really wouldn't recommend, it's overpriced. If you REALLY want to play this do wait for a sale."
+   },
+   {
+    "id": "profiles/76561198366059707/recommended/1135690/",
+    "game": "Unpacking",
+    "rec": false,
+    "hours": 4.4,
+    "text": "A lovely game made by lovely people. The game play is relaxing, the music is great, and the art style is adorable. There is however, one very large problem with the game. Its length. after I realized after 3 hours I'd seen all there was to see, I can't lie, I was a bit let down."
+   },
+   {
+    "id": "profiles/76561198280906455/recommended/1135690/",
+    "game": "Unpacking",
+    "rec": false,
+    "hours": 3.3,
+    "text": "I did enjoy playing, it was fun but it's definitely not worth $23. I probably got a couple hours of gameplay. I wish you could decorate more then one persons life. If you want this game wait for a sale."
+   },
+   {
+    "id": "profiles/76561198169720725/recommended/1135690/",
+    "game": "Unpacking",
+    "rec": false,
+    "hours": 20.1,
+    "text": "I really did enjoy the game, i have played it through twice, but to pay $28AUD for a game this small really makes it hard to recommend to others. A game like this would need very regular updates to keep people interested and coming back."
+   }
+  ]
+ }
+}

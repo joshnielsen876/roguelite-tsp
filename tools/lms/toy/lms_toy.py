@@ -329,6 +329,31 @@ def status():
     print(f"artifacts {len(s['artifacts'])}, verdicts {len(s['verdicts'])}, rounds {len(s['rounds'])}, spent {spent():.3f} dollars")
 
 
+def final(top=(23, 24, 28, 6)):
+    """Round robin of the leaders and the single-attempt baseline, by the panel and by a neutral held-out judge."""
+    s = load()
+    base = [a["id"] for a in s["artifacts"] if a.get("baseline")][0]
+    ids = list(top) + [base]
+    pairs = list(itertools.combinations(ids, 2))
+    run_pairs(s, pairs, kind="final")
+    s = load()
+    run_pairs(s, pairs, judges=[None], criteria=CFG["held_out"], kind="heldout")
+    s = load()
+    tally = {}
+    for v in s["verdicts"]:
+        if v["kind"] in ("final", "heldout"):
+            key = "panel" if v["kind"] == "final" else "held-out judge (overall)"
+            tally.setdefault(key, {}).setdefault(v["winner"], 0)
+            tally[key][v["winner"]] += 1
+            if v["kind"] == "heldout":
+                for c, w in zip(CFG["held_out"], v["criteria"]):
+                    if w is not None:
+                        tally.setdefault("held-out: " + c, {}).setdefault(w, 0)
+                        tally["held-out: " + c][w] += 1
+    (OUT / "final.json").write_text(json.dumps({"ids": ids, "baseline": base, "wins": tally}, indent=1))
+    print(json.dumps(tally, indent=1)); print(f"spent {spent():.2f}")
+
+
 if __name__ == "__main__":
     step = sys.argv[1]
     if step == "judge":

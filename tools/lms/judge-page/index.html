@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Judge the art styles</title>
+<meta name="claude:search" content="A page for comparing pairs of illustrations of one scene, a saleswoman at a stranger's door at dusk, drawn in different art styles. The viewer picks the image they prefer in each of 20 pairs and copies a short code of their choices at the end. Side-by-side image comparison, preference test.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#efebe5);--panel:light-dark(#fff,#24211e);--acc:#c8371e;--mut:light-dark(#5d5750,#b3aca3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:4px 0 8px}
+p{margin:0 0 12px;max-width:70ch}.mut{color:var(--mut)}
+.bar{height:8px;background:var(--panel);border-radius:4px;overflow:hidden;margin:14px 0 18px}.bar i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+button.pick{all:unset;cursor:pointer;background:var(--panel);border-radius:10px;padding:8px;display:block;outline-offset:3px}
+button.pick:focus-visible{outline:3px solid var(--acc)}button.pick:hover{box-shadow:0 0 0 3px var(--acc)}
+button.pick img{display:block;width:100%;aspect-ratio:1;border-radius:6px}
+button.pick span{display:block;text-align:center;font-weight:700;padding:8px 0 2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+textarea{width:100%;font:15px/1.4 ui-monospace,monospace;padding:10px;border-radius:8px;border:1px solid var(--mut);background:var(--panel);color:var(--ink);min-height:90px}
+@media(max-width:600px){.pair{gap:8px}button.pick{padding:4px}}
+</style></head><body><main>
+<h1>Which art style would you rather play?</h1>
+<p>Each pair shows the same scene in two styles: a saleswoman at a stranger's front door at dusk, in Last Mile's 1968. Pick the one you prefer as a player. There are no right answers, and your first reaction is the useful one.</p>
+<p class="mut" id="count"></p>
+<div class="bar"><i id="prog" style="width:0"></i></div>
+<section id="stage"></section>
+<section id="done" hidden>
+<h2>Thank you</h2>
+<p>Copy this code and paste it into the project thread.</p>
+<textarea id="code" readonly></textarea>
+<div class="row"><button class="btn main" id="copy">Copy code</button><button class="btn" id="restart">Start over</button><span id="copied" class="mut"></span></div>
+</section>
+<div class="row" id="nav"><button class="btn" id="back">Back</button></div>
+</main>
+<script>
+{
+const P={"pairs": [[6, 24], [8, 4], [24, 6], [3, 25], [28, 23], [21, 14], [28, 16], [16, 6], [5, 1], [6, 23], [24, 28], [16, 24], [4, 2], [22, 8], [24, 23], [2, 9], [23, 16], [15, 25], [28, 6], [6, 22]]}.pairs;
+const img=i=>'img/a'+String(i).padStart(3,'0')+'.jpg';
+let st={k:0,ch:[]};
+try{st=JSON.parse(localStorage.getItem('lms-judge'))||st}catch(e){}
+const save=()=>{try{localStorage.setItem('lms-judge',JSON.stringify(st))}catch(e){}};
+const stage=document.getElementById('stage'),done=document.getElementById('done'),nav=document.getElementById('nav');
+function draw(){
+  document.getElementById('prog').style.width=(100*st.k/P.length)+'%';
+  if(st.k>=P.length){stage.hidden=true;nav.hidden=true;done.hidden=false;
+    document.getElementById('code').value='LMS1:'+P.map((p,i)=>st.ch[i]+'>'+(st.ch[i]===p[0]?p[1]:p[0])).join(',');
+    document.getElementById('count').textContent='All '+P.length+' pairs done.';return}
+  stage.hidden=false;nav.hidden=false;done.hidden=true;
+  const [a,b]=P[st.k];
+  document.getElementById('count').textContent='Pair '+(st.k+1)+' of '+P.length;
+  stage.innerHTML='<div class="pair">'+[a,b].map((i,n)=>'<button class="pick" data-i="'+i+'" aria-label="Prefer image '+(n?'B':'A')+'"><img alt="Image '+(n?'B':'A')+'" src="'+img(i)+'"><span>'+(n?'B':'A')+'</span></button>').join('')+'</div>';
+  stage.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{st.ch[st.k]=+b.dataset.i;st.k++;save();draw();scrollTo({top:0})}));
+}
+document.getElementById('back').addEventListener('click',()=>{if(st.k>0){st.k--;save();draw()}});
+document.getElementById('restart').addEventListener('click',()=>{st={k:0,ch:[]};save();draw()});
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('code').value);document.getElementById('copied').textContent='Copied.'}catch(e){document.getElementById('code').select();document.getElementById('copied').textContent='Select the text and copy it.'}});
+addEventListener('keydown',e=>{if(stage.hidden)return;const bs=stage.querySelectorAll('.pick');if(e.key==='ArrowLeft'||e.key==='a')bs[0]?.click();if(e.key==='ArrowRight'||e.key==='b')bs[1]?.click()});
+draw();
+}
+</script></body></html>

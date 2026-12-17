@@ -1,0 +1,332 @@
+{
+ "The genre veteran": {
+  "Era of reference": {
+   "1930s travel poster": [
+    0.565,
+    0.604
+   ],
+   "1960s paperback cover": [
+    0.196,
+    0.631
+   ],
+   "1970s public television illustration": [
+    0.677,
+    0.585
+   ],
+   "1990s point-and-click adventure game": [
+    -1.438,
+    0.763
+   ]
+  },
+  "Medium": {
+   "gouache": [
+    -0.611,
+    0.612
+   ],
+   "woodcut": [
+    0.332,
+    0.626
+   ],
+   "ink and watercolor": [
+    -0.511,
+    0.615
+   ],
+   "flat vector": [
+    0.79,
+    0.576
+   ]
+  },
+  "Palette strategy": {
+   "two inks only": [
+    -0.385,
+    0.608
+   ],
+   "a limited, muted set": [
+    0.827,
+    0.584
+   ],
+   "a full, saturated set": [
+    1.066,
+    0.615
+   ],
+   "monochrome with one accent color": [
+    -1.508,
+    0.708
+   ]
+  },
+  "Line quality": {
+   "no outlines": [
+    -0.184,
+    0.592
+   ],
+   "thin, even line": [
+    1.047,
+    0.612
+   ],
+   "loose, brushy line": [
+    -0.355,
+    0.565
+   ],
+   "heavy outline": [
+    -0.508,
+    0.684
+   ]
+  },
+  "Character proportion": {
+   "realistic": [
+    -0.033,
+    0.605
+   ],
+   "slightly elongated": [
+    -0.056,
+    0.604
+   ],
+   "chunky and round": [
+    -0.03,
+    0.619
+   ],
+   "caricature": [
+    0.119,
+    0.629
+   ]
+  },
+  "Texture": {
+   "clean": [
+    0.132,
+    0.627
+   ],
+   "paper grain": [
+    -0.647,
+    0.579
+   ],
+   "halftone print": [
+    -0.11,
+    0.615
+   ],
+   "visible brushwork": [
+    0.626,
+    0.65
+   ]
+  }
+ },
+ "The story reader": {
+  "Era of reference": {
+   "1930s travel poster": [
+    0.669,
+    0.593
+   ],
+   "1960s paperback cover": [
+    0.606,
+    0.63
+   ],
+   "1970s public television illustration": [
+    0.734,
+    0.576
+   ],
+   "1990s point-and-click adventure game": [
+    -2.009,
+    0.774
+   ]
+  },
+  "Medium": {
+   "gouache": [
+    -0.138,
+    0.589
+   ],
+   "woodcut": [
+    0.054,
+    0.622
+   ],
+   "ink and watercolor": [
+    -0.369,
+    0.598
+   ],
+   "flat vector": [
+    0.452,
+    0.562
+   ]
+  },
+  "Palette strategy": {
+   "two inks only": [
+    -0.409,
+    0.592
+   ],
+   "a limited, muted set": [
+    0.547,
+    0.571
+   ],
+   "a full, saturated set": [
+    0.308,
+    0.596
+   ],
+   "monochrome with one accent color": [
+    -0.447,
+    0.668
+   ]
+  },
+  "Line quality": {
+   "no outlines": [
+    0.061,
+    0.577
+   ],
+   "thin, even line": [
+    0.767,
+    0.602
+   ],
+   "loose, brushy line": [
+    -0.063,
+    0.558
+   ],
+   "heavy outline": [
+    -0.765,
+    0.681
+   ]
+  },
+  "Character proportion": {
+   "realistic": [
+    -0.034,
+    0.6
+   ],
+   "slightly elongated": [
+    -0.353,
+    0.593
+   ],
+   "chunky and round": [
+    0.175,
+    0.602
+   ],
+   "caricature": [
+    0.212,
+    0.617
+   ]
+  },
+  "Texture": {
+   "clean": [
+    0.117,
+    0.61
+   ],
+   "paper grain": [
+    -0.372,
+    0.568
+   ],
+   "halftone print": [
+    -0.212,
+    0.612
+   ],
+   "visible brushwork": [
+    0.468,
+    0.629
+   ]
+  }
+ },
+ "The newcomer": {
+  "Era of reference": {
+   "1930s travel poster": [
+    0.562,
+    0.604
+   ],
+   "1960s paperback cover": [
+    -0.003,
+    0.656
+   ],
+   "1970s public television illustration": [
+    1.201,
+    0.598
+   ],
+   "1990s point-and-click adventure game": [
+    -1.761,
+    0.793
+   ]
+  },
+  "Medium": {
+   "gouache": [
+    -0.217,
+    0.61
+   ],
+   "woodcut": [
+    -0.481,
+    0.639
+   ],
+   "ink and watercolor": [
+    -0.068,
+    0.597
+   ],
+   "flat vector": [
+    0.766,
+    0.578
+   ]
+  },
+  "Palette strategy": {
+   "two inks only": [
+    -0.58,
+    0.602
+   ],
+   "a limited, muted set": [
+    0.616,
+    0.578
+   ],
+   "a full, saturated set": [
+    0.941,
+    0.614
+   ],
+   "monochrome with one accent color": [
+    -0.977,
+    0.689
+   ]
+  },
+  "Line quality": {
+   "no outlines": [
+    0.345,
+    0.591
+   ],
+   "thin, even line": [
+    0.938,
+    0.619
+   ],
+   "loose, brushy line": [
+    -0.36,
+    0.571
+   ],
+   "heavy outline": [
+    -0.923,
+    0.719
+   ]
+  },
+  "Character proportion": {
+   "realistic": [
+    0.37,
+    0.618
+   ],
+   "slightly elongated": [
+    -0.355,
+    0.605
+   ],
+   "chunky and round": [
+    0.167,
+    0.617
+   ],
+   "caricature": [
+    -0.182,
+    0.636
+   ]
+  },
+  "Texture": {
+   "clean": [
+    0.038,
+    0.612
+   ],
+   "paper grain": [
+    -0.134,
+    0.569
+   ],
+   "halftone print": [
+    -0.144,
+    0.624
+   ],
+   "visible brushwork": [
+    0.24,
+    0.638
+   ]
+  }
+ }
+}
