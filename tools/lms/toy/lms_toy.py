@@ -10,10 +10,11 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parent / "results" / "toy"
+RUN = os.environ.get("LMS_RUN", "")
+OUT = HERE.parent / "results" / ("toy" + (f"-{RUN}" if RUN else ""))
 IMG = OUT / "img"
 OUT.mkdir(parents=True, exist_ok=True); IMG.mkdir(exist_ok=True)
-CFG = json.loads((HERE / "config.json").read_text())
+CFG = json.loads((HERE / (f"config-{RUN}.json" if RUN else "config.json")).read_text())
 P = CFG["parameters"]
 NP, NV = len(P), [len(p["values"]) for p in P]
 D = sum(NV)
@@ -32,8 +33,10 @@ def save(s):
     STATE.write_text(json.dumps(s, indent=1))
 
 
-def spent():
-    return sum(json.loads(l)["usd"] for l in LEDGER.read_text().splitlines()) if LEDGER.exists() else 0.0
+def spent(this_run_only=False):
+    """Spend across every toy run, because the 10-dollar limit covers all of them."""
+    files = [LEDGER] if this_run_only else sorted((HERE.parent / "results").glob("toy*/ledger.jsonl"))
+    return sum(json.loads(l)["usd"] for f in files if f.exists() for l in f.read_text().splitlines())
 
 
 def post(path, body, tries=4):
@@ -181,10 +184,10 @@ def realize():
             else:
                 brief = chat("brief", "You are an art director for games. Write concrete, visual language only.",
                              f"{CFG['goal']}\n\nWrite a 150-word style brief for this game that commits fully to these choices:\n{describe(a['chromosome'])}\n"
-                             "Describe palette, line, shapes, texture, lighting, and how faces are drawn.")
+                             "Describe palette, line, shapes, texture, lighting, and how faces are drawn." + CFG.get("brief_rule", ""))
             a["brief"] = brief
         image(f"image-{a['id']}", f"Style brief:\n{a['brief']}\n\nScene to illustrate in exactly this style:\n{CFG['test_subject']}\n"
-              "No text, no logos, no borders.", IMG / f"a{a['id']:03d}.png")
+              "No text, no logos, no borders." + CFG.get("image_rule", ""), IMG / f"a{a['id']:03d}.png")
         a["image"] = f"img/a{a['id']:03d}.jpg"
         return a
 
@@ -324,14 +327,65 @@ def effects():
     return out
 
 
+FSCH = None
+
+
+def fidelity():
+    """Check that each image visibly shows its settings: a neutral viewer names, for each parameter, which value it sees."""
+    s = load()
+    sch = {"type": "object", "additionalProperties": False, "required": ["seen"], "properties": {"seen": {"type": "array", "items": {"type": "integer"}}}}
+    todo = [a for a in s["artifacts"] if a.get("image") and not a.get("baseline") and "fidelity" not in a]
+
+    def one(a):
+        q = "\n".join(f"{k+1}. {p['name']}: " + "; ".join(f"{v}={val}" for v, val in enumerate(p["values"])) for k, p in enumerate(P))
+        r = chat("fidelity", "You describe images accurately and literally.",
+                 [{"type": "input_text", "text": "For each numbered question, give the number of the option that best describes this image, as a list of integers in order.\n" + q}, img_part(a)], sch)
+        seen = (r["seen"] + [-1] * NP)[:NP]
+        return a["id"], seen
+
+    with ThreadPoolExecutor(8) as ex:
+        for i, seen in ex.map(one, todo):
+            a = s["artifacts"][i]
+            a["fidelity"] = {"seen": seen, "match": [int(x == y) for x, y in zip(seen, a["chromosome"])]}
+    save(s)
+    A = [a for a in s["artifacts"] if "fidelity" in a]
+    for k, p in enumerate(P):
+        print(f"{p['name']}: {sum(a['fidelity']['match'][k] for a in A)}/{len(A)} rendered as asked")
+    print("images with at least 4 of 6 settings visible:", sum(sum(a["fidelity"]["match"]) >= 4 for a in A), "of", len(A), f"; spent {spent():.2f}")
+
+
+def diversity():
+    """Colour statistics of each batch: warmth (red minus blue), saturation, and mean pairwise distance of colour histograms."""
+    from PIL import Image
+    s = load(); out = []
+    for r in s["rounds"]:
+        ims = [np.asarray(Image.open(OUT / s["artifacts"][i]["image"]).convert("RGB").resize((128, 128)), dtype=np.float32) for i in r["ids"]]
+        warm = np.mean([(im[..., 0] - im[..., 2]).mean() for im in ims])
+        hsv = [np.asarray(Image.fromarray(im.astype(np.uint8)).convert("HSV"), dtype=np.float32) for im in ims]
+        sat = np.mean([h[..., 1].mean() / 255 for h in hsv])
+        H = [np.histogramdd(im.reshape(-1, 3), bins=(4, 4, 4), range=[(0, 256)] * 3)[0].ravel() / (128 * 128) for im in ims]
+        dist = np.mean([0.5 * np.abs(a - b).sum() for a, b in itertools.combinations(H, 2)])
+        out.append({"round": r["round"], "warmth": round(float(warm), 1), "saturation": round(float(sat), 3), "histogram_distance": round(float(dist), 3)})
+        print(out[-1])
+    (OUT / "diversity.json").write_text(json.dumps(out, indent=1))
+
+
 def status():
     s = load()
     print(f"artifacts {len(s['artifacts'])}, verdicts {len(s['verdicts'])}, rounds {len(s['rounds'])}, spent {spent():.3f} dollars")
 
 
-def final(top=(23, 24, 28, 6)):
+def leaders(s, n=4):
+    names = [p["name"] for p in personas()]
+    fits = [fit(s, nm) for nm in names]
+    ids = [a["id"] for a in s["artifacts"] if not a.get("baseline") and a.get("image")]
+    return sorted(ids, key=lambda i: -np.mean([onehot(s["artifacts"][i]["chromosome"]) @ w for w, _ in fits]))[:n]
+
+
+def final(top=None):
     """Round robin of the leaders and the single-attempt baseline, by the panel and by a neutral held-out judge."""
     s = load()
+    top = top or leaders(s)
     base = [a["id"] for a in s["artifacts"] if a.get("baseline")][0]
     ids = list(top) + [base]
     pairs = list(itertools.combinations(ids, 2))

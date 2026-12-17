@@ -1,0 +1,20 @@
+[
+ {
+  "round": 0,
+  "warmth": 0.1,
+  "saturation": 0.398,
+  "histogram_distance": 0.665
+ },
+ {
+  "round": 1,
+  "warmth": 56.6,
+  "saturation": 0.386,
+  "histogram_distance": 0.526
+ },
+ {
+  "round": 2,
+  "warmth": 24.5,
+  "saturation": 0.372,
+  "histogram_distance": 0.629
+ }
+]

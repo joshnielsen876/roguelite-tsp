@@ -1,0 +1,332 @@
+{
+ "The genre veteran": {
+  "Rendering": {
+   "pixel art": [
+    0.275,
+    0.753
+   ],
+   "clean digital painting": [
+    -0.533,
+    0.618
+   ],
+   "cel-shaded illustration": [
+    -0.278,
+    0.617
+   ],
+   "bold comic ink with flat color": [
+    0.536,
+    0.575
+   ]
+  },
+  "Design influence": {
+   "mid-century modern graphic design": [
+    0.89,
+    0.596
+   ],
+   "1980s Japanese anime": [
+    -1.219,
+    0.612
+   ],
+   "contemporary indie games": [
+    0.388,
+    0.583
+   ],
+   "European clear-line comics": [
+    -0.059,
+    0.578
+   ]
+  },
+  "Palette": {
+   "soft pastels": [
+    0.406,
+    0.581
+   ],
+   "saturated complementary colors": [
+    0.688,
+    0.58
+   ],
+   "cool blues and violets": [
+    -0.959,
+    0.672
+   ],
+   "near-monochrome with one accent color": [
+    -0.135,
+    0.637
+   ]
+  },
+  "Lighting and time of day": {
+   "bright midday sun with hard shadows": [
+    -0.318,
+    0.634
+   ],
+   "soft overcast daylight": [
+    -0.486,
+    0.655
+   ],
+   "golden hour": [
+    1.279,
+    0.599
+   ],
+   "night under streetlights and neon": [
+    -0.474,
+    0.628
+   ]
+  },
+  "Character proportion": {
+   "realistic": [
+    -0.601,
+    0.633
+   ],
+   "slightly elongated": [
+    0.455,
+    0.582
+   ],
+   "chunky and round": [
+    -0.435,
+    0.589
+   ],
+   "caricature": [
+    0.582,
+    0.665
+   ]
+  },
+  "Surface finish": {
+   "perfectly clean digital color": [
+    -0.266,
+    0.591
+   ],
+   "subtle film grain": [
+    0.096,
+    0.587
+   ],
+   "visible painterly brush texture": [
+    1.269,
+    0.583
+   ],
+   "crisp graphic shapes with no texture": [
+    -1.099,
+    0.661
+   ]
+  }
+ },
+ "The story reader": {
+  "Rendering": {
+   "pixel art": [
+    0.349,
+    0.738
+   ],
+   "clean digital painting": [
+    0.072,
+    0.617
+   ],
+   "cel-shaded illustration": [
+    -0.412,
+    0.609
+   ],
+   "bold comic ink with flat color": [
+    -0.009,
+    0.59
+   ]
+  },
+  "Design influence": {
+   "mid-century modern graphic design": [
+    -0.294,
+    0.614
+   ],
+   "1980s Japanese anime": [
+    -0.991,
+    0.618
+   ],
+   "contemporary indie games": [
+    0.506,
+    0.594
+   ],
+   "European clear-line comics": [
+    0.779,
+    0.592
+   ]
+  },
+  "Palette": {
+   "soft pastels": [
+    0.687,
+    0.589
+   ],
+   "saturated complementary colors": [
+    0.742,
+    0.596
+   ],
+   "cool blues and violets": [
+    -1.413,
+    0.731
+   ],
+   "near-monochrome with one accent color": [
+    -0.016,
+    0.648
+   ]
+  },
+  "Lighting and time of day": {
+   "bright midday sun with hard shadows": [
+    -0.815,
+    0.655
+   ],
+   "soft overcast daylight": [
+    -1.092,
+    0.721
+   ],
+   "golden hour": [
+    1.142,
+    0.597
+   ],
+   "night under streetlights and neon": [
+    0.765,
+    0.669
+   ]
+  },
+  "Character proportion": {
+   "realistic": [
+    -0.258,
+    0.623
+   ],
+   "slightly elongated": [
+    0.146,
+    0.604
+   ],
+   "chunky and round": [
+    -0.145,
+    0.604
+   ],
+   "caricature": [
+    0.256,
+    0.688
+   ]
+  },
+  "Surface finish": {
+   "perfectly clean digital color": [
+    -0.588,
+    0.625
+   ],
+   "subtle film grain": [
+    0.55,
+    0.601
+   ],
+   "visible painterly brush texture": [
+    1.101,
+    0.58
+   ],
+   "crisp graphic shapes with no texture": [
+    -1.063,
+    0.695
+   ]
+  }
+ },
+ "The newcomer": {
+  "Rendering": {
+   "pixel art": [
+    -0.25,
+    0.727
+   ],
+   "clean digital painting": [
+    0.067,
+    0.615
+   ],
+   "cel-shaded illustration": [
+    -0.21,
+    0.603
+   ],
+   "bold comic ink with flat color": [
+    0.393,
+    0.561
+   ]
+  },
+  "Design influence": {
+   "mid-century modern graphic design": [
+    0.318,
+    0.581
+   ],
+   "1980s Japanese anime": [
+    -0.457,
+    0.59
+   ],
+   "contemporary indie games": [
+    -0.101,
+    0.575
+   ],
+   "European clear-line comics": [
+    0.24,
+    0.576
+   ]
+  },
+  "Palette": {
+   "soft pastels": [
+    0.921,
+    0.583
+   ],
+   "saturated complementary colors": [
+    0.18,
+    0.566
+   ],
+   "cool blues and violets": [
+    -0.588,
+    0.664
+   ],
+   "near-monochrome with one accent color": [
+    -0.512,
+    0.629
+   ]
+  },
+  "Lighting and time of day": {
+   "bright midday sun with hard shadows": [
+    -0.08,
+    0.62
+   ],
+   "soft overcast daylight": [
+    -0.056,
+    0.629
+   ],
+   "golden hour": [
+    0.678,
+    0.578
+   ],
+   "night under streetlights and neon": [
+    -0.542,
+    0.614
+   ]
+  },
+  "Character proportion": {
+   "realistic": [
+    0.049,
+    0.618
+   ],
+   "slightly elongated": [
+    0.113,
+    0.571
+   ],
+   "chunky and round": [
+    0.531,
+    0.592
+   ],
+   "caricature": [
+    -0.693,
+    0.665
+   ]
+  },
+  "Surface finish": {
+   "perfectly clean digital color": [
+    0.1,
+    0.583
+   ],
+   "subtle film grain": [
+    -0.24,
+    0.578
+   ],
+   "visible painterly brush texture": [
+    0.364,
+    0.565
+   ],
+   "crisp graphic shapes with no texture": [
+    -0.223,
+    0.623
+   ]
+  }
+ }
+}
