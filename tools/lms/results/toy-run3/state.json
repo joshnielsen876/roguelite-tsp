@@ -1,0 +1,2719 @@
+{
+ "artifacts": [
+  {
+   "id": 0,
+   "chromosome": [
+    2,
+    2,
+    0,
+    3,
+    3,
+    1
+   ],
+   "round": 0,
+   "brief": "**Last Mile** is rendered as cel-shaded illustration with the clean punch of contemporary indie games. The world is built from soft pastels: dusk blue, lavender, mint, blush pink, pale apricot, and muted teal, all pushed into deep navy shadows under streetlights and neon. Shapes are simple, readable, and slightly exaggerated\u2014boxy motels, rounded diners, narrow cars, exaggerated shoulders and hands. Character proportion is caricatured: long limbs, expressive heads, compact torsos, instantly legible silhouettes for portraits and tiny route-map icons alike. Faces are drawn with bold, minimal features: sharp brows, heavy eyelids, small mouths, and clear cheek planes, so every expression reads at a glance. Linework is crisp but not sterile, with uneven contour weight and graphic shadow shapes. Texture is restrained: subtle film grain, smooth fills, hard-edged shadow blocks, and only a slight noise in the night sky and lit surfaces. The mood stays warm, strange, and quietly clinical.",
+   "image": "img/a000.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     2,
+     3,
+     1,
+     1
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ]
+   },
+   "source": "run2",
+   "old_id": 0
+  },
+  {
+   "id": 1,
+   "chromosome": [
+    0,
+    1,
+    2,
+    2,
+    2,
+    2
+   ],
+   "round": 0,
+   "brief": "Pixel art with 1980s Japanese anime clarity, built for portraits, route maps, and tiny icons. The world sits in cool blues and violets, cut by golden-hour amber light that rims cars, diners, motel signs, and shoulders. Shapes are chunky and round: squat houses, bulbous clouds, soft cigarette smoke, broad hands, oversized cheeks, compact salesmen in neat jackets. Linework is clean, confident, and slightly thick, with crisp silhouette-first readability at browser scale. Surfaces carry visible painterly brush texture even in pixels\u2014broad, directional strokes in sky, pavement, upholstery, and skin, never smooth, never sterile. Faces are expressive and simple: large anime eyes, small noses, soft mouths, heavy brows, and rounded jawlines; emotions read through eyebrow tilt, eyelids, and mouth shape. The palette stays restrained, luminous, and nocturnal-cool, with amber highlights only where the setting sun catches glass, hair, chrome, and fingertips. Cosmic strangeness enters through violet gradients, impossible shadows, and warped horizons.",
+   "image": "img/a001.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ]
+   },
+   "source": "run2",
+   "old_id": 1
+  },
+  {
+   "id": 2,
+   "chromosome": [
+    2,
+    3,
+    1,
+    2,
+    1,
+    0
+   ],
+   "round": 0,
+   "brief": "Last Mile uses cel-shaded illustration with crisp European clear-line contours and perfectly clean digital color. Forms are simplified into readable, slightly elongated silhouettes: long jackets, narrow torsos, tidy cars, boxy diners, and compact motel blocks. The palette is saturated complementary color under golden hour light: deep blue shadows against amber skin, orange storefronts against teal streets, red route markers against green lawns, violet night edges against warm yellow interiors. Shapes stay clean and geometric, with only a few decisive folds and hard shadow planes. Texture is nearly absent; every surface is smooth, flat, and immaculate, with no grain, weathering, or paint noise. Faces are drawn with minimal lines: clean brows, precise noses, small mouths, and calm eyes that can read at icon size. Character portraits lean expressive through posture and color contrast, not painterly detail. The route map becomes a legible graphic board of roads, nodes, and icons, while cosmic strangeness arrives as immaculate, impossible geometry.",
+   "image": "img/a002.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     1,
+     2,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "source": "run2",
+   "old_id": 2
+  },
+  {
+   "id": 3,
+   "chromosome": [
+    1,
+    0,
+    1,
+    1,
+    2,
+    1
+   ],
+   "round": 0,
+   "brief": "Clean digital painting with mid-century modern graphic design bones: bold geometry, clear hierarchy, and friendly advertising shapes. Use saturated complementary pairs under soft overcast daylight\u2014teal against coral, mustard against violet, blue against orange\u2014kept bright but slightly diffused by the cloud cover. Surfaces stay smooth and contemporary, with subtle film grain as the only texture. Lines are crisp, economical, and slightly rounded at the corners; edges should read well at portrait and icon size. Characters are chunky, round, and compact, with broad torsos, small hands, and simple silhouettes that feel approachable in a suburban sales call. Faces are built from large cheek planes, small noses, and expressive brows; eyes are clean dots or ovals, mouths minimal and dryly comic. Route maps use clear node-and-connector diagrams, thick roads, and readable landmarks. Keep the mundane warm and inviting while cosmic anomalies appear as elegant, impossible shapes, never muddying the palette or the daylight.",
+   "image": "img/a003.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     0,
+     0,
+     1,
+     0
+    ],
+    "match": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 3
+  },
+  {
+   "id": 4,
+   "chromosome": [
+    1,
+    3,
+    3,
+    0,
+    3,
+    3
+   ],
+   "round": 0,
+   "brief": "Clean digital painting with European clear-line discipline: bold, even contours; flat, readable silhouettes; no brush chatter. The world is almost monochrome\u2014charcoal, off-white, cool gray, asphalt black\u2014with one sharp accent color used sparingly for all emotional and gameplay signals: a saturated red. Bright midday sun flattens streets into hard-edged geometry and throws crisp black shadows under awnings, cars, legs, and signposts. Shapes should be simple and graphic: rectangles, rounded domes, long diagonals, and clean circles for route nodes and icons. Surfaces are smooth, polished, and textureless; every object reads as a clear silhouette at thumbnail size. Characters are caricatured: slightly oversized heads, narrow shoulders, long hands, and expressive posture. Faces are drawn with concise lines\u2014heavy brows, sharp noses, small mouths, and eyes reduced to clear marks and tilts. Portraits feel intimate; maps feel procedural; icons feel iconic. Strangeness arrives only as red interruptions in the gray world.",
+   "image": "img/a004.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     3,
+     3,
+     1,
+     1,
+     3
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   "source": "run2",
+   "old_id": 4
+  },
+  {
+   "id": 5,
+   "chromosome": [
+    3,
+    2,
+    2,
+    1,
+    1,
+    3
+   ],
+   "round": 0,
+   "brief": "Last Mile uses bold comic ink and flat color, with crisp graphic shapes and no texture. Everything is built for browser clarity: portraits, route maps, and tiny icons read at a glance. The palette stays in cool blues, slate violets, blue-grays, and muted indigo shadows, all under soft overcast daylight. Streets, diners, motels, and interiors feel evenly lit, with gentle shadow blocks and no dramatic shine. Characters are slightly elongated, with narrow shoulders, long coats, and clean silhouettes. Faces are simple and expressive: large calm eyes, sharp brows, small mouths, and noses and chins reduced to clear angular planes. Linework is strong, black, and decisive, varying only enough to separate foreground from background. Maps use the same language: routes as clean blue-violet paths, stops as compact symbols, hazards as eerie geometric interruptions. The mood stays mundane and warm in composition, while cosmic strangeness appears as cold, precise shapes invading the familiar.",
+   "image": "img/a005.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     2,
+     2,
+     1,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 5
+  },
+  {
+   "id": 6,
+   "chromosome": [
+    2,
+    1,
+    0,
+    1,
+    0,
+    3
+   ],
+   "round": 0,
+   "brief": "Cel-shaded illustration with crisp graphic shapes and no texture. Realistic adult proportions, grounded 1968 silhouettes, and faces drawn with clean almond eyes, narrow noses, small mouths, and simplified planes in the 1980s Japanese anime tradition. Lines are clear, even, and slightly angular, with confident contour weight and minimal internal detail. Palette stays in soft pastels: muted sky blue, sage, dusty rose, butter yellow, pale aqua, warm gray, and softened cream. Lighting is soft overcast daylight, flattening shadows into broad cool grays and gentle midtone shifts. Surfaces read as matte color blocks, not grain or painterly buildup. Suburbs, diners, motels, and salesmen feel approachable and ordinary, while cosmic intrusions arrive as clean geometric distortions, impossible halos, and silent color inversions that still obey the pastel range. Route maps and icons should stay legible at small sizes: simple silhouettes, bold shapes, limited interior lines, and clear contrast. Sales-report UI remains dry, tidy, and unchanging.",
+   "image": "img/a006.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 6
+  },
+  {
+   "id": 7,
+   "chromosome": [
+    3,
+    1,
+    1,
+    3,
+    3,
+    2
+   ],
+   "round": 0,
+   "brief": "Last Mile uses bold comic ink and flat color, pushed with 1980s Japanese anime clarity and speed. The palette is saturated and opposing: electric cyan against hot orange, magenta against deep green, violet shadows against amber streetlight, with black as the anchor. Everything happens at night, under pools of sodium lamps, neon signs, dashboard glow, and motel vacancy bulbs. Shapes are clean, angular, and slightly exaggerated: boxy houses, long roads, oversized sales briefcases, compact cars, and map routes drawn as bright, snapping lines. Characters are caricatures with long torsos, sharp shoulders, oversized hands, and expressive silhouettes readable at icon size. Faces are simplified into strong brows, pointed noses, small mouths, and large reflective eyes; smiles and worry lines carry the emotion. Brush texture stays visible in fills and shadows, giving every flat surface a hand-painted grain. The world begins ordinary, then slowly bends into cosmic geometry. Sales reports remain dry, clipped, and unchanged.",
+   "image": "img/a007.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     2,
+     3,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 7
+  },
+  {
+   "id": 8,
+   "chromosome": [
+    0,
+    1,
+    3,
+    0,
+    1,
+    1
+   ],
+   "round": 0,
+   "brief": "Pixel art with crisp, economical silhouettes and 1980s Japanese anime clarity: clean contours, tapered limbs, slightly elongated bodies, and expressive heads that dominate the frame. The world sits in a near-monochrome range of charcoal, slate, silver, and white, with one accent color reserved for sales forms, signage, map highlights, and cosmic intrusion. Bright midday sun flattens forms into hard-edged shadow blocks; shadows are pure, graphic, and decisive. Surfaces are simple and readable: siding panels, chrome trim, vinyl booths, motel doors, map roads, and dashboard plastics all reduced to sharp planes and a few weighted pixels. Texture is minimal, with subtle film grain over everything, never muddying the clean shapes. Faces are drawn with large anime eyes, small mouths, narrow noses, and strong cheek planes; emotion comes from eyebrow angles and jawline tilt. Ordinary warmth is carried by posture and gesture, not color. The accent color must cut through the grayscale like a warning light.",
+   "image": "img/a008.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     3,
+     1,
+     1,
+     3
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 8
+  },
+  {
+   "id": 9,
+   "chromosome": [
+    0,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "round": 0,
+   "brief": "Last Mile is crisp pixel art with European clear-line discipline: smooth contour, flat interior shapes, no scratchy texture, no painterly noise. Build every scene in near-monochrome blue-black, charcoal, and cold gray, with one hard accent: neon amber. Streetlights, diner signs, motel lamps, dashboard glows, and route markers all pulse in that amber, cutting through the dark. Surfaces are clean and planar: asphalt, chrome, vinyl seats, stucco, glass. Characters are realistic in proportion, with long coats, work shirts, skirts, and salesman silhouettes kept slender and grounded. Faces are readable at portrait size: clean jawlines, narrow noses, sharp brows, small mouths, eyes drawn as simple lit planes with a few pixel highlights, never caricatured. The world stays mundane and legible, while cosmic intrusions appear as the same geometry gone wrong\u2014too many angles, impossible gaps, amber shapes where none belong\u2014without breaking the steady sales-report tone.",
+   "image": "img/a009.jpg",
+   "fidelity": {
+    "seen": [
+     3,
+     3,
+     2,
+     3,
+     1,
+     3
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 9
+  },
+  {
+   "id": 10,
+   "chromosome": [
+    2,
+    3,
+    0,
+    0,
+    2,
+    2
+   ],
+   "round": 0,
+   "brief": "Cel-shaded illustration with European clear-line clarity: clean, confident contours, simplified shapes, and crisp silhouette reads at portrait, map, and icon scale. Use soft pastels only\u2014powder blue, mint, peach, butter yellow, dusty coral, pale lavender, warm cream\u2014kept luminous under bright midday sun. Hard shadows carve houses, cars, and faces into bold graphic planes. Characters are chunky and round: short torsos, broad hands, small limbs, big heads, soft bellies, and sturdy shoes. Faces are readable from a distance, with large eyes, compact noses, simple mouths, and cheeks shaped as smooth ovals; expressions stay dry, direct, and slightly tired. Surface finish shows visible painterly brush texture inside the flat cel fields, especially in skies, skin, upholstery, and asphalt. Routes, suburbs, diners, and motel signs remain mundane and inviting, while strange cosmic elements arrive as clean, unsettling geometry that shares the same pastel palette and hard-shadow logic.",
+   "image": "img/a010.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     0,
+     0,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 10
+  },
+  {
+   "id": 11,
+   "chromosome": [
+    3,
+    2,
+    3,
+    2,
+    2,
+    0
+   ],
+   "round": 0,
+   "brief": "Bold comic ink, flat color, contemporary indie-game clarity. Build every scene from clean black lines, heavy contour weight, and simple rounded shapes. Characters are chunky and round: short torsos, soft hands, oversized heads, small feet, broad shoulders, and readable silhouettes. Faces are drawn with a few decisive marks\u2014dot eyes, compact noses, small mouths, thick brows, and expressive cheek shapes\u2014so emotion reads instantly in portraits and tiny encounter cards. Route maps use crisp nodes, roads, and icons with generous spacing. Texture stays perfectly clean, with no grain, no brush noise, no paper effect, only smooth digital fills. Palette is near-monochrome: charcoal, slate, bone, and smoke, cut by one accent color, a warm amber-orange that carries every key highlight, sign, and emotional beat. Lighting is constant golden hour: low, soft, long shadows, edges lit in amber, interiors warmed by sunset spill. Mundane suburbia feels calm; cosmic intrusion should glow against the quiet, never changing the deadpan sales-report tone.",
+   "image": "img/a011.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     2,
+     1,
+     2,
+     2,
+     3
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 11
+  },
+  {
+   "id": 12,
+   "chromosome": [
+    3,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "round": 0,
+   "brief": "Bold comic ink over flat color, framed by mid-century modern graphic design: clean geometry, asymmetrical compositions, generous negative space, and crisp signage shapes. The world reads in saturated complementary pairs only\u2014teal against orange, cobalt against tangerine, magenta against green\u2014pushed by bright midday sun and hard, sharp shadows. Surfaces are smooth and simplified: siding, asphalt, chrome, glass, linoleum, all reduced to large color fields with confident black contours. Character proportions stay realistic, with grounded hands, long limbs, and believable posture. Faces are drawn with economical lines: strong brows, clear cheek planes, small mouths, readable noses, and eyes that carry fatigue, politeness, suspicion, or delight without caricature. Texture is minimal, with subtle film grain as the only surface noise. Route maps should feel like elegant circuit diagrams; icons should be bold, legible silhouettes with one or two color accents. Cosmic anomalies emerge as precise, impossible shapes that interrupt the everyday palette, never the reporting tone.",
+   "image": "img/a012.jpg",
+   "fidelity": {
+    "seen": [
+     3,
+     1,
+     1,
+     0,
+     0,
+     3
+    ],
+    "match": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 12
+  },
+  {
+   "id": 13,
+   "chromosome": [
+    2,
+    0,
+    2,
+    1,
+    3,
+    0
+   ],
+   "round": 0,
+   "brief": "Cel-shaded illustration with crisp, deliberate edges and perfectly flat, clean digital color. Mid-century modern graphic design guides every shape: simple rectangles, tapered fins, rounded corners, atomic curves, and bold negative space. The palette stays within cool blues, slate, indigo, periwinkle, violet, and muted blue-gray, with white highlights and deep navy shadows. Soft overcast daylight flattens contrast and removes harsh glare, so forms read clearly and calmly. Surfaces are immaculate, smooth, and untextured, with no grain, weathering, or painterly noise. Characters are caricatured: slightly oversized heads, compact bodies, long hands, and expressive postures. Faces are drawn with economical lines\u2014clean brows, sharp nose bridges, small mouths, readable silhouettes, and eyes that are slightly too large, giving each portrait instant personality. Route maps and icons use the same language: diagrammatic, legible, modular, and elegant, with strong outline hierarchy and simple symbolic geometry. The mood is warm by behavior, not color; the visuals remain cool, precise, and quietly uncanny.",
+   "image": "img/a013.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     3,
+     2,
+     1,
+     1,
+     3
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 13
+  },
+  {
+   "id": 14,
+   "chromosome": [
+    1,
+    0,
+    0,
+    3,
+    1,
+    2
+   ],
+   "round": 0,
+   "brief": "Last Mile uses clean digital painting with visible brush texture, shaped by mid-century modern graphic design: bold geometry, confident asymmetry, simplified signage, and crisp readable silhouettes. The world is rendered in soft pastels under night streetlights and neon, so every scene glows in muted aqua, dusty pink, pale mint, lavender, warm cream, and deep blue shadow. Lines are controlled and elegant, with slightly elongated figures, narrow shoulders, long legs, and expressive hands. Forms stay simple for fast browser readability: rounded cars, boxy motels, tubular lamps, modular storefronts, and route-map paths built from clean nodes and angled lines. Faces are small but vivid, with high cheekbones, careful mouths, and large reflective eyes; expressions are readable at icon scale. Skin, fabric, and architecture carry painterly strokes, especially in lit edges and shadow transitions. The atmosphere is warm, ordinary, and inviting, while distant cosmic strangeness arrives as subtle distortions in color, shape, and glow.",
+   "image": "img/a014.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     2,
+     3,
+     1,
+     1
+    ],
+    "match": [
+     1,
+     0,
+     0,
+     1,
+     1,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 14
+  },
+  {
+   "id": 15,
+   "chromosome": [
+    1,
+    0,
+    0,
+    2,
+    0,
+    3
+   ],
+   "round": 0,
+   "brief": "Clean digital painting with mid-century modern graphic design discipline. The world is built from crisp, flat shapes, hard edges, and simple geometry, with no visible texture, grain, or brush noise. Soft pastels dominate: apricot, dusty teal, pale coral, butter cream, seafoam, blush pink, muted lavender, and warm gray. Golden-hour light washes every scene in low, amber-rose glow, stretching long shadows and warming skin without saturation spikes. Characters are realistically proportioned, with believable heads, hands, and posture. Faces are drawn with clear planes and economical features: clean brows, small mouths, calm eyes, subtle noses, and firm jawlines, each portrait readable at thumbnail size. Backgrounds use layered blocks, streamlined signage, and rounded suburban forms. Route maps become elegant diagrams with bold lines, nodes, and simple icon shapes. Small icons stay minimal, high-contrast, and instantly legible. The surface should feel polished, contemporary, and eerily composed, as if ordinary sales life is quietly surrounding something vast.",
+   "image": "img/a015.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     0,
+     0,
+     2,
+     1,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 15
+  },
+  {
+   "id": 16,
+   "chromosome": [
+    2,
+    0,
+    1,
+    2,
+    2,
+    3
+   ],
+   "round": 1,
+   "brief": "Last Mile is a cel-shaded, mid-century modern illustration style with chunky, round characters and crisp, graphic shapes. Use saturated complementary pairs under golden-hour light: amber sun against blue-violet shadows, orange skin tones against teal suits, red signage against green lawns. Keep the world clean and contemporary, with no texture, grain, or paper aging; every form should read as a bold flat shape with sharp edges and a few decisive shadow planes. Lines are minimal, confident, and slightly varied in weight, used to clarify silhouettes, hands, and props. Faces are broad and simple: large cheek shapes, small noses, heavy brows, compact mouths, and eyes reduced to clear ovals or dots for fast portrait readability. Route maps should feel like graphic diagrams with rounded blocks, arrows, and landmark icons. Small icons must be instantly legible, reduced to essential silhouette and color contrast. The mood stays warm and ordinary while the strangeness deepens.",
+   "image": "img/a016.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     0,
+     0,
+     0,
+     1,
+     3
+    ],
+    "match": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "source": "run2",
+   "old_id": 17
+  },
+  {
+   "id": 17,
+   "chromosome": [
+    2,
+    2,
+    1,
+    2,
+    2,
+    2
+   ],
+   "round": 1,
+   "brief": "**Last Mile** is a cel-shaded, contemporary indie illustration style set in a warm alternate 1968. Use saturated complementary colors pushed by golden hour: tangerine light against cobalt shadows, coral skin against teal coats, lemon highlights against violet interiors. Shapes are chunky, round, and slightly compressed, with big torsos, short limbs, and soft silhouettes that read instantly at portrait and icon scale. Lines are clean but hand-drawn, with varied weight and a few confident breaks. Surfaces should show visible painterly brush texture in every flat, especially on jackets, cars, motel signs, and map markers, so the world feels touched and immediate. Faces are simple and expressive: large eyes, broad cheeks, small noses, firm brows, and mouths drawn as clear readable shapes. Keep expressions dry, tired, hopeful, or wary. The mundane stays bright and human; the cosmic strange arrives as sharp geometry, impossible glows, and color inversions that cut through the warm sales-world.",
+   "image": "img/a017.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     1,
+     2,
+     1,
+     2
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   },
+   "source": "run2",
+   "old_id": 18
+  },
+  {
+   "id": 18,
+   "chromosome": [
+    3,
+    3,
+    0,
+    2,
+    2,
+    1
+   ],
+   "round": 1,
+   "brief": "Bold comic ink, flat color, European clear-line discipline, and a soft pastel palette under golden hour. Build every scene from clean contour lines, wide shapes, and calm negative space. Houses, cars, diners, and motels should feel chunky and rounded, with simplified geometry and crisp silhouette readability at a glance. Use peach, apricot, butter yellow, dusty coral, sage, powder blue, and warm cream, all lifted by long amber light and gentle mauve shadows. No harsh blacks except linework; let shadows stay thin and colored, never heavy. Add subtle film grain across all assets for a lived-in browser-screen texture. Faces are broad and approachable: large cheek planes, small noses, dot eyes or narrow ovals, modest brows, and mouth shapes drawn with a few decisive strokes. Keep expressions dry and restrained. The route map should echo the same clarity: looping streets, rounded nodes, clean icons, and ominous strangeness arriving as simple, elegant disruptions.",
+   "image": "img/a018.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     0,
+     2,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 19
+  },
+  {
+   "id": 19,
+   "chromosome": [
+    1,
+    1,
+    0,
+    2,
+    2,
+    2
+   ],
+   "round": 1,
+   "brief": "Clean digital painting with visible brush texture, shaped by 1980s Japanese anime clarity and softness. Use soft pastels only: peach, butter cream, powder blue, mint, lavender, rose, and warm gray, all washed by golden-hour light. Forms are chunky and round: broad torsos, short limbs, generous cheeks, simple cars, boxy motels, curved roofs, and oversized props that read instantly at small scale. Linework is thin, selective, and slightly tapered, never scratchy; edges can melt into paint where sunlight blooms. Faces are kind and legible: large almond eyes, small noses, compact mouths, soft jawlines, and expressive brows; portraits should capture quiet warmth, fatigue, and salesmanship with minimal detail. Surfaces carry loose brush grain, especially in skies, asphalt, skin, and fabric folds. Shadows stay soft lavender and gray-blue. The world should feel ordinary, welcoming, and slightly uncanny, with the strange always arriving as a pastel silhouette on the horizon.",
+   "image": "img/a019.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     1,
+     0,
+     2,
+     1,
+     2
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   },
+   "source": "run2",
+   "old_id": 20
+  },
+  {
+   "id": 20,
+   "chromosome": [
+    3,
+    1,
+    0,
+    2,
+    2,
+    1
+   ],
+   "round": 1,
+   "brief": "Last Mile uses bold comic ink and flat color with the clean, elastic appeal of 1980s Japanese anime. Forms are chunky and round: boxy motels, domed cars, thick limbs, oversized hands, squat storefronts, all built for quick readability on a route map and crisp portrait panels. The palette stays in soft pastels warmed by golden hour: peach, apricot, butter yellow, dusty rose, pale teal, warm cream, lavender, and mellow sky blue, with deep charcoal lines for structure. Light falls low and long, turning edges amber and casting simple, graphic shadows. Faces are expressive and compact, with large eyes, small noses, soft mouths, and cheek shapes that can hold fatigue, politeness, suspicion, or quiet hope. Texture is restrained: flat fills, occasional hatch accents, and subtle film grain across every screen. The result feels friendly at first glance, then increasingly uncanny as cosmic details intrude without breaking the sales-report calm.",
+   "image": "img/a020.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     1,
+     0,
+     2,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 21
+  },
+  {
+   "id": 21,
+   "chromosome": [
+    2,
+    2,
+    0,
+    2,
+    2,
+    0
+   ],
+   "round": 1,
+   "brief": "Cel-shaded illustration with contemporary indie-game clarity: bold, simple silhouettes; chunky, round bodies; oversized hands and feet; compact props. The world sits in soft pastels warmed by golden hour\u2014peach, apricot, blush pink, butter yellow, pale mint, powder blue, lavender, and warm cream. Lines are clean, dark, and confident, with minimal sketch texture; edges stay crisp and perfectly digital. Surfaces are flat, smooth, and immaculate, with only a few broad shadow bands and thin highlight strips to separate planes. Faces are friendly and readable at small sizes: large oval eyes, tiny noses, small mouths, soft cheeks, and expressive brows; mouths and eyes do the acting. For route maps, roads become clear rounded ribbons, nodes become chunky beads, and icons are simplified pictograms with strong negative space. The mood stays sunny and mundane, while subtle surreal forms can intrude as clean geometric anomalies, always controlled, never grim or gritty.",
+   "image": "img/a021.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     0,
+     2,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   },
+   "source": "run2",
+   "old_id": 22
+  },
+  {
+   "id": 22,
+   "chromosome": [
+    2,
+    1,
+    0,
+    1,
+    2,
+    2
+   ],
+   "round": 2,
+   "brief": "Last Mile is rendered as cel-shaded illustration with crisp anime-inspired contours and chunky, round proportions. Forms are simplified into broad, readable volumes: square shoulders, soft bellies, short limbs, oversized hands, and compact vehicles. The palette stays in soft pastels only\u2014powder blue, mint, peach, lilac, butter yellow, rose, and warm gray\u2014held together by soft overcast daylight. Shadows are shallow, cool, and clean-edged; highlights are sparse and matte, never glossy. Faces are built from large calm eyes, small noses, tiny mouths, and strong brows, with expressions that read instantly in portraits and tiny map markers alike. Hair and clothing use layered cel bands with visible painterly brush texture inside each shape, so surfaces feel hand-painted but controlled. Backgrounds remain warm and suburban: low houses, diners, motels, parking lots, and telephone poles reduced to clear silhouettes. Route maps and icons inherit the same soft geometry, with sharp legibility and restrained, eerie quiet.",
+   "image": "img/a022.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     0,
+     1,
+     1,
+     1
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 23
+  },
+  {
+   "id": 23,
+   "chromosome": [
+    2,
+    2,
+    2,
+    3,
+    1,
+    2
+   ],
+   "round": 2,
+   "brief": "Last Mile is rendered as cel-shaded illustration with contemporary indie-game clarity: clean silhouettes, confident contour lines, and slightly elongated characters with narrow shoulders, long hands, and expressive posture. Shapes are simple and readable at map scale\u2014boxy diners, rounded motel signs, clipped suburban roofs, looping roads. Palette stays in cool blues, indigo, violet, and blue-black, punctuated by hard neon highlights and pale streetlight silver. Night dominates every scene; streetlights carve pools of light across asphalt, windows, chrome, and wet curb edges, while background forms sink into deep violet shadow. Surface finish carries visible painterly brush texture in sky gradients, skin, clothing, and signage, but edges remain crisp. Faces are drawn with minimal features: sharp brows, clear eye shapes, small noses, and mouths that shift cleanly between polite salesmanship, fatigue, and uncanny unease. Icons should be bold, simplified, and instantly legible at browser size.",
+   "image": "img/a023.jpg",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     2,
+     3,
+     1,
+     0
+    ],
+    "match": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 24
+  },
+  {
+   "id": 24,
+   "chromosome": [
+    3,
+    0,
+    0,
+    2,
+    2,
+    2
+   ],
+   "round": 2,
+   "brief": "**Last Mile** should feel like a clean 1968 sales brochure collapsing into a cosmic fever dream. Use **bold comic ink outlines** over **flat color blocks**, with **visible painterly brush texture** inside every shape. Pull from **mid-century modern graphic design**: simple rectangles, tapered cones, circle heads, atomic starbursts, routed arrows, and clear map icons. Keep all forms **chunky, round, and slightly oversized**, with compact torsos, short limbs, and heavy silhouettes that read instantly at browser size. The palette is **soft pastels only**: muted coral, dusty teal, pale mustard, warm peach, lavender, and cream, all warmed by **golden-hour light**. Shadows should be broad and gentle, never harsh. Faces are built from a few ink marks: dot eyes, arched brows, small noses, thin mouths, and expressive cheeks. As strangeness grows, let geometry warp, halos bloom, and icons drift off-grid, but keep the sales-report clarity and warm suburban surface intact.",
+   "image": "img/a024.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 25
+  },
+  {
+   "id": 25,
+   "chromosome": [
+    2,
+    0,
+    0,
+    3,
+    2,
+    2
+   ],
+   "round": 2,
+   "brief": "Last Mile uses cel-shaded illustration with clean, mid-century modern geometry and chunky, round proportions. The world is built from simple blocks, arcs, and tapered wedges: diners as glowing ovals, motels as stacked rectangles, streets as looping ribbons, route nodes as crisp circles. Palette stays in soft pastels only\u2014powder blue, mint, peach, lavender, buttercream, blush, and cool gray\u2014deepened by night shadows and neon accents. Lighting is always streetlamp and signage: pools of amber light, violet cast shadows, cyan edge glow, soft bloom around windows, and dark sky gradients. Brush texture must remain visible in every surface, with loose painterly fills inside hard graphic shapes, so the art feels handmade but controlled. Faces are friendly and readable at thumbnail size: broad cheeks, small noses, dot eyes or simple lids, rounded brows, and mouths built from a few clear strokes. Expressions stay plain, tired, and honest. The absurdity lives in the silhouettes and the lighting, not in the faces.",
+   "image": "img/a025.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     2,
+     3,
+     1,
+     2
+    ],
+    "match": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ]
+   },
+   "source": "run2",
+   "old_id": 26
+  },
+  {
+   "id": 26,
+   "chromosome": [
+    3,
+    3,
+    0,
+    2,
+    0,
+    2
+   ],
+   "round": 2,
+   "brief": "Last Mile is drawn in bold comic ink with flat color and visible painterly brush texture, built on European clear-line clarity. Shapes are clean, readable, and slightly stylized: boxed cars, simple ranch houses, tidy motel signs, looping roads, and compact interface icons that hold at thumbnail size. Characters have realistic proportions, grounded shoulders and long limbs, with portraits framed close enough to catch fatigue, charm, and unease. Faces are built from crisp contours, open cheek planes, small noses, and precise mouths; eyes are clear, direct, and expressive, never exaggerated. The palette stays in soft pastels under golden-hour light: dusty peach, warm cream, muted coral, pale teal, sage, lavender, and soft ochre, with shadows drifting into cooler blue-gray. Surfaces feel brushed, not airbrushed; paint strokes remain visible on jackets, skin, asphalt, and sky. The whole world stays approachable and warm while the linework quietly sharpens as the strangeness deepens.",
+   "image": "img/a026.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     0,
+     2,
+     1,
+     2
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     1
+    ]
+   },
+   "source": "run2",
+   "old_id": 27
+  },
+  {
+   "id": 27,
+   "chromosome": [
+    2,
+    3,
+    3,
+    2,
+    0,
+    2
+   ],
+   "round": 2,
+   "brief": "Cel-shaded figures and environments, drawn with European clear-line discipline: crisp outer contours, spare interior lines, no sketch clutter. Palette stays near-monochrome: charcoal, slate, warm gray, bone, with one controlled accent of rust-orange for signage, route markers, sales samples, and rare narrative flare. Golden-hour light washes everything from low side angles, creating long shadows, bright edges, and soft amber highlights on cheeks, collars, chrome, and motel glass. Shapes are simple and readable: boxy cars, flat ranch houses, angular diners, rounded heads, clean hands. Surfaces carry visible painterly brush texture inside flat color fields, especially in skies, asphalt, upholstery, and skin planes. Faces are realistic in proportion, with sharp brows, clear noses, and compact mouths; eyes are small, direct, and slightly stylized, suited for portraits and tiny icons. The overall mood is warm, mundane, precise, and steadily wrong.",
+   "image": "img/a027.jpg",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "match": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "source": "run2",
+   "old_id": 28
+  },
+  {
+   "id": 28,
+   "chromosome": [
+    0,
+    2,
+    1,
+    0,
+    3,
+    3
+   ],
+   "round": 3,
+   "brief": "Last Mile is pixel art with the clarity and confidence of contemporary indie games: bold silhouettes, clean read, and immediate iconography. The world is built from saturated complementary pairs\u2014teal against orange, cobalt against gold, magenta against green\u2014kept bright under hard midday sun. Shadows are sharp, short, and geometric, cutting across sidewalks, motel signs, dashboard edges, and faces. Forms are simplified into crisp graphic shapes with no texture: flat car panels, blocky houses, clean diner booths, stacked route lines, and hard-edged UI cards. Characters are caricatured, with oversized heads, compact bodies, and expressive hands. Faces are drawn with a few decisive pixels: heavy brows, bright eyes, exaggerated mouths, and readable profiles for portraits at small size. The map should feel like a legible sales territory, while the people feel warm, specific, and human. Cosmic strangeness appears as impossible silhouettes, color inversions, and clean geometric intrusions, never muddying the palette or the noon light.",
+   "image": "img/a028.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     0,
+     2,
+     1,
+     0,
+     1,
+     3
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": 29,
+   "chromosome": [
+    1,
+    2,
+    2,
+    0,
+    0,
+    0
+   ],
+   "round": 3,
+   "brief": "Clean digital painting with the clarity and economy of contemporary indie games. The world is built from realistic proportions, simple readable silhouettes, and crisp, modern shapes: boxy suburb houses, flat motel facades, diner chrome, compact cars, straight road grids, and clean UI-like route lines. Palette stays in cool blues and violets only, ranging from pale blue highlights to deep violet shadows, with muted blue-gray midtones. Bright midday sun cuts hard-edged shadows across sidewalks, parking lots, and faces; shadow shapes are graphic and decisive. Surfaces are perfectly clean, with no grain, stain, or painterly noise; all color is smooth and digital. Characters are drawn with human, believable anatomy and expressive but restrained faces: clear eyes, simple noses, compressed lips, subtle cheek planes, and small asymmetries that sell personality. Portraits remain intimate and grounded, while map icons are reduced to bold, legible geometry. The mundane stays bright; the cosmic arrives as sharp violet distortions and impossible silhouettes.",
+   "image": "img/a029.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     2,
+     1,
+     0,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 30,
+   "chromosome": [
+    0,
+    0,
+    3,
+    1,
+    1,
+    0
+   ],
+   "round": 3,
+   "brief": "Last Mile is rendered in crisp pixel art with mid-century modern graphic discipline: flat planes, geometric simplification, and elegant asymmetry. The world sits in a near-monochrome range of cool grays, charcoal, and pale bone, cut by a single urgent accent of traffic red for alerts, signage, and sales targets. Soft overcast daylight mutes contrast and removes hard shadows; forms read by value, not glare. Lines are clean, deliberate, and slightly tapered, with simplified contour breaks and minimal interior detail. Characters are slightly elongated, with narrow shoulders, long hands, and poised postures. Faces are small but expressive: compact eyes, straight brows, modest mouths, and cheek shapes built from a few pixels. Texture stays smooth and digitally pristine, with no grain or wear. Route maps use bold modular shapes and clear node logic; portraits and icons share the same spare, humane clarity. Cosmic strangeness appears as red fractures inside the otherwise quiet grid.",
+   "image": "img/a030.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     3,
+     3,
+     1,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 31,
+   "chromosome": [
+    3,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   "round": 3,
+   "brief": "**Last Mile** uses bold comic ink and flat color, built on European clear-line discipline: clean contours, crisp silhouettes, and readable forms at every size. The world is drawn in cool blues and violets only\u2014navy, slate, indigo, periwinkle, lavender, and muted cyan\u2014held under soft overcast daylight that flattens shadows into gentle gradients. Suburbs, diners, motels, and road maps share the same calm geometry: rounded roofs, long horizontal facades, simple signage, spare roads, and compact icon shapes. Characters are slightly elongated, with narrow shoulders, long coats, lean hands, and expressive posture. Faces are precise and humane: clear jawlines, small noses, controlled mouths, and eyes drawn as clean dark shapes with minimal lines for lids and brows. Emotion comes from stance and gaze, not heavy rendering. Add subtle film grain across portraits, maps, and UI, just enough to temper the flat color. As the cosmic strangeness grows, keep the line steady and the palette restrained.",
+   "image": "img/a031.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     2,
+     1,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 32,
+   "chromosome": [
+    0,
+    1,
+    0,
+    3,
+    3,
+    3
+   ],
+   "round": 3,
+   "brief": "**Last Mile** is rendered in crisp pixel art with the poised, expressive silhouette language of 1980s Japanese anime. The world is built from soft pastel night colors: lavender asphalt, mint siding, powder-blue windows, blush signs, pale peach skin, and neon accents in pink, cyan, and violet. Streetlights cast pools of warm cream light; everything beyond them falls into cool indigo shadow. Shapes are clean and graphic, with hard edges, simplified geometry, and no visible texture or grime. Suburbs, diners, motels, and utility streets read as compact, navigable blocks on the route map, while portraits and icons share the same sharp readability at small size. Characters are caricatured: long limbs, broad shoulders, tapered waists, oversized hair, and expressive hands. Faces are drawn with large eyes, small mouths, sharp brows, and clean cheek planes, using a few pixels to suggest fatigue, politeness, suspicion, or wonder. The surreal elements arrive quietly, glowing in the same palette.",
+   "image": "img/a032.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     2,
+     3,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 33,
+   "chromosome": [
+    0,
+    1,
+    3,
+    2,
+    3,
+    0
+   ],
+   "round": 3,
+   "brief": "Pixel art with crisp, perfectly clean digital fills. The world is built from charcoal, slate, smoke gray, and bone, with one accent color: a hard amber-gold used for signage, sunlight, UI highlights, and the slow spread of cosmic intrusion. 1980s Japanese anime influence shows in sharp brows, narrow noses, big reflective eyes, and dramatic profile cuts. Character proportions are caricatured: long torsos, compact hands, expressive heads, slightly oversized shoes. Shapes are simple and readable at browser size: blocky suburb roofs, rounded diner booths, boxy motels, looping roads, and route nodes that feel like map pins. Texture is minimal, with flat surfaces and only a few pixel dither shadows. Lighting is always golden hour\u2014low, slanting, warm, and long-shadowed\u2014turning every scene into late-day stillness. Faces are clean and iconic: strong outline, small mouth, bright eye highlight, and one or two lines for worry, fatigue, or salesmanship.",
+   "image": "img/a033.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     1,
+     2,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": 34,
+   "chromosome": [
+    1,
+    3,
+    2,
+    0,
+    3,
+    3
+   ],
+   "round": 3,
+   "brief": "Clean digital painting with European clear-line discipline: each image built from flat, crisp graphic shapes, sharp contours, and precise silhouette read. Palette stays strictly in cool blues and violets, from pale sky blue to deep indigo, with hard black-violet shadows cut by bright midday sun. No texture, no noise, no painterly blending; every surface is smooth, opaque, and instantly legible at browser scale. Characters are caricatured: oversized heads, narrow shoulders, long limbs, slightly bent posture, and expressive hands that telegraph salesmanship, suspicion, exhaustion, and loneliness. Faces are drawn with economical lines: large eyes, strong brows, small mouths, prominent noses and cheek planes, all modeled by simple shadow shapes rather than detail. Backgrounds use clear suburban geometry, diner rectangles, motel strips, and road grids, each reduced to iconic forms. The world should feel ordinary, humane, and routeable, while distant strangeness appears as clean, unnatural geometry intruding into the same strict blue-violet daylight.",
+   "image": "img/a034.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     2,
+     3,
+     1,
+     0
+    ],
+    "match": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 35,
+   "chromosome": [
+    0,
+    2,
+    2,
+    1,
+    1,
+    1
+   ],
+   "round": 3,
+   "brief": "Last Mile uses crisp pixel art with the clarity of a contemporary indie strategy game. The world sits in cool blues, slate violets, steel grays, and pale indigo highlights, all under soft overcast daylight. Forms are clean and readable: boxy motels, flat-roofed suburbs, narrow diners, and compact roadside objects built from simple silhouettes and sharp right angles. Characters are slightly elongated, with long coats, thin limbs, and modest gestures that fit small portraits and map icons alike. Faces are drawn with a few decisive pixels: dark eye lines, a small nose, restrained mouths, and subtle cheek planes, never caricatured. Hair and clothing use layered bands of blue-violet value shifts, not decorative noise. Texture is sparse, with subtle film grain, gentle dithering, and occasional edge shimmer to keep surfaces alive. Lighting is diffuse and shadow-soft, with low-contrast contours and faint rim light, creating an ordinary world that slowly admits impossible shapes.",
+   "image": "img/a035.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 36,
+   "chromosome": [
+    1,
+    2,
+    1,
+    0,
+    0,
+    3
+   ],
+   "round": 3,
+   "brief": "Clean digital painting with contemporary indie-game clarity, built from crisp graphic shapes and flat value planes, no visible texture. Use a saturated complementary palette: cobalt sky and violet shadow against sunlit orange, coral, and warm lemon; teal cars, mint lawns, and red signage as accents. Midday sun is hard and high, carving sharp-edged shadows beneath porches, awnings, shoes, and telephone poles. Lines are minimal, confident, and clean, used mainly to define silhouettes, hands, and facial features. Characters are realistically proportioned, with grounded anatomy and modest exaggeration only in gesture and expression. Faces are drawn with clear planes, compact noses, firm jawlines, and readable eyes and mouths; expressions are restrained, humane, and immediate. Route maps and icons should use the same bold color blocking, simple geometry, and strong contrast for instant browser readability. Mundane suburban surfaces stay tidy and bright, while creeping cosmic elements enter as precise, luminous intrusions\u2014never muddy, never textured.",
+   "image": "img/a036.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     2,
+     1,
+     0,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 37,
+   "chromosome": [
+    0,
+    0,
+    3,
+    3,
+    1,
+    0
+   ],
+   "round": 3,
+   "brief": "Pixel art with crisp, contemporary clarity, shaped by mid-century modern graphic design: clean rectangles, tapered triangles, rounded rectangles, and bold asymmetry. The world is built from near-monochrome values\u2014deep charcoal, blue-black, cool gray, white\u2014cut by one accent color only: electric cyan, used for neon, UI highlights, route links, and rare emotional beats. Night dominates every scene, lit by hard streetlight cones and humming signage; shadows are flat, graphic, and decisive. Characters are slightly elongated, with narrow shoulders, long coats, and lanky silhouettes that read instantly at browser scale. Texture is minimal and digital-clean, with smooth pixel gradients only where light falls. Faces are simplified into a few readable planes: sharp brows, small mouths, modest noses, clear eye shapes, and strong silhouettes over expressionistic detail. Portraits, map, and icons all share the same disciplined geometry, with ordinary human warmth under an approaching cosmic chill.",
+   "image": "img/a037.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     3,
+     2,
+     3,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 38,
+   "chromosome": [
+    1,
+    3,
+    3,
+    3,
+    0,
+    1
+   ],
+   "round": 3,
+   "brief": "Last Mile is rendered as clean digital painting with European clear-line discipline: precise contours, flat readable shapes, and controlled perspective. The world is almost monochrome\u2014ink black, asphalt gray, smoke gray, sodium-vapor amber, and one sharp accent color, electric cyan, reserved for signs, UI hits, and uncanny intrusions. Streetlights carve hard pools of light; neon bleeds thin halos into wet pavement and glass. Forms stay realistic in proportion, with long limbs, believable torsos, and modest everyday clothing silhouettes. Faces are plain and direct: clear brows, small mouths, strong noses, slight asymmetry, eyes lit by reflected street color, never exaggerated. Texture is minimal, built from brush-smooth planes and subtle film grain over everything. Shapes are boxed, practical, and route-map legible: motels, diners, houses, cars, and icons reduced to clean, geometric shorthand. As the cosmic threat grows, distortion appears as impossible lines and cyan glints, never changing the dry sales-report tone, steadily.",
+   "image": "img/a038.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     2,
+     3,
+     1,
+     1
+    ],
+    "match": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": 39,
+   "chromosome": [
+    3,
+    1,
+    1,
+    0,
+    3,
+    0
+   ],
+   "round": 3,
+   "brief": "Bold comic ink over perfectly clean digital flats. Shapes are crisp, simplified, and slightly exaggerated, with 1980s Japanese anime influence in hair, silhouettes, vehicles, and facial rhythm. Characters are caricatured: long limbs, broad hands, compact torsos, oversized eyes, sharp brows, and expressive mouths that snap open into clear sales-pitch poses. Faces are drawn with minimal lines: clean jaw contours, a few decisive nose marks, bright irises, and heavy ink accents under brows and chins. Palette is saturated complementary color pairs only: cobalt and orange, magenta and green, violet and yellow, used in strong blocks with no muddiness. Bright midday sun throws hard-edged shadows under awnings, porch steps, car hoods, and jawlines. Surfaces stay flat, glossy-clean, and contemporary, with no grime texture. The map reads as bold geometric routes and landmarks; portraits need strong silhouette clarity; icons are tiny, high-contrast pictograms with thick outlines and simple fills. Cosmic intrusions become louder, brighter, and stranger, never more detailed.",
+   "image": "img/a039.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": 40,
+   "chromosome": [
+    0,
+    2,
+    2,
+    1,
+    3,
+    3
+   ],
+   "round": 3,
+   "brief": "Pixel art with contemporary indie clarity: sharp silhouettes, readable at thumbnail size, and bold negative space. The world sits in cool blues, slate violets, steel gray, and pale cyan, with only faint lavender highlights; no warm drift, no nostalgic sepia. Soft overcast daylight flattens contrast, so forms feel calm, legible, and slightly eerie. Surfaces are crisp graphic planes with almost no texture: clean storefronts, smooth car bodies, simple windows, tidy lawns, and blocky motel signs. Lines are spare and confident, using dark blue-violet outlines and occasional lighter edge accents. Characters are caricatured: tall torsos, compact shoulders, oversized hands, and expressive heads that read instantly in portraits and tiny icons. Faces are built from a few pixels\u2014heavy brows, small eyes, broad noses, compressed mouths\u2014then pushed by posture and silhouette rather than detail. Cosmic intrusions should feel subtractive and geometric, like impossible voids cutting through an otherwise ordinary route map.",
+   "image": "img/a040.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     0,
+     2,
+     2,
+     1,
+     1,
+     3
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": 41,
+   "chromosome": [
+    1,
+    3,
+    1,
+    1,
+    0,
+    1
+   ],
+   "round": 3,
+   "brief": "Clean digital painting with European clear-line construction: crisp contours, flat-to-slightly modelled planes, and precise silhouettes. Use saturated complementary pairs under soft overcast daylight: teal against rust, cobalt against orange, violet against yellow-green, with muted neutrals only as structural glue. The world feels modern, legible, and humane. Shapes are simple but specific\u2014boxy motels, rounded diners, straight-laced cars, tidy lawns, and route-map nodes that read instantly at thumbnail size. Texture is minimal, with subtle film grain and smooth painterly transitions, never heavy brushwork or grime. Lighting stays diffuse and shadow-soft, flattening scenes into clear graphic harmony. Faces are realistic and expressive: clean jawlines, readable cheek planes, modest noses, eyes slightly larger than life but not stylized, mouths drawn with exact economy. Character portraits should hold warmth and fatigue in the same expression. Small icons must be bold, reduced, and instantly recognizable. The creeping cosmic strangeness arrives through color imbalance, geometry, and scale, never through gore or ornament.",
+   "image": "img/a041.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     2,
+     1,
+     1,
+     2
+    ],
+    "match": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 42,
+   "chromosome": [
+    1,
+    1,
+    2,
+    0,
+    1,
+    0
+   ],
+   "round": 3,
+   "brief": "Clean digital painting with crisp 1980s Japanese anime clarity. Forms are simplified, elegant, and slightly elongated: narrow shoulders, long hands, slim legs, tall doorframes, compact cars. Faces are readable at thumbnail size: large reflective eyes, sharp brows, small mouths, defined noses with minimal planes, cheekbones stated by shadow rather than line. The route map is geometric and legible, with rounded streets, neat icons, and strong silhouette contrast. Palette stays in cool blues and violets only, from deep indigo shadows to pale blue highlights, with muted lavender midtones and occasional icy violet accents. Midday sun creates hard-edged shadows under brows, noses, chins, awnings, and telephone wires. Surfaces are perfectly clean: no grain, no paper texture, no painterly mess. Skin, chrome, glass, asphalt, motel neon, and suburban siding all read through flat color blocks, precise edge control, and luminous shadow shapes. Cosmic strangeness arrives as colder blues, warped geometry, and impossible light.",
+   "image": "img/a042.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     2,
+     3,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 43,
+   "chromosome": [
+    0,
+    0,
+    3,
+    1,
+    3,
+    1
+   ],
+   "round": 3,
+   "brief": "**Last Mile** is rendered in crisp pixel art with mid-century modern graphic design discipline: flat geometry, strong asymmetry, generous negative space, and clean icon silhouettes. The world is near-monochrome\u2014warm grays, charcoal, bone, and slate\u2014cut by a single accent color used sparingly for actionable highlights, warnings, and supernatural bleed. Soft overcast daylight keeps contrast low, shadows broad and diffuse, and edges readable without harsh blacks. Characters are caricatured: slightly enlarged heads, compact bodies, long hands, expressive shoulders, each built from simple planes and readable poses for tiny browser-scale portraits. Faces are drawn with a few pixels for eyes, nose, and mouth, but with strong brows, cheek shapes, and jawlines to carry mood. Texture is minimal: subtle film grain, faint dithering, and occasional speckled noise over uniforms, skin, pavement, and motel siding. The route map should feel like a tidy sales diagram that slowly frays into cosmic irregularity.",
+   "image": "img/a043.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     3,
+     1,
+     1,
+     1
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": 44,
+   "chromosome": [
+    3,
+    2,
+    1,
+    3,
+    0,
+    3
+   ],
+   "round": 3,
+   "brief": "Bold comic ink defines every figure, car, storefront, and route node. Shapes are crisp, graphic, and simplified into clean silhouettes with flat fills; no texture, no grain, no painterly blending. The palette is saturated and complementary: electric cyan against hot magenta, cobalt against orange, acid green against red, with black shadows and bright white highlights. Night dominates every scene, lit by hard streetlights, motel signs, diner windows, dashboard glow, and neon spill. Faces are realistic in proportion, with clear cheekbones, noses, and jawlines, but drawn with economical ink: strong brows, sharp mouths, readable eyes, and minimal hatching for expression. Skin, hair, and clothing use bold color blocks separated by black contour lines. The route map feels like a tactical board of luminous streets and icons. Contemporary indie-game polish guides the layout, while the dry sales-report tone stays visually calm against creeping cosmic distortions.",
+   "image": "img/a044.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     3,
+     2,
+     1,
+     3,
+     1,
+     3
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": 45,
+   "chromosome": [
+    1,
+    3,
+    2,
+    0,
+    1,
+    0
+   ],
+   "round": 3,
+   "brief": "Clean digital painting with European clear-line discipline: crisp contours, flat, legible masses, and no visible brushwork. The world is built from slightly elongated figures, squared cars, boxy motels, and simple suburban geometry, all kept readable at small browser scale. Palette stays strict: cool blues, blue-grays, violet shadows, pale cyan highlights, and deep indigo accents, with almost no warm intrusion. Bright midday sun cuts sharp, graphic shadows across sidewalks, diner booths, vinyl seats, and route-map streets; every form snaps against clean negative space. Surfaces are perfectly smooth and modern, with no grain, grime, or painterly texture. Faces are humane and specific: oval-to-rectangular shapes, clear brows, narrow noses, small mouths, steady eyes, and expressive but restrained mouths and cheek planes. Portraits use concise silhouette, strong profile, and subtle asymmetry. The map and icons should read as elegant symbols first, atmosphere second. Cosmic oddities emerge only through impossible geometry, repeated motifs, and cold, ultraviolet light.",
+   "image": "img/a045.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     2,
+     3,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 46,
+   "chromosome": [
+    0,
+    0,
+    3,
+    3,
+    3,
+    1
+   ],
+   "round": 3,
+   "brief": "Pixel art rendered with crisp, readable blocks and restrained detail, shaped by mid-century modern graphic design: clean rectangles, tapered wedges, circles, and strong asymmetry. The world sits in deep charcoal, smoke black, muted blue-gray, and silver-white, with a single hot neon accent: electric red. Night scenes glow from streetlights and motel signs, so forms are edged in cold halos, hard shadows, and narrow pools of light. Characters are caricatured\u2014long torsos, compact shoulders, oversized hands, exaggerated noses, and expressive brows. Faces are simplified into bold planes: eyes, mouth, and cheek shapes do the acting, with tiny highlights and sharp jaw cuts. Texture stays subtle: film grain, faint dithering, and occasional scanline shimmer. Surfaces are smooth, matte, and slightly reflective where neon catches. Icons should be silhouette-first, high contrast, and instantly legible at small size, with the accent color reserved for warnings, routes, and supernatural leakage in the route map only.",
+   "image": "img/a046.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     3,
+     3,
+     3,
+     3,
+     1,
+     3
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 47,
+   "chromosome": [
+    3,
+    1,
+    1,
+    0,
+    1,
+    3
+   ],
+   "round": 3,
+   "brief": "Bold comic ink lines over flat color define every screen. The look borrows from 1980s Japanese anime: clean profiles, strong silhouettes, and slightly elongated bodies with narrow shoulders and long legs. Shapes are simple, decisive, and readable at thumbnail size; faces are built from sharp brows, small noses, compact mouths, and large, clear eyes with crisp black pupils. The palette is saturated and complementary: cobalt against orange, magenta against green, cyan against red, violet against yellow. Bright midday sun pushes hard shadows under chins, porch rails, car fenders, and motel signs, flattening forms into graphic blocks. Surfaces stay crisp and textureless, with no grain, wear, or painterly noise. Suburbs, diners, and highways feel ordinary through geometry and color, while escalating cosmic intrusion appears as impossible black arcs, neon fractures, and violent color clashes. Route maps, portraits, and icons all share the same assertive inked clarity and dry, commercial precision.",
+   "image": "img/a047.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     1,
+     0,
+     1,
+     3
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 48,
+   "chromosome": [
+    2,
+    0,
+    3,
+    1,
+    0,
+    0
+   ],
+   "round": 3,
+   "brief": "Cel-shaded, contemporary illustration with mid-century modern graphic clarity. Use a near-monochrome palette of cool grays, charcoal, bone, and muted slate, cut with one restrained accent: signal red for routes, alerts, buttons, and rare emotional beats. Shapes are crisp, geometric, and slightly rounded: stacked rectangles, tapered wedges, circular signage, clean car silhouettes. Lines are thin, confident, and mostly closed; shadows are hard-edged but soft in contrast, as if daylight is diffused through cloud cover. Texture is minimal and digital-clean, with perfectly flat fills and only subtle tonal gradients inside faces and clothing folds. Portraits show realistic proportions, plain jawlines, tired eyes, natural noses, and small asymmetries; expressions are dry, readable, and human. Faces are modeled with simple planes, no painterly noise, no stylization beyond streamlined features. The world feels orderly, municipal, and quietly uncanny. Route maps read instantly at size, with bold nodes, tight spacing, and a single red thread through town.",
+   "image": "img/a048.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     3,
+     1,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": 49,
+   "chromosome": [
+    0,
+    3,
+    2,
+    3,
+    1,
+    1
+   ],
+   "round": 3,
+   "brief": "**Last Mile** is rendered in crisp pixel art with European clear-line discipline: clean silhouettes, even contours, and readable shapes at map scale. Forms are slightly elongated, with narrow shoulders, long coats, tall storefronts, and stretched streetlamps that give every scene a restless vertical pull. The palette stays strictly cool: midnight blue, slate blue, indigo, violet, cyan, and pale electric white, with only the muted grays needed for asphalt, glass, and concrete. Lighting is always night\u2014hard pools of streetlight, neon signs, dashboard glow, window spill, and thin rim light on faces and parked cars. Surfaces are smooth and sparse, with subtle film grain as the only texture, never muddying edges. Faces are drawn with simple planes, sharp brows, small mouths, and bright, tired eyes; expressions must read instantly in portrait and icon sizes. The route map should feel like a lit circuit board of streets, diners, motels, and doorways, all hushed under the same blue-violet sky.",
+   "image": "img/a049.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     2,
+     3,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 50,
+   "chromosome": [
+    1,
+    1,
+    1,
+    3,
+    3,
+    2
+   ],
+   "round": 3,
+   "brief": "Last Mile is rendered as clean digital paintings with visible brush texture, shaped by 1980s Japanese anime clarity and exaggeration. Use saturated complementary colors only: cobalt and cyan streets against hot magenta neon, deep violet nights against amber streetlights, red taillights against green shadows, orange diner signs against blue-black asphalt. Forms are bold and simple: blocky motel silhouettes, rounded suburban houses, clipped route-map nodes, sharp arrow paths, compact icon shapes. Characters are caricatured, with long limbs, oversized hands, expressive torsos, and slightly outsized heads. Faces are drawn with strong readable planes, high-contrast eyes, crisp brows, small mouths, and clear cheek shapes; every portrait must carry a specific sales-pitch emotion. Lighting is always nocturnal, lit by pools of streetlamp amber and neon spill, with hard edge highlights and deep shadow blocks. Texture stays painterly but controlled, so the world feels tactile, human, and slowly invaded by strange geometry.",
+   "image": "img/a050.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     1,
+     3,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 51,
+   "chromosome": [
+    3,
+    3,
+    3,
+    1,
+    0,
+    3
+   ],
+   "round": 3,
+   "brief": "Bold comic ink defines every form with clean, even contours and few internal lines. Flat color blocks sit inside the linework, with no gradients, grain, or surface texture. The palette is near-monochrome: cool grays, charcoal, off-white, and a single hard accent color used sparingly for buttons, route markers, alerts, and one or two objects per scene. Soft overcast daylight keeps contrast low and shadows broad, so suburbs, diners, motels, and interiors feel evenly lit and ordinary. Shapes are crisp and graphic: squared cars, simple rooftops, clear signage, readable props, and route-map symbols that snap at small size. Characters are realistically proportioned, with natural hands, torsos, and gait. Faces are drawn with economical clear-line detail: defined brows, noses, mouths, and cheek planes, subtle eye shapes, and controlled expressions that can read fatigue, politeness, suspicion, or concern at portrait scale without caricature.",
+   "image": "img/a051.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     3,
+     3,
+     3,
+     1,
+     1,
+     3
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": 52,
+   "chromosome": [
+    3,
+    2,
+    2,
+    0,
+    1,
+    0
+   ],
+   "round": 3,
+   "brief": "Last Mile is rendered in bold comic ink with flat, perfectly clean digital color: crisp contours, decisive blacks, and broad shapes built for browser clarity. The palette stays in cool blues and violets, from pale periwinkle highlights to deep indigo shadows, with sunlight pushing hard-edged contrast across every scene. Midday lighting carves faces, cars, and storefronts into simple planes; shadows are sharp, graphic, and unforgiving. Characters are slightly elongated, with narrow torsos, long legs, and hands that read clearly at small size. Faces are humane and readable: large eyes, compact noses, firm mouths, and expressive brows, drawn with a few exact lines rather than detail. Suburbs, diners, motels, and sales offices are simplified into clean geometry, trimmed signs, and repeating route-map blocks. Texture is minimal, only ink edges, flat fills, and occasional subtle grain. The overall look feels contemporary, humane, and quietly uncanny, with cosmic intrusion emerging through shape and composition.",
+   "image": "img/a052.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     2,
+     2,
+     1,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 53,
+   "chromosome": [
+    0,
+    2,
+    2,
+    3,
+    2,
+    1
+   ],
+   "round": 3,
+   "brief": "Pixel art, contemporary indie in feel, with chunky, round characters and readable silhouettes for portraits, route maps, and tiny icons. The world is built from cool blues, indigo, violet, and black-blue shadow, punctured by white-cyan streetlights and neon lavender highlights. Lines stay crisp and economical; forms are softened with rounded shoulders, bulbous hands, and squat cars, signposts, and motel shapes. Surfaces are clean and matte, then broken by subtle film grain and sparse dithering to keep the image alive in browser resolution. Night dominates every scene: deep blue sidewalks, violet windows, cold asphalt, and pools of pale light under lamps and signs. Faces are simple but expressive, with large eyes, small noses, and mouths reduced to a few pixels, often framed by blunt hair shapes and shadowed brows. Keep expressions humane, tired, alert, and slightly wary, while strange cosmic details emerge as quiet, luminous glitches.",
+   "image": "img/a053.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     2,
+     3,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 54,
+   "chromosome": [
+    1,
+    0,
+    1,
+    1,
+    3,
+    2
+   ],
+   "round": 3,
+   "brief": "Clean digital painting with visible brush texture, shaped by mid-century modern graphic design: bold geometry, clear hierarchy, and elegant negative space. Use saturated complementary pairs only\u2014teal and orange, cobalt and tangerine, magenta and chartreuse, violet and yellow-green\u2014muted by soft overcast daylight rather than by age. Surfaces are matte, with broad planar color and crisp edge control; linework is minimal, confident, and slightly tapered, used to define faces, hands, tools, and route-map symbols. Characters are caricatured: long torsos, compact limbs, pronounced noses, brows, and mouths. Faces read instantly in portrait size, with simplified eyes, heavy cheek shapes, and expressive asymmetry. The route map uses clean nodes, looping streets, and graphic arrows; icons are reduced to high-contrast silhouettes with one accent color. Lighting stays flat and cool, with gentle shadow separation and no dramatic sun streaks. Mundane spaces feel humane; cosmic anomalies arrive as precise, saturated distortions.",
+   "image": "img/a054.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     1,
+     1,
+     3,
+     2
+    ],
+    "match": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 55,
+   "chromosome": [
+    3,
+    1,
+    3,
+    0,
+    0,
+    3
+   ],
+   "round": 3,
+   "brief": "Bold comic ink outlines, flat fills, and crisp graphic silhouettes define every screen. The world sits in near-monochrome: white glare, pale gray planes, deep charcoal shadows, black linework, and one saturated accent color used sparingly for buttons, signage, highlights, and uncanny intrusions. Shapes are clean, angular, and readable at browser scale; cars, diners, houses, and bodies reduce to strong profiles and simple geometry. No texture, grain, brush noise, or surface wear\u2014only hard edges and solid color fields. Lighting is bright midday sun, with short, sharp shadows that lock figures to pavement and interiors. Characters have realistic proportions, long limbs, natural hands, and grounded posture. Faces are drawn in 1980s Japanese anime language: large but not cute eyes, straight brows, compact noses, clear jawlines, and expressive mouths, all simplified into crisp planes. Expressions stay dry, restrained, and human. Sales reports remain clinical, unchanging, and deadpan beneath the widening strangeness outside.",
+   "image": "img/a055.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     3,
+     1,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 56,
+   "chromosome": [
+    2,
+    3,
+    2,
+    1,
+    0,
+    1
+   ],
+   "round": 3,
+   "brief": "Last Mile is rendered as cel-shaded illustration with crisp European clear-line contours: clean, even strokes, minimal hatching, no painterly blur. Forms are realistic and grounded, but simplified into readable planes for portraits, route maps, and tiny icons. The palette stays strictly cool: slate blue, steel blue, indigo, violet, blue-gray, and near-black shadows, with pale, misty highlights. Soft overcast daylight flattens contrast and removes hard shadows, giving every scene a calm, humid hush. Shapes are practical and modest\u2014boxy houses, rounded diner booths, narrow cars, plain jackets, tired faces, long road lines. Texture is sparse and controlled: subtle film grain, smooth fills, slight noise in shadows, no heavy surface effects. Faces are drawn with clear, humane structure: steady eyes, firm noses, small mouths, visible cheek planes, restrained expressions, and readable age in brow, jaw, and posture. The mood remains ordinary while the geometry slowly feels wrong.",
+   "image": "img/a056.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     2,
+     1,
+     0,
+     0
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 57,
+   "chromosome": [
+    2,
+    1,
+    0,
+    2,
+    3,
+    0
+   ],
+   "round": 3,
+   "brief": "Cel-shaded illustration with crisp, perfectly clean digital color and confident contour lines. The world is 1980s Japanese anime filtered through a contemporary browser-game clarity: simplified planes, elegant highlights, and expressive silhouettes. Shapes are rounded but slightly angular, with oversized hands, long limbs, broad shoulders, and caricatured heads for fast portrait readability. Faces are drawn with large eyes, small noses, sharp brows, and mouth shapes that switch cleanly between polite sales smiles, suspicion, fatigue, and wonder. Use a soft pastel palette: apricot, blush pink, pale coral, mint, powder blue, lavender, buttercream, and warm beige, all pushed by golden-hour light into glowing peach and honey edges. Shadows stay smooth and minimal, never muddy. Surfaces are immaculate: vinyl booths, car paint, suburban siding, motel signs, and clipboard forms rendered with flat color blocks, thin accents, and clean specular hits. Icons should reduce to bold, readable silhouettes with one or two accent colors. Cosmic intrusions emerge as neat, luminous anomalies, not gritty effects.",
+   "image": "img/a057.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     1,
+     0,
+     2,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": 58,
+   "chromosome": [
+    1,
+    2,
+    1,
+    3,
+    2,
+    3
+   ],
+   "round": 3,
+   "brief": "Clean digital painting with a contemporary indie-game edge: bold, readable, and graphic at browser scale. Use saturated complementary pairs only\u2014electric cyan against hot orange, magenta against acid green, deep indigo against amber\u2014pushed harder by night under streetlights and neon. Everything is lit as if after dark: pools of amber on asphalt, cyan spill from storefronts, magenta signs, green reflections on chrome and windows. Shapes are chunky and round, with thick silhouettes, simplified hands, broad torsos, and compact cars and houses. Linework is crisp and selective, used to clarify edges and facial features rather than outline everything. Surfaces stay smooth and flat, with no texture, grain, or painterly noise; all form comes from shape design and hard-edged value blocks. Faces are humane and instantly legible: large eyes, soft cheek planes, small mouths, expressive eyebrows, and clear age lines rendered as simple graphic folds. Icons and map nodes should read like miniature, high-contrast badges.",
+   "image": "img/a058.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     2,
+     1,
+     3,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 59,
+   "chromosome": [
+    0,
+    0,
+    3,
+    0,
+    1,
+    1
+   ],
+   "round": 3,
+   "brief": "Pixel art with crisp, modern readability, guided by mid-century modern graphic design: flat geometry, clean asymmetry, generous negative space, and confident signage-like silhouettes. The world is rendered in a near-monochrome spectrum of charcoal, steel gray, bone, and white, with one disciplined accent color reserved for route markers, sales targets, critical items, and the slow spread of cosmic intrusion. Bright midday sun creates hard-edged shadows, sharp rooflines, and strong contrast across sidewalks, storefronts, and car bodies. Characters are slightly elongated, with narrow shoulders, long limbs, and tidy posture; faces are simplified but expressive, built from clear brow lines, small mouths, and readable eye shapes. Use minimal pixels for noses, cheek planes, and jaw direction. Surfaces should feel smooth, dry, and practical, with subtle film grain over everything, never muddy. Outlines remain thin or implied by value shifts. Icons must be bold, legible, and iconic at tiny size.",
+   "image": "img/a059.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     3,
+     3,
+     3,
+     1,
+     1,
+     3
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 60,
+   "chromosome": [
+    0,
+    2,
+    3,
+    2,
+    1,
+    2
+   ],
+   "round": 3,
+   "brief": "Pixel art with a contemporary indie-game finish: clean silhouettes, subtle animation, and crisp readable icons. The world sits in near-monochrome warm gray, charcoal, and soft bone, with one accent color used sparingly for urgency, hazard, and player attention. Golden-hour light washes everything in low amber, stretching shadows long and softening edges. Shapes are slightly elongated: narrow torsos, long coats, slim doorframes, boxy cars, motel signs, and modest suburban houses reduced to clear, economical forms. Lines stay tight and graphic, but the pixel clusters carry visible painterly brush texture, especially in skies, walls, upholstery, and skin highlights. Faces are small but expressive: heavy brows, simple noses, thin mouths, and eyes defined by two or three dark pixels, with cheek planes catching warm light. On the route map, roads are spare ribbons and nodes are bold, legible markers. In portraits and icons, every form should read instantly at browser size.",
+   "image": "img/a060.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     0,
+     2,
+     0,
+     2,
+     1,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 61,
+   "chromosome": [
+    2,
+    1,
+    1,
+    0,
+    2,
+    2
+   ],
+   "round": 3,
+   "brief": "Last Mile uses cel-shaded illustration with the clean drama of 1980s Japanese anime, pushed into chunky, round proportions. Forms are broad and readable: soft shoulders, blocky cars, bulbous motel signs, simplified houses, and clear silhouette separation for portraits, map nodes, and tiny icons. Linework is confident and varied, with thicker outer contours and crisp internal seams. Color is saturated and complementary: electric blues against hot oranges, vivid reds against teal, deep purples against bright yellow-green accents, all lit by bright midday sun and hard, graphic shadows. Faces are human and expressive, with large eyes, compact noses, small mouths, and cheek shapes that turn cleanly in profile; emotions read instantly at thumbnail size. Surfaces carry visible painterly brush texture inside flat cel planes, especially in skin, fabric, asphalt, and sky. The result is everyday suburbia rendered with bright, hard-edged clarity, while strange cosmic elements can intrude without breaking the sales-report plainness.",
+   "image": "img/a061.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 62,
+   "chromosome": [
+    1,
+    3,
+    0,
+    3,
+    3,
+    3
+   ],
+   "round": 3,
+   "brief": "Clean digital painting with European clear-line discipline: every object outlined with steady, even strokes and separated into legible graphic planes. Forms are simplified into crisp geometry, with rounded suburb silhouettes, boxy cars, diner windows, motel signs, and route-map nodes reading instantly at small scale. Use soft pastels only: midnight blue, violet, cool teal, pale aqua, muted rose, soft peach, lavender, and a restrained lemon glow from streetlights and neon. Night dominates every scene; streetlamps pool halos on asphalt, neon trims faces and storefronts, and shadows stay broad and flat. No texture, grain, or painterly noise\u2014surfaces are smooth, crisp, and clean. Characters are caricatured: slightly oversized heads, narrow shoulders, expressive hands, and simplified torsos. Faces are built from sharp eyebrows, heavy eyelids, small mouths, and clear cheek shapes; emotion comes from silhouette, gaze, and mouth angle. Icons should be tiny, bold, and readable in one glance.",
+   "image": "img/a062.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     2,
+     2,
+     3,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 63,
+   "chromosome": [
+    3,
+    0,
+    3,
+    1,
+    0,
+    0
+   ],
+   "round": 3,
+   "brief": "Last Mile uses bold comic ink over flat, perfectly clean digital color. The world is built from mid-century modern geometry: tapered roofs, rectangular diners, looping highway signs, modular sofas, clean dashboards, and crisp map symbols. Linework is decisive and varied, with thick outer contours and thin interior detail. Shapes are simplified but grounded in realistic proportions, especially for bodies, hands, cars, and storefronts. Texture is nearly absent; surfaces read as smooth, even, and fresh. Lighting is soft overcast daylight, flattening contrast and keeping shadows broad, cool, and gentle. The palette stays near-monochrome: charcoal, slate, fog gray, pale gray, and white, with one accent color reserved for routes, warnings, UI highlights, and the slow spread of the uncanny. Faces are readable and humane, with clear brows, noses, and mouths, slightly exaggerated for expression but never caricatured. Eyes stay simple and direct. Cosmic intrusion appears through shape and color disruption, not grime.",
+   "image": "img/a063.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     3,
+     3,
+     3,
+     1,
+     1,
+     0
+    ],
+    "match": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": 64,
+   "chromosome": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    2
+   ],
+   "round": 3,
+   "brief": "Cel-shaded illustration with crisp, contemporary indie-game shapes and a slightly elongated cast. Keep forms clean, readable, and graphic: broad shoulders, narrow waists, long hands, tall doorframes, compact cars, square diners. Use cool blues and violets throughout, then warm the edges with golden-hour light only where sun strikes skin, chrome, and storefront glass. Linework should be confident and economical, with varied thickness for silhouette and facial emphasis. Surfaces carry visible brush texture, especially in skies, asphalt, wallpaper, and clothing folds, so every asset feels hand-painted rather than smooth. Faces are simple and humane: large but not exaggerated eyes, straight brows, small noses, clear mouth shapes, subtle cheek planes, and soft under-eye shadows. Keep expressions dry, tired, wary, or quietly kind. Route maps, portraits, and icons should all share the same angular, slightly compressed geometry, with strong value contrast, cool shadow masses, and luminous violet-blue dusk atmosphere.",
+   "image": "img/a064.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     2,
+     2,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 65,
+   "chromosome": [
+    0,
+    0,
+    1,
+    3,
+    3,
+    0
+   ],
+   "round": 3,
+   "brief": "Last Mile is rendered in crisp pixel art with the clarity of a contemporary browser game and the elegance of mid-century modern graphic design. Use saturated complementary pairs: electric cyan against hot orange, magenta against lime, violet against acid yellow, all cut by deep indigo night and black shadow. Every scene is lit by streetlights, neon signs, motel windows, and dashboard glow, creating hard-edged pools of color and long graphic shadows. Shapes are simple, modular, and posterlike: low roofs, boxy cars, clean doorframes, spare furniture, broad route lines, and icons built from bold silhouettes. Characters are caricatured with oversized heads, narrow shoulders, long hands, and readable poses. Faces are drawn with minimal pixels: large eyes, sharp brows, clear mouths, and a few decisive planes for nose and cheek. Texture is almost absent; surfaces feel perfectly clean, flat, and digital, with no grime, grain, or paper tooth. The atmosphere stays humane, ordinary, and quietly uncanny.",
+   "image": "img/a065.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     3,
+     2,
+     3,
+     3,
+     1,
+     3
+    ],
+    "match": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 66,
+   "chromosome": [
+    1,
+    1,
+    2,
+    0,
+    0,
+    1
+   ],
+   "round": 3,
+   "brief": "Clean digital painting with the crisp clarity of 1980s Japanese anime: real-world proportions, assertive silhouettes, and disciplined shapes. The palette stays cool and sparse\u2014midnight blue, slate blue, indigo, violet, blue-gray, and white highlights\u2014so every scene feels hushed even at noon. Bright midday sun carves hard-edged shadows across porches, asphalt, windshields, and faces, creating sharp contrast and graphic readability for maps, portraits, and icons. Linework is clean, thin, and economical, used to define hair, collars, route markers, and object edges without sketchiness. Shapes should be practical and legible: boxy cars, simple suburban architecture, narrow motel volumes, and rounded human gestures. Texture is minimal, with subtle film grain and smooth paint transitions rather than visible brushwork. Faces are realistic but slightly idealized: clear eyes, restrained mouths, firm noses, and readable expressions built from small shifts in brow, jaw, and gaze. The result is ordinary, humane, and quietly uncanny.",
+   "image": "img/a066.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     2,
+     1,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 67,
+   "chromosome": [
+    3,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "round": 3,
+   "brief": "Bold comic ink lines, flat fills, and crisp graphic shapes define every asset. The world reads as contemporary indie illustration, with chunky, round character proportions and simplified suburban geometry. Palette stays in soft pastels only: powder blue, seafoam, blush pink, warm peach, pale lavender, butter yellow, and muted mint, all lifted by soft overcast daylight. Shadows are minimal, cool, and clean; there is no gritty texture, grain, or painterly noise. Faces are drawn with a few confident marks: wide cheek shapes, small noses, dot eyes or short lids, and mouths that shift quickly from polite to tired to uncanny. Portraits should feel humane and approachable at first glance, then slightly off in expression or silhouette as the cosmic pressure rises. The route map uses the same language at small scale: rounded nodes, clear paths, simple icons, and strong silhouette readability. Small UI icons remain bold, friendly, and instantly legible.",
+   "image": "img/a067.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     0,
+     0,
+     2,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 68,
+   "chromosome": [
+    2,
+    3,
+    3,
+    0,
+    1,
+    2
+   ],
+   "round": 3,
+   "brief": "Last Mile is a cel-shaded clear-line comic world drawn in graphite grays, white, and deep charcoal, cut by one relentless accent: traffic-red. The suburbs, diners, motels, and station wagons are built from crisp contour lines, flat planes, and clean geometry, with slightly elongated people standing tall and narrow. Bright midday sun throws hard-edged shadows across porches, asphalt, and linoleum, splitting forms into simple light and dark blocks. Brush texture is visible inside every shadow and sky wash, keeping the surfaces hand-painted beneath the clean line. Faces are readable at small size: large, calm eyes, sharp brows, compact noses, small mouths, and cheekbones modeled with two or three planes. For portraits, expressions stay restrained and humane; for route maps, roads and nodes remain minimal, diagrammatic, and legible; for icons, silhouettes reduce to bold shapes with the accent color reserved for warnings, distance, and cosmic intrusion at all scales, everywhere, without exception.",
+   "image": "img/a068.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     3,
+     0,
+     3,
+     1,
+     0,
+     1
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 69,
+   "chromosome": [
+    0,
+    0,
+    1,
+    2,
+    2,
+    3
+   ],
+   "round": 3,
+   "brief": "Pixel art with the clarity of mid-century modern advertising: bold, legible, and simplified to essential geometry. Use saturated complementary pairs\u2014teal/orange, cobalt/apricot, magenta/green\u2014held under warm golden-hour light, so every object glows with amber edges and long violet shadows. The world is clean suburban America translated into crisp graphic shapes: boxy homes, diner counters, motel signs, roads, and route nodes as rounded rectangles, circles, and arrows. Lines are minimal and hard-edged; no sketchiness, no texture, no grain, no weathering. Characters are chunky and round, with oversized torsos, compact limbs, and hands like mitts. Faces are drawn from a few sharp pixels: broad cheeks, dot eyes, simple brows, one-line mouths, and expressive silhouettes rather than detail. Portraits should read instantly at small size, with strong color blocking and clear emotional poses. Icons must be tiny, symbolic, and high contrast, always clean against dark or warm backgrounds.",
+   "image": "img/a069.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     2,
+     1,
+     2,
+     2,
+     3
+    ],
+    "match": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": 70,
+   "chromosome": [
+    3,
+    1,
+    2,
+    1,
+    0,
+    0
+   ],
+   "round": 3,
+   "brief": "Last Mile uses bold comic ink and flat color, with the crisp silhouette energy of 1980s Japanese anime. Everything is rendered in cool blues, slate violets, blue-grays, and pale cyan highlights under soft overcast daylight. Shapes are clean, readable, and slightly angular: boxy motels, neat porches, long roads, compact cars, and human figures with realistic proportions. Linework is confident and thick at outer contours, thinner in facial features and hands. Surfaces are perfectly clean digital color, with no grain, no painterly noise, and no texture beyond sharp graphic separation. Faces are expressive but restrained: clear jawlines, direct eyes, small mouths, strong brows, and simple shadow planes that hold emotion without caricature. Portraits should feel intimate and humane; route maps should read like precise diagram art; icons should be reduced to bold, instantly legible shapes. As the strange elements emerge, they should remain cool-toned, clean, and calmly uncanny.",
+   "image": "img/a070.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     1,
+     2,
+     1,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": 71,
+   "chromosome": [
+    1,
+    3,
+    3,
+    3,
+    3,
+    1
+   ],
+   "round": 3,
+   "brief": "Last Mile uses clean digital painting with European clear-line structure: crisp contours, flat-to-soft shadow transitions, and uncluttered silhouettes. The world sits in charcoal, slate, smoke, and off-white, with one accent color, electric amber, reserved for neon signs, dashboard glow, and the occasional key object. Night dominates every scene; streetlights carve hard pools of light, leaving edges to sink into cool black. Shapes are simple and legible: boxy diners, long sedans, narrow houses, thin poles, oversized route icons. Characters are caricatured, with slightly enlarged heads, sharp noses, heavy lids, and expressive mouths; faces read first through eyebrows, jawline, and silhouette, not detail. Skin is modeled with restrained gradients, never painterly muddle. Texture stays smooth, with only subtle film grain and faint digital noise across the finish. The tone remains dry, quiet, and clinical, even as the horizon begins to feel wrong in every portrait, map node, and icon at a glance.",
+   "image": "img/a071.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     3,
+     2,
+     3,
+     1,
+     0
+    ],
+    "match": [
+     1,
+     1,
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 72,
+   "chromosome": [
+    3,
+    0,
+    0,
+    3,
+    1,
+    3
+   ],
+   "round": 3,
+   "brief": "Bold comic ink defines every edge, with flat fills and no painterly blending. The look borrows from mid-century modern graphic design: clean rectangles, circles, arrows, and confident negative space. Everything is built from crisp graphic shapes with no texture, no grain, no film patina. Palette stays in soft pastels: dusty teal, pale aqua, muted coral, warm cream, lilac, and sage, all pushed darker at night by pools of indigo shadow, violet neon, and sodium amber streetlight. Characters are slightly elongated, with narrow shoulders, long hands, and subtle posture angles that suggest fatigue and salesmanship. Faces are simple and readable: strong brows, small mouths, tapered noses, and eyes drawn as clear shapes with minimal detail, so portraits work at tiny browser scale. The route map uses clean nodes, looping streets, and bold icon silhouettes. As cosmic strangeness grows, forms stay ordinary but warp in calm, geometric ways.",
+   "image": "img/a072.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     2,
+     2,
+     2,
+     3,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": 73,
+   "chromosome": [
+    0,
+    3,
+    1,
+    0,
+    2,
+    0
+   ],
+   "round": 3,
+   "brief": "Last Mile uses crisp pixel art with European clear-line clarity: every shape outlined cleanly, every form readable at icon size. The world is built from saturated complementary pairs under bright midday sun\u2014cobalt against orange, viridian against red, violet against yellow\u2014kept pure and high-contrast, with no muddy intermediates. Surfaces are perfectly clean digital color, flat and polished, with minimal texture and hard-edged shadow blocks. Suburbs, diners, motels, and sales offices feel familiar and compact, rendered as chunky, round volumes with generous curves and stout silhouettes. Characters have short bodies, large hands, broad shoulders, and simple clothing folds reduced to graphic bands. Faces are stylized and humane: big cheek planes, small noses, clear brows, dot eyes or narrow pupils, and mouths drawn as concise shapes for readable emotion. Midday light flattens color planes while throwing sharp, black-blue shadows. Cosmic strangeness should appear as clean geometric intrusions, not visual noise.",
+   "image": "img/a073.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     3,
+     3,
+     1,
+     0,
+     1,
+     3
+    ],
+    "match": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 74,
+   "chromosome": [
+    2,
+    2,
+    0,
+    2,
+    3,
+    1
+   ],
+   "round": 3,
+   "brief": "Cel-shaded illustration with clean, confident edges and contemporary indie-game clarity. Forms are built from simple geometry: rounded cars, boxy motels, soft suburban roofs, oversized hands, and slightly exaggerated torsos for a caricatured cast. Keep faces readable at portrait and icon scale: broad cheeks, compact noses, clear brows, small mouths, and expressive eye shapes with crisp highlights and minimal linework. Use a soft pastel palette only: dusty peach, warm cream, pale apricot, muted coral, sage green, powder blue, lilac, and gentle slate. Golden-hour light wraps every scene in long amber shadows and glowing edges, with bright warm planes against cooler shaded sides. Texture is smooth and modern, then lightly broken by subtle film grain across all assets. The route map should feel like a tidy tabletop diagram with hand-drawn roads and nodes. Daily life stays mundane and humane; cosmic distortion appears as clean, unsettling geometry and color shifts, never louder than the sales report tone.",
+   "image": "img/a074.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     2,
+     2,
+     1,
+     0
+    ],
+    "match": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": 75,
+   "chromosome": [
+    1,
+    2,
+    2,
+    1,
+    0,
+    2
+   ],
+   "round": 3,
+   "brief": "Clean digital painting with visible brush texture, shaped by contemporary indie-game clarity: simplified forms, strong silhouettes, and readable details at browser scale. The world is 1968 through cars, clothes, hair, signage, and interiors, not through nostalgia varnish. Use a cool palette only: slate blue, cobalt, indigo, violet, blue-gray, and pale lavender highlights. Lighting is soft overcast daylight, so shadows are broad, diffuse, and low-contrast; edges stay crisp but never harsh. Lines should be thin, confident, and selective, used to anchor faces, hands, dashboards, route-map roads, and icon contours. Shapes are grounded and realistic: square shoulders, practical jackets, compact diners, low motels, straight street grids, simple map geometry. Texture should remain painterly and slightly dry, with visible strokes in skies, fabric, asphalt, and skin. Faces are naturalistic and humane, with subtle asymmetry, tired eyes, modest mouths, and restrained expressions that can read at portrait size. Cosmi\u0441 intrusion arrives as colder violet halos, warped horizons, and impossible node patterns.",
+   "image": "img/a075.jpg",
+   "source": "run3",
+   "fidelity": {
+    "seen": [
+     1,
+     2,
+     2,
+     1,
+     0,
+     2
+    ],
+    "match": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ ],
+ "verdicts": [],
+ "excluded": [],
+ "strained": [
+  [
+   0,
+   0,
+   4,
+   0,
+   "Pixel art can depict realistic figures, but realism is harder to read in tiny sprites and may fight the style\u2019s simplification."
+  ],
+  [
+   0,
+   0,
+   5,
+   2,
+   "Visible brush texture fights the hard-edged logic of pixel art, though it could be limited to backgrounds or overlays."
+  ],
+  [
+   0,
+   0,
+   5,
+   3,
+   "Crisp graphic shapes are compatible with retro UI, but they pull the style away from pixel-specific resolution cues."
+  ],
+  [
+   0,
+   1,
+   5,
+   3,
+   "Highly crisp graphic shapes can work, but they reduce the sense of painted form and material."
+  ],
+  [
+   0,
+   2,
+   5,
+   2,
+   "Strong brush texture softens the clarity that cel shading usually depends on."
+  ],
+  [
+   0,
+   3,
+   5,
+   2,
+   "Visible brush texture competes with the graphic directness of ink and flat fills."
+  ],
+  [
+   1,
+   1,
+   2,
+   3,
+   "Near-monochrome with one accent color is possible, but it works against the exuberant color language usually associated with 1980s anime."
+  ],
+  [
+   1,
+   0,
+   4,
+   2,
+   "Chunky, round proportions can work, but they push the style toward toy-like or mascot-like forms that sit somewhat off-center from mid-century modern restraint."
+  ],
+  [
+   1,
+   0,
+   4,
+   3,
+   "Caricature is possible for salespeople and townsfolk, but it starts to fight the design\u2019s clean, controlled graphic language."
+  ],
+  [
+   1,
+   0,
+   5,
+   2,
+   "Painterly texture softens the disciplined mid-century look, but it can work if used sparingly."
+  ],
+  [
+   1,
+   1,
+   5,
+   2,
+   "Visible painterly texture pushes against the cel-animation clarity typical of 1980s anime."
+  ],
+  [
+   1,
+   3,
+   5,
+   2,
+   "Heavy painterly texture clashes somewhat with the defined, controlled look of clear-line comics."
+  ],
+  [
+   2,
+   0,
+   3,
+   0,
+   "Soft pastels can work in hard midday light, but the contrast-heavy shadows push against their usually gentler, airy feel."
+  ],
+  [
+   2,
+   2,
+   3,
+   2,
+   "Golden hour is warm by nature, so a cool palette needs deliberate art direction to avoid feeling at odds with the light."
+  ],
+  [
+   2,
+   0,
+   4,
+   3,
+   "Pastels can soften caricature, but the emotional tone may drift toward whimsy unless carefully controlled."
+  ],
+  [
+   2,
+   2,
+   4,
+   3,
+   "The combination is workable, but caricature plus cool monochromatic mood can fight each other unless balanced carefully."
+  ],
+  [
+   4,
+   0,
+   5,
+   3,
+   "Realistic anatomy and crisp textureless graphic shapes can work, but the combination pushes toward a more poster-like abstraction that slightly fights the realistic proportion choice."
+  ]
+ ],
+ "rounds": [
+  {
+   "round": 3,
+   "kind": "covering design, human-only pool",
+   "ids": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75
+   ]
+  }
+ ]
+}

@@ -187,7 +187,7 @@ def realize():
                              "Describe palette, line, shapes, texture, lighting, and how faces are drawn." + CFG.get("brief_rule", ""))
             a["brief"] = brief
         image(f"image-{a['id']}", f"Style brief:\n{a['brief']}\n\nScene to illustrate in exactly this style:\n{CFG['test_subject']}\n"
-              "No text, no logos, no borders." + CFG.get("image_rule", ""), IMG / f"a{a['id']:03d}.png")
+              "No text, no logos, no borders." + CFG.get("image_rule", "").replace("{settings}", describe(a["chromosome"]) if a.get("chromosome") else ""), IMG / f"a{a['id']:03d}.png")
         a["image"] = f"img/a{a['id']:03d}.jpg"
         return a
 

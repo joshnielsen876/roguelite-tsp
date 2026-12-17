@@ -1,0 +1,75 @@
+{
+ "goal": "An art direction for 'Last Mile', a browser roguelite about a door-to-door salesperson in an alternate 1968. Each map is a traveling-salesman routing puzzle. The surface is mundane and humane (suburbs, diners, motels, the people met while selling are the heart of the game); cosmic, world-ending strangeness creeps in over many runs while the dry tone of sales reports never changes. The art must work for character portraits, a route map, and small icons. The game ships in web browsers today, so the art style is free to be contemporary; only the setting is 1968.",
+ "test_subject": "A screenshot from the game during a conversation. On the left, a waist-up portrait of a traveling saleswoman in her twenties holding a sample case. On the right, an older woman standing in her open front doorway. Behind them, a suburban street. Somewhere in the sky is one small detail that is very slightly wrong. Along the bottom, an empty dialogue panel with no words in it.",
+ "parameters": [
+  {
+   "name": "Rendering",
+   "values": [
+    "pixel art",
+    "clean digital painting",
+    "cel-shaded illustration",
+    "bold comic ink with flat color"
+   ]
+  },
+  {
+   "name": "Design influence",
+   "values": [
+    "mid-century modern graphic design",
+    "1980s Japanese anime",
+    "contemporary indie games",
+    "European clear-line comics"
+   ]
+  },
+  {
+   "name": "Palette",
+   "values": [
+    "soft pastels",
+    "saturated complementary colors",
+    "cool blues and violets",
+    "near-monochrome with one accent color"
+   ]
+  },
+  {
+   "name": "Lighting and time of day",
+   "values": [
+    "bright midday sun with hard shadows",
+    "soft overcast daylight",
+    "golden hour",
+    "night under streetlights and neon"
+   ]
+  },
+  {
+   "name": "Character proportion",
+   "values": [
+    "realistic",
+    "slightly elongated",
+    "chunky and round",
+    "caricature"
+   ]
+  },
+  {
+   "name": "Surface finish",
+   "values": [
+    "perfectly clean digital color",
+    "subtle film grain",
+    "visible painterly brush texture",
+    "crisp graphic shapes with no texture"
+   ]
+  }
+ ],
+ "rubric": [
+  "Tone: the image feels mundane and warm, with room for a quiet strangeness.",
+  "People: the characters feel like specific people you would want to talk to.",
+  "Readability: the scene and figures read clearly, and the style would still read at small sizes.",
+  "Distinctiveness: the look would stand out among other games.",
+  "Mood: light, color, and atmosphere make you want to be in this world.",
+  "Range: the style could plausibly stretch from a suburban porch to a world-ending vista.",
+  "Craft: the image is coherent and well made, with no confusing or broken elements."
+ ],
+ "held_out": [
+  "Which image would make you click on the game's store page?",
+  "Which image better suggests that something cosmic is hiding under an ordinary world?"
+ ],
+ "brief_rule": " Use only colors that follow from the palette choice and the lighting choice; do not add period colors the choices do not call for. Do not describe aged, yellowed or printed paper unless a choice asks for it.",
+ "image_rule": " Render it as a modern game screenshot. Apply only the texture and color the brief asks for; do not age, yellow or tint the image. These settings must be clearly visible in the image: {settings}."
+}
