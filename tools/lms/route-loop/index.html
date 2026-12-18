@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Route loop search</title>
-<meta name="claude:search" content="A gray-box playable sandbox for the route-planning screen of a traveling-salesman roguelite. The player plays short territories under different combinations of mechanics, then picks which loop they would rather keep playing. A preference model in the page proposes the next combinations and applies written stopping rules.">
+<meta name="claude:search" content="A gray-box playable sandbox for the route-planning screen of a traveling-salesman roguelite, scoped to its first act. The player learns a plain route loop, then plays territories that add one mechanic at a time, and says which loop they would rather keep playing. A preference model in the page proposes the next combinations and applies written stopping rules.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--panel:light-dark(#ffffff,#13242e);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#566872,#9db0b8);--line:light-dark(#d7dccf,#2a3d48);--sea:light-dark(#bfe3ee,#173847);--acc:#d6127e;--brown:#a8551b;--good:light-dark(#1d7a4a,#5fd39a);--bad:light-dark(#b3261e,#ff8a80)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--panel:light-dark(#ffffff,#13242e);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#566872,#9db0b8);--line:light-dark(#d7dccf,#2a3d48);--sea:light-dark(#bfe3ee,#173847);--acc:#d6127e;--brown:#a8551b;--car:#2f6fd6;--good:light-dark(#1d7a4a,#5fd39a);--bad:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
 header{background:var(--sea);padding:14px 16px 0}
 header h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0 0 4px;font-weight:800}
-header p{margin:0 0 10px;color:var(--mute);max-width:70ch}
+header p{margin:0 0 10px;color:var(--mute);max-width:75ch}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{padding:10px 16px;text-decoration:none;color:var(--ink);border-radius:8px 8px 0 0;font-weight:600}
 nav a[aria-current]{background:var(--bg)}
@@ -24,39 +24,52 @@ h2{font-size:24px;line-height:1.15;margin:18px 0 8px}
 h3{font-size:18px;margin:14px 0 6px}
 button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.sm{min-height:36px;padding:4px 10px;font-size:14px}
 button:disabled{opacity:.45;cursor:not-allowed}
-button.on{outline:3px solid var(--acc)}
 button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-textarea,input[type=text]{font:inherit;font-size:16px;width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+textarea{font:inherit;font-size:16px;width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .play{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:860px){.play{grid-template-columns:minmax(0,1fr)}}
 .map{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.map svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.map svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
 .side{display:grid;gap:12px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .nums div{display:grid}.nums b{font-size:24px;line-height:1.1}.nums span{font-size:13px;color:var(--mute)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .rules{margin:0;padding-left:18px;font-size:14px}
+.rules li{margin:3px 0}
 .mute{color:var(--mute);font-size:14px}
 .warn{color:var(--bad);font-weight:600}
 .okc{color:var(--good);font-weight:600}
-.fore{border-left:4px solid var(--acc);padding:6px 10px;background:light-dark(#fde7f2,#3a1428);border-radius:6px;font-size:15px}
+.hint{border-left:4px solid var(--acc);padding:6px 10px;background:light-dark(#fde7f2,#3a1428);border-radius:6px;font-size:15px}
 .log{font-size:14px;max-height:200px;overflow:auto;margin:0;padding-left:18px}
 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:700px){.cmp{grid-template-columns:minmax(0,1fr)}}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:44px;cursor:pointer}
+.tags label,.und label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:44px;cursor:pointer}
+.und{display:grid;gap:8px;margin:8px 0}
+.und>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.und b{min-width:14em}
+.plist{list-style:none;margin:6px 0 0;padding:0;max-height:260px;overflow:auto}
+.plist li{display:flex;gap:6px;align-items:center;padding:2px 0;border-bottom:1px solid var(--line)}
+.plist li>span{flex:1}
+.plist li.sel{background:light-dark(#fde7f2,#3a1428)}
 .bar{position:relative;height:18px;background:light-dark(#eef0e8,#1b2f3a);border-radius:4px}
 .bar i{position:absolute;top:0;bottom:0;background:var(--acc);opacity:.85}
 .bar s{position:absolute;top:3px;bottom:3px;background:var(--ink);opacity:.35;text-decoration:none}
 .bar u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);left:50%}
 .eff{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em 4em;gap:6px 10px;align-items:center;font-size:14px}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-pre,.scroll{overflow-x:auto}
-.charter dt{font-weight:800;margin-top:12px}.charter dd{margin:2px 0 0 0;max-width:80ch}
+.scroll{overflow-x:auto}
+.charter dt{font-weight:800;margin-top:12px}.charter dd{margin:2px 0 0 0;max-width:82ch}
 .pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;background:var(--sea)}
+.new{display:inline-block;border-radius:999px;padding:0 8px;font-size:12px;font-weight:800;background:var(--acc);color:#fff;margin-right:6px}
 .rule{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px;margin:6px 0}
+.intro{max-width:820px}
+.intro li{margin:6px 0}
+.ghost{max-width:760px}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.eff{grid-template-columns:minmax(0,1fr) 4.5em 4em}.eff .bar{grid-column:1/-1}}
 </style>
@@ -64,8 +77,8 @@ pre,.scroll{overflow-x:auto}
 </head>
 <body>
 <header>
-<h1>Route loop search</h1>
-<p>A layered morphological search over the mechanics of the mid-game route screen. You play short gray-box territories, say which loop you would rather keep playing, and the page proposes what to try next until a stopping rule fires.</p>
+<h1>Route loop search: Act 1</h1>
+<p>A layered morphological search over the mechanics of the route screen, starting with the first act. You learn a plain loop, then play territories that add one mechanic at a time, and you say which loop you would rather keep playing. The page proposes what to try next until a stopping rule fires.</p>
 <nav id="nav"><a href="#charter">Charter</a><a href="#play">Play</a><a href="#model">Model</a><a href="#log">Log</a></nav>
 </header>
 <main>
@@ -80,184 +93,152 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f1=x=>(Math.round(x*10)/10).toFixed(1);
 
-/* ---------- The morphological box ---------- */
+/* ---------- The morphological box (Act 1) ---------- */
 const P=[
- {k:'commit',n:'Commitment',v:['Whole route at once','Leg by leg, replan freely','Leg by leg, replanning costs 1 Pull'],
-  d:['You draw the full route and submit it. Changes during the trip are absorbed automatically.','You commit one leg at a time and may redraw the rest after every leg.','You commit one leg at a time. After the first leg the plan locks, and unlocking it costs 1 Pull.']},
- {k:'events',n:'Map changes',v:['Static map','Changes forecast one leg ahead','Surprise changes'],
-  d:['Nothing changes unless your own powers add Drift.','Before each leg you see what will change after it.','After each leg something may change without warning.']},
- {k:'profit',n:'Profit',v:['Cost only','Optional stops','Wager'],
-  d:['Only cost against allowance matters.','Four optional stops pay 3 Commission each, but they sit off the efficient route.','Before the first leg you may cut your own allowance for a Commission multiplier.']},
- {k:'trans',n:'Transport',v:['On foot','Sedan with parking','Rail line'],
-  d:['Every leg costs its length.','Driving costs 1.5 miles to start plus 0.4 per mile, and the car stays where you leave it. It must end at the Depot.','A rail line costs 2 miles to board plus 0.15 per mile between stations.']},
- {k:'power',n:'Map-editing power',v:['None','Relocation Order','Door pair'],
-  d:['No powers.','For 3 Pull, move one unvisited stop up to 3 miles. Adds 1 Drift.','For 4 Pull, place two doors. Walking between them is free. Adds 1 Drift.']},
+ {k:'commit',n:'Commitment',v:['Leg by leg, replan freely','Whole route at once'],
+  d:['You travel one leg at a time and may change the rest of your plan whenever you like.',
+     'You draw the whole route, then press Submit, and the trip runs by itself. If a new order arrives during the trip, it is slotted in where it costs least, and you cannot react.']},
+ {k:'events',n:'New orders',v:['No new orders','New orders announced one leg ahead','Surprise new orders'],
+  d:['The map never changes.',
+     'Sometimes a customer phones in a new order. A pink box tells you before your next leg where the new stop will appear after it, so you can replan first. Your allowance rises to cover it.',
+     'After each leg there is about a one-in-three chance that a customer phones in a new order without warning. It is slotted into your plan where it costs least, you can move it, and your allowance rises to cover it.']},
+ {k:'profit',n:'Optional customers',v:['Required stops only','Optional customers'],
+  d:['Every stop is required, and only your cost against the allowance matters.',
+     'Three orange diamonds are optional customers. Each pays 3 Commission, three times a required stop, but they sit off the efficient route, and their miles count against your allowance. Skip them or take them.']},
+ {k:'trans',n:'Transport',v:['On foot','Company sedan'],
+  d:['Every leg is walked and costs its length in miles.',
+     'Driving a leg costs 2 miles to start the car plus 0.4 per mile, so it pays on long legs between neighborhoods and not between neighbors. The car stays wherever you leave it: drive to a neighborhood, park, walk its houses, and come back to the car. Driving from a place where the car is not means first walking back to it. The car must end at the Depot.']},
  {k:'aid',n:'Planning aid',v:['None','Techniques','Second Opinion'],
-  d:['Only the live cost counter.','Uncross (1 Pull) removes your worst crossing. Nearest Door (2 Pull) completes your plan greedily.','A live readout of the best route the game knows from where you stand.']},
- {k:'cons',n:'Route constraint',v:['None','Appointment times','Pickups before deliveries'],
-  d:['No ordering rules.','Three stops must be reached before a stated mile on the trip counter, or a 4-mile rebooking fee applies.','Three parcels must be picked up before they can be delivered.']},
+  d:['Only the live cost counter.',
+     'Two techniques, each usable once per territory. Untangle finds the one reversal of a stretch of your route that saves the most miles, which usually removes a crossing. Nearest Door completes your plan by always going to the closest stop not yet in it.',
+     'A live box shows the best total the game knows from where you stand, and how far your plan sits above it.']},
+ {k:'review',n:'Review',v:['No review','Best route shown after settling'],
+  d:['After settling you see only your numbers.',
+     'After settling, the map shows your route next to the best route the game found for the same map, so you can see where your miles went.']},
 ];
 const NP=P.length;
 const OFF=[];{let o=0;for(const p of P){OFF.push(o);o+=p.v.length-1}}
 const K=OFF[NP-1]+P[NP-1].v.length-1;
 const fi=(i,a)=>OFF[i]+a-1;
-const feasPair=(i,a,j,b)=>!((i===0&&a===0&&j===1&&b===1)||(j===0&&b===0&&i===1&&a===1));
+const feasPair=(i,a,j,b)=>!((i===0&&a===1&&j===1&&b===1)||(j===0&&b===1&&i===1&&a===1));
 const feasible=x=>{for(let i=0;i<NP;i++)for(let j=i+1;j<NP;j++)if(!feasPair(i,x[i],j,x[j]))return false;return true};
 const ALL=[];(function rec(x,i){if(i===NP){if(feasible(x))ALL.push(x.slice());return}for(let a=0;a<P[i].v.length;a++){x[i]=a;rec(x,i+1)}})([],0);
 const ck=x=>x.join('');
 const ham=(x,y)=>x.reduce((s,v,i)=>s+(v!==y[i]),0);
-const MAXPLAYS=30,RSIZE=4,MARGIN=0.5,EPS=0.10,STABLE=2,SLACK=1.15,TAGS=['Felt clever','Felt informed','Felt cheated','Tedious','Tense','Wanted another'];
+const BASE=new Array(NP).fill(0);
+// The introduction ladder: one mechanic at a time, from the gentlest to the one that changes the most.
+const LADDER=[[5,1],[2,1],[3,1],[4,2],[4,1],[1,1],[1,2],[0,1]];
+const NREQ=9,MAXPLAYS=24,RSIZE=4,MARGIN=0.5,EPS=0.10,STABLE=2,SLACK=1.30,TAGS=['Felt clever','Felt informed','Felt cheated','Tedious','Tense','Wanted another'];
+const UND=[['Yes',1],['Partly',.6],['No',.25]];
 
 /* ---------- Random numbers ---------- */
 function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const gauss=R=>{let u=0;while(!u)u=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*R())};
 const shuffle=(a,R)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-/* ---------- Covering array of strength 2 ---------- */
-// 13 rows found offline by simulated annealing; every feasible value pair of every two mechanics appears at least once.
-const CA13=[[1,1,2,2,0,1,2],[1,0,2,1,2,1,0],[1,2,1,0,1,0,2],[0,2,1,0,2,1,2],[2,1,1,2,1,2,0],[2,1,2,0,2,0,1],[2,1,0,1,1,1,1],[0,0,1,1,0,0,1],[0,0,0,2,0,0,0],[2,0,0,0,1,2,2],[1,2,0,2,2,2,1],[2,2,1,0,0,2,0],[0,2,2,1,1,2,2]];
-function coverArray(){
- const rows=CA13.map(r=>r.slice()),cov=new Set(),miss=[];
- for(const r of rows)for(let i=0;i<NP;i++)for(let j=i+1;j<NP;j++)cov.add(i+','+r[i]+','+j+','+r[j]);
- for(let i=0;i<NP;i++)for(let j=i+1;j<NP;j++)for(let a=0;a<3;a++)for(let b=0;b<3;b++)if(feasPair(i,a,j,b)&&!cov.has(i+','+a+','+j+','+b))miss.push([i,a,j,b]);
- if(miss.length||!rows.every(feasible))console.error('covering array incomplete',miss);
- const R=mul(5);let x;do{x=ALL[Math.floor(R()*ALL.length)]}while(rows.some(y=>ham(x,y)<3));rows.push(x);
- return shuffle(rows,mul(Date.now()%1e6));
-}
-
-/* ---------- Map generation ---------- */
+/* ---------- Map generation: a suburb of two or three neighborhoods ---------- */
 const W=24,H=16;
 const dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function genBase(seed){
  const R=mul(seed);
  const depot={id:0,t:'depot',x:W/2+(R()-.5)*3,y:H/2+(R()-.5)*2,lab:'Depot'};
- const k=R()<.5?3:4,C=[];let tries=0;
- while(C.length<k){const c={x:2.5+R()*(W-5),y:2.5+R()*(H-5)};tries++;const md=tries>400?4:6;if(C.every(o=>dist(o,c)>md)&&dist(c,depot)>3)C.push(c)}
+ const k=R()<.5?2:3,C=[];let tries=0;
+ while(C.length<k){const c={x:2.5+R()*(W-5),y:2.5+R()*(H-5)};tries++;const md=tries>400?6:9;if(C.every(o=>dist(o,c)>md)&&dist(c,depot)>4)C.push(c)}
  const nodes=[depot];
- for(let i=0;i<12;i++){const c=C[i%k];let p,t=0;do{p={x:clamp(c.x+gauss(R)*1.7,.8,W-.8),y:clamp(c.y+gauss(R)*1.7,.8,H-.8)};t++}while(t<50&&nodes.some(o=>dist(o,p)<1));
+ for(let i=0;i<NREQ;i++){const c=C[i%k];let p,t=0;do{p={x:clamp(c.x+gauss(R)*1.0,.8,W-.8),y:clamp(c.y+gauss(R)*1.0,.8,H-.8)};t++}while(t<60&&nodes.some(o=>dist(o,p)<1.0));
   nodes.push({id:nodes.length,t:'req',x:p.x,y:p.y,lab:String.fromCharCode(65+i)})}
  const R2=mul(seed+11),opt=[];
- for(let i=0;i<4;i++){let bp=null,bd=-1;for(let t=0;t<40;t++){const p={x:1+R2()*(W-2),y:1+R2()*(H-2)};const d=Math.min(...nodes.concat(opt).map(o=>dist(o,p)));if(d>bd&&d<4.5){bd=d;bp=p}}
-  if(!bp)bp={x:1+R2()*(W-2),y:1+R2()*(H-2)};opt.push({id:13+i,t:'opt',x:bp.x,y:bp.y,lab:'O'+(i+1)})}
- const R3=mul(seed+23);
- const st=C.map(c=>({x:clamp(c.x+(R3()-.5)*2,.6,W-.6),y:clamp(c.y+(R3()-.5)*2,.6,H-.6)}));
- st.push({x:depot.x+(R3()-.5)*2,y:depot.y+(R3()<.5?-2:2)});st.sort((a,b)=>a.x-b.x);
- const R4=mul(seed+37);const ids=shuffle([...Array(12).keys()].map(i=>i+1),R4);
- return {nodes,opt,st,appts:ids.slice(0,3),pairs:[[ids[3],ids[4]],[ids[5],ids[6]],[ids[7],ids[8]]]};
+ for(let i=0;i<3;i++){let bp=null,bd=-1;for(let t=0;t<40;t++){const p={x:1+R2()*(W-2),y:1+R2()*(H-2)};const d=Math.min(...nodes.concat(opt).map(o=>dist(o,p)));if(d>bd&&d<4.5){bd=d;bp=p}}
+  if(!bp)bp={x:1+R2()*(W-2),y:1+R2()*(H-2)};opt.push({id:NREQ+1+i,t:'opt',x:bp.x,y:bp.y,lab:'O'+(i+1)})}
+ return {nodes,opt};
 }
 
 /* ---------- Costs ---------- */
-function zm(g,A,B){for(const z of g.zones)if(dist(A,z)<z.r||dist(B,z)<z.r)return 1.6;return 1}
-function railCum(st){const c=[0];for(let i=1;i<st.length;i++)c.push(c[i-1]+dist(st[i-1],st[i]));return c}
-function legBase(g,A,B){
- let c=dist(A,B),m='walk';
- if(g.st.length){const S=g.st,cu=g.cum;for(let i=0;i<S.length;i++){const ai=dist(A,S[i]);if(ai>=c)continue;for(let j=0;j<S.length;j++){if(i===j)continue;const v=ai+2+.15*Math.abs(cu[i]-cu[j])+dist(S[j],B);if(v<c){c=v;m='rail'}}}}
- if(g.doors.length===2){const[D1,D2]=g.doors;const v=Math.min(dist(A,D1)+dist(D2,B),dist(A,D2)+dist(D1,B));if(v<c){c=v;m='door'}}
- return {c:c*zm(g,A,B),m};
-}
 function evalSeq(g,seq,st){
- const pos=st?st.pos:g.pos,car0=st?st.car:g.car,spent0=st?st.spent:g.spent,N=g.nodes;
+ const pos=st?st.pos:g.pos,car0=st?st.car:g.car,spent0=st?st.spent:g.spent,N=g.nodes,ov=st&&st.noOv?{}:g.ov;
  const path=[pos,...seq,0],L=path.length-1,legs=[];let end=0;
- if(g.cfg[3]!==1){for(let k=0;k<L;k++){const b=legBase(g,N[path[k]],N[path[k+1]]);legs.push({a:path[k],b:path[k+1],m:b.m,c:b.c})}}
+ if(car0==null){for(let k=0;k<L;k++){const a=path[k],b=path[k+1];legs.push({a,b,m:'walk',c:dist(N[a],N[b]),pts:[N[a],N[b]]})}}
  else{
   let dp=new Map([[car0,{v:0}]]);const steps=[];
   for(let k=0;k<L;k++){
-   const a=path[k],b=path[k+1],A=N[a],B=N[b],base=legBase(g,A,B),z=zm(g,A,B),d=dist(A,B),nd=new Map();
-   const put=(c,v,pc,m,lc)=>{const o=nd.get(c);if(!o||v<o.v)nd.set(c,{v,pc,m,lc})};
-   for(const[c,o]of dp){put(c,o.v+base.c,c,base.m,base.c);
-    if(c===a){const lc=z*(1.5+.4*d);put(b,o.v+lc,c,'drive',lc)}
-    else{const lc=z*(dist(A,N[c])+1.5+.4*dist(N[c],B));put(b,o.v+lc,c,'fetch',lc)}}
+   const a=path[k],b=path[k+1],A=N[a],B=N[b],d=dist(A,B),nd=new Map(),want=ov[a+'-'+b];
+   const put=(c,v,pc,m,lc,pts)=>{const q=nd.get(c);if(!q||v<q.v)nd.set(c,{v,pc,m,lc,pts})};
+   for(const[c,q]of dp){
+    if(want!=='drive')put(c,q.v+d,c,'walk',d,[A,B]);
+    if(want!=='walk'){if(c===a){const lc=2+.4*d;put(b,q.v+lc,c,'drive',lc,[A,B])}
+     else{const lc=dist(A,N[c])+2+.4*dist(N[c],B);put(b,q.v+lc,c,'fetch',lc,[A,N[c],B])}}
+   }
    steps.push(nd);dp=nd;
   }
-  let bc=null,bv=1e18,be=0;for(const[c,o]of dp){const e=c===0?0:dist(N[0],N[c])+1.5+.4*dist(N[c],N[0]);if(o.v+e<bv){bv=o.v+e;bc=c;be=e}}
-  end=be;let car=bc;const tmp=[];for(let k=L-1;k>=0;k--){const o=steps[k].get(car);tmp.push({a:path[k],b:path[k+1],m:o.m,c:o.lc,car});car=o.pc}
+  let bc=null,bv=1e18,be=0;for(const[c,q]of dp){const e=c===0?0:dist(N[0],N[c])+2+.4*dist(N[c],N[0]);if(q.v+e<bv){bv=q.v+e;bc=c;be=e}}
+  end=be;let car=bc;const tmp=[];for(let k=L-1;k>=0;k--){const q=steps[k].get(car);tmp.push({a:path[k],b:path[k+1],m:q.m,c:q.lc,pts:q.pts,forced:!!ov[path[k]+'-'+path[k+1]]});car=q.pc}
   legs.push(...tmp.reverse());
  }
- let t=spent0,pen=0;const late=[];
- for(const l of legs){t+=l.c;const n=N[l.b];if(n.due&&t>n.due+1e-9&&!g.vis.includes(l.b)){late.push(l.b);pen+=4}}
- let invalid=false;const order=new Map(seq.map((x,i)=>[x,i]));
- for(const[p,d]of g.pairs){if(order.has(d)&&!g.vis.includes(p)&&!(order.has(p)&&order.get(p)<order.get(d)))invalid=true}
  const cost=legs.reduce((s,l)=>s+l.c,0)+end;
- return {cost,legs,end,pen,late,invalid};
+ return {cost,legs,end};
 }
 function solve(g,ids,st){
- const f=s=>{const e=evalSeq(g,s,st);return e.cost+e.pen+(e.invalid?1e4:0)};
- const pos=st?st.pos:g.pos;let cur=pos,left=ids.slice(),s=[];
- while(left.length){let bi=-1,bd=1e18;left.forEach((x,i)=>{if(g.pairs.some(([p,d])=>d===x&&left.includes(p)))return;const d=dist(g.nodes[cur],g.nodes[x]);if(d<bd){bd=d;bi=i}});if(bi<0)bi=0;cur=left[bi];s.push(cur);left.splice(bi,1)}
+ st=Object.assign({pos:g.pos,car:g.car,spent:g.spent},st||{},{noOv:true});
+ const f=s=>evalSeq(g,s,st).cost;
+ let cur=st.pos,left=ids.slice(),s=[];
+ while(left.length){let bi=0,bd=1e18;left.forEach((x,i)=>{const d=dist(g.nodes[cur],g.nodes[x]);if(d<bd){bd=d;bi=i}});cur=left[bi];s.push(cur);left.splice(bi,1)}
  const improve=s=>{let v=f(s),ch=true,guard=0;while(ch&&guard++<60){ch=false;
   for(let i=0;i<s.length-1;i++)for(let j=i+1;j<s.length;j++){const t=s.slice(0,i).concat(s.slice(i,j+1).reverse(),s.slice(j+1));const w=f(t);if(w<v-1e-9){s=t;v=w;ch=true}}
   for(let i=0;i<s.length;i++)for(let j=0;j<s.length;j++){if(i===j)continue;const t=s.slice();const[x]=t.splice(i,1);t.splice(j,0,x);const w=f(t);if(w<v-1e-9){s=t;v=w;ch=true}}}
   return [s,v]};
  let[bs,bv]=improve(s);const R=mul(42+ids.length);
- for(let r=0;r<4&&bs.length>3;r++){let t=bs.slice();for(let q=0;q<2;q++){const i=Math.floor(R()*t.length),j=Math.floor(R()*t.length);const[a,b]=[Math.min(i,j),Math.max(i,j)];t=t.slice(0,a).concat(t.slice(a,b+1).reverse(),t.slice(b+1))}
+ for(let r=0;r<5&&bs.length>3;r++){let t=bs.slice();for(let q=0;q<2;q++){const i=Math.floor(R()*t.length),j=Math.floor(R()*t.length);const[a,b]=[Math.min(i,j),Math.max(i,j)];t=t.slice(0,a).concat(t.slice(a,b+1).reverse(),t.slice(b+1))}
   const[ts,tv]=improve(t);if(tv<bv-1e-9){bs=ts;bv=tv}}
  return {seq:bs,cost:bv};
 }
 
 /* ---------- Territory ---------- */
-const WAGERS=[{cut:0,m:1,n:'No wager'},{cut:.05,m:1.5,n:'Cut 5%, ×1.5'},{cut:.10,m:2,n:'Cut 10%, ×2'},{cut:.15,m:3,n:'Cut 15%, ×3'}];
 function newGame(cfg,seed){
  const b=genBase(seed);
  const nodes=b.nodes.map(n=>({...n})).concat(cfg[2]===1?b.opt.map(n=>({...n})):[]);
- const st=cfg[3]===2?b.st:[];
- const g={cfg,seed,nodes,st,cum:railCum(st),car:cfg[3]===1?0:null,pos:0,spent:0,vis:[0],hist:[],plan:[],doors:[],zones:[],pull:6,drift:0,events:0,newN:0,
-  log:[],fore:null,locked:false,wager:0,phase:cfg[2]===2?'wager':'plan',pairs:cfg[6]===2?b.pairs:[],used:{tech:0,reloc:0,door:0,unlock:0,opt:0,drive:0,rail:0,doorLeg:0,replan:0},
-  legs:0,adjust:0,sel:null,mode:null,pick:null,doorPts:[],msg:'',dirty:false};
+ const g={cfg,seed,nodes,car:cfg[3]===1?0:null,pos:0,spent:0,vis:[0],hist:[],plan:[],ov:{},events:0,newN:0,log:[],fore:null,phase:'plan',
+  tech:{unc:1,nn:1},used:{tech:0,opt:0,drive:0,modeSet:0,edits:0},legs:0,adjust:0,sel:null,selStop:null,msg:'',undo:[],flash:null};
  const req=nodes.filter(n=>n.t==='req').map(n=>n.id);
- const s0={pos:0,car:g.car,spent:0};
- const sol=solve(g,req,s0);
- if(cfg[6]===1){const ev=evalSeq(g,sol.seq,s0);let t=0;const arr={};ev.legs.forEach(l=>{t+=l.c;arr[l.b]=t});for(const id of b.appts)nodes[id].due=Math.round(arr[id]*1.2+1)}
+ const sol=solve(g,req,{pos:0,car:g.car,spent:0});
  g.par=sol.cost;g.parSeq=sol.seq;g.allow=g.par*SLACK;
  return g;
 }
 const reqLeft=g=>g.nodes.filter(n=>n.t==='req'&&!g.vis.includes(n.id)).map(n=>n.id);
-const allowance=g=>g.allow*(1-WAGERS[g.wager].cut);
-function canEdit(g){return g.phase==='plan'&&!(g.cfg[0]===2&&g.locked)}
+const canEdit=g=>g.phase==='plan';
 function rollEvent(g){
- const R=mul(g.seed*31+g.legs*977+g.events*13+7),p=(g.cfg[1]?.35:0)+.12*g.drift;
- if(g.events>=4||R()>=p)return null;
- const r=R(),unv=g.nodes.filter(n=>n.t!=='depot'&&!g.vis.includes(n.id));
- if(r<.35||!unv.length){let p2,t=0;do{p2={x:1+R()*(W-2),y:1+R()*(H-2)};t++}while(t<40&&g.nodes.some(o=>dist(o,p2)<1.5));return {type:'new',x:p2.x,y:p2.y}}
- const n=unv[Math.floor(R()*unv.length)];
- if(r<.7){const a=R()*Math.PI*2,l=2+R()*1.5;return {type:'move',id:n.id,x:clamp(n.x+Math.cos(a)*l,.8,W-.8),y:clamp(n.y+Math.sin(a)*l,.8,H-.8)}}
- return {type:'jam',x:clamp(n.x+(R()-.5)*2,1,W-1),y:clamp(n.y+(R()-.5)*2,1,H-1),r:2.5};
+ const R=mul(g.seed*31+g.legs*977+g.events*13+7);
+ if(!g.cfg[1]||g.events>=2||R()>=.35)return null;
+ let p,t=0;do{p={x:1+R()*(W-2),y:1+R()*(H-2)};t++}while(t<40&&g.nodes.some(o=>dist(o,p)<1.5));return {type:'new',x:p.x,y:p.y};
 }
-function descEvent(g,e){if(!e||e.type==='none')return 'Nothing will change after this leg.';
- if(e.type==='new')return 'A new order appears: one more required stop.';
- if(e.type==='move')return 'Stop '+g.nodes[e.id].lab+' moves '+f1(dist(g.nodes[e.id],e))+' miles.';
- return 'A traffic jam: legs that start or end inside the red circle cost 60% more.'}
-function cheapestInsert(g,seq,id,st){let bi=0,bv=1e18;for(let i=0;i<=seq.length;i++){const t=seq.slice();t.splice(i,0,id);const e=evalSeq(g,t,st);const v=e.cost+e.pen+(e.invalid?1e4:0);if(v<bv){bv=v;bi=i}}return {i:bi,v:bv}}
+function cheapestInsert(g,seq,id,st){let bi=0,bv=1e18;for(let i=0;i<=seq.length;i++){const t=seq.slice();t.splice(i,0,id);const v=evalSeq(g,t,st).cost;if(v<bv){bv=v;bi=i}}return {i:bi,v:bv}}
 function applyEvent(g,e){
  if(!e||e.type==='none')return;g.events++;
- if(e.type==='new'){const id=g.nodes.length;g.nodes.push({id,t:'req',x:e.x,y:e.y,lab:'N'+(++g.newN)});
-  const s0={pos:0,car:g.cfg[3]===1?0:null,spent:0},before=evalSeq(g,g.parSeq,s0).cost,ins=cheapestInsert(g,g.parSeq,id,s0);
-  const add=Math.max(0,ins.v-before)*SLACK;g.allow+=add;g.adjust+=add;
-  const ci=cheapestInsert(g,g.plan,id);g.plan.splice(ci.i,0,id);
-  g.log.push('New order '+g.nodes[id].lab+'. It was added to your plan where it costs least, and the allowance rose by '+f1(add)+' miles.')}
- else if(e.type==='move'){const n=g.nodes[e.id];n.x=e.x;n.y=e.y;g.log.push('Stop '+n.lab+' moved.')}
- else{g.zones.push({x:e.x,y:e.y,r:e.r});g.log.push('A traffic jam formed.')}
+ const id=g.nodes.length;g.nodes.push({id,t:'req',x:e.x,y:e.y,lab:'N'+(++g.newN)});
+ const s0={pos:0,car:g.cfg[3]===1?0:null,spent:0,noOv:true},before=evalSeq(g,g.parSeq,s0).cost,ins=cheapestInsert(g,g.parSeq,id,s0);
+ const add=Math.max(0,ins.v-before)*SLACK;g.allow+=add;g.adjust+=add;
+ const ci=cheapestInsert(g,g.plan,id);g.plan.splice(ci.i,0,id);g.flash=id;
+ g.log.push('A customer phoned in a new order: '+g.nodes[id].lab+'. It was slotted into your plan where it costs least, and your allowance rose by '+f1(add)+' miles.'+(g.cfg[0]===1?'':' You can move it like any other stop.'));
 }
 function commitLeg(g){
- const leftReq=reqLeft(g);
- if(!g.plan.length&&leftReq.length){g.msg='Your plan does not include every required stop yet.';return false}
+ if(!g.plan.length&&reqLeft(g).length){g.msg='Your plan does not include every required stop yet.';return false}
  const e=evalSeq(g,g.plan),l=e.legs[0];
- if(g.plan.length){const b=g.plan[0];if(g.pairs.some(([p,d])=>d===b&&!g.vis.includes(p))){g.msg='You must pick up that parcel before delivering it.';return false}}
  if(g.cfg[1]===1&&!g.fore)g.fore=rollEvent(g)||{type:'none'};
- g.spent+=l.c;if(l.m==='drive'||l.m==='fetch'){g.car=l.b;g.used.drive++}if(l.m==='rail')g.used.rail++;if(l.m==='door')g.used.doorLeg++;
- g.hist.push({a:l.a,b:l.b,m:l.m,c:l.c});g.pos=l.b;if(l.b!==0){g.vis.push(l.b);g.plan.shift()}g.legs++;g.msg='';
- const n=g.nodes[l.b];if(n.t==='opt')g.used.opt++;
- if(n.due&&g.spent>n.due+1e-9){g.spent+=4;g.log.push('Missed the appointment at '+n.lab+': 4-mile rebooking fee.')}
- if(l.b===0){if(e.end>0){g.spent+=e.end;g.log.push('Fetched the car and drove it back: '+f1(e.end)+' miles.')}settle(g);return true}
- if(g.cfg[0]===2)g.locked=true;
- if(g.cfg[1]===1){applyEvent(g,g.fore);g.fore=null}else applyEvent(g,rollEvent(g));
- if(g.cfg[1]===1&&g.phase==='plan')g.fore=rollEvent(g)||{type:'none'};
+ g.flash=null;
+ g.spent+=l.c;if(l.m==='drive'||l.m==='fetch'){g.car=l.b;g.used.drive++}
+ g.hist.push({a:l.a,b:l.b,m:l.m,c:l.c,pts:l.pts.map(p=>({x:p.x,y:p.y}))});g.pos=l.b;if(l.b!==0){g.vis.push(l.b);g.plan.shift()}g.legs++;g.msg='';g.sel=null;g.selStop=null;g.undo=[];
+ if(g.nodes[l.b].t==='opt')g.used.opt++;
+ if(l.b===0){if(e.end>0){g.spent+=e.end;g.log.push('Walked back to the car and drove it to the Depot: '+f1(e.end)+' miles.')}settle(g);return true}
+ if(g.cfg[1]===1){applyEvent(g,g.fore);g.fore=rollEvent(g)||{type:'none'}}else applyEvent(g,rollEvent(g));
  return true;
 }
 function settle(g){
- const cost=g.spent,al=allowance(g),pass=cost<=al+1e-9,eff=g.par/cost;
+ const cost=g.spent,al=g.allow,pass=cost<=al+1e-9,eff=g.par/cost;
  const reqN=g.nodes.filter(n=>n.t==='req').length,sales=reqN+3*g.used.opt,bonus=pass?Math.max(0,Math.round(10*(eff-.85))):0;
- g.res={cost,allow:al,par:g.par,pass,eff,commission:pass?Math.round((sales+bonus)*WAGERS[g.wager].m):0,standing:pass?0:Math.ceil((cost/al-1)*10-1e-9),drift:g.drift,events:g.events,used:g.used,wager:g.wager};
+ const req=g.nodes.filter(n=>n.t==='req').map(n=>n.id),best=solve(g,req,{pos:0,car:g.cfg[3]===1?0:null,spent:0});
+ const be=evalSeq(g,best.seq,{pos:0,car:g.cfg[3]===1?0:null,spent:0,noOv:true});
+ g.best={cost:best.cost,legs:be.legs.map(l=>({m:l.m,pts:l.pts.map(p=>({x:p.x,y:p.y}))}))};
+ g.res={cost,allow:al,par:g.par,best:best.cost,pass,eff,sales,bonus,commission:pass?sales+bonus:0,standing:pass?0:Math.ceil((cost/al-1)*10-1e-9),events:g.events,used:g.used};
  g.phase='done';
 }
 
@@ -266,9 +247,10 @@ const sig=z=>1/(1+Math.exp(-z));
 function chol(A){const n=A.length,L=A.map(()=>new Array(n).fill(0));for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let s=A[i][j];for(let k=0;k<j;k++)s-=L[i][k]*L[j][k];if(i===j)L[i][i]=Math.sqrt(Math.max(s,1e-10));else L[i][j]=s/L[j][j]}return L}
 function cholSolve(L,b){const n=L.length,y=new Array(n);for(let i=0;i<n;i++){let s=b[i];for(let k=0;k<i;k++)s-=L[i][k]*y[k];y[i]=s/L[i][i]}const x=new Array(n);for(let i=n-1;i>=0;i--){let s=y[i];for(let k=i+1;k<n;k++)s-=L[k][i]*x[k];x[i]=s/L[i][i]}return x}
 function featOf(cfg,idx,n){const f=new Array(n).fill(0);cfg.forEach((a,i)=>{if(a>0)f[fi(i,a)]=1});if(idx!=null)f[K+idx]=1;return f}
+const playW=p=>{const v=Object.values(p.und||{});return v.length?Math.min(...v):1};
 function fit(S){
  const n=K+S.plays.length,prec=[...Array(n)].map((_,i)=>i<K?1:4),F=S.plays.map((p,i)=>featOf(p.cfg,i,n));
- const C=[];for(const c of S.comps){if(c.w===.5){C.push([c.a,c.b,.5],[c.b,c.a,.5])}else C.push(c.w===1?[c.a,c.b,1]:[c.b,c.a,1])}
+ const C=[];for(const c of S.comps){const u=playW(S.plays[c.a])*playW(S.plays[c.b]);if(c.w===.5){C.push([c.a,c.b,.5*u],[c.b,c.a,.5*u])}else C.push(c.w===1?[c.a,c.b,u]:[c.b,c.a,u])}
  let th=new Array(n).fill(0),Hn;
  for(let it=0;it<30;it++){
   const gr=th.map((t,i)=>-prec[i]*t);Hn=[...Array(n)].map((_,i)=>{const r=new Array(n).fill(0);r[i]=prec[i];return r});
@@ -295,15 +277,17 @@ function thompsonBatch(S,M,n){
  for(let t=0;t<200&&out.length<n;t++){const b=draw(M,R);let bx=null,bv=-1e9;for(const x of ALL){if(tried.has(ck(x))||out.some(y=>ham(x,y)<2))continue;const v=cfgScore(b,x);if(v>bv){bv=v;bx=x}}if(bx)out.push(bx)}
  return out;
 }
-function predict(S,M,a,b){const st=playStats(M);if(!M||a>=st.length||b>=st.length)return .5;return sig(st[a].m-st[b].m)}
+function predict(M,a,b){if(!M)return .5;const st=playStats(M);if(a>=st.length||b>=st.length)return .5;return sig(st[a].m-st[b].m)}
 
 /* ---------- State ---------- */
 let S;
-const LS='lms-route-loop-v1';
-function fresh(){const rows=coverArray();const seedBase=1000+Math.floor(Math.random()*90000);
- return {v:1,approved:false,charterNote:'',stage:'charter',round:0,roundType:'cover',queue:rows.map((cfg,i)=>({cfg,seed:seedBase+Math.floor(i/2),pair:'r0-'+Math.floor(i/2),round:0})),
-  plays:[],comps:[],pending:[],incHist:[],game:null,stop:null,confirm:null,rounds:[{n:0,type:'cover',size:rows.length,div:meanHam(rows)}],t0:new Date().toISOString()}}
-function meanHam(rows){let s=0,n=0;for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){s+=ham(rows[i],rows[j]);n++}return n?s/n:0}
+const LS='lms-route-loop-act1',OLD=['lms-route-loop-v1'];
+const newSeed=()=>1000+Math.floor(Math.random()*90000);
+function fresh(){const sb=newSeed();
+ const q=[{cfg:BASE.slice(),seed:sb,kind:'base',round:0},{cfg:BASE.slice(),seed:sb+1,kind:'base',round:0}];
+ LADDER.forEach(([i,a],k)=>{const c=BASE.slice();c[i]=a;q.push({cfg:c,seed:sb+2+k,kind:'rung',round:0})});
+ return {v:3,approved:false,charterNote:'',stage:'charter',round:0,roundType:'ladder',queue:q,plays:[],comps:[],pending:[],incHist:[],game:null,stop:null,confirm:null,
+  rounds:[{n:0,type:'ladder',size:q.length}],seen:[],practice:null,t0:new Date().toISOString()}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>S);
 let MODEL=null;const refit=()=>{MODEL=S.plays.length?fit(S):null};
@@ -315,49 +299,57 @@ function route(){const h=(location.hash||'#charter').slice(1);const v=views.incl
 function render(v){v=v||(location.hash||'#charter').slice(1);if(v==='charter')rCharter();else if(v==='play')rPlay();else if(v==='model')rModel();else if(v==='log')rLog();save()}
 
 function rCharter(){
- const rows=S.rounds[0];
  $('#v-charter').innerHTML=`<div class="charter">
-<h2>Charter for the mid-game route loop</h2>
-<p class="mute">Part 1 of the method. This fixes what the search may not change. Approve it to start, or write what you would change below it and I will revise it.</p>
+<h2>Charter for the Act 1 route loop</h2>
+<p class="mute">Part 1 of the method. This version follows Josh's first five plays of the mid-game version, which are kept in the log as practice and left out of the model. Approve it to start, or write what you would change below it.</p>
 <dl>
-<dt>Goal</dt><dd>Find the set of route-screen mechanics that Josh would endorse, on reflection, as the core loop of Last Mile at mid-game depth (Acts 2 and 3). One play is one territory: plan, travel, settle.</dd>
-<dt>Target experience E (drafted from the design pillars; edit freely)</dt><dd><ul>
+<dt>Goal</dt><dd>Find the set of route-screen mechanics that Josh would endorse, on reflection, as the core loop of the first act of Last Mile: a suburb, a case of brushes, and an expense report. One play is one territory: plan, travel, settle. Later acts get their own search once this one commits.</dd>
+<dt>Target experience E</dt><dd><ul>
+<li><b>Legible:</b> I understand everything on the map and why it is there. Opposite: I am guessing what things mean. This is a precondition, so it is checked after every play rather than searched.</li>
 <li><b>Clever:</b> the route I found was my own idea, and I could tell it was good. Opposite: the game or luck solved it.</li>
 <li><b>Informed:</b> when I lost miles, I knew which decision cost them. Opposite: I lost to something I could not see.</li>
-<li><b>Real trade-offs:</b> every tool tempted me and cost me something. Opposite: one option was obviously right.</li>
-<li><b>One more:</b> a territory took a few minutes and I wanted another. Opposite: it felt like a chore.</li></ul>
-The tags after each play record these feelings. They inform the search but do not define it.</dd>
-<dt>Judge J</dt><dd>Josh, alone. No AI proxies. The question asked at every comparison is: “Which of these two loops would you rather play twenty more territories of?”</dd>
-<dt>Parameters (the box)</dt><dd>Seven mechanics with three values each. The first value of each acts as the baseline. ${ALL.length} combinations are feasible. One pair is screened out: a whole-route commitment with forecast changes, because a forecast you cannot act on is meaningless.
-<div class="scroll"><table class="stack"><thead><tr><th>Mechanic</th><th>Values</th></tr></thead><tbody>${P.map(p=>`<tr><td><b>${p.n}</b></td><td>${p.v.map((v,i)=>`<div>${i}. ${esc(v)}: <span class="mute">${esc(p.d[i])}</span></div>`).join('')}</td></tr>`).join('')}</tbody></table></div></dd>
+<li><b>A move to make:</b> when the map changed, I had a way to respond. Opposite: things happened to me.</li>
+<li><b>Real trade-offs:</b> each option tempted me and cost me something. Opposite: one option was obviously right.</li>
+<li><b>One more:</b> a territory took a few minutes and I wanted another. Opposite: it felt like a chore.</li></ul></dd>
+<dt>Judge J</dt><dd>Josh, alone. No AI proxies. The question at every comparison is: “Which of these two loops would you rather play twenty more territories of?”</dd>
+<dt>Parameters (the box)</dt><dd>Six mechanics with two or three values each. The first value of each is the plain loop. ${ALL.length} combinations are feasible. One pair is screened out: a whole-route commitment with announced new orders, because an announcement you cannot act on is meaningless.
+<div class="scroll"><table class="stack"><thead><tr><th>Mechanic</th><th>Values</th></tr></thead><tbody>${P.map(p=>`<tr><td><b>${p.n}</b></td><td>${p.v.map((v,i)=>`<div><b>${esc(v)}.</b> <span class="mute">${esc(p.d[i])}</span></div>`).join('')}</td></tr>`).join('')}</tbody></table></div></dd>
+<dt>Left out of Act 1</dt><dd>Wagers, rail, appointment times, pickups, powers, moving stops, and traffic jams belong to later acts. So does Leverage, the new name for the currency that was called Pull. Leverage pays for favors from other people and for changes to things outside your control, so it never pays for editing your own route.</dd>
 <dt>Fixed decisions F</dt><dd><ul>
 <li>Distances are straight lines in miles on a 24 by 16 mile map. Road networks are a separate layer.</li>
-<li>Gray-box visuals. Art, UI polish, and customer encounters are separate layers and are left out.</li>
-<li>Twelve required stops in three or four clusters, a Depot near the middle, slack of 1.15 (between the Act 2 and Act 3 values).</li>
-<li>Every territory starts with 6 Pull. Each power use adds 1 Drift, and each point of Drift adds a 12% chance per leg that the map changes, even on a static map.</li>
-<li>The cheapest transport for each leg is chosen automatically for the order you draw, and it is shown on the map. You choose the order; the game chooses walk, drive, rail, or door.</li>
-<li>Par is the best route that the game's solver finds for that territory's transport, with no powers and no optional stops.</li>
-<li>Each play is a single territory. Run structure, shops, and meta-progression are separate layers.</li></ul></dd>
-<dt>Controls for unprescribed features</dt><dd>The map layout is the main nuisance factor. The two plays in each pair share one map, so the pair comparison isolates the mechanics. Maps otherwise vary at random so that no layout lines up with a mechanic.</dd>
-<dt>Budget</dt><dd>At most ${MAXPLAYS} plays, which is about 90 minutes in total. Spread it over at least two sessions. No API spending: the generator is code in this page, so the cost is zero dollars.</dd>
+<li>Gray-box visuals. Art, polish, and customer encounters are separate layers.</li>
+<li>Nine required stops in two or three neighborhoods, a Depot near the middle, and slack of 1.30: the allowance is 30% above par, the Act 1 value from the design document.</li>
+<li>With the sedan, the game suggests whether to walk or drive each leg, and shows it as a label on the leg. Clicking the label switches it.</li>
+<li>Route editing works the same everywhere: add or remove stops, swap two stops, insert a stop into a leg, move stops up and down in the plan list, and undo.</li>
+<li>Par is the best route that the game's solver finds for that territory's transport, without optional customers.</li>
+<li>Each play is a single territory. Run structure, shops, and progression are separate layers.</li></ul></dd>
+<dt>Legibility check</dt><dd>Before each territory a card explains every mechanic that is new to you. After each territory you say whether you understood each mechanic in it. A comparison counts in full only when you understood both territories: “partly” counts 60% and “no” counts 25%.</dd>
+<dt>Budget</dt><dd>At most ${MAXPLAYS} plays. Territories have nine stops, so a play takes two or three minutes and the whole budget is about an hour, over at least two sessions. No API spending: the generator is code in this page.</dd>
+<dt>Search plan</dt><dd><b>Round 0 is an introduction ladder</b> of ${LADDER.length+2} territories. You play the plain loop twice to learn the controls. Then each of ${LADDER.length} territories adds exactly one mechanic value to the plain loop, on a fresh map, in a fixed order from gentle to disruptive. Each one is compared with the plain loop and with one earlier territory. <b>Later rounds</b> hold ${RSIZE} territories proposed by Thompson sampling, in pairs that share a map, and they test combinations of the values that look best or are still uncertain. Because the ladder's order is fixed, learning and fatigue line up with position; the log keeps the order so that this can be checked.</dd>
 <dt>Stopping rules</dt><dd>The search stops at the first of these.<ul>
-<li><b>Satisficing:</b> in a confirmation round started on a later day than the last round, you prefer the incumbent to each of three fresh challengers.</li>
+<li><b>Satisficing:</b> in a confirmation round started on a later day than your last round, you prefer the incumbent to each of three fresh challengers.</li>
 <li><b>Budget:</b> ${MAXPLAYS} plays.</li>
 <li><b>Low expected gain with stability:</b> the chance that an untried combination beats the incumbent by ${MARGIN} on the model's logit scale falls below ${EPS*100}%, and the incumbent has not changed for ${STABLE} rounds.</li></ul></dd>
-<dt>Search plan</dt><dd>Round 0 is a covering array of strength 2: ${rows.size} territories in which every pair of values of every pair of mechanics appears at least once. Later rounds hold ${RSIZE} territories proposed by Thompson sampling. Each play is compared with its partner on the same map, and also with one earlier play from memory.</dd>
-<dt>Interface contract</dt><dd>This layer hands upward one rules set for a single territory, written as seven values. The run layer may rely on the rules set and its par and allowance logic.</dd>
-<dt>Provenance Π</dt><dd>Each comparison records its time, the two plays, whether it was made right after playing or from memory, which side each play was shown on, and the probability the model gave to your choice beforehand.</dd>
+<dt>Interface contract</dt><dd>This layer hands upward one rules set for an Act 1 territory, written as six values. The Act 2 search starts from it, and the run layer may rely on its par and allowance logic.</dd>
+<dt>Provenance Π</dt><dd>Each comparison records its time, the two plays, whether it was made right after playing or from memory, which side each play was shown on, how well you understood each play, and the probability the model gave to your choice beforehand.</dd>
 </dl>
 <h3>Your changes or comments</h3>
 <textarea id="cnote" rows="3" placeholder="Anything to change before the search starts">${esc(S.charterNote||'')}</textarea>
-<div class="row" style="margin-top:10px">${S.approved?'<span class="okc">Approved '+esc(S.approvedAt||'')+'</span><a href="#play"><button class="pri">Go to play</button></a>':'<button class="pri" id="approve">Approve charter and start round 0</button>'}</div>
+<div class="row" style="margin-top:10px">${S.approved?'<span class="okc">Approved '+esc(S.approvedAt||'')+'</span><a href="#play"><button class="pri">Go to play</button></a>':'<button class="pri" id="approve">Approve charter and start</button>'}</div>
 </div>`;
  $('#cnote').oninput=e=>{S.charterNote=e.target.value;save()};
  const ap=$('#approve');if(ap)ap.onclick=()=>{S.approved=true;S.approvedAt=new Date().toLocaleString();S.stage='play';location.hash='#play'};
 }
 
-function rulesList(cfg){return `<ul class="rules">${P.map((p,i)=>`<li><b>${p.n}:</b> ${esc(p.v[cfg[i]])}</li>`).join('')}</ul>`}
-function cfgShort(cfg){return P.map((p,i)=>cfg[i]===0?null:p.v[cfg[i]]).filter(Boolean).join(' · ')||'All baselines'}
+const isNew=(i,a)=>a>0&&!S.seen.includes(i+':'+a);
+function rulesList(cfg,full){return `<ul class="rules">${P.map((p,i)=>`<li>${full&&isNew(i,cfg[i])?'<span class="new">new</span>':''}<b>${p.n}:</b> ${esc(p.v[cfg[i]])}${full&&cfg[i]>0?`<div class="mute">${esc(p.d[cfg[i]])}</div>`:''}</li>`).join('')}</ul>`}
+function cfgShort(cfg){return P.map((p,i)=>cfg[i]===0?null:p.v[cfg[i]]).filter(Boolean).join(' · ')||'Plain loop'}
+const HOWTO=`<ul>
+<li><b>Goal:</b> visit every black stop and come back to the pink Depot square, spending as few miles as you can. Stay at or under the allowance shown at the top right.</li>
+<li><b>Plan:</b> click stops in the order you want to visit them. The numbers on the stops show your order, and the line shows your route. The faint last line is the trip home.</li>
+<li><b>Edit:</b> click a stop that is already in your plan to select it. Then click another planned stop to swap the two, click an unplanned stop to insert it right after, or press Remove. You can also click a leg of the route and then a stop to insert that stop into that leg. The plan list on the right has up and down buttons, and Undo reverses your last edit.</li>
+<li><b>Travel:</b> press the pink Travel button to make the next leg. The counters show what you have spent and what your full plan would cost.</li>
+<li><b>Settle:</b> when every required stop is visited, return to the Depot. Within the allowance you earn Commission: 1 per required stop, plus a bonus for beating par. Over it, head office rejects your expense report and you lose Standing.</li></ul>`;
 
 function rPlay(){
  const el=$('#v-play');
@@ -366,149 +358,169 @@ function rPlay(){
  if(S.stage==='tags')return rTags();
  if(S.stage==='compare')return rCompare();
  if(S.stage==='roundEnd')return rRoundEnd();
- if(!S.game){if(!S.queue.length){endRound();return render('play')}const q=S.queue[0];S.game=newGame(q.cfg,q.seed);S.game.item=q;if(S.game.cfg[1]===1&&S.game.phase==='plan')S.game.fore=rollEvent(S.game)||{type:'none'}}
+ if(S.plays.length>=MAXPLAYS)S.queue=[];
+ if(!S.game){if(!S.queue.length){endRound();return render('play')}const q=S.queue[0];S.game=newGame(q.cfg,q.seed);S.game.item=q;S.game.intro=true;if(S.game.cfg[1]===1)S.game.fore=rollEvent(S.game)||{type:'none'}}
+ if(S.game.intro)return rIntro();
  rGame();
 }
+function progressLine(){const inRound=S.plays.filter(p=>p.round===S.round).length;
+ return `<p class="mute">Round ${S.round}${S.roundType==='ladder'?' (introduction ladder)':S.roundType==='confirm'?' (confirmation)':''} · territory ${inRound+1} of ${inRound+S.queue.length} in this round · ${S.plays.length} of ${MAXPLAYS} plays used</p>`}
+function rIntro(){
+ const g=S.game,q=g.item,news=P.map((p,i)=>[i,g.cfg[i]]).filter(([i,a])=>isNew(i,a));
+ const first=!S.plays.length;
+ $('#v-play').innerHTML=`${progressLine()}<div class="intro"><h2>${q.kind==='base'?(first?'The plain loop: learn the controls':'The plain loop again, on a new map'):news.length?'New in this territory: '+news.map(([i,a])=>esc(P[i].v[a])).join(', '):'Next territory'}</h2>
+${q.kind==='base'&&first?`<div class="box"><b>How to play</b>${HOWTO}</div>`:''}
+${news.length?`<div class="box">${news.map(([i,a])=>`<h3>${esc(P[i].n)}: ${esc(P[i].v[a])}</h3><p>${esc(P[i].d[a])}</p>`).join('')}</div>`:''}
+<div class="box"><b>All rules in this territory</b>${rulesList(g.cfg,true)}</div>
+<div class="row" style="margin-top:12px"><button class="pri" id="go">Start the territory</button></div></div>`;
+ $('#go').onclick=()=>{g.intro=false;render('play')};
+}
 
-function progressLine(){const q=S.queue[0];const inRound=S.plays.filter(p=>p.round===S.round).length;
- return `<p class="mute">Round ${S.round}${S.roundType==='confirm'?' (confirmation)':''} · territory ${inRound+1} of ${inRound+S.queue.length} in this round · ${S.plays.length} of ${MAXPLAYS} plays used${q&&S.plays.some(p=>p.pair===q.pair)?' · same map as the previous play':''}</p>`}
-
-function nodeSvg(g,n){
- const vis=g.vis.includes(n.id),inPlan=g.plan.indexOf(n.id),isCur=g.pos===n.id;
- const pk=g.pairs.findIndex(([p])=>p===n.id),dk=g.pairs.findIndex(([,d])=>d===n.id);
+function labelPos(n){const right=n.x<W-5;return {x:right?n.x+.55:n.x-.55,a:right?'start':'end'}}
+function nodeSvg(g,n,ro){
+ const vis=!ro&&g.vis.includes(n.id),inPlan=ro?-1:g.plan.indexOf(n.id),isCur=!ro&&g.pos===n.id&&n.id!==0;
  let sh,fill=vis?'var(--line)':n.t==='opt'?'var(--panel)':'var(--ink)',col=vis?'var(--mute)':n.t==='opt'?'var(--brown)':'var(--ink)';
  if(n.t==='depot')sh=`<rect x="${n.x-.45}" y="${n.y-.45}" width=".9" height=".9" fill="var(--acc)"/>`;
  else if(n.t==='opt')sh=`<rect x="${n.x-.38}" y="${n.y-.38}" width=".76" height=".76" transform="rotate(45 ${n.x} ${n.y})" fill="${fill}" stroke="var(--brown)" stroke-width=".12"/>`;
- else sh=`<circle cx="${n.x}" cy="${n.y}" r=".38" fill="${fill}" ${n.lab[0]==='N'?'stroke="var(--acc)" stroke-width=".12"':''}/>`;
- let lab=n.t==='depot'?'':n.lab;if(pk>=0)lab+=' pick '+(pk+1);if(dk>=0)lab+=' drop '+(dk+1);if(n.due)lab+=' by mile '+n.due;if(n.t==='opt')lab+=' +3';
- const sel=g.pick===n.id?`<circle cx="${n.x}" cy="${n.y}" r=".8" fill="none" stroke="var(--acc)" stroke-width=".1" stroke-dasharray=".2 .15"/>`:'';
- const cur=isCur?`<circle cx="${n.x}" cy="${n.y}" r=".7" fill="none" stroke="var(--acc)" stroke-width=".14"/>`:'';
- const ord=inPlan>=0?`<text x="${n.x}" y="${n.y+.17}" font-size=".45" text-anchor="middle" fill="var(--bg)" font-weight="800">${inPlan+1}</text>`:'';
- return `<g data-n="${n.id}" style="cursor:pointer"><circle cx="${n.x}" cy="${n.y}" r=".9" fill="transparent"/>${cur}${sel}${sh}${ord}<text x="${n.x+.55}" y="${n.y-.45}" font-size=".5" fill="${col}" font-weight="600">${esc(lab)}</text></g>`;
+ else sh=`<circle cx="${n.x}" cy="${n.y}" r=".38" fill="${fill}"/>`;
+ let lab=n.t==='depot'?'Depot':n.lab;if(n.t==='opt')lab+=', optional, pays 3';
+ const sel=!ro&&g.selStop===n.id?`<circle cx="${n.x}" cy="${n.y}" r=".8" fill="none" stroke="var(--acc)" stroke-width=".12" stroke-dasharray=".2 .15"/>`:'';
+ const cur=isCur?`<circle cx="${n.x}" cy="${n.y}" r=".72" fill="none" stroke="var(--acc)" stroke-width=".14"/>`:'';
+ const fl=!ro&&g.flash===n.id?`<circle cx="${n.x}" cy="${n.y}" r="1.1" fill="var(--acc)" opacity=".2"/>`:'';
+ const ord=inPlan>=0?`<text x="${n.x}" y="${n.y+.17}" font-size=".45" text-anchor="middle" fill="${n.t==='opt'?'var(--brown)':'var(--bg)'}" font-weight="800">${inPlan+1}</text>`:'';
+ const lp=labelPos(n);
+ return `<g data-n="${n.id}" style="cursor:pointer"><circle cx="${n.x}" cy="${n.y}" r=".9" fill="transparent"/>${fl}${cur}${sel}${sh}${ord}<text x="${lp.x}" y="${n.y-.45}" text-anchor="${lp.a}" font-size=".46" fill="${col}" font-weight="600" paint-order="stroke" stroke="var(--panel)" stroke-width=".12">${esc(lab)}</text></g>`;
 }
-const MS={walk:{c:'var(--ink)',d:'.25 .2',w:.09},drive:{c:'#2f6fd6',d:'',w:.14},fetch:{c:'#2f6fd6',d:'.6 .2',w:.14},rail:{c:'#1d7a4a',d:'',w:.16},door:{c:'#7b3fc4',d:'.1 .15',w:.14}};
+const MS={walk:{c:'var(--ink)',d:'.25 .18',w:.09,t:'walk'},drive:{c:'var(--car)',d:'',w:.16,t:'drive'},fetch:{c:'var(--car)',d:'',w:.16,t:'drive'}};
+const legPath=l=>'M'+l.pts.map(q=>q.x+' '+q.y).join('L');
 function rGame(){
  const g=S.game,el=$('#v-play'),N=g.nodes;
- const e=g.phase==='plan'||g.phase==='wager'?evalSeq(g,g.plan):null;
+ const e=g.phase!=='done'?evalSeq(g,g.plan):null;
  const left=reqLeft(g).filter(id=>!g.plan.includes(id));
- const proj=e?g.spent+e.cost+e.pen:g.spent,al=allowance(g);
+ const proj=e?g.spent+e.cost:g.spent,al=g.allow;
  let so='';
- if(g.cfg[5]===2&&g.phase==='plan'){const ids=reqLeft(g);const b=solve(g,ids);const best=g.spent+b.cost;
-  so=`<div class="box"><b>Second Opinion</b><div>Best route the game knows from here: <b>${f1(best)}</b> miles in total.${left.length?'':` Your plan is ${proj>best?f1((proj/best-1)*100)+'% above it':'at or below it'}${g.cfg[2]===1?' (the comparison ignores optional stops)':''}.`}</div></div>`}
- const path=[g.pos,...g.plan,0];
- const plan=e?e.legs.map((l,k)=>{const A=N[l.a],B=N[l.b],ms=MS[l.m]||MS.walk;const ins=g.sel===k;
-  return `<g data-leg="${k}" style="cursor:pointer"><line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="transparent" stroke-width=".8"/><line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${ins?'var(--acc)':ms.c}" stroke-width="${ins?.2:ms.w}" stroke-dasharray="${ms.d}" opacity="${k===path.length-2&&left.length?'.35':'1'}"/></g>`}).join(''):'';
- const hist=g.hist.map(h=>{const A=N[h.a],B=N[h.b];return `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="var(--mute)" stroke-width=".22" opacity=".5"/>`}).join('');
- const rail=g.st.length?`<polyline points="${g.st.map(s=>s.x+','+s.y).join(' ')}" fill="none" stroke="#1d7a4a" stroke-width=".18" opacity=".6"/>${g.st.map(s=>`<rect x="${s.x-.22}" y="${s.y-.22}" width=".44" height=".44" fill="#1d7a4a"/>`).join('')}`:'';
- const zones=g.zones.map(z=>`<circle cx="${z.x}" cy="${z.y}" r="${z.r}" fill="var(--bad)" opacity=".13" stroke="var(--bad)" stroke-width=".06"/>`).join('');
- const fz=g.fore&&g.fore.type==='jam'?`<circle cx="${g.fore.x}" cy="${g.fore.y}" r="${g.fore.r}" fill="none" stroke="var(--bad)" stroke-width=".08" stroke-dasharray=".3 .2"/>`:'';
- const fm=g.fore&&g.fore.type==='move'?`<line x1="${N[g.fore.id].x}" y1="${N[g.fore.id].y}" x2="${g.fore.x}" y2="${g.fore.y}" stroke="var(--acc)" stroke-width=".08" marker-end="url(#ar)"/><circle cx="${g.fore.x}" cy="${g.fore.y}" r=".38" fill="none" stroke="var(--acc)" stroke-width=".08" stroke-dasharray=".15 .1"/>`:'';
- const fn=g.fore&&g.fore.type==='new'?`<circle cx="${g.fore.x}" cy="${g.fore.y}" r=".45" fill="none" stroke="var(--acc)" stroke-width=".1" stroke-dasharray=".15 .1"/><text x="${g.fore.x+.55}" y="${g.fore.y-.45}" font-size=".5" fill="var(--acc)">new order</text>`:'';
- const doors=g.doors.concat(g.doorPts).map(d=>`<rect x="${d.x-.3}" y="${d.y-.45}" width=".6" height=".9" fill="#7b3fc4" rx=".1"/>`).join('');
- const car=g.car!=null?`<g><rect x="${N[g.car].x-.55}" y="${N[g.car].y+.45}" width="1.1" height=".5" rx=".15" fill="#2f6fd6"/><text x="${N[g.car].x}" y="${N[g.car].y+.83}" font-size=".38" text-anchor="middle" fill="#fff" font-weight="800">car</text></g>`:'';
- const rad=g.mode==='reloc'&&g.pick!=null?`<circle cx="${N[g.pick].x}" cy="${N[g.pick].y}" r="3" fill="var(--acc)" opacity=".08" stroke="var(--acc)" stroke-width=".06"/>`:'';
- const svg=`<svg id="svg" viewBox="-.5 -.5 ${W+1} ${H+1}"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>
-<rect id="bg" x="-.5" y="-.5" width="${W+1}" height="${H+1}" fill="transparent"/>${zones}${fz}${rail}${hist}${plan}${fm}${fn}${doors}${rad}${N.map(n=>nodeSvg(g,n)).join('')}${car}</svg>`;
+ if(g.cfg[4]===2&&g.phase==='plan'){const b=solve(g,reqLeft(g));const best=g.spent+b.cost;
+  so=`<div class="box"><b>Second Opinion</b><div>Best total the game knows from here: <b>${f1(best)}</b> miles.${left.length?' Finish your plan to compare.':` Your plan is ${proj>best+.05?f1((proj/best-1)*100)+'% above it':'as good as it'}${g.cfg[2]===1&&g.plan.some(id=>N[id].t==='opt')?', not counting the optional customers in your plan':''}.`}</div></div>`}
+ const car=g.cfg[3]===1;
+ const plan=e?e.legs.map((l,k)=>{const ms=MS[l.m];const sel=g.sel===k;const ret=k===e.legs.length-1;const A=l.pts[l.pts.length-2],B=l.pts[l.pts.length-1];const bx=(A.x+B.x)/2,by=(A.y+B.y)/2;
+  return `<g data-leg="${k}" style="cursor:pointer"><path d="${legPath(l)}" fill="none" stroke="transparent" stroke-width=".8"/><path d="${legPath(l)}" fill="none" stroke="${sel?'var(--acc)':ms.c}" stroke-width="${sel?.22:ms.w}" stroke-dasharray="${ms.d}" opacity="${ret&&left.length?.3:1}"/></g>${car&&!(ret&&left.length)?`<g data-badge="${k}" style="cursor:pointer"><rect x="${bx-.62}" y="${by-.27}" width="1.24" height=".54" rx=".27" fill="${ms.c}" ${l.forced?'stroke="var(--acc)" stroke-width=".1"':''}/><text x="${bx}" y="${by+.14}" font-size=".38" text-anchor="middle" fill="var(--panel)" font-weight="800">${ms.t}</text></g>`:''}`}).join(''):'';
+ const hist=g.hist.map(h=>`<path d="${legPath(h)}" fill="none" stroke="var(--mute)" stroke-width=".22" opacity=".45"/>`).join('');
+ const F=g.phase==='plan'&&g.fore&&g.fore.type==='new'?g.fore:null;
+ const fn=F?`<circle cx="${F.x}" cy="${F.y}" r=".45" fill="none" stroke="var(--acc)" stroke-width=".1" stroke-dasharray=".15 .1"/><text x="${F.x+(F.x<W-5?.55:-.55)}" y="${F.y-.45}" text-anchor="${F.x<W-5?'start':'end'}" font-size=".45" fill="var(--acc)" font-weight="700">new order after your next leg</text>`:'';
+ const carT=g.car!=null?`<g><rect x="${N[g.car].x-.55}" y="${N[g.car].y+.45}" width="1.1" height=".5" rx=".15" fill="var(--car)"/><text x="${N[g.car].x}" y="${N[g.car].y+.83}" font-size=".36" text-anchor="middle" fill="#fff" font-weight="800">car</text></g>`:'';
+ const svg=`<svg id="svg" viewBox="-.5 -.5 ${W+1} ${H+1}"><rect x="-.5" y="-.5" width="${W+1}" height="${H+1}" fill="transparent"/>${hist}${plan}${fn}${N.map(n=>nodeSvg(g,n)).join('')}${carT}</svg>`;
  const tools=[];
- if(g.phase==='plan'){
-  if(g.cfg[0]===2&&g.locked)tools.push(`<button id="unlock" ${g.pull<1?'disabled':''}>Unlock plan (1 Pull)</button>`);
-  if(g.cfg[5]===1){tools.push(`<button id="t-unc" ${g.pull<1||!canEdit(g)?'disabled':''}>Uncross (1 Pull)</button>`,`<button id="t-nn" ${g.pull<2||!canEdit(g)?'disabled':''}>Nearest Door (2 Pull)</button>`)}
-  if(g.cfg[4]===1)tools.push(`<button id="p-rel" class="${g.mode==='reloc'?'on':''}" ${g.pull<3&&g.mode!=='reloc'?'disabled':''}>${g.mode==='reloc'?'Cancel relocation':'Relocation Order (3 Pull)'}</button>`);
-  if(g.cfg[4]===2)tools.push(`<button id="p-door" class="${g.mode==='door'?'on':''}" ${g.pull<4&&g.mode!=='door'?'disabled':''}>${g.mode==='door'?'Cancel doors':g.doors.length?'Move door pair (4 Pull)':'Door pair (4 Pull)'}</button>`);
- }
- const modeHelp=g.mode==='reloc'?(g.pick==null?'Click an unvisited stop to relocate.':'Click a spot inside the circle to set it down.'):g.mode==='door'?`Click the map to place door ${g.doorPts.length+1} of 2.`:'';
- const act=g.phase==='wager'?`<div class="box"><b>Wager</b><p class="mute">Lower your own allowance for a Commission multiplier. Allowance now: ${f1(g.allow)} miles.</p><div class="row">${WAGERS.map((w,i)=>`<button data-w="${i}">${w.n} (${f1(g.allow*(1-w.cut))})</button>`).join('')}</div></div>`
-  :g.phase==='plan'?(g.cfg[0]===0?`<button class="pri" id="submit" ${left.length||e.invalid?'disabled':''}>Submit whole route</button>`
-   :`<button class="pri" id="commit" ${(!g.plan.length&&left.length)||(g.plan.length&&g.pairs.some(([p,d])=>d===g.plan[0]&&!g.vis.includes(p)))?'disabled':''}>${g.plan.length?'Travel to '+esc(N[g.plan[0]].lab):left.length?'Add stops to your plan':'Return to the Depot'}</button>`)
-  :g.phase==='run'?'<b>Travelling…</b>':'';
- const legend=`<p class="mute" style="margin:6px 10px">Lines: dashed black is walking${g.cfg[3]===1?', solid blue is driving, dashed blue is fetching the car and driving':''}${g.cfg[3]===2?', green is rail':''}${g.cfg[4]===2?', purple is through the doors':''}. Click a stop to add or remove it. Click a leg, then a stop, to insert the stop into that leg. The faint last line returns to the Depot.</p>`;
- el.innerHTML=`${progressLine()}<div class="play"><div><div class="map">${svg}</div>${legend}</div><div class="side">
-<div class="box"><div class="nums"><div><b>${f1(g.spent)}</b><span>spent so far</span></div><div><b class="${left.length?'':proj<=al?'okc':'warn'}">${left.length?'—':f1(proj)}</b><span>${left.length?left.length+' required not in plan':'projected total'}</span></div><div><b>${f1(al)}</b><span>allowance${g.adjust?' (raised for new orders)':''}</span></div></div>
-<div class="row" style="margin-top:8px"><span class="pill">Pull ${g.pull}</span><span class="pill">Drift ${g.drift}</span>${g.cfg[2]===2&&g.phase!=='wager'?`<span class="pill">${esc(WAGERS[g.wager].n)}</span>`:''}${e&&e.pen?`<span class="pill warn">${e.late.length} appointment${e.late.length>1?'s':''} late</span>`:''}${e&&e.invalid?'<span class="pill warn">A delivery comes before its pickup</span>':''}</div>
+ if(g.phase==='plan'&&g.cfg[4]===1)tools.push(`<button id="t-unc" ${g.tech.unc?'':'disabled'}>Untangle${g.tech.unc?' (once)':', used'}</button>`,`<button id="t-nn" ${g.tech.nn?'':'disabled'}>Nearest Door${g.tech.nn?' (once)':', used'}</button>`);
+ let hint='';
+ if(g.phase==='plan'&&g.sel!=null)hint='Leg selected. Click a stop to insert it into this leg, or click the leg again to cancel.';
+ else if(g.phase==='plan'&&g.selStop!=null)hint=`${esc(N[g.selStop].lab)} is selected. Click another stop in your plan to swap the two, click a stop not in your plan to insert it right after, or press Remove.`;
+ else if(g.phase==='plan'&&!g.plan.length&&!g.legs)hint='Click stops on the map in the order you want to visit them.';
+ else if(g.phase==='plan'&&left.length)hint=`${left.length} required stop${left.length>1?'s are':' is'} not in your plan yet.`;
+ const nextLab=g.plan.length?'Travel to '+esc(N[g.plan[0]].lab):left.length?'Add stops to your plan':'Return to the Depot';
+ const act=g.phase==='plan'?(g.cfg[0]===1?`<button class="pri" id="submit" ${left.length?'disabled':''}>Submit the whole route</button>`:`<button class="pri" id="commit" ${!g.plan.length&&left.length?'disabled':''}>${nextLab}</button>`):'<b>Travelling…</b>';
+ const plist=g.phase==='plan'&&g.plan.length?`<details open><summary>Your plan (${g.plan.length} stops)</summary><ol class="plist">${g.plan.map((id,k)=>`<li class="${g.selStop===id?'sel':''}"><span>${k+1}. ${esc(N[id].lab)} <span class="mute">${car?MS[e.legs[k].m].t+', ':''}${f1(e.legs[k].c)} mi</span></span><button class="sm" data-up="${k}" ${k?'':'disabled'} aria-label="Move up">↑</button><button class="sm" data-dn="${k}" ${k<g.plan.length-1?'':'disabled'} aria-label="Move down">↓</button><button class="sm" data-rm="${k}" aria-label="Remove">✕</button></li>`).join('')}</ol></details>`:'';
+ el.innerHTML=`${progressLine()}<div class="play"><div><div class="map">${svg}</div>
+<p class="mute" style="margin:6px 10px">Dashed black lines are walking${car?', blue lines are driving. The label on each leg says how you travel it; click the label to switch between walking and driving, and a pink outline means you chose it':''}. Gray lines are legs already travelled.</p></div><div class="side">
+<div class="box"><div class="nums"><div><b>${f1(g.spent)}</b><span>miles spent so far</span></div><div><b class="${left.length?'':proj<=al?'okc':'warn'}">${left.length?'—':f1(proj)}</b><span>${left.length?'plan not complete':'total for your plan'}</span></div><div><b>${f1(al)}</b><span>allowance${g.adjust?', raised for new orders':''}</span></div></div>
 ${g.msg?`<p class="warn">${esc(g.msg)}</p>`:''}</div>
-${g.cfg[1]===1&&g.fore&&g.phase==='plan'?`<div class="fore"><b>Forecast after the next leg:</b> ${esc(descEvent(g,g.fore))}</div>`:''}
-<div class="box"><div class="row">${act}</div>${tools.length?`<div class="row" style="margin-top:8px">${tools.join('')}</div>`:''}${modeHelp?`<p class="mute">${modeHelp}</p>`:''}${g.cfg[0]===2&&g.locked&&g.phase==='plan'?'<p class="mute">The plan is locked. Unlock it to change the order.</p>':''}
-${g.phase==='plan'&&canEdit(g)?'<div class="row" style="margin-top:8px"><button id="clear">Clear plan</button></div>':''}</div>
+${F||(g.cfg[1]===1&&g.phase==='plan'&&g.fore)?`<div class="hint"><b>Phone call:</b> ${F?'a customer will place a new order after your next leg, at the dashed pink circle. You can plan for it now.':'no new orders are expected after your next leg.'}</div>`:''}
+<div class="box"><div class="row">${act}</div>${hint?`<p class="mute" style="margin:8px 0 0">${hint}</p>`:''}
+${g.phase==='plan'?`<div class="row" style="margin-top:8px">${tools.join('')}${g.selStop!=null?'<button id="rmsel">Remove '+esc(N[g.selStop].lab)+'</button>':''}<button id="undo" ${g.undo.length?'':'disabled'}>Undo</button><button id="clear" ${g.plan.length?'':'disabled'}>Clear plan</button>${Object.keys(g.ov).length?'<button id="resetm">Cheapest travel everywhere</button>':''}</div>`:''}
+${plist}</div>
 ${so}
-<div class="box"><b>Rules in this territory</b>${rulesList(g.cfg)}</div>
+<div class="box"><details><summary>Rules in this territory</summary>${rulesList(g.cfg,true)}</details><details><summary>How to play</summary>${HOWTO}</details></div>
 ${g.log.length?`<div class="box"><b>What happened</b><ul class="log">${g.log.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
 </div></div>`;
  bindGame();
 }
-function svgPt(ev){const s=$('#svg'),p=s.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(s.getScreenCTM().inverse())}
+function snap(g){g.undo.push({plan:g.plan.slice(),ov:{...g.ov}});if(g.undo.length>40)g.undo.shift();g.used.edits++}
 function bindGame(){
  const g=S.game,N=g.nodes;
  $('#svg').onclick=ev=>{
-  if(g.phase!=='plan')return;
-  const nEl=ev.target.closest('[data-n]'),lEl=ev.target.closest('[data-leg]');
-  if(g.mode==='door'){const p=svgPt(ev);g.doorPts.push({x:clamp(p.x,0,W),y:clamp(p.y,0,H)});if(g.doorPts.length===2){g.doors=g.doorPts;g.doorPts=[];g.pull-=4;g.drift++;g.used.door++;g.mode=null;g.log.push('Placed a door pair. Drift +1.')}return rGame()}
-  if(g.mode==='reloc'){
-   if(g.pick==null){if(nEl){const id=+nEl.dataset.n;if(id!==0&&!g.vis.includes(id)){g.pick=id}}return rGame()}
-   const p=svgPt(ev),n=N[g.pick];if(dist(n,p)<=3){n.x=clamp(p.x,.5,W-.5);n.y=clamp(p.y,.5,H-.5);g.pull-=3;g.drift++;g.used.reloc++;g.log.push('Relocated '+n.lab+'. Drift +1.');g.mode=null;g.pick=null}return rGame()}
-  if(!canEdit(g)){if(nEl||lEl){g.msg=g.cfg[0]===2?'The plan is locked. Unlock it for 1 Pull to change it.':'';rGame()}return}
-  if(lEl&&!nEl){const k=+lEl.dataset.leg;g.sel=g.sel===k?null:k;return rGame()}
-  if(nEl){const id=+nEl.dataset.n;if(id===0||g.vis.includes(id))return;g.msg='';g.dirty=true;
-   if(g.sel!=null){const k=g.sel;const i=g.plan.indexOf(id);let at=k;if(i>=0){g.plan.splice(i,1);if(i<k)at--}g.plan.splice(Math.max(0,at),0,id);g.sel=null}
-   else{const i=g.plan.indexOf(id);if(i>=0)g.plan.splice(i,1);else g.plan.push(id)}
-   if(g.cfg[0]===2&&g.legs>0)g.used.replan++;
+  if(!canEdit(g))return;
+  const nEl=ev.target.closest('[data-n]'),lEl=ev.target.closest('[data-leg]'),bEl=ev.target.closest('[data-badge]');
+  if(bEl){const k=+bEl.dataset.badge,l=evalSeq(g,g.plan).legs[k];snap(g);g.ov[l.a+'-'+l.b]=l.m==='walk'?'drive':'walk';g.used.modeSet++;return rGame()}
+  if(lEl&&!nEl){const k=+lEl.dataset.leg;g.selStop=null;g.sel=g.sel===k?null:k;return rGame()}
+  if(nEl){const id=+nEl.dataset.n;if(id===0||g.vis.includes(id))return;g.msg='';
+   const i=g.plan.indexOf(id);
+   if(g.sel!=null){snap(g);let at=g.sel;if(i>=0){g.plan.splice(i,1);if(i<at)at--}g.plan.splice(Math.max(0,at),0,id);g.sel=null}
+   else if(g.selStop!=null){
+    if(g.selStop===id)g.selStop=null;
+    else if(i>=0){snap(g);const j=g.plan.indexOf(g.selStop);[g.plan[i],g.plan[j]]=[g.plan[j],g.plan[i]];g.selStop=null}
+    else{snap(g);g.plan.splice(g.plan.indexOf(g.selStop)+1,0,id);g.selStop=null}}
+   else if(i>=0)g.selStop=id;
+   else{snap(g);g.plan.push(id)}
    rGame()}
  };
- document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{g.wager=+b.dataset.w;g.phase='plan';if(g.cfg[1]===1)g.fore=rollEvent(g)||{type:'none'};rGame()});
+ document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const k=+b.dataset.up;snap(g);[g.plan[k-1],g.plan[k]]=[g.plan[k],g.plan[k-1]];rGame()});
+ document.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{const k=+b.dataset.dn;snap(g);[g.plan[k+1],g.plan[k]]=[g.plan[k],g.plan[k+1]];rGame()});
+ document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const k=+b.dataset.rm;snap(g);if(g.selStop===g.plan[k])g.selStop=null;g.plan.splice(k,1);rGame()});
  const on=(id,f)=>{const b=$('#'+id);if(b)b.onclick=f};
- on('clear',()=>{g.plan=[];g.sel=null;rGame()});
- on('unlock',()=>{g.pull--;g.locked=false;g.used.unlock++;g.log.push('Unlocked the plan for 1 Pull.');rGame()});
- on('commit',()=>{g.sel=null;commitLeg(g);if(g.phase==='done')finishGame();else rGame()});
- on('submit',()=>{g.sel=null;g.phase='run';rGame();const step=()=>{if(g.phase!=='run')return;const before=g.plan.length;
-   if(!g.plan.length){g.phase='plan';commitLeg(g);return finishGame()}
-   g.phase='plan';commitLeg(g);if(g.phase==='done')return finishGame();g.phase='run';rGame();setTimeout(step,matchMedia('(prefers-reduced-motion: reduce)').matches?0:350)};setTimeout(step,300)});
- on('t-unc',()=>{const s=g.plan;const f=t=>{const e=evalSeq(g,t);return e.cost+e.pen+(e.invalid?1e4:0)};let bv=f(s),bt=null;
+ on('rmsel',()=>{snap(g);g.plan.splice(g.plan.indexOf(g.selStop),1);g.selStop=null;rGame()});
+ on('undo',()=>{const u=g.undo.pop();if(u){g.plan=u.plan;g.ov=u.ov;g.sel=null;g.selStop=null}rGame()});
+ on('clear',()=>{snap(g);g.plan=[];g.sel=null;g.selStop=null;rGame()});
+ on('resetm',()=>{snap(g);g.ov={};rGame()});
+ on('commit',()=>{commitLeg(g);if(g.phase==='done')finishGame();else rGame()});
+ on('submit',()=>{g.sel=null;g.selStop=null;g.phase='run';rGame();const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;const step=()=>{if(g.phase!=='run')return;
+   g.phase='plan';commitLeg(g);if(g.phase==='done')return finishGame();g.phase='run';rGame();setTimeout(step,fast?0:400)};setTimeout(step,300)});
+ on('t-unc',()=>{const s=g.plan;const f=t=>evalSeq(g,t).cost;let bv=f(s),bt=null;
   for(let i=0;i<s.length-1;i++)for(let j=i+1;j<s.length;j++){const t=s.slice(0,i).concat(s.slice(i,j+1).reverse(),s.slice(j+1));const v=f(t);if(v<bv-1e-9){bv=v;bt=t}}
-  if(bt){g.plan=bt;g.pull--;g.used.tech++;g.log.push('Uncross removed a crossing.')}else g.msg='Uncross found nothing to fix, so no Pull was spent.';rGame()});
- on('t-nn',()=>{const left=reqLeft(g).filter(id=>!g.plan.includes(id));if(!left.length){g.msg='Every required stop is already in your plan.';return rGame()}
-  let cur=g.plan.length?g.plan[g.plan.length-1]:g.pos;const done=new Set([...g.vis,...g.plan]);
-  while(left.length){let bi=-1,bd=1e18;left.forEach((x,i)=>{if(g.pairs.some(([p,d])=>d===x&&!done.has(p)))return;const d=dist(N[cur],N[x]);if(d<bd){bd=d;bi=i}});if(bi<0)bi=0;cur=left[bi];g.plan.push(cur);done.add(cur);left.splice(bi,1)}
-  g.pull-=2;g.used.tech++;g.log.push('Nearest Door completed the plan.');rGame()});
- on('p-rel',()=>{if(g.mode==='reloc'){g.mode=null;g.pick=null}else{g.mode='reloc';g.pick=null}rGame()});
- on('p-door',()=>{if(g.mode==='door'){g.mode=null;g.doorPts=[]}else{g.mode='door';g.doorPts=[]}rGame()});
+  if(bt){snap(g);g.log.push('Untangle saved '+f1(f(s)-bv)+' miles.');g.plan=bt;g.tech.unc=0;g.used.tech++}else g.msg='Untangle found nothing to improve, so it is still available.';rGame()});
+ on('t-nn',()=>{const left=reqLeft(g).filter(id=>!g.plan.includes(id));if(!left.length){g.msg='Every required stop is already in your plan, so Nearest Door is still available.';return rGame()}
+  snap(g);let cur=g.plan.length?g.plan[g.plan.length-1]:g.pos;
+  while(left.length){let bi=0,bd=1e18;left.forEach((x,i)=>{const d=dist(N[cur],N[x]);if(d<bd){bd=d;bi=i}});cur=left[bi];g.plan.push(cur);left.splice(bi,1)}
+  g.tech.nn=0;g.used.tech++;g.log.push('Nearest Door completed the plan.');rGame()});
 }
 function finishGame(){S.stage='tags';render('play')}
 
-function resultLine(r){return `${r.pass?'<span class="okc">Within allowance</span>':'<span class="warn">Over allowance</span>'}: ${f1(r.cost)} of ${f1(r.allow)} miles, par ${f1(r.par)}, efficiency ${r.eff.toFixed(2)}. Commission ${r.commission}${r.standing?`, Standing −${r.standing}`:''}. Drift ${r.drift}, map changes ${r.events}.`}
-function engaged(g){const u=g.used,c=g.cfg,out=[];
- if(c[3]===1)out.push(u.drive?'drove '+u.drive+(u.drive>1?' legs':' leg'):'never drove');if(c[3]===2)out.push(u.rail?'rode rail '+u.rail+(u.rail>1?' times':' time'):'never rode rail');
- if(c[4]===1)out.push(u.reloc?'relocated '+u.reloc:'no relocation');if(c[4]===2)out.push(u.door?'placed doors, '+u.doorLeg+' legs through them':'no doors');
- if(c[5]===1)out.push(u.tech?'used '+u.tech+' techniques':'no techniques');if(c[2]===1)out.push(u.opt+' optional stops');if(c[2]===2)out.push(WAGERS[g.wager].n.toLowerCase());if(c[0]===2)out.push(u.unlock+' unlocks');return out.join(', ')}
+function ghostSvg(g){
+ const N=g.nodes,mine=g.hist.map(h=>`<path d="${legPath(h)}" fill="none" stroke="var(--ink)" stroke-width=".14"/>`).join(''),best=g.best.legs.map(l=>`<path d="${legPath(l)}" fill="none" stroke="var(--acc)" stroke-width=".3" opacity=".5"/>`).join('');
+ return `<div class="map ghost"><svg viewBox="-.5 -.5 ${W+1} ${H+1}">${best}${mine}${N.map(n=>nodeSvg(g,n,true)).join('')}</svg></div><p class="mute">Thin black is your route (${f1(g.res.cost)} miles). Wide pink is the best route the game found for the final map, without optional customers (${f1(g.res.best)} miles).</p>`}
+function resultLine(r){return `${r.pass?'<span class="okc">Within allowance</span>':'<span class="warn">Over allowance</span>'}: ${f1(r.cost)} of ${f1(r.allow)} miles, par ${f1(r.par)}, efficiency ${r.eff.toFixed(2)}. Commission ${r.commission}${r.standing?`, Standing −${r.standing}`:''}${r.events?`, ${r.events} new order${r.events>1?'s':''}`:''}.`}
+function engaged(g){const u=g.used,c=g.cfg,out=[],pl=(n,w)=>n+' '+w+(n===1?'':'s');
+ if(c[3]===1)out.push(u.drive?'drove '+pl(u.drive,'leg'):'never drove');
+ if(c[4]===1)out.push(u.tech?'used '+pl(u.tech,'technique'):'no techniques');if(c[2]===1)out.push(pl(u.opt,'optional customer'));
+ if(u.modeSet)out.push('switched walk or drive '+pl(u.modeSet,'time'));return out.join(', ')}
 function rTags(){
- const g=S.game,r=g.res;
- $('#v-play').innerHTML=`${progressLine()}<h2>Settlement</h2><div class="box"><p>${resultLine(r)}</p><p class="mute">Mechanics you engaged: ${esc(engaged(g))||'none'}.</p>${rulesList(g.cfg)}</div>
+ const g=S.game,r=g.res,q=g.item;
+ const mech=P.map((p,i)=>[i,g.cfg[i]]).filter(([i,a])=>a>0);
+ const items=mech.length?mech.map(([i,a])=>({k:i+':'+a,n:P[i].n+': '+P[i].v[a]})):[{k:'controls',n:'The basic controls'}];
+ $('#v-play').innerHTML=`${progressLine()}<h2>Settlement</h2><div class="box"><p>${resultLine(r)}</p><p class="mute">Sales ${r.sales} Commission${r.bonus?`, efficiency bonus ${r.bonus}`:''}.${engaged(g)?' You '+esc(engaged(g))+'.':''}</p></div>
+${g.cfg[5]===1?ghostSvg(g):''}
+<h3>Did you understand how each of these worked?</h3><div class="und">${items.map((it,j)=>`<div><b>${esc(it.n)}</b>${UND.map(([l,v])=>`<label><input type="radio" name="u${j}" value="${v}" data-k="${it.k}"> ${l}</label>`).join('')}</div>`).join('')}</div>
 <h3>How did that territory feel?</h3><div class="tags">${TAGS.map((t,i)=>`<label><input type="checkbox" id="tag${i}"> ${t}</label>`).join('')}</div>
 <h3>Note (anything the mechanics above do not capture)</h3><textarea id="pnote" rows="3"></textarea>
 <div class="row" style="margin-top:10px"><button class="pri" id="tdone">Save and continue</button></div>`;
  $('#tdone').onclick=()=>{
-  const q=g.item,tags=TAGS.filter((t,i)=>$('#tag'+i).checked),note=$('#pnote').value.trim();
-  const id=S.plays.length;S.plays.push({id,cfg:q.cfg,seed:q.seed,pair:q.pair,round:q.round,conf:q.conf||null,res:g.res,eng:engaged(g),tags,note,t:new Date().toISOString(),hist:g.hist.map(h=>[h.a,h.b,h.m,+h.c.toFixed(2)])});
+  const tags=TAGS.filter((t,i)=>$('#tag'+i).checked),note=$('#pnote').value.trim(),und={};
+  document.querySelectorAll('.und input:checked').forEach(x=>und[x.dataset.k]=+x.value);
+  const id=S.plays.length;S.plays.push({id,cfg:q.cfg,seed:q.seed,kind:q.kind,pair:q.pair||null,round:q.round,conf:q.conf||null,res:g.res,eng:engaged(g),tags,note,und,t:new Date().toISOString(),hist:g.hist.map(h=>[h.a,h.b,h.m,+h.c.toFixed(2)])});
+  g.cfg.forEach((a,i)=>{if(a>0&&!S.seen.includes(i+':'+a))S.seen.push(i+':'+a)});
   S.queue.shift();S.game=null;refit();
-  const partner=S.plays.find(p=>p.pair===q.pair&&p.id!==id);
-  if(partner)S.pending.push({a:partner.id,b:id,mem:false});
-  const others=S.plays.filter(p=>p.id!==id&&(!partner||p.id!==partner.id));
-  if(others.length&&S.roundType!=='confirm'){const R=mul(id*7919+S.comps.length);const th=draw(MODEL,R);let bo=others[0],bv=-1e9;for(const p of others){const v=playU(MODEL,th,p.id);if(v>bv){bv=v;bo=p}}S.pending.push({a:bo.id,b:id,mem:true})}
+  if(q.kind!=='base'){
+   const partner=q.pair?S.plays.find(p=>p.pair===q.pair&&p.id!==id):null;
+   if(partner)S.pending.push({a:partner.id,b:id,mem:false});
+   const bases=S.plays.filter(p=>p.kind==='base');
+   if(q.kind==='rung'&&bases.length)S.pending.push({a:bases[bases.length-1].id,b:id,mem:true});
+   const others=S.plays.filter(p=>p.id!==id&&p.kind!=='base'&&(!partner||p.id!==partner.id));
+   if(others.length&&S.roundType!=='confirm'){const R=mul(id*7919+S.comps.length);const th=draw(MODEL,R);let bo=others[0],bv=-1e9;for(const p of others){const v=playU(MODEL,th,p.id);if(v>bv){bv=v;bo=p}}S.pending.push({a:bo.id,b:id,mem:true})}
+  }
   S.stage=S.pending.length?'compare':'play';render('play');
  };
 }
-function card(p,side){return `<div class="box"><h3>${side}: play ${p.id+1}</h3><p class="mute">Round ${p.round}, map ${p.seed}${p.t?', played '+new Date(p.t).toLocaleString():''}</p>${rulesList(p.cfg)}<p>${resultLine(p.res)}</p><p class="mute">Engaged: ${esc(p.eng||'none')}</p>${p.tags.length?`<p>Tags: ${p.tags.map(esc).join(', ')}</p>`:''}${p.note?`<p>Note: ${esc(p.note)}</p>`:''}</div>`}
+function card(p,side){return `<div class="box"><h3>${side}: play ${p.id+1}</h3><p><b>${esc(cfgShort(p.cfg))}</b></p><p class="mute">Round ${p.round}${p.t?', played '+new Date(p.t).toLocaleString():''}</p>${rulesList(p.cfg,false)}<p>${resultLine(p.res)}</p>${p.eng?`<p class="mute">You ${esc(p.eng)}.</p>`:''}${p.tags.length?`<p>Tags: ${p.tags.map(esc).join(', ')}</p>`:''}${p.note?`<p>Note: ${esc(p.note)}</p>`:''}</div>`}
 function rCompare(){
  const c=S.pending[0];if(!c){S.stage='play';return render('play')}
  if(c.flip==null){c.flip=Math.random()<.5}
  const L=S.plays[c.flip?c.b:c.a],R=S.plays[c.flip?c.a:c.b];
- $('#v-play').innerHTML=`${progressLine()}<h2>Which of these two loops would you rather play twenty more territories of?</h2><p class="mute">${c.mem?'This comparison is from memory: one of these plays was earlier.':'These two plays used the same map, so only the mechanics differ.'} Judge the loop, not your score on it.</p>
+ $('#v-play').innerHTML=`${progressLine()}<h2>Which of these two loops would you rather play twenty more territories of?</h2><p class="mute">${c.mem?'One of these plays is from earlier, so this choice is from memory.':'These two plays used the same map, so only the mechanics differ.'} Judge the loop, not your score on it.</p>
 <div class="cmp">${card(L,'Left')}${card(R,'Right')}</div>
-<div class="row" style="margin-top:12px"><button class="pri" id="cl">Left</button><button class="pri" id="cr">Right</button><button id="ct">Can't separate them</button></div>`;
- const rec=w=>{const win=w==='L'?L.id:w==='R'?R.id:null;const a=L.id,b=R.id;const pred=win==null?null:predict(S,MODEL,win,win===a?b:a);
-  S.comps.push({a,b,w:w==='L'?1:w==='R'?0:.5,mem:c.mem,leftWasA:true,pred,round:S.round,t:new Date().toISOString()});
+<div class="row" style="margin-top:12px"><button class="pri" id="cl">Left</button><button class="pri" id="cr">Right</button><button id="ct">I can't separate them</button></div>`;
+ const rec=w=>{const win=w==='L'?L.id:w==='R'?R.id:null;const a=L.id,b=R.id;const pred=win==null?null:predict(MODEL,win,win===a?b:a);
+  S.comps.push({a,b,w:w==='L'?1:w==='R'?0:.5,mem:c.mem,pred,round:S.round,wa:playW(L),wb:playW(R),t:new Date().toISOString()});
   S.pending.shift();refit();
-  if(S.roundType==='confirm'&&!c.mem){const inc=S.confirm.inc;const pl=[S.plays[a],S.plays[b]];const incPlay=pl.find(p=>p.conf==='inc');if(incPlay){S.confirm.results.push(win===incPlay.id?1:0)}}
+  if(S.roundType==='confirm'&&!c.mem){const incPlay=[S.plays[a],S.plays[b]].find(p=>p.conf==='inc');if(incPlay)S.confirm.results.push(win===incPlay.id?1:0)}
   S.stage=S.pending.length?'compare':'play';
-  if(!S.pending.length&&S.plays.length>=MAXPLAYS){S.queue=[];}
   render('play')};
  $('#cl').onclick=()=>rec('L');$('#cr').onclick=()=>rec('R');$('#ct').onclick=()=>rec('T');
 }
@@ -524,64 +536,69 @@ function endRound(){
  S.lastRound=rr;(S.roundLog=S.roundLog||[]).push(rr);
  if(stop){stop.cfg=S.plays[inc].cfg;stop.inc=inc;stop.t=new Date().toISOString();S.stop=stop;S.stage='stopped'}else S.stage='roundEnd';
 }
-function ruleRows(rr){return `<div class="rule"><span>${rr.pImp<EPS?'✓':'·'}</span><span>Chance that an untried combination beats the incumbent by the margin: <b>${Math.round(rr.pImp*100)}%</b> (rule needs under ${EPS*100}%).</span></div>
+function ruleRows(rr){return `<div class="rule"><span>${rr.pImp<EPS?'✓':'·'}</span><span>Chance that an untried combination beats the incumbent by the margin: <b>${Math.round(rr.pImp*100)}%</b> (the rule needs under ${EPS*100}%).</span></div>
 <div class="rule"><span>${rr.stable?'✓':'·'}</span><span>Incumbent unchanged for ${STABLE} rounds: <b>${rr.stable?'yes':'no'}</b>.</span></div>
 <div class="rule"><span>${S.plays.length>=MAXPLAYS?'✓':'·'}</span><span>Budget: <b>${S.plays.length}</b> of ${MAXPLAYS} plays used.</span></div>`}
 function rRoundEnd(){
  const rr=S.lastRound,today=new Date().toDateString(),lastDay=S.plays.length?new Date(S.plays[S.plays.length-1].t).toDateString():'';
  const canConf=S.plays.length+6<=MAXPLAYS;
- $('#v-play').innerHTML=`<h2>Round ${rr.round} is complete</h2><div class="box"><h3>Incumbent</h3><p>Play ${rr.inc+1}: ${esc(cfgShort(rr.incCfg))}</p>${rulesList(rr.incCfg)}</div>
-<div class="box"><h3>Stopping rules</h3>${ruleRows(rr)}${rr.confirm?`<p>Confirmation results: incumbent won ${rr.confirm.filter(x=>x).length} of ${rr.confirm.length}.</p>`:''}</div>
+ $('#v-play').innerHTML=`<h2>Round ${rr.round} is complete</h2><div class="box"><h3>Incumbent</h3><p>Play ${rr.inc+1}: ${esc(cfgShort(rr.incCfg))}</p>${rulesList(rr.incCfg,false)}</div>
+<div class="box"><h3>Stopping rules</h3>${ruleRows(rr)}${rr.confirm?`<p>Confirmation results: the incumbent won ${rr.confirm.filter(x=>x).length} of ${rr.confirm.length}.</p>`:''}</div>
 <div class="row" style="margin-top:12px"><button class="pri" id="next">Start round ${S.round+1}: ${RSIZE} territories by Thompson sampling</button>
 <button id="conf" ${canConf?'':'disabled'}>Start a confirmation round instead</button></div>
-<p class="mute">A confirmation round pits the incumbent against three fresh challengers on three new maps. The charter asks for it on a later day than your last round${lastDay===today?', and your last play was today':''}.</p>
+<p class="mute">Thompson rounds come in pairs that share a map, so each pair isolates the mechanics. A confirmation round pits the incumbent against three fresh challengers on three new maps; the charter asks for it on a later day than your last round${lastDay===today?', and your last play was today':''}.</p>
 <p class="mute">See the <a href="#model">model</a> for what the search has learned so far.</p>`;
- $('#next').onclick=()=>{const b=thompsonBatch(S,MODEL,RSIZE);S.round++;S.roundType='ts';const sb=1000+Math.floor(Math.random()*90000);
-  S.queue=b.map((cfg,i)=>({cfg,seed:sb+Math.floor(i/2),pair:'r'+S.round+'-'+Math.floor(i/2),round:S.round}));S.rounds.push({n:S.round,type:'ts',size:b.length,div:meanHam(b)});S.stage='play';render('play')};
- $('#conf').onclick=()=>{const inc=S.plays[rr.inc].cfg;const ch=thompsonBatch(S,MODEL,3);S.round++;S.roundType='confirm';S.confirm={inc,results:[]};const sb=1000+Math.floor(Math.random()*90000);
-  S.queue=[];ch.forEach((cfg,i)=>{const pair='r'+S.round+'-'+i;const two=[{cfg:inc,conf:'inc'},{cfg,conf:'ch'}];if(Math.random()<.5)two.reverse();two.forEach(x=>S.queue.push({...x,seed:sb+i,pair,round:S.round}))});
+ $('#next').onclick=()=>{const b=thompsonBatch(S,MODEL,RSIZE);S.round++;S.roundType='ts';const sb=newSeed();
+  S.queue=b.map((cfg,i)=>({cfg,seed:sb+Math.floor(i/2),pair:'r'+S.round+'-'+Math.floor(i/2),kind:'ts',round:S.round}));S.rounds.push({n:S.round,type:'ts',size:b.length});S.stage='play';render('play')};
+ $('#conf').onclick=()=>{const inc=S.plays[rr.inc].cfg;const ch=thompsonBatch(S,MODEL,3);S.round++;S.roundType='confirm';S.confirm={inc,results:[]};const sb=newSeed();
+  S.queue=[];ch.forEach((cfg,i)=>{const pair='r'+S.round+'-'+i;const two=[{cfg:inc,conf:'inc'},{cfg,conf:'ch'}];if(Math.random()<.5)two.reverse();two.forEach(x=>S.queue.push({...x,seed:sb+i,pair,kind:'confirm',round:S.round}))});
   S.rounds.push({n:S.round,type:'confirm',size:S.queue.length});S.stage='play';render('play')};
 }
-function stopView(){const s=S.stop;return `<h2>The search stopped: ${esc(s.rule)}</h2><p>${esc(s.detail)}</p><div class="box"><h3>Committed rules set for the mid-game route loop</h3>${rulesList(s.cfg)}<p class="mute">From play ${s.inc+1}. This is the interface the run layer builds on.</p></div>
+function stopView(){const s=S.stop;return `<h2>The search stopped: ${esc(s.rule)}</h2><p>${esc(s.detail)}</p><div class="box"><h3>Committed rules set for the Act 1 route loop</h3>${rulesList(s.cfg,false)}<p class="mute">From play ${s.inc+1}. The Act 2 search starts from this.</p></div>
 <h3>Reopen</h3><p class="mute">The method allows reopening a committed decision only with a written reason and a stated cost.</p><textarea id="reason" rows="2" placeholder="Why reopen, and how many more plays"></textarea><div class="row" style="margin-top:8px"><button id="reopen">Reopen with this reason</button></div>`}
-function bindStop(){$('#reopen').onclick=()=>{const r=$('#reason').value.trim();if(!r)return;(S.reopens=S.reopens||[]).push({reason:r,t:new Date().toISOString(),stop:S.stop});S.stop=null;S.stage='roundEnd';if(!S.lastRound){endRound()}render('play')}}
+function bindStop(){$('#reopen').onclick=()=>{const r=$('#reason').value.trim();if(!r)return;(S.reopens=S.reopens||[]).push({reason:r,t:new Date().toISOString(),stop:S.stop});S.stop=null;S.stage='roundEnd';render('play')}}
 
 function rModel(){
  const el=$('#v-model');
- if(!S.plays.length||!S.comps.length){el.innerHTML='<h2>The model appears after your first comparison</h2>';return}
+ if(!S.plays.length||!S.comps.length){el.innerHTML='<h2>The model appears after your first comparison</h2><p class="mute">Comparisons start with the first territory after the two plain loops.</p>';return}
  const M=MODEL,R=mul(77),D=300,best=P.map(p=>new Array(p.v.length).fill(0));
  for(let t=0;t<D;t++){const b=draw(M,R);P.forEach((p,i)=>{let bi=0,bv=0;for(let a=1;a<p.v.length;a++){const v=b[fi(i,a)];if(v>bv){bv=v;bi=a}}best[i][bi]++})}
- const sc=3;const pos=v=>clamp(50+v/sc*50,0,100);
+ const pos=v=>clamp(50+v/3*50,0,100);
+ const tried=new Set(S.plays.flatMap(p=>p.cfg.map((a,i)=>i+':'+a)));
  const eff=P.map((p,i)=>`<h3>${p.n}</h3><div class="eff">${p.v.map((v,a)=>{const m=a?M.th[fi(i,a)]:0,sd=a?Math.sqrt(M.cov[fi(i,a)][fi(i,a)]):0;const l=pos(Math.min(0,m)),r=pos(Math.max(0,m));
-  return `<span>${esc(v)}</span><div class="bar"><u></u>${a?`<s style="left:${pos(m-sd)}%;width:${pos(m+sd)-pos(m-sd)}%"></s><i style="left:${l}%;width:${r-l}%"></i>`:''}</div><span>${a?(m>=0?'+':'')+m.toFixed(2):'base'}</span><span>${Math.round(best[i][a]/D*100)}%</span>`}).join('')}</div>`).join('');
- const st=playStats(M),inc=incumbent(S,M);
+  return `<span>${esc(v)}${a&&!tried.has(i+':'+a)?' <span class="mute">(not played yet)</span>':''}</span><div class="bar"><u></u>${a?`<s style="left:${pos(m-sd)}%;width:${pos(m+sd)-pos(m-sd)}%"></s><i style="left:${l}%;width:${r-l}%"></i>`:''}</div><span>${a?(m>=0?'+':'')+m.toFixed(2):'plain'}</span><span>${Math.round(best[i][a]/D*100)}%</span>`}).join('')}</div>`).join('');
+ const inc=incumbent(S,M);
  const acc=S.comps.filter(c=>c.pred!=null&&c.w!==.5);const tail=acc.slice(6);const hit=tail.filter(c=>c.pred>.5).length;
  const resid=S.plays.map((p,i)=>({p,d:M.th[K+i]})).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,5);
+ const und=S.plays.filter(p=>playW(p)<1);
  el.innerHTML=`<h2>What the search has learned</h2>
-<div class="box"><b>Incumbent:</b> play ${inc+1}, ${esc(cfgShort(S.plays[inc].cfg))}.<br><b>Check:</b> ${tail.length?`after the first six, the model predicted ${hit} of your ${tail.length} choices before you made them (chance is half).`:'held-out accuracy appears after six comparisons.'}<br><b>Plays:</b> ${S.plays.length} of ${MAXPLAYS}. <b>Comparisons:</b> ${S.comps.length}.</div>
-<p class="mute">Each bar is a mechanic value's effect on your preference, relative to the baseline value of that mechanic, on a logit scale. The pink bar is the estimate, the gray band is one standard deviation, and the last column is the probability that this value is the best of its row.</p>
+<div class="box"><b>Incumbent:</b> play ${inc+1}, ${esc(cfgShort(S.plays[inc].cfg))}.<br><b>Check:</b> ${tail.length?`after the first six comparisons, the model predicted ${hit} of your ${tail.length} choices before you made them (chance is half).`:'held-out accuracy appears after six comparisons.'}<br><b>Legibility:</b> ${und.length?`${und.length} of ${S.plays.length} plays had a mechanic you did not fully understand, and their comparisons count for less.`:'you understood every mechanic so far.'}<br><b>Plays:</b> ${S.plays.length} of ${MAXPLAYS}. <b>Comparisons:</b> ${S.comps.length}.</div>
+<p class="mute">Each bar is a mechanic value's effect on your preference, compared with the plain value of that mechanic, on a logit scale. The pink bar is the estimate, the gray band is one standard deviation, and the last column is the probability that this value is the best of its row.</p>
 ${eff}
 <h3>Largest residuals</h3><p class="mute">A residual is the part of your liking for a play that the mechanics do not explain. Large residuals point at a dimension missing from the box: your notes on those plays are the place to look.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Play</th><th>Mechanics</th><th>Residual</th><th>Note</th></tr></thead><tbody>${resid.map(r=>`<tr><td>${r.p.id+1}</td><td>${esc(cfgShort(r.p.cfg))}</td><td>${(r.d>=0?'+':'')+r.d.toFixed(2)}</td><td>${esc(r.p.note||'')}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function rLog(){
- const el=$('#v-log');
+ const el=$('#v-log');const pr=S.practice;
  el.innerHTML=`<h2>Log and provenance</h2>
 <div class="row"><button id="copy">Copy all data as JSON</button><span id="copied" class="mute"></span></div>
-<h3>Rounds</h3><div class="scroll"><table class="stack"><thead><tr><th>Round</th><th>Type</th><th>Territories</th><th>Diversity (mean mechanics that differ)</th></tr></thead><tbody>${S.rounds.map(r=>`<tr><td>${r.n}</td><td>${r.type==='cover'?'Covering array':r.type==='ts'?'Thompson sampling':'Confirmation'}</td><td>${r.size}</td><td>${r.div!=null?r.div.toFixed(1)+' of 7':''}</td></tr>`).join('')}</tbody></table></div>
-<h3>Plays</h3><div class="scroll"><table class="stack"><thead><tr><th>Play</th><th>Round</th><th>Mechanics</th><th>Result</th><th>Tags</th><th>Note</th></tr></thead><tbody>${S.plays.map(p=>`<tr><td>${p.id+1}</td><td>${p.round}</td><td>${esc(cfgShort(p.cfg))}</td><td>${f1(p.res.cost)} / ${f1(p.res.allow)}${p.res.pass?'':' over'}</td><td>${esc(p.tags.join(', '))}</td><td>${esc(p.note)}</td></tr>`).join('')}</tbody></table></div>
+<h3>Rounds</h3><div class="scroll"><table class="stack"><thead><tr><th>Round</th><th>Type</th><th>Territories</th></tr></thead><tbody>${S.rounds.map(r=>`<tr><td>${r.n}</td><td>${r.type==='ladder'?'Introduction ladder':r.type==='ts'?'Thompson sampling':'Confirmation'}</td><td>${r.size}</td></tr>`).join('')}</tbody></table></div>
+<h3>Plays</h3><div class="scroll"><table class="stack"><thead><tr><th>Play</th><th>Round</th><th>Mechanics</th><th>Result</th><th>Understood</th><th>Tags</th><th>Note</th></tr></thead><tbody>${S.plays.map(p=>`<tr><td>${p.id+1}</td><td>${p.round}</td><td>${esc(cfgShort(p.cfg))}</td><td>${f1(p.res.cost)} / ${f1(p.res.allow)}${p.res.pass?'':' over'}</td><td>${Math.round(playW(p)*100)}%</td><td>${esc(p.tags.join(', '))}</td><td>${esc(p.note)}</td></tr>`).join('')}</tbody></table></div>
 <h3>Comparisons</h3><div class="scroll"><table class="stack"><thead><tr><th>Left</th><th>Right</th><th>Choice</th><th>From memory</th><th>Model's prior probability of your choice</th><th>Time</th></tr></thead><tbody>${S.comps.map(c=>`<tr><td>${c.a+1}</td><td>${c.b+1}</td><td>${c.w===1?'Left':c.w===0?'Right':'Tie'}</td><td>${c.mem?'yes':'no'}</td><td>${c.pred==null?'':Math.round(c.pred*100)+'%'}</td><td>${new Date(c.t).toLocaleString()}</td></tr>`).join('')}</tbody></table></div>
+${pr&&pr.plays&&pr.plays.length?`<h3>Practice plays from the mid-game version (left out of the model)</h3><div class="scroll"><table class="stack"><thead><tr><th>Play</th><th>Result</th><th>Note</th></tr></thead><tbody>${pr.plays.map(p=>`<tr><td>${p.id+1}</td><td>${f1(p.res.cost)} / ${f1(p.res.allow)}</td><td>${esc(p.note||'')}</td></tr>`).join('')}</tbody></table></div>`:''}
 <h3>Load or reset</h3><p class="mute">Paste data copied from this page to restore it, or type RESET to start over.</p><textarea id="imp" rows="3"></textarea><div class="row" style="margin-top:8px"><button id="load">Load or reset</button><span id="lmsg" class="mute"></span></div>`;
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({...S,game:null},null,1));$('#copied').textContent='Copied.'}catch(e){$('#copied').textContent='The browser refused the clipboard.'}};
- $('#load').onclick=()=>{const v=$('#imp').value.trim();if(v==='RESET'){S=fresh();refit();location.hash='#charter';return route()}try{const o=JSON.parse(v);if(!o.plays)throw 0;S=o;refit();$('#lmsg').textContent='Loaded.';render('log')}catch(e){$('#lmsg').textContent='That is not data from this page.'}};
+ $('#load').onclick=()=>{const v=$('#imp').value.trim();if(v==='RESET'){const keep=S.practice;S=fresh();S.practice=keep;refit();location.hash='#charter';return route()}
+  try{const o=JSON.parse(v);if(!o.plays)throw 0;if(o.v!==3){const n=fresh();n.practice={plays:o.plays,comps:o.comps};S=n}else S=o;refit();$('#lmsg').textContent='Loaded.';render('log')}catch(e){$('#lmsg').textContent='That is not data from this page.'}};
 }
 
 function start(data){
- let d=data&&data.v?data:null;if(!d){try{d=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}}
- S=d&&d.v===1?d:fresh();refit();
+ let d=data&&data.v===3?data:null;if(!d){try{d=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}}
+ if(!d||d.v!==3){d=fresh();for(const k of OLD){try{const o=JSON.parse(localStorage.getItem(k)||'null');if(o&&o.plays&&o.plays.length){d.practice={plays:o.plays,comps:o.comps}}}catch(e){}}}
+ S=d;refit();
  addEventListener('hashchange',route);route();
 }
-window.__lms={get S(){return S},render,newGame,evalSeq,solve,commitLeg,coverArray,fit,ALL,P};
+window.__lms={get S(){return S},render,newGame,evalSeq,solve,commitLeg,fit,ALL,P};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
