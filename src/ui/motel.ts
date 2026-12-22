@@ -107,7 +107,7 @@ export function motel(o: MotelOptions) {
     const go = o.mode === 'evening' ? h('button', { onclick: click(() => o.leave()) }, 'Turn in') : o.mode === 'visit' ? h('button', { onclick: click(() => o.leave()) }, 'Back to work') : m.runs ? h('button', { class: 'primary', onclick: click(() => o.desk?.()) }, 'Start a route') : null;
     roam.enter({ ...STAGES[p], rain: wet && !!STAGES[p].outdoors }, spots(p), x, go ? [go] : []);
     if (p === 'room') roam.dress(KEEPSAKES.filter(k => k.when(m)).map(k => ({ ...k, act: () => say(k.lines) })));
-    if (p === 'office' && fresh()) void (async () => { roam.hold(true); await wait(350); await say(OPENING, undefined, 'marge'); m.flags.opening = 1; meet('marge'); saveMeta(m); roam.hold(false); roam.refresh(spots(p)); })();
+    if (p === 'office' && fresh()) void (async () => { roam.hold(true); await wait(350); roam.cover('marge'); await say(OPENING, undefined, 'marge'); roam.cover(null); m.flags.opening = 1; meet('marge'); saveMeta(m); roam.hold(false); roam.refresh(spots(p)); })();
   }
   async function fade(f: () => void) { const v = h('div', { class: 'blink' }); document.body.append(v); await wait(170); f(); v.classList.add('out'); setTimeout(() => v.remove(), 240); }
 

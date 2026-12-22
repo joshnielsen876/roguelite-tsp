@@ -46,22 +46,25 @@ export const AUDIT: Record<AuditId, { name: string; who: string; text: string }>
   closing: { name: 'The Closing', who: 'customer', text: 'Your longest leg is billed twice, and every leg makes the later ones longer. The Customer would like you to stay.' },
 };
 export const NODE: Record<NodeType, { name: string; icon: string; text: string }> = {
-  territory: { name: 'Territory', icon: 'map_a-1', text: 'Visit every door and return. Then choose a product.' }, rush: { name: 'Rush order', icon: 'ic_c-7', text: 'A harder territory. It pays $6 more and offers better products.' },
-  shop: { name: 'Commissary', icon: 'ic_f-7', text: 'Spend Commission on products and favors.' }, event: { name: 'Somebody on the road', icon: 'map_b-9', text: 'Meet someone and make a choice.' },
-  rest: { name: 'Diner', icon: 'map_a-7', text: 'Recover 1 Standing or tune up a product.' }, audit: { name: 'Audit', icon: 'ic_d-7', text: 'The last territory of the act, with a rule of its own.' },
+  territory: { name: 'Streets', icon: 'map_a-1', text: 'A day of doors.' }, rush: { name: 'Rush order', icon: 'ic_c-7', text: 'A harder day. It pays $6 more, and the suppliers bring out better things.' },
+  shop: { name: 'Commissary', icon: 'ic_f-7', text: 'Toby minds the counter. Spend what you have earned.' }, event: { name: 'Somebody on the road', icon: 'map_b-9', text: 'You never know.' },
+  rest: { name: 'Diner', icon: 'map_a-7', text: 'Sit down for an hour.' }, audit: { name: 'Review', icon: 'ic_d-7', text: 'The last day here, with a rule of its own.' },
 };
 const stat = (icon: string, val: string, label: string, text: string, cls = '') => tip(h('div', { class: 'stat ' + cls, tabindex: 0, 'aria-label': `${label}: ${val}` }, img(icon), h('b', {}, val)), () => h('div', { class: 'tipbox' }, h('b', {}, label), h('p', {}, text)));
 export function topBar(run: Run) {
   const v = VEHICLE[run.vehicle], full = PERSON[run.person].standing;
+  // Each of these turns up when the player first has some, and stays from then on.
+  const known = (id: string, has: boolean) => { const s = app.meta.seen; if (app.meta.runs <= 1 && !run.records.length) return null; if (has && !s.includes('has-' + id)) { s.push('has-' + id); return 'fresh'; } return s.includes('has-' + id) ? '' : null; };
+  const lost = known('standing', run.standing < full || app.meta.runs > 1), cash = known('money', run.money > 0), owed = known('leverage', run.leverage > 0), drift = known('drift', run.drift > 0);
   return h('header', { class: 'topbar' },
-    tip(h('div', { class: 'stat standing', tabindex: 0, 'aria-label': `Standing: ${run.standing} of ${full}` }, Array.from({ length: Math.max(full, run.standing) }, (_, i) => h('span', { class: i < run.standing ? 'shoe' : 'shoe off' }, img('ic_f-9')))), () => h('div', { class: 'tipbox' }, h('b', {}, `Standing: ${run.standing}`), h('p', {}, 'You lose 1 Standing for every 10% that you run over the allowance, up to 3 at a time. At zero, head office lets you go.'))),
-    stat('ic_f-7', '$' + run.money, 'Commission', 'Money for the Commissary. You earn it from sales, gold accounts, thrift and wagers.'),
-    stat('ic_f-8', run.leverage + '', 'Leverage', 'Goodwill you can call on. It pays for favors, which change the map. You gain 1 for each territory finished within its allowance and 1 for each gold account. You can hold 10.'),
-    run.drift || run.act > 1 ? stat('ic_f-10', run.drift + '', 'Drift', `The damage your favors have done to distance. Every road is ${(run.drift * 1.5).toFixed(1)}% longer than the atlas says.`, run.drift > 5 ? 'hot' : '') : null,
-    run.person !== 'calvin' ? stat(v.icon, v.name, v.name, v.id === 'foot' ? v.text : `Each leg costs ${v.start} to start, plus ${v.rate} for each mile${v.crow ? ' in a straight line' : ''}. When walking is cheaper, you walk. ${v.text}`, 'wide') : null,
-    h('div', { class: 'grow' }), h('div', { class: 'where' }, `Act ${run.act + 1}${run.circuit ? `, circuit ${run.circuit + 1}` : ''}`), h('button', { class: 'quiet', onclick: click(() => openSettings()) }, 'Menu'));
+    lost === null ? null : tip(h('div', { class: 'stat standing ' + lost, tabindex: 0, 'aria-label': `Standing: ${run.standing} of ${full}` }, Array.from({ length: Math.max(full, run.standing) }, (_, i) => h('span', { class: i < run.standing ? 'shoe' : 'shoe off' }, img('ic_f-9')))), () => h('div', { class: 'tipbox' }, h('b', {}, `Standing: ${run.standing}`), h('p', {}, 'How patient head office is with you. You lose some when you walk more miles than they paid for. When it runs out, they let you go.'))),
+    cash === null ? null : stat('ic_f-7', '$' + run.money, 'Commission', 'Your share of what you sell. You can spend it when you pass the Commissary.', cash),
+    owed === null ? null : stat('ic_f-8', run.leverage + '', 'Leverage', 'How many good turns people owe you. You spend it when you ask for a favor. You can hold 10.', owed),
+    drift === null ? null : stat('ic_f-10', run.drift + '', 'Drift', `Some favors pull the roads out of shape. Just now every road is ${(run.drift * 1.5).toFixed(1)}% longer than it should be.`, (run.drift > 5 ? 'hot ' : '') + drift),
+    run.person !== 'calvin' && v.id !== 'foot' ? stat(v.icon, v.name, v.name, `Each trip costs ${v.start} to start, plus ${v.rate} for each mile${v.crow ? ' in a straight line' : ''}. When walking is cheaper, you walk. ${v.text}`, 'wide') : null,
+    h('div', { class: 'grow' }), h('button', { class: 'quiet', onclick: click(() => openSettings()) }, 'Menu'));
 }
-export const actName = ['The Route', 'The Region', 'The Discrepancy', 'The Expansion', 'The Last Mile'];
+export const actName = ['Maple Hollow', 'The County', 'The Coast', 'The Far Country', 'The Last Mile'];
 export function describe(src: string, run: Run): string {
   const [k, v] = src.split(':'); const nm = (i: string) => run.t?.stops[+i]?.name ?? '';
   switch (k) {

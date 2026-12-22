@@ -78,7 +78,7 @@ export function talk(o: TalkOptions): Promise<number> {
       else if (e.key === 'Tab') { const b = [...root.querySelectorAll<HTMLElement>('button:not([disabled])')].sort((p, q) => +opts.contains(q) - +opts.contains(p)); e.preventDefault(); const q = b.indexOf(document.activeElement as HTMLElement); b[(q + (e.shiftKey ? -1 : 1) + b.length) % b.length]?.focus(); }
     };
     root.addEventListener('click', () => { audio.unlock(); if (log) look(); else next(); });
-    addEventListener('keydown', key, true); document.body.append(root); (document.activeElement as HTMLElement | null)?.blur(); put(left, face('me')); left.classList.add('dim'); if (o.who) put(right, face(o.who)); next();
+    addEventListener('keydown', key, true); document.body.append(root); (document.activeElement as HTMLElement | null)?.blur(); if (!o.over && !o.lines.every(l => typeof l === 'string' && l.startsWith('('))) { put(left, face('me')); left.classList.add('dim'); } if (o.who) put(right, face(o.who)); next();
   });
 }
 

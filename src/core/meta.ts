@@ -38,7 +38,7 @@ export const AIDS = [
   { id: 'opinion', name: 'Second Opinion', cost: 6, icon: 'ic_a-9', text: 'Once per territory, Miss Gokhale tells you how far your plan is above the best route that her surveyors can find.' },
 ];
 const locked = new Set(PACKS.flatMap(p => p.items));
-export const poolOf = (m: Meta) => PRODUCTS.map(p => p.id).filter(id => !locked.has(id) || PACKS.some(p => m.unlocked.includes(p.id) && p.items.includes(id)));
+export const poolOf = (m: Meta) => PRODUCTS.filter(p => p.by !== 'priya' || m.flags.metgokhale).map(p => p.id).filter(id => !locked.has(id) || PACKS.some(p => m.unlocked.includes(p.id) && p.items.includes(id)));
 
 export const FEATS: { id: string; name: string; text: string }[] = [
   { id: 'first', name: 'Foot in the Door', text: 'Finish your first territory.' }, { id: 'review', name: 'Meets Expectations', text: 'Pass the Quarterly Review.' },

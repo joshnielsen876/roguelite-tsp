@@ -28,7 +28,7 @@ export class Roam {
   readonly el = h('main', { class: 'screen roam' });
   private world = h('div', { class: 'world' }); private me = h('div', { class: 'walker' }); private cue = h('button', { class: 'cue' }); private corner = h('div', { class: 'roam-corner' });
   private stage!: Stage; private spots: Spot[] = []; private x = .5; private goal: number | null = null; private then: Spot | null = null; private near: Spot | null = null;
-  private keys = new Set<string>(); private face = 1; private gone = 0; private last = 0; private raf = 0; private W = 0; private H = 0; private S = 1; private busy = false; private moved = false; private frame = '';
+  private keys = new Set<string>(); private face = 1; private gone = 0; private last = 0; private raf = 0; private W = 0; private H = 0; private S = 1; private busy = false; private moved = app.meta.seen.includes('walked'); private frame = '';
   private bodies = new Map<string, HTMLElement>();
   constructor(private who: () => string) {
     this.el.append(this.world, this.cue, this.corner);
@@ -41,7 +41,7 @@ export class Roam {
   private goTo(x: number, s: Spot | null = null) { this.goal = Math.max(this.stage.from, Math.min(this.stage.to, x)); this.then = s; }
 
   /** Shows the walker. Call `enter` first. */
-  open() { app.show(this.el); this.size(); addEventListener('resize', this.size); addEventListener('keydown', this.down); addEventListener('keyup', this.up); addEventListener('blur', this.lift); this.last = performance.now(); this.raf = requestAnimationFrame(this.tick); app.leave = () => this.close(); }
+  open() { app.show(this.el); this.size(); addEventListener('resize', this.size); addEventListener('keydown', this.down); addEventListener('keyup', this.up); addEventListener('blur', this.lift); this.last = performance.now(); this.raf = requestAnimationFrame(this.tick); if (import.meta.env.DEV || location.hash === '#test') (globalThis as Record<string, unknown>).roamTo = (id: string) => { const s = this.spots.find(q => q.id === id); if (!s || this.busy) return false; this.x = this.beside(s); void this.use(s); return true; }; app.leave = () => this.close(); }
   private close() { cancelAnimationFrame(this.raf); removeEventListener('resize', this.size); removeEventListener('keydown', this.down); removeEventListener('keyup', this.up); removeEventListener('blur', this.lift); }
   enter(stage: Stage, spots: Spot[], x: number, tools: HTMLElement[] = []) {
     this.stage = stage; this.spots = spots; this.x = x; this.goal = null; this.then = null; this.keys.clear(); this.bodies.clear(); this.frame = '';
@@ -52,6 +52,8 @@ export class Roam {
   get at() { return this.x; }
   /** Keeps the player in place while a scene plays. */
   hold(on: boolean) { this.busy = on; this.last = performance.now(); if (this.stage) this.place(); }
+  /** Hides the small figures of the two people whose portraits are on the screen. */
+  cover(id: string | null) { this.me.classList.toggle('away', !!id); this.bodies.forEach((b, k) => b.classList.toggle('away', k === id)); }
   /** Hangs up things that belong to the player. */
   dress(things: { id: string; art: string; x: number; y: number; h: number; label: string; act: () => void | Promise<unknown> }[]) {
     for (const t of things) { const i = img(t.art, 'keepsake'); i.style.cssText = `left:${t.x * 100}%;top:${t.y * 100}%;height:${t.h * 100}%`; i.setAttribute('data-spot', t.id); this.world.insertBefore(i, this.me); this.spots.push({ id: t.id, x: t.x, y: t.y - t.h, label: t.label, wide: .018, act: async () => { await t.act(); } }); }
@@ -84,10 +86,10 @@ export class Roam {
     const g = this.stage, push = this.pushing(), speed = g.person / g.ratio * 1.55; let d = 0;
     if (push) { this.goal = null; this.then = null; d = push * speed * dt; }
     else if (this.goal !== null) { const left = this.goal - this.x; d = Math.sign(left) * Math.min(Math.abs(left), speed * dt * (Math.abs(left) > .3 ? 1.5 : 1)); if (Math.abs(left) < 1e-4) { const s = this.then; this.goal = null; this.then = null; if (s) { if (s.body) this.face = Math.sign(s.x - this.x) || this.face; this.place(); void this.use(s); return; } } }
-    if (d) { const was = Math.floor(this.gone / (g.person * .6)); this.x = Math.max(g.from, Math.min(g.to, this.x + d)); this.face = Math.sign(d); this.gone += Math.abs(d) * g.ratio; if (Math.floor(this.gone / (g.person * .6)) > was) audio.sound.step(); this.moved = true; }
+    if (d) { const was = Math.floor(this.gone / (g.person * .6)); this.x = Math.max(g.from, Math.min(g.to, this.x + d)); this.face = Math.sign(d); this.gone += Math.abs(d) * g.ratio; if (Math.floor(this.gone / (g.person * .6)) > was) audio.sound.step(); if (!this.moved && this.gone > g.person) { this.moved = true; app.seen('walked'); } }
     this.place(); this.el.classList.toggle('still', !this.moved);
   };
-  private async use(s: Spot) { if (this.busy) return; this.busy = true; this.keys.clear(); this.goal = null; this.place(); try { await s.act(); } finally { this.busy = false; this.last = performance.now(); if (this.el.isConnected) this.place(); } }
+  private async use(s: Spot) { if (this.busy) return; this.busy = true; this.keys.clear(); this.goal = null; this.place(); if (s.body) this.cover(s.id); try { await s.act(); } finally { this.busy = false; this.cover(null); this.last = performance.now(); if (this.el.isConnected) this.place(); } }
   private down = (e: KeyboardEvent) => {
     if ($('.veil,.vn') || this.busy) return; const k = e.key.toLowerCase();
     if (['a', 'd', 'arrowleft', 'arrowright'].includes(k)) { this.keys.add(k); e.preventDefault(); }
