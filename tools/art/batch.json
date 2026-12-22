@@ -276,6 +276,219 @@
    "raw": 1,
    "size": "1024x1024",
    "prompt": "One single chunky simple game icon, centered, large: a small wooden house-shaped keepsake box with a red pitched roof and two open little doors, and inside it a bright marigold five-pointed star glowing on a violet cushion. No figures, no statues, no religious symbols.\n\nArt style: modern comic ink illustration for a video game, 1968. Bold confident black ink outlines, completely flat fills with one crisp hard-edged shadow shape, no gradients. Rich saturated palette: deep teal, coral red, violet, marigold, warm cream. Crisp and clean: no texture, no grain, no halftone, no sepia. Fully transparent background, no text, no letters, no numbers, no labels, no frames, no grid lines."
+  },
+  {
+   "name": "st_lot",
+   "size": "2560x1024",
+   "style": "style_day",
+   "prompt": "Side-scrolling adventure game stage, seen exactly straight on from the side like a theater set, eye level, no perspective tilt. A flat empty floor strip runs unbroken along the whole bottom fifth of the picture so that characters can walk across it. Bright clear spring MORNING. The forecourt of a small 1960s roadside motel, long low building, cream walls and teal roof. From left to right: a glass office door with a window beside it and a wall lamp; then four coral red room doors in a row, each with a window with curtains and a potted plant or a folding chair; between the second and third door a big old ice machine and a bright soda vending machine side by side; at the far right the rounded chrome and coral end of a diner with a glass door and big windows. Tall pink and teal star sign above the diner. Behind the roof: pale blue sky, two small clouds, telephone poles, low green hills. In front: a clean walkway and grey-teal asphalt."
+  },
+  {
+   "name": "st_diner",
+   "size": "1536x1024",
+   "style": "style_day",
+   "prompt": "Side-scrolling adventure game stage, seen exactly straight on from the side like a theater set, eye level, no perspective tilt. A flat empty floor strip runs unbroken along the whole bottom fifth of the picture so that characters can walk across it. Bright MORNING. Interior of a small 1960s roadside diner: from left to right a glass entrance door, a wide window with a red booth and table in front of it, then a long teal counter with coral stools in front of it, a coffee urn, a pie case, a kitchen pass-through window with a bell, a wall phone, a jigsaw puzzle on a small round table at the far right. Checkerboard floor. Sunny blue sky and an empty road outside the window."
+  },
+  {
+   "name": "st_office",
+   "size": "1536x1024",
+   "style": "style_day",
+   "prompt": "Side-scrolling adventure game stage, seen exactly straight on from the side like a theater set, eye level, no perspective tilt. A flat empty floor strip runs unbroken along the whole bottom fifth of the picture so that characters can walk across it. Bright MORNING. Interior of a cramped motel office used by a dispatcher: from left to right a door, a wall of brass room keys on hooks, a tall wooden desk with two red telephones, a stapler and a big paper map spread on it, a huge wall map covered with pins and red thread, a brass pneumatic tube that goes up through the ceiling, filing cabinets with a potted fern, a small neat second desk with a green ledger and an adding machine, a sunny window."
+  },
+  {
+   "name": "st_room",
+   "size": "1536x1024",
+   "style": "style_day",
+   "prompt": "Side-scrolling adventure game stage, seen exactly straight on from the side like a theater set, eye level, no perspective tilt. A flat empty floor strip runs unbroken along the whole bottom fifth of the picture so that characters can walk across it. Bright MORNING. Interior of a small plain 1960s motel room: from left to right a coral red door with a coat hook, a dresser with a mirror and a radio, a framed picture of a duck pond, a bed with a teal blanket that dips in the middle, a nightstand with a lamp, a window with thin yellow curtains and sun, a narrow bathroom door with a sink inside."
+  },
+  {
+   "name": "st_yard",
+   "size": "1536x1024",
+   "style": "style_day",
+   "prompt": "Side-scrolling adventure game stage, seen exactly straight on from the side like a theater set, eye level, no perspective tilt. A flat empty floor strip runs unbroken along the whole bottom fifth of the picture so that characters can walk across it. Bright clear MORNING. The yard behind a 1960s roadside motel: from left to right the back wall of the motel with a metal ladder to the flat roof, a clothesline with white sheets, an open garage workshop with a teal sedan with its hood up, tool boards, tires and an upturned bucket, a mint green moped, a wooden bench under a leafy tree, a wire fence, open green fields and low hills under a blue sky."
+  },
+  {
+   "name": "st_lot-night",
+   "size": "2560x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is NIGHT. Deep indigo and violet sky with a few crisp stars, lamps and windows glowing flat marigold, surfaces in cool teal, violet and indigo shadow shapes, small pools of warm light under each lamp. Flat colors, crisp ink, no haze, no glow blur, no gradients, no text.",
+   "refs": [
+    "st_lot.png"
+   ],
+   "raw": true
+  },
+  {
+   "name": "st_diner-night",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is NIGHT. Deep indigo and violet sky with a few crisp stars, lamps and windows glowing flat marigold, surfaces in cool teal, violet and indigo shadow shapes, small pools of warm light under each lamp. Flat colors, crisp ink, no haze, no glow blur, no gradients, no text.",
+   "refs": [
+    "st_diner.png"
+   ],
+   "raw": true
+  },
+  {
+   "name": "st_office-night",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is NIGHT. Deep indigo and violet sky with a few crisp stars, lamps and windows glowing flat marigold, surfaces in cool teal, violet and indigo shadow shapes, small pools of warm light under each lamp. Flat colors, crisp ink, no haze, no glow blur, no gradients, no text.",
+   "refs": [
+    "st_office.png"
+   ],
+   "raw": true
+  },
+  {
+   "name": "st_room-night",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is NIGHT. Deep indigo and violet sky with a few crisp stars, lamps and windows glowing flat marigold, surfaces in cool teal, violet and indigo shadow shapes, small pools of warm light under each lamp. Flat colors, crisp ink, no haze, no glow blur, no gradients, no text.",
+   "refs": [
+    "st_room.png"
+   ],
+   "raw": true
+  },
+  {
+   "name": "st_yard-night",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is NIGHT. Deep indigo and violet sky with a few crisp stars, lamps and windows glowing flat marigold, surfaces in cool teal, violet and indigo shadow shapes, small pools of warm light under each lamp. Flat colors, crisp ink, no haze, no glow blur, no gradients, no text.",
+   "refs": [
+    "st_yard.png"
+   ],
+   "raw": true
+  },
+  {
+   "name": "st_lot-dusk",
+   "size": "2560x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is DUSK just after sunset. Sky in crisp flat bands of coral, rose and violet, first lamps and windows lit marigold, long violet shadows, warm coral edge light. Flat colors, crisp ink, no haze, no glow blur, no gradients, no text.",
+   "refs": [
+    "st_lot.png"
+   ],
+   "raw": true
+  },
+  {
+   "name": "bg_porch-day",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is a bright clear spring DAY. Clean blue sky with one or two small flat clouds, sunlit colors, lamps switched off, violet-blue hard-edged shadows. No moon and no stars. Flat colors, crisp ink, no haze, no gradients, no text.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/bg_porch.webp"
+   ],
+   "raw": true
+  },
+  {
+   "name": "bg_toll-day",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is a bright clear spring DAY. Clean blue sky with one or two small flat clouds, sunlit colors, lamps switched off, violet-blue hard-edged shadows. No moon and no stars. Flat colors, crisp ink, no haze, no gradients, no text.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/bg_toll.webp"
+   ],
+   "raw": true
+  },
+  {
+   "name": "bg_bridge-day",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is a bright clear spring DAY. Clean blue sky with one or two small flat clouds, sunlit colors, lamps switched off, violet-blue hard-edged shadows. No moon and no stars. Flat colors, crisp ink, no haze, no gradients, no text.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/bg_bridge.webp"
+   ],
+   "raw": true
+  },
+  {
+   "name": "bg_shelf-day",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is a bright clear spring DAY. Clean blue sky with one or two small flat clouds, sunlit colors, lamps switched off, violet-blue hard-edged shadows. No moon and no stars. Flat colors, crisp ink, no haze, no gradients, no text.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/bg_shelf.webp"
+   ],
+   "raw": true
+  },
+  {
+   "name": "bg_porch-dusk",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is DUSK just after sunset. Sky in crisp flat bands of coral, rose and violet, first lamps and windows lit marigold, long violet shadows, warm coral edge light. Flat colors, crisp ink, no haze, no glow blur, no gradients, no text.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/bg_porch.webp"
+   ],
+   "raw": true
+  },
+  {
+   "name": "walk_june",
+   "size": "1536x1024",
+   "prompt": "One wide sheet with exactly 4 separate FULL-BODY figures in a row. The SAME young woman from the reference four times, identical face, hair and clothes: teal skirt suit, brown heels, brown sample case in one hand. All in side view facing RIGHT: 1) standing relaxed, 2) walking, right leg forward heel down, long stride, 3) walking, legs passing close together, one foot lifted, 4) walking, left leg forward heel down, long stride.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/rookie-0.webp",
+    "/home/user/roguelite-tsp/public/art/pawns-0.webp"
+   ],
+   "style": "style_body",
+   "cast": true
+  },
+  {
+   "name": "walk_a",
+   "size": "1536x1024",
+   "prompt": "One wide sheet with exactly 4 separate FULL-BODY figures in a row. Side view facing RIGHT. Figures 1 and 2 are the man from the first reference (straw boater, indigo suit, marigold tie, sample case): 1) standing relaxed, 2) walking with a long stride. Figures 3 and 4 are the woman from the third reference (long black braid, goggles on her head, coral red skirt suit, sample case): 3) standing relaxed, 4) walking with a long stride.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/rook2-0.webp",
+    "/home/user/roguelite-tsp/public/art/pawns-1.webp",
+    "/home/user/roguelite-tsp/public/art/rook2-1.webp"
+   ],
+   "style": "style_body",
+   "cast": true
+  },
+  {
+   "name": "walk_b",
+   "size": "1536x1024",
+   "prompt": "One wide sheet with exactly 4 separate FULL-BODY figures in a row. Side view facing RIGHT. Figures 1 and 2 are the man from the first reference (flat cap, purple suit, red bow tie, sample case): 1) standing relaxed, 2) walking with a long stride. Figures 3 and 4 are the woman from the second reference (pale blond bob, cat-eye glasses, cream trench coat, sample case): 3) standing relaxed, 4) walking with a long stride.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/rook2-2.webp",
+    "/home/user/roguelite-tsp/public/art/rook3-0.webp"
+   ],
+   "style": "style_body",
+   "cast": true
+  },
+  {
+   "name": "body1",
+   "size": "1536x1024",
+   "prompt": "One wide sheet with exactly 3 separate FULL-BODY figures in a row. The three people from the references, same faces and clothes. 1) the woman in the marigold blouse and long navy skirt, standing, holding a red telephone receiver to her ear and laughing, other hand on her hip. 2) the old man in the corduroy jacket and flat cap, SITTING in side view facing left on a round chrome diner stool with a coral seat, holding a coffee cup, shoes on the foot ring, old shoes hanging round his neck. 3) the red-haired young man with the lanyard, standing a little awkwardly, holding a garden gnome in both arms.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/marge-0.webp",
+    "/home/user/roguelite-tsp/public/art/dutch-0.webp",
+    "/home/user/roguelite-tsp/public/art/prin3-2.webp"
+   ],
+   "style": "style_body",
+   "cast": true
+  },
+  {
+   "name": "body2",
+   "size": "1536x1024",
+   "prompt": "One wide sheet with exactly 3 separate FULL-BODY figures in a row. The three people from the references, same faces and clothes. 1) the woman in the plum skirt suit with the low bun, standing, reading an open green ledger with a pencil in her other hand, mild thoughtful face. 2) the mechanic in navy coveralls, side view facing left, bent forward at the waist, working with a wrench on something at waist height in front of him. 3) the woman in the olive field jacket and dark curls, standing, sketching on a paper napkin with a pencil, absorbed and pleased.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/priya-0.webp",
+    "/home/user/roguelite-tsp/public/art/depot1-0.webp",
+    "/home/user/roguelite-tsp/public/art/depot1-1.webp"
+   ],
+   "style": "style_body",
+   "cast": true
+  },
+  {
+   "name": "body3",
+   "size": "1536x1024",
+   "prompt": "One wide sheet with exactly 3 separate FULL-BODY figures in a row. The three people from the references, same faces and clothes. 1) the grey-braided woman in the patched coral cloak, SITTING comfortably in front view on a plain wooden crate, holding her walking stick across her knees and rubbing one foot, boot off. 2) the bellhop in the maroon uniform and cap, standing, absorbed in a yellow paperback, keys on his belt. 3) the smiling man in the bright plaid jacket and bow tie, standing with both arms open in welcome, a brown bottle in one hand.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/depot1-2.webp",
+    "/home/user/roguelite-tsp/public/art/depot2-0.webp",
+    "/home/user/roguelite-tsp/public/art/depot2-1.webp"
+   ],
+   "style": "style_body",
+   "cast": true
+  },
+  {
+   "name": "body4",
+   "size": "1536x1024",
+   "prompt": "One wide sheet with exactly 3 separate FULL-BODY figures in a row. The three people from the references, same faces and clothes. 1) the woman with the tall red hair and teal suit, standing, holding a clipboard and a gold pen, pleasant smile. 2) the blond man in the white suit, standing, one hand in his pocket, looking at a catalog as if unsure. 3) the silver-haired woman in the red suit, standing very straight, holding a cup of tea on a saucer.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/depot2-2.webp",
+    "/home/user/roguelite-tsp/public/art/sterling-0.webp",
+    "/home/user/roguelite-tsp/public/art/finch-0.webp"
+   ],
+   "style": "style_body",
+   "cast": true
   }
- ]
+ ],
+ "style_day": "Art style: modern comic ink illustration for a video game, set in an invented 1968. Confident black ink outlines, completely flat fills with crisp hard-edged shadow shapes, no gradients except simple flat color bands in the sky. Rich saturated palette: clear blue sky, deep teal, coral red, marigold, violet shadows, warm cream. Crisp and clean: no texture, no grain, no halftone, no haze, no fog, no paper, no sepia. No people unless asked. No text, no letters, no signage writing.",
+ "style_body": "Art style: modern comic ink illustration for a video game, set in an invented 1968. Confident black ink outlines of varying weight, completely flat fills with one crisp hard-edged shadow shape per area, no gradients. Slightly elongated figures, long hands, simple readable faces with strong brows and clear expressive eyes. Rich saturated palette: deep teal, coral red, violet, marigold, warm cream, indigo shadows. Crisp and clean: no texture, no grain, no halftone, no haze, no paper, no sepia. Fully transparent background, no scenery, no shadows on the ground, no text, no letters, no frames. Every figure is complete from the top of the hair to the soles of the shoes, same scale, feet on one common line, entirely inside its own equal share of the sheet with a wide empty gap between figures."
 }

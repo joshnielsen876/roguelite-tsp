@@ -3,10 +3,10 @@ import * as audio from '../audio';
 import { AIDS, FEATS, PACKS, poolOf, saveMeta, saveRun } from '../core/meta';
 import { buy, enter, favorPool, gain, MAX_FAVORS, newRun, nextAct, nextCircuit, nodeOf, PEOPLE, PERSON, reachable, rngFor, rollProducts, sell, sellPrice, slotsOf, stockShop, tenureOf, toChart, toReward, type MapNode, type Run, type Settlement } from '../core/run';
 import { CAST, CUSTOMER_ART } from '../data/cast';
-import { RESIDENT, RESIDENTS } from '../data/depot';
 import { PITCH } from '../data/principals';
 import { EVENTS, FELLOWS } from '../data/road';
-import { ACT_INTRO, BOSS, HOME, OPENING, WIN } from '../data/story';
+import { ACT_INTRO, BOSS, HOME, WIN } from '../data/story';
+import { motel, nextMorning, tonight } from './motel';
 import { FAVOR, PRODUCT, VEHICLE } from '../data/products';
 import { REGULAR, REGULARS, type Gift } from '../data/regulars';
 import type { Evaluation } from '../core/types';
@@ -30,49 +30,39 @@ export function title(saved: Run | null) {
 }
 
 /* ---- The Depot ---- */
-const SPOTS: [string, number][] = [['marge', 0], ['dutch', 0], ['priya', 0], ['toby', 0], ['gus', 0], ['ignatius', 1], ['wendell', 1], ['odalys', 2], ['meander', 2], ['winona', 3], ['finch', 3], ['sterling', 2]];
-/** Conditions that a line of dialogue can wait for. */
-const holds = (needs?: string) => { const m = app.meta; return !needs || (needs === 'win' ? m.wins > 0 : !!m.flags[needs]); };
-/** The next talk that this person has not had with the player. Talks come in order, except that one waiting on a story event lets later ones pass. */
-function chatFor(who: string): number { const m = app.meta; return RESIDENT[who].chats.findIndex((c, i) => !m.flags[`chat:${who}#${i}`] && m.runs >= (c.runs ?? 0) && holds(c.needs)); }
-/** At the end of a day, somebody at the Depot is usually still up. */
-async function evening() {
-  const m = app.meta, day = (m.flags.days = (m.flags.days ?? 0) + 1); if (day > 6 && day % 2) return;
-  const next = RESIDENTS.flatMap(r => r.evenings.map((e, i) => ({ e, who: r.id, key: `eve:${r.id}#${i}` }))).filter(x => !m.flags[x.key] && x.e.after <= day && holds(x.e.needs)).sort((a, b) => a.e.after - b.e.after)[0]; if (!next) return;
-  await talk({ bg: next.e.bg ?? 'bg_diner', who: next.who, lines: next.e.lines }); m.flags[next.key] = 1; if (next.e.flag) m.flags[next.e.flag] = 1; app.save();
-}
+/** The motel between runs. The player walks around it, and Marge's map starts the next route. */
 export function depot() {
-  const m = app.meta; audio.playTune('depot'); app.run = null; let who = PEOPLE.some(p => p.id === m.person && m.unlocked.includes(p.id)) ? m.person : 'june';
-  const root = page('depot', 'bg_depot'); app.show(root);
-  const draw = () => {
-    hideTip(); root.querySelectorAll('.panel,.crowd,.depot-head').forEach(e => e.remove());
-    const crowd = h('div', { class: 'crowd' }, SPOTS.filter(([id, r]) => m.runs >= r && (id !== 'sterling' || m.flags.beatsterling) && !(id === 'finch' && !m.flags.confidant)).map(([id]) => { const c = chatFor(id) >= 0; return h('button', { class: 'person' + (c ? ' news' : ''), 'aria-label': `${CAST[id].name}, ${CAST[id].role}${c ? '. Has something to say' : ''}`, onclick: click(() => void chat(id)) }, img(face(id)), h('span', {}, CAST[id].name.split(' ')[id === 'meander' ? 1 : id === 'finch' ? 1 : 0])); }));
-    const p = PERSON[who], own = m.unlocked.includes(p.id);
-    const head = h('header', { class: 'depot-head' }, h('h1', {}, 'The Depot'), h('div', { class: 'grow' }), tip(h('div', { class: 'stat', tabindex: 0 }, img('ic_f-11'), h('b', {}, m.tenure)), () => h('div', { class: 'tipbox' }, h('b', {}, 'Tenure'), h('p', {}, 'Years of service, more or less. You earn it at the end of every run and spend it at the vending machine or on new colleagues.'))),
-      h('button', { onclick: click(vending) }, 'Vending machine'), h('button', { onclick: click(rolodex) }, 'Rolodex'), h('button', { class: 'quiet', onclick: click(() => openSettings()) }, 'Menu'), h('button', { class: 'quiet', onclick: click(() => app.go('title')) }, 'Title'));
-    const daily = today(), done = m.daily[daily] !== undefined;
-    const panel = h('section', { class: 'panel start' }, h('div', { class: 'picker' }, h('button', { class: 'arrow', 'aria-label': 'Previous salesperson', onclick: click(() => { who = pickOf(PEOPLE, PEOPLE.indexOf(p) - 1).id; draw(); }) }, '‹'), h('div', { class: 'bust' + (own ? '' : ' locked') }, img(p.art === 'rookie' ? 'rookie-0' : p.art)), h('button', { class: 'arrow', 'aria-label': 'Next salesperson', onclick: click(() => { who = pickOf(PEOPLE, PEOPLE.indexOf(p) + 1).id; draw(); }) }, '›')),
-      h('div', { class: 'about' }, h('h2', {}, p.name), h('small', {}, p.title), h('p', {}, p.text),
-        m.wins ? h('div', { class: 'clause' }, tip(h('span', { tabindex: 0 }, `Clause ${m.clause}`), () => h('div', { class: 'tipbox' }, h('b', {}, 'Clauses'), h('p', {}, 'Each clause makes the job harder and adds 15% Tenure. They stack.'), h('ol', {}, CLAUSES.map((c, i) => h('li', { class: i < m.clause ? 'on' : '' }, c))))), h('button', { disabled: !m.clause, 'aria-label': 'Fewer clauses', onclick: click(() => { m.clause--; draw(); }) }, '−'), h('button', { disabled: m.clause >= Math.min(CLAUSES.length, m.flags.maxclause ?? 1), 'aria-label': 'More clauses', onclick: click(() => { m.clause++; draw(); }) }, '+')) : null,
-        own ? h('div', { class: 'row' }, h('button', { class: 'primary big', onclick: click(() => begin(false)) }, 'Start a route'), m.runs ? tip(h('button', { disabled: done, onclick: click(() => begin(true)) }, done ? `Today: ${m.daily[daily]} territories` : 'Daily route'), () => h('div', { class: 'tipbox' }, h('b', {}, 'Daily route'), h('p', {}, 'Everyone gets the same maps and the same offers today. You have one try. June walks it, with every product available.'))) : null) : h('button', { class: 'primary', disabled: m.tenure < p.cost, onclick: click(() => { m.tenure -= p.cost; m.unlocked.push(p.id); saveMeta(m); audio.sound.win(); draw(); }) }, `Hire for ${p.cost} Tenure`)));
-    root.append(head, crowd, panel);
-  };
-  const begin = (daily: boolean) => { m.person = who; m.runs++; if (daily) m.daily[today()] = 0; app.run = newRun({ seed: daily ? 'daily-' + today() : Math.random().toString(36).slice(2, 9), person: daily ? 'june' : who, clause: daily ? 0 : m.clause, daily, pool: daily ? Object.keys(PRODUCT) : poolOf(m) }); app.save(); app.go('run'); };
-  const chat = async (id: string) => {
-    const r = RESIDENT[id], i = chatFor(id), c = r.chats[i];
-    await talk({ bg: ['marge', 'priya', 'gus'].includes(id) ? 'bg_office' : ['odalys', 'meander', 'winona', 'sterling', 'ignatius'].includes(id) ? 'bg_depot' : 'bg_diner', who: id, lines: c?.lines ?? [pickOf(r.idle, m.runs + (m.flags.days ?? 0))] });
-    if (c) { m.flags[`chat:${id}#${i}`] = 1; if (c.flag) m.flags[c.flag] = 1; if (c.tenure) { m.tenure += c.tenure; app.toast(`Gained ${c.tenure} Tenure.`, 'good'); audio.sound.coin(); } saveMeta(m); } draw();
-  };
-  draw(); saveMeta(m);
-  if (!m.flags.opening) void talk({ bg: 'bg_office', lines: OPENING }).then(() => { m.flags.opening = 1; saveMeta(m); draw(); });
-  else if (m.wins >= 3 && m.flags.homekey && !m.flags.home) void (async () => { await talk({ bg: 'bg_last', lines: HOME }); m.flags.home = 1; app.feat('home'); saveMeta(m); })();
+  const m = app.meta; app.run = null; if (m.flags.opening) app.time = m.runs ? 'day' : 'dusk';
+  const begin = () => void setOut(PERSON[m.person] && m.unlocked.includes(m.person) ? m.person : 'june', false);
+  motel({ mode: 'base', leave: () => m.runs ? starting() : begin(), desk: starting, people: rolodex, machine: vending }); saveMeta(m);
+  if (m.wins >= 3 && m.flags.homekey && !m.flags.home) void (async () => { await talk({ bg: 'bg_last', lines: HOME }); m.flags.home = 1; app.feat('home'); saveMeta(m); })();
+}
+async function setOut(who: string, daily: boolean) {
+  const m = app.meta; m.person = who; m.runs++; if (daily) m.daily[today()] = 0; await nextMorning();
+  app.run = newRun({ seed: daily ? 'daily-' + today() : Math.random().toString(36).slice(2, 9), person: daily ? 'june' : who, clause: daily ? 0 : m.clause, daily, pool: daily ? Object.keys(PRODUCT) : poolOf(m) }); app.save(); app.go('run');
+}
+/** Marge's desk: who is going out, and on what terms. */
+function starting() {
+  const m = app.meta; let who = PEOPLE.some(p => p.id === m.person && m.unlocked.includes(p.id)) ? m.person : 'june';
+  modal('starting', close => {
+    const box = h('section', { class: 'start' });
+    const draw = () => {
+      const p = PERSON[who], own = m.unlocked.includes(p.id), daily = today(), done = m.daily[daily] !== undefined;
+      box.replaceChildren(h('div', { class: 'picker' }, h('button', { class: 'arrow', 'aria-label': 'Previous salesperson', onclick: click(() => { who = pickOf(PEOPLE, PEOPLE.indexOf(p) - 1).id; draw(); }) }, '‹'), h('div', { class: 'bust' + (own ? '' : ' locked') }, img(p.art === 'rookie' ? 'rookie-0' : p.art)), h('button', { class: 'arrow', 'aria-label': 'Next salesperson', onclick: click(() => { who = pickOf(PEOPLE, PEOPLE.indexOf(p) + 1).id; draw(); }) }, '›')),
+        h('div', { class: 'about' }, h('h2', {}, p.name), h('small', {}, p.title), h('p', {}, p.text),
+          m.wins ? h('div', { class: 'clause' }, tip(h('span', { tabindex: 0 }, `Clause ${m.clause}`), () => h('div', { class: 'tipbox' }, h('b', {}, 'Clauses'), h('p', {}, 'Each clause makes the job harder and adds 15% Tenure. They stack.'), h('ol', {}, CLAUSES.map((c, i) => h('li', { class: i < m.clause ? 'on' : '' }, c))))), h('button', { disabled: !m.clause, 'aria-label': 'Fewer clauses', onclick: click(() => { m.clause--; draw(); }) }, '−'), h('button', { disabled: m.clause >= Math.min(CLAUSES.length, m.flags.maxclause ?? 1), 'aria-label': 'More clauses', onclick: click(() => { m.clause++; draw(); }) }, '+')) : null,
+          own ? h('div', { class: 'row' }, h('button', { class: 'primary big', 'data-first': true, onclick: click(() => { close(); void setOut(who, false); }) }, 'Start a route'), m.runs > 1 ? tip(h('button', { disabled: done, onclick: click(() => { close(); void setOut(who, true); }) }, done ? `Today: ${m.daily[daily]} territories` : 'Daily route'), () => h('div', { class: 'tipbox' }, h('b', {}, 'Daily route'), h('p', {}, 'Everyone gets the same maps and the same offers today. You have one try. June walks it, with every product available.'))) : null)
+            : h('button', { class: 'primary', disabled: m.tenure < p.cost, onclick: click(() => { m.tenure -= p.cost; m.unlocked.push(p.id); saveMeta(m); audio.sound.win(); draw(); }) }, `Hire for ${p.cost} Tenure`)));
+    };
+    draw(); return [box, h('div', { class: 'row' }, h('button', { class: 'quiet', onclick: click(close) }, 'Not yet'))];
+  });
 }
 export const CLAUSES = ['Head office allows 3% less.', 'You start with 1 less Standing.', 'Audits allow 5% less.', 'The Commissary charges 25% more.', 'Head office allows another 4% less.', 'Every new act begins with 1 more Drift.'];
 function vending() {
   const m = app.meta; modal('vending', close => {
     const grid = h('div', { class: 'vend' }); const count = h('b', {}, '');
     const draw = () => { count.textContent = `${m.tenure} Tenure`; grid.replaceChildren(...[...AIDS.map(a => ({ ...a, items: [] as string[] })), ...PACKS].map(p => { const own = m.unlocked.includes(p.id); return h('div', { class: 'vitem' + (own ? ' own' : '') }, h('div', { class: 'vart' }, p.items.length ? p.items.map(i => tip(h('span', { tabindex: 0 }, img(PRODUCT[i].icon)), () => productCard(i))) : img(p.icon)), h('h3', {}, p.name), h('p', {}, p.text), own ? h('small', {}, 'Dispensed') : h('button', { disabled: m.tenure < p.cost, onclick: click(() => { m.tenure -= p.cost; m.unlocked.push(p.id); saveMeta(m); audio.sound.coin(); draw(); }) }, `${p.cost} Tenure`)); })); };
-    draw(); return [h('div', { class: 'row head' }, h('h2', {}, 'The vending machine'), count, h('button', { 'data-first': true, onclick: click(() => { close(); app.go('depot'); }) }, 'Close')), h('p', { class: 'soft' }, 'It should not stock most of this. Everything you buy stays available in every later run.'), grid]; });
+    draw(); return [h('div', { class: 'row head' }, h('h2', {}, 'The vending machine'), count, h('button', { 'data-first': true, onclick: click(close) }, 'Close')), h('p', { class: 'soft' }, 'It should not stock most of this. Everything you buy stays available in every later run.'), grid]; });
 }
 function rolodex() {
   const m = app.meta; modal('rolodex', close => {
@@ -87,18 +77,26 @@ function rolodex() {
 export function runScreen() {
   const run = app.run!; hideTip(); app.save();
   switch (run.phase) {
-    case 'chart': return void chart(); case 'plan': case 'settle': if (run.phase === 'settle') { void afterSettle(); return; } return void territory();
+    case 'chart': return app.meta.flags.tonight && run.at ? evening() : void chart(); case 'plan': case 'settle': if (run.phase === 'settle') { afterSettle(); return; } return void territory();
     case 'reward': return reward(); case 'shop': return shop(); case 'event': return void event(); case 'rest': return rest(); case 'garage': return garage(); case 'victory': return void victory(); case 'over': return over();
   }
 }
 /** Audits open and close with the auditor. Every territory reports its results here. */
 async function territory() {
   const run = app.run!, m = app.meta, boss = run.t!.audit ? BOSS[run.t!.audit] : null, key = 'boss-' + run.t!.audit;
+  if (!run.walked) app.time = 'morning';
   if (boss && !run.walked && !run.route.length) { app.show(page('blank', boss.bg)); await talk({ bg: boss.bg, title: AUDIT[run.t!.audit!].name, lines: m.flags[key] ? boss.again[run.depth % boss.again.length] : boss.first }); m.flags[key] = 1; }
   const done = (s: Settlement, ev: Evaluation) => { const m = app.meta, n = nodeOf(run); app.feat('first'); if (ev.total <= s.allowance / 2) app.feat('half'); if (n.type === 'audit' && s.ok) { if (run.act === 0) app.feat('review'); if (run.t!.audit === 'race') m.flags.beatsterling = 1; } m.bestDepth = Math.max(m.bestDepth, run.records.length); if (run.daily) m.daily[run.seed.slice(6)] = run.records.length; app.go('run'); };
   void planScreen(async (s, ev) => { if (boss?.pass.length && s.ok) await talk({ bg: boss.bg, lines: boss.pass }); done(s, ev); });
 }
-async function afterSettle() { const run = app.run!; if (nodeOf(run).type !== 'audit') { app.show(page('blank', 'bg_depot')); await evening(); } toReward(run); runScreen(); }
+function afterSettle() {
+  const run = app.run!, m = app.meta; m.flags.days = (m.flags.days ?? 0) + 1; app.time = 'dusk';
+  // Somebody is up every evening in the first week, and every other evening after that.
+  if (nodeOf(run).type !== 'audit' && (m.flags.days <= 7 || m.flags.days % 2 === 0) && tonight()) m.flags.tonight = 1;
+  toReward(run); app.save(); runScreen();
+}
+/** The motel at the end of a day. The bed brings the next morning. */
+function evening() { app.time = 'dusk'; motel({ mode: 'evening', leave: () => void nextMorning().then(() => { delete app.meta.flags.tonight; app.save(); runScreen(); }) }); }
 function regularsFor(run: Run, n: MapNode): { id: string; name: string }[] {
   if (n.type === 'audit' && run.act < 4) return []; const m = app.meta, r = rngFor(run, 'reg' + n.id);
   const pool = REGULARS.filter(x => x.acts.includes(run.act) && !run.metThisRun.includes(x.id) && (x.id !== 'customer' || run.act > 0 || run.circuit > 0)); if (!pool.length) return [];
@@ -107,7 +105,7 @@ function regularsFor(run: Run, n: MapNode): { id: string; name: string }[] {
   if (run.depth > 0 && r.chance(.25)) return []; const a = r.weighted(pool, w); run.metThisRun.push(a.id); return [{ id: a.id, name: a.door }];
 }
 async function chart() {
-  const run = app.run!, m = app.meta; const key = `act${run.circuit}-${run.act}-${run.seed}`;
+  const run = app.run!, m = app.meta; app.time = 'morning'; const key = `act${run.circuit}-${run.act}-${run.seed}`;
   audio.playTune('a' + run.act); const root = page(`chart act${run.act}`, ART_ACT[run.act], h('div', { class: 'hud-top' }, topBar(run))); app.show(root);
   const X = (n: MapNode) => 9 + n.col * 16.4, Y = (n: MapNode) => 50 + (n.lane - 1) * 33; const open = reachable(run), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none');
   const been = run.chart.filter(n => n.done); let lines = '';
@@ -115,9 +113,11 @@ async function chart() {
   const board = h('div', { class: 'board' }, svg, run.chart.map(n => { const can = open.includes(n), N = NODE[n.type], au = n.type === 'audit' ? AUDIT[(['quarterly', 'race', 'toll', 'stretch', 'closing'] as const)[run.act]] : null;
     const b = h('button', { class: `node ${n.type}${can ? ' can' : ''}${n.done ? ' done' : ''}`, style: `left:${X(n)}%;top:${Y(n)}%`, disabled: !can, 'data-node': n.id, 'aria-label': `${N.name}. ${au ? au.text : N.text}`, onclick: click(() => { if (run.phase !== 'chart') return; enter(run, n, ['territory', 'rush', 'audit'].includes(n.type) ? regularsFor(run, n) : []); app.save(); runScreen(); }) }, n.type === 'audit' ? img(face(au!.who)) : img(N.icon), h('span', {}, au ? au.name : N.name), ['territory', 'rush', 'audit'].includes(n.type) && (n.conds.length || n.gold) ? h('i', {}, n.conds.map(c => img(COND[c].icon)), n.gold ? h('em', {}, `$${n.gold > 1 ? '×' + n.gold : ''}`) : null) : null);
     return tip(b, () => h('div', { class: 'tipbox' }, h('b', {}, au ? au.name : N.name), h('p', {}, au ? au.text : N.text), n.stops && ['territory', 'rush', 'audit'].includes(n.type) ? h('p', {}, `${n.stops} doors${n.gold ? ` and ${plural(n.gold, 'gold account')}` : ''}.`) : null, !['territory', 'rush', 'audit'].includes(n.type) ? null : n.conds.map(c => h('p', {}, h('b', {}, COND[c].name + '. '), COND[c].text)))); }));
-  root.append(h('div', { class: 'chart-title' }, h('h1', {}, actName[run.act]), h('p', {}, run.at ? 'Choose where to go next.' : 'Choose your first territory.')), board, h('div', { class: 'hud-bottom chart-case' }, h('div', { class: 'tray' }, h('label', {}, 'Sample case. Drag to change the order, because products act from left to right.'), caseRow(run, i => sellDialog(i)))));
+  root.append(h('div', { class: 'chart-title' }, h('h1', {}, actName[run.act]), h('p', {}, run.at ? 'Choose where to go next.' : 'Choose your first territory.')), board, h('div', { class: 'hud-bottom chart-case' }, h('button', { onclick: click(() => motel({ mode: 'visit', leave: () => runScreen() })) }, 'Walk around the motel'), h('div', { class: 'tray' }, h('label', {}, 'Sample case. Drag to change the order, because products act from left to right.'), caseRow(run, i => sellDialog(i)))));
   ($('.node.can', root))?.focus({ preventScroll: true });
-  if (!m.flags[key]) { m.flags[key] = 1; for (const k of Object.keys(m.flags)) if (k.startsWith('act') && k !== key) delete m.flags[k]; if (!m.flags['intro' + run.act]) { m.flags['intro' + run.act] = 1; await talk({ bg: ACT_INTRO[run.act].bg, lines: ACT_INTRO[run.act].lines, title: `Act ${run.act + 1}: ${actName[run.act]}` }); } saveMeta(m); }
+  if (!m.flags[key]) { m.flags[key] = 1; for (const k of Object.keys(m.flags)) if (k.startsWith('act') && k !== key) delete m.flags[k]; if (!m.flags['intro' + run.act]) { m.flags['intro' + run.act] = 1; await talk({ bg: ACT_INTRO[run.act].bg, lines: ACT_INTRO[run.act].lines, title: actName[run.act] }); } saveMeta(m); }
+  // On the very first morning Marge has already chosen the streets.
+  if (m.runs === 1 && !run.at && !run.act) { const n = open.find(q => q.type === 'territory') ?? open[0]; enter(run, n, regularsFor(run, n)); app.save(); return runScreen(); }
 }
 function sellDialog(i: number, then?: () => void) { const run = app.run!, p = run.products[i]; modal('small', close => [productCard(p.id, p), h('div', { class: 'row' }, h('button', { class: 'danger', onclick: click(() => { close(); sell(run, i); audio.sound.coin(); app.save(); then ? then() : runScreen(); }) }, `Sell for $${sellPrice(p)}`), h('button', { class: 'primary', 'data-first': true, onclick: click(close) }, 'Keep it'))]); }
 
@@ -143,13 +143,13 @@ function shop() {
 async function event() {
   const run = app.run!, r = rngFor(run, 'event' + run.at); const pool = EVENTS.filter(e => e.acts.includes(run.act) && !run.metThisRun.includes('ev-' + e.id)); const e = r.pick(pool.length ? pool : EVENTS);
   app.show(page('blank', e.bg)); const ok = (c: typeof e.choices[number]) => { const n = c.need ?? {}; return (n.money ?? 0) > run.money ? `You need $${n.money}` : (n.lev ?? 0) > run.leverage ? `You need ${n.lev} Leverage` : (n.standing ?? 0) > run.standing ? `You need ${n.standing} Standing` : (n.products ?? 0) > run.products.length ? 'Your case is too empty' : undefined; };
-  const k = await talk({ bg: e.bg, title: e.title, lines: e.lines, choices: e.choices.map(c => ({ text: c.text, note: c.note, off: ok(c) })) }); run.metThisRun.push('ev-' + e.id);
+  const k = await talk({ bg: e.bg, title: e.title, time: e.time, lines: e.lines, choices: e.choices.map(c => ({ text: c.text, note: c.note, off: ok(c) })) }); run.metThisRun.push('ev-' + e.id);
   const c = e.choices[k], g = { ...c.gift } as Gift & { product?: string; lose?: boolean }; const out: string[] = [];
   if (g.lose && run.products.length) { const [x] = run.products.splice(0, 1); out.push(`Lost ${PRODUCT[x.id].name}.`); }
   if (g.tune) for (let q = 0; q < (g.text === 'two' ? 2 : 1); q++) { const cs = run.products.filter(p => p.lvl < 2); if (cs.length) { const x = r.pick(cs); x.lvl++; out.push(`Tuned up ${PRODUCT[x.id].name}.`); } }
   if (g.product) { const id = g.product === 'rare' ? (rollProducts(run, r, 3, true).sort((a, b) => 'cur'.indexOf(PRODUCT[b].rarity[0]) - 'cur'.indexOf(PRODUCT[a].rarity[0]))[0]) : g.product; if (gain(run, id)) out.push(`Gained ${PRODUCT[id].name}.`); else { run.money += 6; out.push(`Your case is full, so you sold the ${PRODUCT[id].name} for $6.`); } }
   if (g.text === 'bet') { const won = r.chance(.5); if (won) g.money = 10; out.push(won ? 'You won the hand.' : 'You lost the hand.'); }
-  out.push(give(g)); await talk({ bg: e.bg, lines: [...c.result, `(${out.filter(Boolean).join(' ') || 'You go on your way.'})`] }); toChart(run); app.save(); runScreen();
+  out.push(give(g)); await talk({ bg: e.bg, time: e.time, lines: [...c.result, `(${out.filter(Boolean).join(' ') || 'You go on your way.'})`] }); toChart(run); app.save(); runScreen();
 }
 /** Shows every product as it would be after a tune-up, and reports the one that the player chose. */
 function tunePick(run: Run, then: (i: number) => void, free = true) {
@@ -158,9 +158,9 @@ function tunePick(run: Run, then: (i: number) => void, free = true) {
 function rest() {
   const run = app.run!, f = pickOf(FELLOWS, run.depth + run.seed.length + run.seed.charCodeAt(0)); app.show(page('blank', 'bg_diner')); const full = run.standing >= PERSON[run.person].standing, canTune = run.products.some(p => p.lvl < 2);
   void (async () => {
-    const k = await talk({ bg: 'bg_diner', title: 'The Diner', lines: ['(There is pie. There is somebody at the counter whom you recognize from a book.)', ...f.lines], choices: [{ text: 'Sit down for a while', note: 'Recover 1 Standing.', off: full ? 'You are fully rested' : undefined }, { text: 'Work on your samples', note: 'Choose a product to tune up.', off: canTune ? undefined : 'Nothing to tune up' }, { text: CAST[f.id].name, note: f.note }] });
+    const k = await talk({ bg: 'bg_diner', title: 'The Diner', who: f.id, lines: f.lines, choices: [{ text: 'Sit down for a while', note: 'Recover 1 Standing.', off: full ? 'You are fully rested' : undefined }, { text: 'Work on your samples', note: 'Choose a product to tune up.', off: canTune ? undefined : 'Nothing to tune up' }, { text: CAST[f.id].name, note: f.note }] });
     const done = async (s: string) => { await talk({ bg: 'bg_diner', lines: [`(${s})`] }); toChart(run); app.save(); runScreen(); };
-    if (k === 0) return done(give({ standing: 1 }) + ' The pie was cherry.'); if (k === 2) return done(give(f.gift));
+    if (k === 0) return done(give({ standing: 1 })); if (k === 2) return done(give(f.gift));
     tunePick(run, i => { run.products[i].lvl++; audio.sound.win(); void done(`Tuned up ${PRODUCT[run.products[i].id].name}.`); }, false);
   })();
 }

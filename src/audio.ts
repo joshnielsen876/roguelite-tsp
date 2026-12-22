@@ -31,16 +31,23 @@ interface Tune { bpm: number; chords: number[][]; scale: number[]; density: numb
 const TUNES: Record<string, Tune> = {
   title: { bpm: 74, chords: [[48, 64, 67, 71], [45, 64, 67, 72], [50, 65, 69, 72], [43, 62, 65, 71]], scale: [72, 74, 76, 79, 81, 83, 84], density: .3, swing: .62, drums: false, pad: true },
   depot: { bpm: 88, chords: [[41, 64, 67, 69], [46, 62, 65, 69], [43, 62, 65, 70], [36, 64, 67, 70]], scale: [72, 74, 76, 77, 79, 81, 84], density: .38, swing: .64, drums: true, pad: false },
+  piano: { bpm: 63, chords: [[41, 60, 64, 67], [38, 60, 65, 69], [43, 59, 62, 65], [36, 59, 64, 67], [45, 60, 64, 67], [38, 57, 60, 65], [43, 58, 62, 65], [36, 60, 64, 67]], scale: [72, 74, 76, 79, 81, 84], density: .22, swing: .5, drums: false, pad: false },
+  guitar: { bpm: 78, chords: [[45, 60, 64, 69], [41, 60, 65, 69], [48, 60, 64, 67], [43, 59, 62, 67]], scale: [69, 72, 74, 76, 79], density: .26, swing: .56, drums: false, pad: true },
+  off: { bpm: 60, chords: [], scale: [], density: 0, swing: .5, drums: false, pad: false },
   a0: { bpm: 104, chords: [[48, 64, 67, 71], [45, 64, 67, 72], [50, 65, 69, 72], [43, 65, 69, 71], [52, 62, 67, 71], [45, 61, 64, 67], [50, 65, 69, 72], [43, 62, 65, 71]], scale: [72, 74, 76, 79, 81, 83, 84, 86], density: .42, swing: .64, drums: true, pad: false },
   a1: { bpm: 112, chords: [[45, 60, 64, 67], [50, 60, 65, 69], [43, 59, 65, 69], [48, 64, 67, 71], [41, 60, 64, 69], [47, 62, 65, 69], [40, 62, 68, 71], [45, 60, 64, 67]], scale: [69, 72, 74, 76, 79, 81, 84], density: .45, swing: .62, drums: true, pad: false },
   a2: { bpm: 96, chords: [[50, 65, 69, 72], [50, 65, 69, 74], [46, 62, 65, 69], [48, 64, 67, 70], [50, 65, 69, 76], [43, 62, 65, 70]], scale: [69, 72, 74, 76, 77, 81, 84], density: .36, swing: .58, drums: true, pad: true },
   a3: { bpm: 84, chords: [[41, 65, 69, 71], [43, 65, 69, 71], [40, 64, 67, 71], [45, 64, 67, 72]], scale: [71, 73, 77, 79, 81, 83, 85], density: .34, swing: .55, drums: true, pad: true },
   a4: { bpm: 66, chords: [[36, 67, 71, 74], [44, 67, 70, 72], [41, 64, 69, 72], [43, 62, 67, 72]], scale: [72, 74, 79, 81, 84, 86, 91], density: .3, swing: .5, drums: false, pad: true },
 };
+/** What the radio in the player's room can play at the motel. */
+export const STATIONS = ['depot', 'piano', 'guitar', 'off'];
+let dial = 'depot'; export const station = () => dial;
+export function tuneTo(id: string) { dial = id; playTune('depot'); }
 let tune = TUNES.title, beat = 0, nextT = 0, last = 4;
-export function playTune(id: string) { const t = TUNES[id] ?? TUNES.title; if (t !== tune) { tune = t; beat = 0; } }
+export function playTune(id: string) { const t = TUNES[id === 'depot' ? dial : id] ?? TUNES.off; if (t !== tune) { tune = t; beat = 0; } }
 function schedule() {
-  if (!ac || ac.state !== 'running' || vol.music === 0) return;
+  if (!ac || ac.state !== 'running' || vol.music === 0 || !tune.chords.length) return;
   if (nextT < ac.currentTime) nextT = ac.currentTime + .1;
   while (nextT < ac.currentTime + .4) {
     const T = tune, q = 60 / T.bpm, eighth = beat % 2, bar = Math.floor(beat / 8), ch = T.chords[bar % T.chords.length], b8 = beat % 8, t = nextT;

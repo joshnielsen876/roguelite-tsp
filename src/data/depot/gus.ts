@@ -14,7 +14,7 @@ export const gus: Resident = {
     {
       time: 'dusk',
       lines: [
-        '(There is a man in coveralls lying on the office floor with his arm behind a big brass pipe.)',
+        '(There is a man in coveralls behind the desk. He is taking a big brass pipe apart.)',
         'gus:0 Marge? Hand me the flat one.',
         "me: I'm not Marge. This one?",
         "gus:0 That's it. Thanks. Gus.",

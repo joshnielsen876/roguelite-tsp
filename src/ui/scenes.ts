@@ -4,11 +4,12 @@ import type { Stop } from '../core/types';
 import { PERSON, slotsOf } from '../core/run';
 import { CAST, CUSTOMER_ART, CUSTOMER_LINES } from '../data/cast';
 import { REGULAR, type Gift, type Scene } from '../data/regulars';
-import type { Line } from '../data/script';
+import type { Line, Time } from '../data/script';
 import { PHONE } from '../data/story';
 import { $, h, img, mi, wait } from './dom';
+import { litArt } from './time';
 
-export const cast = (id: string) => id === 'me' && app.run ? { ...CAST.me, name: PERSON[app.run.person].name.split(' ')[0], art: PERSON[app.run.person].art === 'rookie' ? CAST.me.art : [PERSON[app.run.person].art] } : id === 'me' ? CAST.me : CAST[id];
+export const cast = (id: string) => { if (id !== 'me') return CAST[id]; const p = PERSON[app.run?.person ?? app.meta.person] ?? PERSON.june; return { ...CAST.me, name: p.name.split(' ')[0], art: p.art === 'rookie' ? CAST.me.art : [p.art] }; };
 export const face = (id: string, f = 0) => { const a = cast(id).art; return a[Math.min(f, a.length - 1)] ?? a[0]; };
 export function meet(id: string) { if (id === 'me' || app.meta.met.includes(id)) return; app.meta.met.push(id); if (app.meta.met.length >= 25) app.feat('rolodex'); }
 
@@ -16,7 +17,7 @@ export function meet(id: string) { if (id === 'me' || app.meta.met.includes(id))
 const myName = () => PERSON[app.run?.person ?? app.meta.person]?.name.split(' ')[0] ?? 'June';
 /** How long the voice rests after a character, in ticks. People breathe at commas and stop at full stops. */
 const rest = (text: string, k: number) => { const c = text[k - 1], n = text[k]; if (n !== undefined && !/[\s”’)]/.test(n)) return 0; return /[.!?…]/.test(c) ? 16 : /[,;:]/.test(c) ? 7 : 0; };
-interface TalkOptions { bg: string; lines: Line[]; choices?: { text: string; note?: string; off?: string }[]; title?: string; who?: string }
+interface TalkOptions { bg: string; lines: Line[]; choices?: { text: string; note?: string; off?: string }[]; title?: string; who?: string; time?: Time; /** Leaves the place behind the talk on the screen. */ over?: boolean }
 
 /** Plays lines over a background, visual novel style. Resolves with the index of the chosen option, or -1 when there are no options. */
 export function talk(o: TalkOptions): Promise<number> {
@@ -28,7 +29,7 @@ export function talk(o: TalkOptions): Promise<number> {
     const box = h('div', { class: 'box' }, name, text, opts, more);
     const quiet = (label: string, f: () => void) => h('button', { onclick: (e: Event) => { e.stopPropagation(); f(); } }, label);
     const tools = h('div', { class: 'vn-tools' }, quiet('Earlier', () => look()), quiet('Skip', () => skip()));
-    const root = h('div', { class: 'vn', role: 'dialog', 'aria-modal': 'true', 'aria-label': o.title ?? 'Conversation' }, img(o.bg, 'vn-bg'), left, right, o.title ? h('h2', { class: 'vn-title' }, o.title) : null, tools, box);
+    const root = h('div', { class: 'vn' + (o.over ? ' over' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': o.title ?? 'Conversation' }, o.over ? null : img(litArt(o.bg, o.time), 'vn-bg'), left, right, o.title ? h('h2', { class: 'vn-title' }, o.title) : null, tools, box);
     let typing = 0, full = '', done = false, log: HTMLElement | null = null;
 
     const end = (r: number) => { if (done) return; done = true; clearInterval(typing); removeEventListener('keydown', key, true); root.classList.add('out'); setTimeout(() => root.remove(), 180); back?.focus?.(); res(r); };
@@ -110,7 +111,7 @@ export async function doorScene(s: Stop, allowance: number): Promise<number> {
   const sc = nextScene(r.id); const lines = sc ? sc.lines : r.after[(meta.bond[r.id] ?? 0) % r.after.length]; meta.bond[r.id] = (meta.bond[r.id] ?? 0) + 1;
   let gift: Gift = { lev: 1, ...(sc?.gift ?? {}) }; if (sc) { meta.flags[`${r.id}#${r.scenes.indexOf(sc)}`] = 1; if (sc.flag) meta.flags[sc.flag] = 1; }
   if (r.id === 'edna') { app.feat('coffee'); if (meta.bond.edna >= 10) { meta.flags.confidant = 1; app.feat('confidant'); } }
-  const said = give(gift); await talk({ bg: r.bg, who: r.id, lines: [...lines, `(${[gift.text, said].filter(Boolean).join(' ')})`] }); app.save(); return miles;
+  const said = give(gift); await talk({ bg: r.bg, who: r.id, time: sc?.time, lines: [...lines, `(${[gift.text, said].filter(Boolean).join(' ')})`] }); app.save(); return miles;
 }
 export async function phoneScene(s: Stop) {
   const lines = PHONE[app.run!.depth % PHONE.length].map(l => typeof l === 'string' ? l.replaceAll('{customer}', s.name) : l);

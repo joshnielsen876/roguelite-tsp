@@ -1,9 +1,10 @@
 import type { Auditor, Line } from './script';
 
+/** What the player sees on getting off the bus. The motel is in front of them, and one door is lit. */
+export const ARRIVAL: Line[] = ['(The bus lets you off a little after six. It has been raining since about lunchtime.)', '(They said to ask in the office.)'];
+
 /** The first evening. It plays once, before the player has seen a map. */
 export const OPENING: Line[] = [
-  '(The bus lets you off a little after six. It has been raining since about lunchtime.)',
-  '(There is a motel, with a diner on one end and an office on the other. The light is on in the office.)',
   "marge:0 Come in, come in. Push hard, it sticks when it's wet. There you go.",
   'marge:0 Now, are you the ice machine, or are you the new salesperson?',
   'me: The new salesperson. {name}.',

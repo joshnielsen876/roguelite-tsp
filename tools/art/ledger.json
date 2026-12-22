@@ -194,5 +194,97 @@
  {
   "label": "shrine",
   "cost": 0.0443
+ },
+ {
+  "label": "st_lot",
+  "cost": 0.0292
+ },
+ {
+  "label": "st_diner",
+  "cost": 0.0353
+ },
+ {
+  "label": "st_room",
+  "cost": 0.0352
+ },
+ {
+  "label": "st_office",
+  "cost": 0.0353
+ },
+ {
+  "label": "st_yard",
+  "cost": 0.0353
+ },
+ {
+  "label": "st_room-night",
+  "cost": 0.0468
+ },
+ {
+  "label": "st_yard-night",
+  "cost": 0.0468
+ },
+ {
+  "label": "st_lot-dusk",
+  "cost": 0.0396
+ },
+ {
+  "label": "st_diner-night",
+  "cost": 0.0468
+ },
+ {
+  "label": "st_office-night",
+  "cost": 0.0468
+ },
+ {
+  "label": "st_lot-night",
+  "cost": 0.0396
+ },
+ {
+  "label": "bg_toll-day",
+  "cost": 0.0468
+ },
+ {
+  "label": "bg_porch-day",
+  "cost": 0.0468
+ },
+ {
+  "label": "bg_bridge-day",
+  "cost": 0.0468
+ },
+ {
+  "label": "bg_porch-dusk",
+  "cost": 0.0468
+ },
+ {
+  "label": "bg_shelf-day",
+  "cost": 0.0468
+ },
+ {
+  "label": "walk_june",
+  "cost": 0.0407
+ },
+ {
+  "label": "walk_a",
+  "cost": 0.0446
+ },
+ {
+  "label": "walk_b",
+  "cost": 0.045
+ },
+ {
+  "label": "body2",
+  "cost": 0.0492
+ },
+ {
+  "label": "body3",
+  "cost": 0.0487
+ },
+ {
+  "label": "body1",
+  "cost": 0.0493
+ },
+ {
+  "label": "body4",
+  "cost": 0.0481
  }
 ]

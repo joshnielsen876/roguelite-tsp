@@ -1,6 +1,7 @@
 """Paints a batch of images with GPT Image and keeps a cost ledger with a hard limit.
-Usage: python paint.py <work_dir> <batch.json> [names...]   (batch: {style, items:[{name, prompt, size, bg}]})"""
-import json, os, ssl, sys, base64, threading, urllib.request, urllib.error, pathlib
+Usage: python paint.py <work_dir> <batch.json> [names...]   (batch: {style, items:[{name, prompt, size, refs}]})
+An item with `refs` (paths to PNG or WebP files) repaints or follows those pictures."""
+import json, os, ssl, sys, base64, threading, urllib.request, urllib.error, uuid, pathlib
 from concurrent.futures import ThreadPoolExecutor
 
 LIMIT = 3.00  # Josh approved up to 3 dollars on 2026-12-22
@@ -20,12 +21,19 @@ def paint(item):
     with lock:
         if sum(e["cost"] for e in ledger) + RESERVE > LIMIT: return f"{item['name']}: skipped, spending limit"
         ledger.append({"label": "reserve-" + item["name"], "cost": RESERVE})
-    style = batch["style_cast"] if item.get("cast") else batch["style_scene"]
+    style = batch[item["style"]] if item.get("style") else batch["style_cast"] if item.get("cast") else batch["style_scene"]
     body = {"model": "gpt-image-2.6-flare", "prompt": item["prompt"] + ("" if item.get("raw") else "\n\n" + style), "size": item.get("size", "1536x1024"),
             "quality": item.get("quality", "medium"), "n": 1}
     if item.get("cast"): body["background"] = "transparent"
-    req = urllib.request.Request("https://api.openai.com/v1/images/generations", json.dumps(body).encode(),
-        {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"], "Content-Type": "application/json"})
+    auth = {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]}
+    if item.get("refs"):
+        cut = uuid.uuid4().hex; parts = [f'--{cut}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in body.items()]
+        for r in map(pathlib.Path, item["refs"]):
+            r = r if r.is_absolute() else work / r
+            parts.append(f'--{cut}\r\nContent-Disposition: form-data; name="image[]"; filename="{r.name}"\r\nContent-Type: image/{r.suffix[1:]}\r\n\r\n'.encode() + r.read_bytes() + b"\r\n")
+        req = urllib.request.Request("https://api.openai.com/v1/images/edits", b"".join(parts) + f"--{cut}--\r\n".encode(), auth | {"Content-Type": f"multipart/form-data; boundary={cut}"})
+    else:
+        req = urllib.request.Request("https://api.openai.com/v1/images/generations", json.dumps(body).encode(), auth | {"Content-Type": "application/json"})
     cost, msg = 0.0, ""
     try:
         with urllib.request.urlopen(req, context=ctx, timeout=600) as r: res = json.load(r)

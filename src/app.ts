@@ -1,6 +1,7 @@
 import type { Meta } from './core/meta';
 import { FEATS, loadMeta, saveMeta, saveRun } from './core/meta';
 import type { Run } from './core/run';
+import type { Time } from './data/script';
 import { h, toast } from './ui/dom';
 import * as audio from './audio';
 
@@ -8,6 +9,8 @@ export type Screen = 'title' | 'depot' | 'run';
 /** The one shared state object. Screens read it, change it, and ask for the next screen. */
 export const app = {
   meta: loadMeta() as Meta, run: null as Run | null, root: null as unknown as HTMLElement, leave: null as (() => void) | null,
+  /** The hour in the story. It decides how every place is lit. */
+  time: 'day' as Time,
   go: (() => {}) as (s: Screen) => void,
   save() { saveMeta(app.meta); if (app.run) saveRun(app.run); },
   show(...els: Node[]) { app.leave?.(); app.leave = null; app.root.replaceChildren(...els); },
