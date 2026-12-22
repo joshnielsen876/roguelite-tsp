@@ -1,0 +1,135 @@
+/**
+ * The Regulars. Each scene is a list of lines written as "who:face text", where face is 0 (usual), 1 (glad) or 2 (troubled).
+ * Scenes play in order, one per visit. A scene with `needs` waits until its condition is true.
+ */
+export interface Scene { lines: string[]; gift?: Gift; needs?: string; flag?: string }
+export interface Gift { lev?: number; money?: number; standing?: number; favor?: string; drift?: number; tune?: boolean; text?: string }
+export interface Regular { id: string; door: string; acts: number[]; bg: string; miles: number; ask: string; greet: string[]; stay: string; leave: string; scenes: Scene[]; after: string[] }
+
+export const REGULARS: Regular[] = [
+  {
+    id: 'edna', door: 'E. Kowalczyk', acts: [0], bg: 'bg_porch', miles: 1.5, ask: 'Edna is holding the screen door open.', stay: 'Stay for coffee', leave: 'Just the signature',
+    greet: ['edna:0 A salesperson. I will not be buying anything. You will have coffee.', 'edna:0 It is you. Wipe your feet. The pot is on.', 'edna:0 You walk like somebody with nine more doors. Sit down for one of them.', 'edna:1 I set out the good cups. I had a feeling.'],
+    scenes: [
+      { lines: ['edna:0 Nobody comes down Larch Lane anymore. They say that it is out of the way. It never used to be.', 'biscuit:0 (Biscuit watches your shoes with open contempt.)', 'edna:0 That is Biscuit. He dislikes salespeople. It is nothing you have done. It is what you represent.', 'me: You have two cups out.', 'edna:2 I always do. Drink yours while it is hot.'] },
+      { lines: ['edna:0 That teaspoon is from the ferry Constance. Every ferry had its own pattern.', 'me: Did they sell them?', 'edna:1 I may have removed it.'] },
+      { lines: ['edna:0 Miss Finch made us tie a bowline behind our backs, in the dark, in a shed. I was twelve. She said the world would not always give us light to work by.', 'edna:0 She sounded as though she had checked.', 'me: Is that the same Finch who is on the brushes?', 'edna:0 I have wondered that for fifty-seven years. It did not seem polite to ask.'] },
+      { lines: ['edna:0 Teddy proposed on the mail run. He had to shout it over the engine.', 'edna:1 The whole forward deck accepted before I did.', 'me: Is he home?', 'edna:2 He is far. More coffee?'] },
+      { lines: ['edna:0 My brother said that no woman could swim the Narrows. I said that no Lindqvist could, and that I would prove him half right.', 'me: How far is it?', 'edna:0 It was fourteen miles in 1919. Nine hours and forty minutes. The certificate is in the drawer, under the tea towels.', 'edna:0 It is fifty-eight miles now. So I expect the record will stand.'], gift: { lev: 2 } },
+      { lines: ['edna:0 I once sent a weather report to forty ships in my nightgown. The storm did not wait for me to dress.', 'edna:1 They all came in. One of the captains sent me a ham.'] },
+      { lines: ['edna:0 During the war I listened to one Halden operator for three years. They gave us headphones and a pencil.', 'edna:0 I knew when he was tired. I knew when his child was born. His hand got lighter on the key.', 'edna:2 I never learned his name, and I knew the night that he stopped.'] },
+      { lines: ['edna:2 Halina writes from the bridge. It has been six years, and I have not answered. She married a man from the other side.', 'edna:2 I listened to them for three years, you understand. I know what they sound like when they are kind. I do not have an excuse.', 'me: I go out that way sometimes.', 'edna:0 I expect you do.', '(There is an envelope beside your cup when you stand up. She does not mention it.)'], flag: 'letter' },
+      { lines: ['edna:0 I filed a report in 1944. The messages were taking too long to arrive. A signal does not dawdle. So the water had to be wider.', 'edna:0 The Bureau sent a young man to tell me that I was mistaken. He measured my kitchen while he was here.', 'edna:0 He measured it twice.', 'me: Did he get the same number?', 'edna:0 He did not say. He left his hat.'], gift: { lev: 2 } },
+      { lines: ['biscuit:0 (Biscuit puts one paw on your sample case and looks at you for a long time.)', 'edna:1 Well. He has not done that since Jozef.', 'edna:0 My middle boy. He carried the mail. There is a town called Sorrel Crossing. He delivered there on Tuesdays, and in 1959 there was a Tuesday when he did not come back.', 'edna:2 The Post lists him as undeliverable. That is a word for a parcel.', 'biscuit:1 (Biscuit has your brush. He will not be returning the brush.)'], gift: { standing: 1, text: 'Biscuit has decided about you.' } },
+      { lines: ['edna:0 Stefan was afraid of the dark until he was nine. I told him that it was only the sky with the lamp turned down.', 'edna:1 I may be responsible for a great deal.', 'me: What does he do now?', 'edna:0 He works nights.', '(She goes out to the yard, looks at her watch, and waves at nothing. High over Larch Lane, a small steady light goes by.)'], flag: 'stefan' },
+      { lines: ['edna:0 I testified in 1953. Some clever people had noticed that the roads hold still when everybody is missing somebody. They wanted to arrange it. Longer postings. Farther schools.', 'edna:0 I had eleven minutes. I said that I had missed a man for nine years. I said, “You may not have it. It is not yours to spend.”', 'edna:0 Then I took the bus home.'], gift: { lev: 3 } },
+      { needs: 'reply', lines: ['me: I have something from Midspan.', '(She reads it standing up. She reads it again sitting down.)', 'edna:1 He is five. He has Teddy’s ears. She says that he shouts at ships.', 'edna:2 I will need a stamp. I will need a good many stamps.'], gift: { standing: 1, lev: 2, text: 'The lamp in the window looks closer from the road.' }, flag: 'reconciled' },
+      { lines: ['edna:0 Somebody sat beside me on the ferry, the year after the swim. Very polite. A long coat. Said that I had come such a long way.', 'edna:0 I said that it was nine miles farther back, and that the coffee was better there.', 'edna:1 You have met them too, I think. They sign for everything.'], gift: { lev: 3 } },
+      { needs: 'stefanmet', lines: ['me: I met a man who wants a hearth brush. He says that the station smells of nothing.', '(She takes the old brush down from its nail beside the stove. She holds it for a while.)', 'edna:2 Eighteen years I have kept this house the way Teddy would remember it, so that he could find his way in the dark.', 'edna:0 Take it to my son. And you had better show me what you have in that case. I seem to need a brush.', 'edna:1 Do not look so pleased. It is one brush.'], gift: { standing: 2, lev: 3, text: 'Edna Kowalczyk has bought something. Larch Lane has stopped drifting.' }, flag: 'brush' },
+    ],
+    after: ['edna:0 I danced with the First Speaker at the Armistice Ball. He trod on my foot and apologized to the wrong woman.', 'edna:0 Marta set her own arm when she was eleven. She did it badly. Then she read a book and did it again.', 'edna:1 I told the minister that heaven sounded like a long way to go for a choir. He has not asked me to read since.', 'edna:0 There were nine of us in the first troop. We buried a time capsule. It is under the bank now. I still think about that sandwich.', 'edna:0 I could tell every ferry on the Narrows by the hand of its operator. The Marigold had a man who whistled while he keyed. You could hear it in the dashes.', 'edna:0 You are quieter than you were. That is all right. So was Teddy, for the first ten years.'],
+  },
+  {
+    id: 'twins', door: 'Pruitt', acts: [0], bg: 'bg_porch', miles: 1, ask: 'Two nine-year-olds have a table, a pitcher, and a sign.', stay: 'Hear the pitch', leave: 'Decline politely',
+    greet: ['twins:0 Stop right there! You look like somebody who has been walking.', 'twins:0 We saw you coming four houses ago. We raised the price.'],
+    scenes: [
+      { lines: ['twins:0 Lemonade is a nickel. The cup is a dime.', 'me: What if I bring my own cup?', 'twins:0 Then there is a cup inspection.', '(You buy two. You are not sure how.)'] },
+      { lines: ['twins:0 We watched you do the Hollis house. You talked for four minutes before you asked their name.', 'me: And?', 'twins:0 Ask the name first. Then hush. People will buy anything from a person who is listening.', '(You write this down.)'], gift: { lev: 2 } },
+      { lines: ['twins:0 A lady in a red coat tried to recruit us. She said that we had a gift, and that our cuffs were a disgrace.', 'me: What did you tell her?', 'twins:0 That we do not work for people. People work for us.', 'twins:0 She laughed so hard that a star fell off her brush.'] },
+      { lines: ['twins:0 We franchised. There is a stand on Orchard Street now. We take a third.', 'me: Winona Plunkett would be proud of you.', 'twins:0 She came by. We did not like her math. In her math, somebody at the bottom never gets any lemonade.'], gift: { money: 6 } },
+      { lines: ['twins:0 You can have one for free today.', 'me: Why?', 'twins:0 Because you came all the way back. Mom says that is most of what there is.'], gift: { standing: 1, text: 'It is very good lemonade.' } },
+    ], after: ['twins:0 Regular price. We are sentimental, and we are still a business.', 'twins:0 Your shoes are worn on the outside. You cut corners on left turns.'],
+  },
+  {
+    id: 'barbara', door: 'Mrs. Stint', acts: [0, 1], bg: 'bg_porch', miles: 1.2, ask: 'A sign says “No Soliciting.” The person who posted it is right behind it.', stay: 'Talk about the sign', leave: 'Leave a card',
+    greet: ['barbara:0 Can you read? I ask because the sign is quite large.', 'barbara:0 You again. I have started a file.'],
+    scenes: [
+      { lines: ['barbara:0 This association has forty-one signs, one for every home. We have had no unwanted visitors since 1961.', 'me: And the other kind?', 'barbara:0 I beg your pardon?', 'me: Wanted ones.', '(She looks down the street. Every porch light is on. Nobody is on a porch.)'] },
+      { lines: ['barbara:0 An elderly gentleman with a doorbell has been standing at the corner for a week. He will not come past the sign. He bows to it.', 'me: That is Mr. Halloway. He takes signs seriously.', 'barbara:0 Well. Finally, somebody does.'] },
+      { lines: ['barbara:0 The walk to my sister’s took nine minutes when we moved in. I have complained to the city. It takes sixteen.', 'me: When did you put up the signs?', 'barbara:0 I do not see what that has to do with anything.', '(She does. You can see her seeing it.)'], gift: { lev: 2 } },
+      { lines: ['(There is a pale square on the door where the sign used to be.)', 'barbara:0 It needed repainting. I have not decided when.', 'barbara:0 An old gentleman rang the bell. He asked if he might come in. Nobody has asked me that in years. They just stand there, being afraid of me.', 'barbara:0 You may leave a catalog.'], gift: { standing: 1, lev: 1 } },
+    ], after: ['barbara:0 There are thirty-one signs now. The Abernathys had a barbecue. I was invited, and I brought a salad.', 'barbara:0 Fourteen minutes to my sister’s today. I timed it. Do not look at me like that.'],
+  },
+  {
+    id: 'gerald', door: 'G. Ames', acts: [0, 1, 2, 3], bg: 'bg_porch', miles: 1.2, ask: 'A man in a bathrobe is comparing his house with an atlas.', stay: 'Look at the atlas', leave: 'Wish him luck',
+    greet: ['gerald:0 Excuse me. Which county is this?', 'gerald:0 Oh, thank goodness. A face I know. Where are we?'],
+    scenes: [
+      { lines: ['gerald:0 I went to bed in Maple Hollow. I have the mortgage right here. It says Maple Hollow.', 'me: This is a good distance from Maple Hollow.', 'gerald:0 That is what the milkman said. He was very decent about it.'] },
+      { lines: ['gerald:0 I have started leaving notes for the paperboy. “Dear Tim, we appear to be north of you.”', 'me: Does he find you?', 'gerald:0 Every morning. I do not know how he does it. I have raised his tip to a dollar.'], gift: { money: 4 } },
+      { lines: ['gerald:0 I worked it out. The house goes farther on the weeks when nobody comes by. So I have been having people by.', 'gerald:0 I held a fondue night. We moved eleven feet back.', 'me: You are the first person I have met who worked that out.', 'gerald:0 Am I? It seemed like the sort of thing that you would all have a pamphlet about.'], gift: { lev: 3 }, flag: 'gerald' },
+      { lines: ['gerald:0 I can see the ocean from the kitchen. I do not hate it.', 'gerald:0 I called my brother. I had not done that in some time. I said, “Come and see me before I get any farther.” He is driving up on Sunday.', 'gerald:0 He asked for the address. I said, “Just keep going until you find the house.”'], gift: { standing: 1 } },
+    ], after: ['gerald:0 We are holding steady. I have a bowling league on Wednesdays, whichever Wednesday it is.', 'gerald:0 I have stopped unpacking the atlas. I look out of the window. It is more accurate.'],
+  },
+  {
+    id: 'lorraine', door: 'Booth Six', acts: [1], bg: 'bg_toll', miles: 1.5, ask: 'The toll collector has put her “Closed” sign up and is pouring two cups from a thermos.', stay: 'Take a break with her', leave: 'Pay and go',
+    greet: ['lorraine:0 Exact change, hon. Oh, it is you. Pull over a second.', 'lorraine:0 Was I at the last booth too? I get around.'],
+    scenes: [
+      { lines: ['me: How are you at every booth?', 'lorraine:0 I finish a shift here, and I start one there. I stopped asking about the drive.', 'lorraine:0 The Authority pays by the mile of road. I have had nineteen raises. I have not moved an inch.'] },
+      { lines: ['lorraine:0 I am saving for a house by the water. I had the down payment in 1955. Then the water moved.', 'lorraine:0 I had it again in 1961. You know, I am starting to take it personally.'] },
+      { lines: ['lorraine:0 I grew up in Tern Harbor. On the night of the Long Crossing I stood on the pier with my dad, and we counted lights. Six went out.', 'lorraine:0 I kept counting until morning. I was ten. I figured that if I stopped, it would be true.', 'me: I know somebody who was listening that night.', 'lorraine:0 Then she and I ought to have coffee sometime.'], gift: { lev: 2 } },
+      { lines: ['lorraine:0 I do this thing. When somebody is going home to see family, I wave them through. I put the toll in myself.', 'me: How do you know who is going to see family?', 'lorraine:0 They check their hair in the mirror.'], gift: { favor: 'tollpass', lev: 1, text: 'Lorraine will look away for you, too.' } },
+    ], after: ['lorraine:0 I drove to the water on my day off. I stayed on the hood of the car until dark. It counts. I decided that it counts.', 'lorraine:0 You are checking your hair, hon. Go on through.'],
+  },
+  {
+    id: 'ruth', door: 'Troop 88', acts: [1, 2], bg: 'bg_toll', miles: 1.5, ask: 'Eleven children in green hats have already sold this street.', stay: 'Compare notes', leave: 'Salute and keep walking',
+    greet: ['ruth:0 Morning! You are about nine minutes behind us.', 'ruth:0 Troop, what do we say to the competition? That is right. “Nice shoes.”'],
+    scenes: [
+      { lines: ['ruth:0 We do forty doors before lunch. The trick is that nobody walks back the way they came.', 'me: How do you plan it?', 'ruth:0 Patty does it in her head. She is eight. We do not let her near the horses.'] },
+      { lines: ['ruth:0 Every March, three hundred thousand children knock on every door in the country. They think it is for canoes.', 'me: What is it for?', 'ruth:0 I navigated convoys, friend. I have watched a chart stretch under my own pencil. In April, the roads always measure a little short.', 'ruth:0 So I say that it is for canoes.'], gift: { lev: 2 } },
+      { lines: ['ruth:0 The founder comes to every jamboree. She wears a different hat, and we all pretend.', 'ruth:0 She checked my knots last summer. She has checked them every summer for forty years. I still practice the night before.'], gift: { favor: 'shortcut', text: 'Patty has drawn you a map of the gates.' } },
+      { lines: ['ruth:0 Patty asked me if the roads will still be here when she is grown. I told her that it depends on how many doors she knocks on.', 'ruth:0 She thought about it. Then she asked for more cookies to carry.', 'ruth:0 I have commanded grown men who could not do that arithmetic.'], gift: { standing: 1, text: 'You are given an honorary badge. It is for Doorstep Manners.' } },
+    ], after: ['ruth:0 Take a box of Trail Rounds. No charge. You look like you skipped lunch and called it a strategy.', 'ruth:0 Patty says that your last route crossed itself. She was very kind about it.'],
+  },
+  {
+    id: 'keeper', door: 'The Light', acts: [2], bg: 'bg_bridge', miles: 1.8, ask: 'The Keeper has left the door open and is reading by the lamp.', stay: 'Climb the stairs', leave: 'Leave the volume on the step',
+    greet: ['keeper:0 Mind the ninth stair. It was the eighth.', 'keeper:0 You have brought the next one. Good. I have been rationing.'],
+    scenes: [
+      { lines: ['keeper:0 This was a peninsula when I took the post. I walked here from town with a suitcase. Now they send a boat, when they remember.', 'me: Do you mind it?', 'keeper:0 I have the encyclopedia. I am up to C. I had no idea about cheese.'] },
+      { lines: ['keeper:0 I am at E. “Edge: see Boundary.” I looked up Boundary. It says, “see Neighbor.”', 'keeper:0 Somebody wrote this who was sad, or in love, or both.'] },
+      { lines: ['keeper:0 I kept the log on the night of the Long Crossing. The water moved four miles in three hours. I wrote it down, and then I wrote, “This cannot be right.”', 'keeper:0 Every ship that passes, I log it. Nobody reads the log. But if I skipped one, it would be a ship that nobody had seen.'], gift: { lev: 2 } },
+      { lines: ['keeper:0 I have reached L. There is an entry here for “Long Way, the.” It only says, “see Home.”', 'me: What does it say under Home?', 'keeper:0 I will not know until I have finished G. That is how it works. You have to go through the letters.'], flag: 'entry' },
+      { lines: ['keeper:0 I skipped ahead. I am not proud of it.', 'keeper:0 Under “Home” it says, “The place that is measured from.” That is the whole entry.', 'keeper:0 I have turned the lamp around. It was always pointed out at the water. I thought that somebody in town might like to see that I was in.', '(Far off, on the shore, somebody blinks a porch light twice.)'], gift: { standing: 1, lev: 2 } },
+    ], after: ['keeper:0 There are eleven porch lights that answer now. I am teaching them the alphabet.', 'keeper:0 I started again at A. It turns out that I missed most of it.'],
+  },
+  {
+    id: 'halina', door: 'Midspan Diner', acts: [2], bg: 'bg_diner', miles: 1.6, ask: 'The diner on the bridge is warm, and somebody is singing in the kitchen.', stay: 'Sit at the counter', leave: 'Take it to go',
+    greet: ['halina:0 Sit anywhere. The booth by the window moved out over the water last month, but it is safe.', 'halina:0 You take it black, no sugar. My mother takes it that way.'],
+    scenes: [
+      { lines: ['halina:0 The town moves east every year, whenever they finish more of the bridge. I have had this diner in nine places. The regulars just follow the smell.', 'me: Does it ever meet the other side?', 'halina:0 The gap was eight miles when I came here. It is fourteen now. They say that we are making steady progress.'] },
+      { lines: ['halina:0 My husband was in the Halden navy. He sat in a room and tapped a key for six years. He says that he used to feel someone listening.', 'halina:0 He was never afraid of it. He said that it was like having a neighbor.'], gift: { lev: 2 } },
+      { needs: 'letter', lines: ['me: I have a letter for you. It is from Larch Lane.', '(She puts the coffee pot down on nothing. You catch it.)', 'halina:0 Six years. I had started writing them to the house. As if the house might read them to her.', 'halina:0 Wait. Please wait. I am going to write back, and I am going to do it before I think of anything clever.', '(A small boy leans out over the rail and shouts at a ship. The ship sounds its horn.)'], gift: { standing: 1, text: 'You are carrying a reply to Maple Hollow.' }, flag: 'reply' },
+      { needs: 'reconciled', lines: ['halina:0 She telephoned. She said, “Is he there? Put him on.” I thought that she meant our son.', 'halina:0 She meant my husband. She asked him one question. She asked if he remembered a storm in the winter of 1944.', 'halina:0 They did not talk. She tapped on the receiver, and he tapped back. It went on for an hour. The bill was enormous.'], gift: { lev: 3, standing: 1 } },
+    ], after: ['halina:0 On the house. You are practically the post office.', 'halina:0 He has started waving at the sky, my little one. He says that his uncle is up there. I said, who told you that? He said, “Grandma.”'],
+  },
+  {
+    id: 'dunmore', door: 'Dead Letters', acts: [1, 2, 3], bg: 'bg_office', miles: 1.4, ask: 'A man in a grey coat is standing where a mailbox ought to be.', stay: 'Answer his questions', leave: 'Keep moving',
+    greet: ['dunmore:0 Inspector Dunmore, Concordian Post. You go to a lot of doors.', 'dunmore:0 We keep meeting. In my line of work, that is called a lead.'],
+    scenes: [
+      { lines: ['dunmore:0 I have a bag of letters for a town called Prosper. I drove to where Prosper is. There is a sign and a very long road.', 'me: How long?', 'dunmore:0 I turned around at a quarter tank. I am not proud of it.'] },
+      { lines: ['dunmore:0 There are 212 towns on this list. My supervisor calls them “discontinued.” I read it aloud on Sundays. I started doing it so that I would not make mistakes.', 'me: And now?', 'dunmore:0 Now I do it because I skipped one Sunday, and there were 213.'], gift: { lev: 2 } },
+      { lines: ['dunmore:0 A carrier named Jozef Kowalczyk walked into Sorrel Crossing in 1959 with a full bag. We listed him as undeliverable.', 'dunmore:0 Last week I got a change-of-address card from Sorrel Crossing. It is postmarked. It is in his handwriting. He is still doing the route.', 'me: He never stopped delivering?', 'dunmore:0 We swear an oath to go the whole way. I believe he took it literally.'], gift: { lev: 3 }, flag: 'jozef' },
+      { lines: ['dunmore:0 I know what you people do. I followed one of your routes with a surveyor’s wheel, before and after. It came up forty feet short.', 'me: Are you going to report it?', 'dunmore:0 I am going to ask if you need anything carried.'], gift: { standing: 1, favor: 'phonecall', text: 'The Post is on your side. Unofficially.' } },
+    ], after: ['dunmore:0 There are 211 on the list this week. I checked it four times.', 'dunmore:0 I mailed myself a letter from Sorrel Crossing. It arrived in nine years or in three days. The stamp is unclear.'],
+  },
+  {
+    id: 'stefan', door: 'Lantern', acts: [4], bg: 'bg_orbit', miles: 2, ask: 'The commander of the orbital station would like to know whether you have a minute.', stay: 'Come aboard', leave: 'Hand it through the hatch',
+    greet: ['stefan:0 Permission to come aboard is granted. It was granted when I saw the sample case.', 'stefan:0 You found it again. People usually need a rocket.'],
+    scenes: [
+      { lines: ['stefan:0 You are the first person to knock on this hatch. It was built without a bell. I have filed a complaint.', 'stefan:2 Do you know what it smells like up here? It smells like nothing. Eleven months of nothing.', 'stefan:0 When I was small, our kitchen had a hearth brush on a nail beside the stove. Woodsmoke and coffee and dog. I would trade the whole reactor for five minutes of it.', 'me: I may know somebody with a brush.'], flag: 'stefanmet', gift: { lev: 3 } },
+      { lines: ['stefan:0 At 9:14 every evening we go over a province called Wend. I turn the cabin light on and off.', 'me: Why?', 'stefan:1 Somebody down there waves. I cannot see it. I have done the optics, and it is impossible to see it. I turn the light on and off.'] },
+      { needs: 'brush', lines: ['(You hold out the old brush. He does not take it right away.)', 'stefan:1 It still has the string on it. She ties everything with a ferryman’s hitch.', '(He holds it to his face. The station hums.)', 'stefan:2 The stars are getting farther away. That is what we are really up here to find out. I send the numbers down, and nobody writes back.', 'stefan:1 Tell her that it is only the sky with the lamp turned down.'], gift: { standing: 2, lev: 3, text: 'The brush hangs beside the main viewport, on a nail that is not regulation.' }, flag: 'delivered' },
+    ], after: ['stefan:0 I swept the cupola this morning. There is no dust in orbit. I swept it anyway.', 'stefan:1 She writes twice a week now. She corrects my navigation.'],
+  },
+  {
+    id: 'customer', door: 'A Customer', acts: [0, 1, 2, 3, 4], bg: 'bg_last', miles: 1.6, ask: 'The door opens before you knock.', stay: 'Go in', leave: 'Get the signature',
+    greet: ['customer:1 You came! You came such a long way.', 'customer:0 I saw you from the window. I saw you from every window.'],
+    scenes: [
+      { lines: ['customer:0 I will take one. I will take one of each. Where do I sign?', 'me: You have not asked what it is.', 'customer:1 You carried it all the way here. That is what it is.', '(The signature is beautiful, and it goes on for slightly longer than the line.)'] },
+      { lines: ['me: You signed for a brush in Cold Kettle this morning.', 'customer:0 Did I? That was a lovely visit. They walked so far.', 'me: That is ninety miles from here.', 'customer:1 Yes. Would it have been nicer if it were a hundred?'], gift: { lev: 2 } },
+      { lines: ['customer:0 I had a friend once who was good with knives. We were very close. Then there was some space between us, and I thought, oh, now we can visit.', 'customer:2 I kept adding more. So that it would mean more. Do you see?', 'me: Did they come?', 'customer:2 They were at every party. Farther down the table every time.'], gift: { lev: 2 } },
+      { needs: 'entry', lines: ['me: There is an encyclopedia that has an entry for you.', 'customer:0 Is there? What does it say?', 'me: “See Home.”', '(The Customer sits down on the step. It takes a long time, because there is so much of them.)', 'customer:2 I only wanted them to have somewhere to arrive.'], gift: { lev: 3 }, flag: 'truth' },
+      { lines: ['customer:0 May I ask you something, as a professional? When you come to a door. What makes it a good visit?', 'me: It is not how far I walked.', 'customer:2 No?', 'me: Somebody asks me to sit down.', '(The Customer looks at the chairs. There are so many chairs. They have never been pulled out.)', 'customer:1 Would you like to sit down?'], gift: { standing: 1, drift: -3, text: 'Something very large holds still for a moment.' }, flag: 'sat' },
+    ], after: ['customer:1 Sit, sit. I have learned to make coffee. It took me four hundred years to find the cups.', 'customer:0 I moved the house a little closer last night. Did you notice? I wanted to see if you would notice.'],
+  },
+];
+export const REGULAR = Object.fromEntries(REGULARS.map(r => [r.id, r])) as Record<string, Regular>;
