@@ -15,7 +15,7 @@ Last Mile is a roguelite about the travelling salesman problem. You are a door-t
 1. Click the doors in the order that you want to visit them. The route starts and ends at the Depot.
 2. Keep the total in the expense report under the allowance, and choose "Set out".
 3. After each territory, accept one product. Products change what each leg costs, and they act from left to right.
-4. Pass the audit at the end of each act to receive a vehicle and move on. You lose 1 Standing for every 10% that you run over an allowance. The run ends when you have none left.
+4. Pass the review at the end of each act to receive a vehicle and move on. You lose 1 Standing for every 10% that you run over an allowance. The run ends when you have none left.
 
 | Action | Mouse | Keyboard |
 | --- | --- | --- |
@@ -62,3 +62,5 @@ Two tools test the game without a person:
 | `docs/steam/` | Draft store images and what a Steam release still needs |
 
 The lore bible, the world history, and the full game design document are in pull request 1. The dialogue in this build follows their dates and names.
+
+`docs/voice-guide.md` holds the rules for writing dialogue, and `docs/design-corrections.md` records the feedback that shaped the current version.

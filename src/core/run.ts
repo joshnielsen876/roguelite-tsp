@@ -218,7 +218,8 @@ export function toChart(run: Run) {
   const n = nodeOf(run); n.done = true; run.t = null; run.offers = [];
   if (n.type === 'audit') afterAudit(run); else run.phase = 'chart';
 }
-export const tenureOf = (run: Run) => Math.round((run.records.length + run.records.filter(r => r.type === 'audit' && !r.lost).length * 3 + run.circuit * 10 + (run.phase === 'victory' ? 10 : 0)) * (1 + run.clause * 0.15));
+/** Dimes for the soda machine. Money that was never spent is changed at $20 to the dime. */
+export const tenureOf = (run: Run) => Math.floor(run.money / 20) + Math.round((run.records.length + run.records.filter(r => r.type === 'audit' && !r.lost).length * 3 + run.circuit * 10 + (run.phase === 'victory' ? 10 : 0)) * (1 + run.clause * 0.15));
 
 /** Checks whether a favor can be used on these targets, and applies it. Returns an error message or null. */
 export function useFavor(run: Run, id: string, a?: number, p?: { x: number; y: number; stop?: number }): string | null {
