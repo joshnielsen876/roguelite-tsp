@@ -3,18 +3,23 @@ import type { Run } from './run';
 
 /** Everything that survives the end of a run. */
 export interface Meta {
-  v: 1; tenure: number; runs: number; wins: number; bestDepth: number; bestCircuit: number; clause: number; person: string;
+  v: 1; script?: number; tenure: number; runs: number; wins: number; bestDepth: number; bestCircuit: number; clause: number; person: string;
   unlocked: string[]; seen: string[]; talk: Record<string, number>; bond: Record<string, number>; met: string[]; flags: Record<string, number>;
   daily: Record<string, number>; feats: string[]; bestRating: number;
   opts: { music: number; sfx: number; speed: number; motion: boolean; text: number };
 }
+/** The edition of the dialogue. A save from an older edition keeps its progress and meets everybody again. */
+const SCRIPT = 2;
 export const fresh = (): Meta => ({
-  v: 1, tenure: 0, runs: 0, wins: 0, bestDepth: 0, bestCircuit: 0, clause: 0, person: 'june', unlocked: ['june'], seen: [], talk: {}, bond: {}, met: [], flags: {}, daily: {}, feats: [], bestRating: 0,
+  v: 1, script: SCRIPT, tenure: 0, runs: 0, wins: 0, bestDepth: 0, bestCircuit: 0, clause: 0, person: 'june', unlocked: ['june'], seen: [], talk: {}, bond: {}, met: [], flags: {}, daily: {}, feats: [], bestRating: 0,
   opts: { music: .6, sfx: .8, speed: 1, motion: !matchMedia('(prefers-reduced-motion: reduce)').matches, text: 1 },
 });
 const read = <T>(k: string): T | null => { try { return JSON.parse(localStorage.getItem(k) ?? 'null') as T; } catch { return null; } };
 const write = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* Private windows refuse storage. The game still runs. */ } };
-export const loadMeta = (): Meta => { const f = fresh(), m = read<Partial<Meta>>('lastmile.meta'); return m ? { ...f, ...m, opts: { ...f.opts, ...m.opts } } : f; };
+export const loadMeta = (): Meta => { const f = fresh(), m = read<Partial<Meta>>('lastmile.meta'); if (!m) return f;
+  const kept = { ...f, ...m, opts: { ...f.opts, ...m.opts } }; if (m.script === SCRIPT) return kept;
+  const flags = Object.fromEntries(Object.entries(kept.flags).filter(([k]) => ['maxclause', 'beatsterling'].includes(k))); return { ...kept, script: SCRIPT, runs: 0, seen: [], talk: {}, bond: {}, met: [], flags };
+};
 export const saveMeta = (m: Meta) => write('lastmile.meta', m);
 export const loadRun = () => read<Run>('lastmile.run');
 export const saveRun = (r: Run | null) => r ? write('lastmile.run', r) : localStorage.removeItem('lastmile.run');
@@ -30,7 +35,7 @@ export const PACKS: { id: string; name: string; cost: number; items: string[]; t
 ];
 export const AIDS = [
   { id: 'tidy', name: 'Tidy Up', cost: 4, icon: 'ic_a-7', text: 'Miss Finch’s habit. Twice per territory, it makes the single best improvement to your route.' },
-  { id: 'opinion', name: 'Second Opinion', cost: 6, icon: 'ic_a-9', text: 'Once per territory, Priya tells you how far your plan is above the best route that her surveyors can find.' },
+  { id: 'opinion', name: 'Second Opinion', cost: 6, icon: 'ic_a-9', text: 'Once per territory, Miss Gokhale tells you how far your plan is above the best route that her surveyors can find.' },
 ];
 const locked = new Set(PACKS.flatMap(p => p.items));
 export const poolOf = (m: Meta) => PRODUCTS.map(p => p.id).filter(id => !locked.has(id) || PACKS.some(p => m.unlocked.includes(p.id) && p.items.includes(id)));

@@ -4,33 +4,80 @@ import type { Stop } from '../core/types';
 import { PERSON, slotsOf } from '../core/run';
 import { CAST, CUSTOMER_ART, CUSTOMER_LINES } from '../data/cast';
 import { REGULAR, type Gift, type Scene } from '../data/regulars';
+import type { Line } from '../data/script';
+import { PHONE } from '../data/story';
 import { $, h, img, mi, wait } from './dom';
 
 export const cast = (id: string) => id === 'me' && app.run ? { ...CAST.me, name: PERSON[app.run.person].name.split(' ')[0], art: PERSON[app.run.person].art === 'rookie' ? CAST.me.art : [PERSON[app.run.person].art] } : id === 'me' ? CAST.me : CAST[id];
 export const face = (id: string, f = 0) => { const a = cast(id).art; return a[Math.min(f, a.length - 1)] ?? a[0]; };
 export function meet(id: string) { if (id === 'me' || app.meta.met.includes(id)) return; app.meta.met.push(id); if (app.meta.met.length >= 25) app.feat('rolodex'); }
 
+/** The first name of whoever the player is playing. */
+const myName = () => PERSON[app.run?.person ?? app.meta.person]?.name.split(' ')[0] ?? 'June';
+/** How long the voice rests after a character, in ticks. People breathe at commas and stop at full stops. */
+const rest = (text: string, k: number) => { const c = text[k - 1], n = text[k]; if (n !== undefined && !/[\s”’)]/.test(n)) return 0; return /[.!?…]/.test(c) ? 16 : /[,;:]/.test(c) ? 7 : 0; };
+interface TalkOptions { bg: string; lines: Line[]; choices?: { text: string; note?: string; off?: string }[]; title?: string; who?: string }
+
 /** Plays lines over a background, visual novel style. Resolves with the index of the chosen option, or -1 when there are no options. */
-export function talk(o: { bg: string; lines: string[]; choices?: { text: string; note?: string; off?: string }[]; title?: string; who?: string }): Promise<number> {
+export function talk(o: TalkOptions): Promise<number> {
   return new Promise(res => {
-    const back = document.activeElement as HTMLElement | null; const left = h('div', { class: 'actor left' }), right = h('div', { class: 'actor right' }), name = h('div', { class: 'who' }), text = h('p', { class: 'say' }), more = h('div', { class: 'more' }, 'Click or press Enter'), opts = h('div', { class: 'opts' });
-    const box = h('div', { class: 'box' }, name, text, opts, more); const root = h('div', { class: 'vn', role: 'dialog', 'aria-modal': 'true', 'aria-label': o.title ?? 'Conversation' }, img(o.bg, 'vn-bg'), left, right, o.title ? h('h2', { class: 'vn-title' }, o.title) : null, box);
-    let i = -1, typing = 0, full = '', done = false;
+    const back = document.activeElement as HTMLElement | null;
+    const queue = o.lines.slice(), said: { who: string; text: string }[] = [];
+    const left = h('div', { class: 'actor left' }), right = h('div', { class: 'actor right' });
+    const name = h('div', { class: 'who' }), text = h('p', { class: 'say' }), more = h('div', { class: 'more', 'aria-hidden': 'true' }, '▼'), opts = h('div', { class: 'opts' });
+    const box = h('div', { class: 'box' }, name, text, opts, more);
+    const quiet = (label: string, f: () => void) => h('button', { onclick: (e: Event) => { e.stopPropagation(); f(); } }, label);
+    const tools = h('div', { class: 'vn-tools' }, quiet('Earlier', () => look()), quiet('Skip', () => skip()));
+    const root = h('div', { class: 'vn', role: 'dialog', 'aria-modal': 'true', 'aria-label': o.title ?? 'Conversation' }, img(o.bg, 'vn-bg'), left, right, o.title ? h('h2', { class: 'vn-title' }, o.title) : null, tools, box);
+    let typing = 0, full = '', done = false, log: HTMLElement | null = null;
+
     const end = (r: number) => { if (done) return; done = true; clearInterval(typing); removeEventListener('keydown', key, true); root.classList.add('out'); setTimeout(() => root.remove(), 180); back?.focus?.(); res(r); };
-    const put = (el: HTMLElement, art: string) => { const cur = $('img', el); if (cur?.getAttribute('data-a') === art) return; const n = img(art); n.setAttribute('data-a', art); el.replaceChildren(n); };
-    const next = () => {
-      if (typing) { clearInterval(typing); typing = 0; text.textContent = full; after(); return; }
-      if (++i >= o.lines.length) { if (!o.choices) end(-1); return; }
-      const raw = o.lines[i], mm = /^(\w+)(?::(\d))?:? ([\s\S]*)$/.exec(raw); let who = '', f = 0; full = raw;
-      if (!raw.startsWith('(') && mm && (CAST[mm[1]])) { who = mm[1]; f = +(mm[2] ?? 0); full = mm[3]; }
-      if (who) { meet(who); const c = cast(who); name.textContent = c.name; name.style.background = c.color; name.hidden = false; const el = who === 'me' ? left : right; put(el, face(who, f)); left.classList.toggle('dim', who !== 'me'); right.classList.toggle('dim', who === 'me'); } else name.hidden = true;
-      text.classList.toggle('aside', !who); full = full.replace(/^\(([\s\S]*)\)$/, '$1'); more.hidden = true;
-      if (!app.meta.opts.motion) { text.textContent = full; after(); return; }
-      let k = 0; text.textContent = ''; typing = window.setInterval(() => { k += 2; text.textContent = full.slice(0, k); if (k >= full.length) { clearInterval(typing); typing = 0; after(); } }, 16);
+    const put = (el: HTMLElement, art: string) => { if ($('img', el)?.getAttribute('data-a') === art) return; const n = img(art); n.setAttribute('data-a', art); el.replaceChildren(n); };
+    const parse = (raw: string) => {
+      const m = /^(\w+)(?::(\d))?:? ([\s\S]*)$/.exec(raw), who = !raw.startsWith('(') && m && CAST[m[1]] ? m[1] : '';
+      return { who, face: +(who && m![2] || 0), text: (who ? m![3] : raw.replace(/^\(([\s\S]*)\)$/, '$1')).replaceAll('{name}', myName()) };
     };
-    const after = () => { if (i === o.lines.length - 1 && o.choices) { more.hidden = true; if (opts.childElementCount) return; opts.replaceChildren(...o.choices.map((c, k) => h('button', { disabled: !!c.off, onclick: click(e => { e.stopPropagation(); end(k); }) }, h('b', {}, c.text), c.off || c.note ? h('small', {}, c.off ?? c.note) : null))); ($('button:not([disabled])', opts))?.focus(); } else more.hidden = false; };
-    const key = (e: KeyboardEvent) => { if (document.querySelector('.veil')) return; if ((e.key === 'Enter' || e.key === ' ') && !(e.target instanceof HTMLButtonElement && opts.contains(e.target))) { e.preventDefault(); e.stopPropagation(); next(); } else if (e.key === 'Tab') { const b = [...opts.querySelectorAll<HTMLElement>('button:not([disabled])')]; e.preventDefault(); if (b.length) { const q = b.indexOf(document.activeElement as HTMLElement); b[(q + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus(); } } };
-    root.addEventListener('click', () => { audio.unlock(); if (!(opts.childElementCount && !typing)) next(); }); addEventListener('keydown', key, true); document.body.append(root); put(left, face('me')); left.classList.add('dim'); if (o.who) put(right, face(o.who)); next();
+    const finishLine = () => { clearInterval(typing); typing = 0; text.textContent = full; after(); };
+    const next = () => {
+      if (typing) return finishLine();
+      if (opts.childElementCount) return;
+      const raw = queue.shift();
+      if (raw === undefined) { if (!o.choices) end(-1); return; }
+      if (typeof raw !== 'string') { queue.unshift(raw); return after(); }
+      const l = parse(raw); full = l.text; said.push({ who: l.who, text: full });
+      if (l.who) {
+        meet(l.who); const c = cast(l.who); name.textContent = c.name; name.style.background = c.color;
+        put(l.who === 'me' ? left : right, face(l.who, l.face)); left.classList.toggle('dim', l.who !== 'me'); right.classList.toggle('dim', l.who === 'me');
+      }
+      name.hidden = !l.who; text.classList.toggle('aside', !l.who); more.hidden = true;
+      if (!app.meta.opts.motion) return finishLine();
+      let k = 0, hold = 0; text.textContent = '';
+      typing = window.setInterval(() => { if (hold-- > 0) return; text.textContent = full.slice(0, ++k); hold = rest(full, k); if (k >= full.length) finishLine(); }, 18);
+    };
+    const offer = (buttons: HTMLElement[]) => { more.hidden = true; if (opts.childElementCount) return; opts.replaceChildren(...buttons); ($('button:not([disabled])', opts))?.focus(); };
+    const after = () => {
+      const up = queue[0];
+      if (up && typeof up !== 'string') {
+        opts.classList.add('replies');
+        offer(up.pick.map(p => h('button', { onclick: click(e => { e.stopPropagation(); queue.shift(); queue.unshift(...p.then); said.push({ who: 'me', text: p.say }); opts.replaceChildren(); opts.classList.remove('replies'); put(left, face('me')); next(); }) }, p.say)));
+      } else if (!queue.length && o.choices) offer(o.choices.map((c, k) => h('button', { disabled: !!c.off, onclick: click(e => { e.stopPropagation(); end(k); }) }, h('b', {}, c.text), c.off || c.note ? h('small', {}, c.off ?? c.note) : null)));
+      else more.hidden = false;
+    };
+    /** Jumps to the end, or to the last line when a decision is waiting there. */
+    const skip = () => { if (!o.choices) return end(-1); const last = queue.filter(l => typeof l === 'string').pop(); clearInterval(typing); typing = 0; if (last) { opts.replaceChildren(); opts.classList.remove('replies'); queue.splice(0, queue.length, last); next(); } if (typing) finishLine(); };
+    const look = () => {
+      if (log) { log.remove(); log = null; return; }
+      log = h('div', { class: 'vn-log', onclick: (e: Event) => e.stopPropagation() }, said.map(s => h('p', { class: s.who ? '' : 'aside' }, s.who ? h('b', {}, cast(s.who).name.split(' ')[0]) : null, s.text)));
+      root.append(log); log.scrollTop = log.scrollHeight;
+    };
+    const key = (e: KeyboardEvent) => {
+      if (document.querySelector('.veil')) return; const target = e.target as HTMLElement, onButton = target instanceof HTMLButtonElement && root.contains(target);
+      if (e.key === 'Escape' && log) { e.stopPropagation(); look(); }
+      else if ((e.key === 'Enter' || e.key === ' ') && !onButton) { e.preventDefault(); e.stopPropagation(); if (log) look(); else next(); }
+      else if (e.key === 'Tab') { const b = [...root.querySelectorAll<HTMLElement>('button:not([disabled])')].sort((p, q) => +opts.contains(q) - +opts.contains(p)); e.preventDefault(); const q = b.indexOf(document.activeElement as HTMLElement); b[(q + (e.shiftKey ? -1 : 1) + b.length) % b.length]?.focus(); }
+    };
+    root.addEventListener('click', () => { audio.unlock(); if (log) look(); else next(); });
+    addEventListener('keydown', key, true); document.body.append(root); (document.activeElement as HTMLElement | null)?.blur(); put(left, face('me')); left.classList.add('dim'); if (o.who) put(right, face(o.who)); next();
   });
 }
 
@@ -60,13 +107,13 @@ export async function doorScene(s: Stop, allowance: number): Promise<number> {
   const miles = run.person === 'arthur' ? 0 : r.miles * Math.max(.45, 1 - run.act * .13) * Math.min(1, allowance / 14);
   const k = await talk({ bg: r.bg, lines: [r.greet[Math.min(r.greet.length - 1, first ? 0 : 1 + ((meta.bond[r.id] + run.depth) % Math.max(1, r.greet.length - 1)))], `(${r.ask})`], choices: [{ text: r.stay, note: miles ? `Costs ${mi(miles)} miles` : 'Costs nothing. You are a good listener.' }, { text: r.leave, note: 'Costs nothing' }] });
   if (k !== 0) return 0;
-  const sc = nextScene(r.id); const lines = sc ? sc.lines : [r.after[(meta.bond[r.id] ?? 0) % r.after.length]]; meta.bond[r.id] = (meta.bond[r.id] ?? 0) + 1;
+  const sc = nextScene(r.id); const lines = sc ? sc.lines : r.after[(meta.bond[r.id] ?? 0) % r.after.length]; meta.bond[r.id] = (meta.bond[r.id] ?? 0) + 1;
   let gift: Gift = { lev: 1, ...(sc?.gift ?? {}) }; if (sc) { meta.flags[`${r.id}#${r.scenes.indexOf(sc)}`] = 1; if (sc.flag) meta.flags[sc.flag] = 1; }
   if (r.id === 'edna') { app.feat('coffee'); if (meta.bond.edna >= 10) { meta.flags.confidant = 1; app.feat('confidant'); } }
   const said = give(gift); await talk({ bg: r.bg, who: r.id, lines: [...lines, `(${[gift.text, said].filter(Boolean).join(' ')})`] }); app.save(); return miles;
 }
 export async function phoneScene(s: Stop) {
-  const L = ['Pick up a pencil. {} just called. They want a brush, and they want it today. Your allowance already covers it.', 'It is me. {} heard you were in the neighborhood. Add them in and carry on.', '{} called. I said that you were practically at the door. Do not make a liar of me.'];
-  await talk({ bg: 'bg_office', lines: ['marge:0 ' + L[app.run!.depth % L.length].replace('{}', s.name)] });
+  const lines = PHONE[app.run!.depth % PHONE.length].map(l => typeof l === 'string' ? l.replaceAll('{customer}', s.name) : l);
+  await talk({ bg: 'bg_office', lines });
 }
 export { slotsOf };

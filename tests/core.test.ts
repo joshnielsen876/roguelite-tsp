@@ -6,7 +6,10 @@ import { bestRoute, nearestDoor, shortestTour } from '../src/core/solver';
 import { generate, matrix } from '../src/core/territory';
 import type { CondId } from '../src/core/types';
 import { PRODUCT, PRODUCTS, VEHICLES } from '../src/data/products';
-import { BOSS, CHATS, EVENTS } from '../src/data/motel';
+import { RESIDENTS } from '../src/data/depot';
+import { EVENTS, FELLOWS } from '../src/data/road';
+import { flat } from '../src/data/script';
+import { ACT_INTRO, BOSS, HOME, OPENING, PHONE, WIN } from '../src/data/story';
 import { REGULARS } from '../src/data/regulars';
 import { CAST } from '../src/data/cast';
 
@@ -57,8 +60,21 @@ describe('saves', () => {
 });
 
 describe('the script', () => {
-  const lines = [...REGULARS.flatMap(r => [...r.greet, ...r.after, ...r.scenes.flatMap(s => s.lines)]), ...CHATS.flatMap(c => c.lines), ...Object.values(BOSS).flatMap(b => [...b.first, ...b.again.flat(), ...b.pass]), ...EVENTS.flatMap(e => [...e.lines, ...e.choices.flatMap(c => c.result)])];
+  const lines = flat([
+    ...OPENING, ...PHONE.flat(), ...ACT_INTRO.flatMap(a => a.lines), ...WIN, ...HOME, ...FELLOWS.flatMap(f => f.lines),
+    ...REGULARS.flatMap(r => [...r.greet, ...r.after.flat(), ...r.scenes.flatMap(s => s.lines)]),
+    ...RESIDENTS.flatMap(r => [...r.idle, ...r.chats.flatMap(c => c.lines), ...r.evenings.flatMap(e => e.lines)]),
+    ...Object.values(BOSS).flatMap(b => [...b.first, ...b.again.flat(), ...b.pass]),
+    ...EVENTS.flatMap(e => [...e.lines, ...e.choices.flatMap(c => c.result)]),
+  ]);
+  it('marks every line as speech or narration', () => { for (const l of lines) expect(l).toMatch(/^(\w+:\d |me: |\()/); });
+  it('fits every line in the box', () => { for (const l of lines) expect(l.length, l).toBeLessThanOrEqual(235); });
+  it('keeps every flag that a scene waits for', () => {
+    const talks = [...REGULARS.flatMap(r => r.scenes), ...RESIDENTS.flatMap(r => [...r.chats, ...r.evenings])], set = new Set(['win', 'beatsterling', 'confidant', ...talks.map(t => t.flag)]);
+    for (const t of talks) if (t.needs) expect(set.has(t.needs), t.needs).toBe(true);
+    for (const f of ['homekey', 'dutchhome', 'tobyfound', 'letter', 'reply', 'reconciled', 'stefanmet', 'brush', 'delivered', 'entry', 'truth', 'sat']) expect(set.has(f), f).toBe(true);
+  });
   it('uses only people who exist', () => { for (const l of lines) { const m = /^(\w+):\d /.exec(l); if (m) expect(CAST[m[1]], l).toBeTruthy(); } });
   it('always offers a choice that anyone can take', () => { for (const e of EVENTS) expect(e.choices.some(c => !c.need), e.id).toBe(true); });
-  it('has no em dashes', () => { for (const l of lines) expect(l).not.toContain('\u2014'); });
+  it('has no em dashes', () => { for (const l of lines) expect(l).not.toMatch(/[\u2014;]/); });
 });

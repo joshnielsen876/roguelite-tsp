@@ -3,7 +3,10 @@ import * as audio from '../audio';
 import { AIDS, FEATS, PACKS, poolOf, saveMeta, saveRun } from '../core/meta';
 import { buy, enter, favorPool, gain, MAX_FAVORS, newRun, nextAct, nextCircuit, nodeOf, PEOPLE, PERSON, reachable, rngFor, rollProducts, sell, sellPrice, slotsOf, stockShop, tenureOf, toChart, toReward, type MapNode, type Run, type Settlement } from '../core/run';
 import { CAST, CUSTOMER_ART } from '../data/cast';
-import { ACT_INTRO, BOSS, CHATS, EVENTS, FELLOWS, HOME, PITCH, WIN, type Chat } from '../data/motel';
+import { RESIDENT, RESIDENTS } from '../data/depot';
+import { PITCH } from '../data/principals';
+import { EVENTS, FELLOWS } from '../data/road';
+import { ACT_INTRO, BOSS, HOME, OPENING, WIN } from '../data/story';
 import { FAVOR, PRODUCT, VEHICLE } from '../data/products';
 import { REGULAR, REGULARS, type Gift } from '../data/regulars';
 import type { Evaluation } from '../core/types';
@@ -28,14 +31,22 @@ export function title(saved: Run | null) {
 
 /* ---- The Depot ---- */
 const SPOTS: [string, number][] = [['marge', 0], ['dutch', 0], ['priya', 0], ['toby', 0], ['gus', 0], ['ignatius', 1], ['wendell', 1], ['odalys', 2], ['meander', 2], ['winona', 3], ['finch', 3], ['sterling', 2]];
-function chatFor(who: string): Chat | null { const m = app.meta; const i = CHATS.findIndex((c, k) => c.who === who && !m.flags['chat' + k] && m.runs >= (c.runs ?? 0) && (!c.needs || (c.needs === 'win' ? m.wins > 0 : m.flags[c.needs]))); const prior = CHATS.findIndex((c, k) => c.who === who && !m.flags['chat' + k]); return i >= 0 && (i === prior || !CHATS[prior].needs === false) ? CHATS[i] : i >= 0 ? CHATS[i] : null; }
-const IDLE: Record<string, string[]> = { marge: ['marge:0 The board is up. Pick a pair of shoes and go.', 'marge:0 I have a phone in each hand. Make it quick or make it Thursday.'], dutch: ['dutch:0 Nearest door! You cannot go wrong. You can go a little wrong.', 'dutch:1 Ever tell you about the time a goose signed for a dustpan?'], priya: ['priya:0 I am reconciling. You may stand there quietly.', 'priya:1 Your last route had a very clean corner in it. That is all.'], toby: ['toby:0 I am trying out coasters! It is going okay!', 'toby:0 Do you want a gnome? I still have the gnomes.'], gus: ['gus:0 Tires are fine.', 'gus:0 Tube coughed up a postcard. It is from next year. Weather looks good.'], ignatius: ['ignatius:0 Room nine is free. Room nine has always been free. Do not take room nine.'], wendell: ['wendell:0 Friend! It is novelty umbrellas now! They are very small!'], odalys: ['odalys:0 I moved the vending machine. Nobody has noticed. It is in the same place.'], meander: ['meander:0 You walked past me twice. That is a good sign.'], winona: ['winona:0 The offer stands. It always stands a little closer.'], finch: ['finch:0 Shoulders back. Cuffs down. Off you go.'], sterling: ['sterling:0 Just passing through. I was in the neighborhood. It is an expression.'] };
+/** Conditions that a line of dialogue can wait for. */
+const holds = (needs?: string) => { const m = app.meta; return !needs || (needs === 'win' ? m.wins > 0 : !!m.flags[needs]); };
+/** The next talk that this person has not had with the player. Talks come in order, except that one waiting on a story event lets later ones pass. */
+function chatFor(who: string): number { const m = app.meta; return RESIDENT[who].chats.findIndex((c, i) => !m.flags[`chat:${who}#${i}`] && m.runs >= (c.runs ?? 0) && holds(c.needs)); }
+/** At the end of a day, somebody at the Depot is usually still up. */
+async function evening() {
+  const m = app.meta, day = (m.flags.days = (m.flags.days ?? 0) + 1); if (day > 6 && day % 2) return;
+  const next = RESIDENTS.flatMap(r => r.evenings.map((e, i) => ({ e, who: r.id, key: `eve:${r.id}#${i}` }))).filter(x => !m.flags[x.key] && x.e.after <= day && holds(x.e.needs)).sort((a, b) => a.e.after - b.e.after)[0]; if (!next) return;
+  await talk({ bg: next.e.bg ?? 'bg_diner', who: next.who, lines: next.e.lines }); m.flags[next.key] = 1; if (next.e.flag) m.flags[next.e.flag] = 1; app.save();
+}
 export function depot() {
   const m = app.meta; audio.playTune('depot'); app.run = null; let who = PEOPLE.some(p => p.id === m.person && m.unlocked.includes(p.id)) ? m.person : 'june';
   const root = page('depot', 'bg_depot'); app.show(root);
   const draw = () => {
     hideTip(); root.querySelectorAll('.panel,.crowd,.depot-head').forEach(e => e.remove());
-    const crowd = h('div', { class: 'crowd' }, SPOTS.filter(([id, r]) => m.runs >= r && (id !== 'sterling' || m.flags.beatsterling) && !(id === 'finch' && !m.flags.confidant)).map(([id]) => { const c = chatFor(id); return h('button', { class: 'person' + (c ? ' news' : ''), 'aria-label': `${CAST[id].name}, ${CAST[id].role}${c ? '. Has something to say' : ''}`, onclick: click(() => void chat(id)) }, img(face(id)), h('span', {}, CAST[id].name.split(' ')[id === 'meander' ? 1 : id === 'finch' ? 1 : 0])); }));
+    const crowd = h('div', { class: 'crowd' }, SPOTS.filter(([id, r]) => m.runs >= r && (id !== 'sterling' || m.flags.beatsterling) && !(id === 'finch' && !m.flags.confidant)).map(([id]) => { const c = chatFor(id) >= 0; return h('button', { class: 'person' + (c ? ' news' : ''), 'aria-label': `${CAST[id].name}, ${CAST[id].role}${c ? '. Has something to say' : ''}`, onclick: click(() => void chat(id)) }, img(face(id)), h('span', {}, CAST[id].name.split(' ')[id === 'meander' ? 1 : id === 'finch' ? 1 : 0])); }));
     const p = PERSON[who], own = m.unlocked.includes(p.id);
     const head = h('header', { class: 'depot-head' }, h('h1', {}, 'The Depot'), h('div', { class: 'grow' }), tip(h('div', { class: 'stat', tabindex: 0 }, img('ic_f-11'), h('b', {}, m.tenure)), () => h('div', { class: 'tipbox' }, h('b', {}, 'Tenure'), h('p', {}, 'Years of service, more or less. You earn it at the end of every run and spend it at the vending machine or on new colleagues.'))),
       h('button', { onclick: click(vending) }, 'Vending machine'), h('button', { onclick: click(rolodex) }, 'Rolodex'), h('button', { class: 'quiet', onclick: click(() => openSettings()) }, 'Menu'), h('button', { class: 'quiet', onclick: click(() => app.go('title')) }, 'Title'));
@@ -47,9 +58,13 @@ export function depot() {
     root.append(head, crowd, panel);
   };
   const begin = (daily: boolean) => { m.person = who; m.runs++; if (daily) m.daily[today()] = 0; app.run = newRun({ seed: daily ? 'daily-' + today() : Math.random().toString(36).slice(2, 9), person: daily ? 'june' : who, clause: daily ? 0 : m.clause, daily, pool: daily ? Object.keys(PRODUCT) : poolOf(m) }); app.save(); app.go('run'); };
-  const chat = async (id: string) => { const c = chatFor(id); const lines = c?.lines ?? [pickOf(IDLE[id], m.runs)]; await talk({ bg: ['marge', 'priya', 'gus'].includes(id) ? 'bg_office' : ['odalys', 'meander', 'winona', 'sterling', 'ignatius'].includes(id) ? 'bg_depot' : 'bg_diner', lines }); if (c) { m.flags['chat' + CHATS.indexOf(c)] = 1; if (c.flag) m.flags[c.flag] = 1; if (c.tenure) { m.tenure += c.tenure; app.toast(`Gained ${c.tenure} Tenure.`, 'good'); audio.sound.coin(); } saveMeta(m); } draw(); };
+  const chat = async (id: string) => {
+    const r = RESIDENT[id], i = chatFor(id), c = r.chats[i];
+    await talk({ bg: ['marge', 'priya', 'gus'].includes(id) ? 'bg_office' : ['odalys', 'meander', 'winona', 'sterling', 'ignatius'].includes(id) ? 'bg_depot' : 'bg_diner', who: id, lines: c?.lines ?? [pickOf(r.idle, m.runs + (m.flags.days ?? 0))] });
+    if (c) { m.flags[`chat:${id}#${i}`] = 1; if (c.flag) m.flags[c.flag] = 1; if (c.tenure) { m.tenure += c.tenure; app.toast(`Gained ${c.tenure} Tenure.`, 'good'); audio.sound.coin(); } saveMeta(m); } draw();
+  };
   draw(); saveMeta(m);
-  if (!m.flags.chat0) void chat('marge');
+  if (!m.flags.opening) void talk({ bg: 'bg_office', lines: OPENING }).then(() => { m.flags.opening = 1; saveMeta(m); draw(); });
   else if (m.wins >= 3 && m.flags.homekey && !m.flags.home) void (async () => { await talk({ bg: 'bg_last', lines: HOME }); m.flags.home = 1; app.feat('home'); saveMeta(m); })();
 }
 export const CLAUSES = ['Head office allows 3% less.', 'You start with 1 less Standing.', 'Audits allow 5% less.', 'The Commissary charges 25% more.', 'Head office allows another 4% less.', 'Every new act begins with 1 more Drift.'];
@@ -72,7 +87,7 @@ function rolodex() {
 export function runScreen() {
   const run = app.run!; hideTip(); app.save();
   switch (run.phase) {
-    case 'chart': return void chart(); case 'plan': case 'settle': if (run.phase === 'settle') { afterSettle(); return; } return void territory();
+    case 'chart': return void chart(); case 'plan': case 'settle': if (run.phase === 'settle') { void afterSettle(); return; } return void territory();
     case 'reward': return reward(); case 'shop': return shop(); case 'event': return void event(); case 'rest': return rest(); case 'garage': return garage(); case 'victory': return void victory(); case 'over': return over();
   }
 }
@@ -83,12 +98,12 @@ async function territory() {
   const done = (s: Settlement, ev: Evaluation) => { const m = app.meta, n = nodeOf(run); app.feat('first'); if (ev.total <= s.allowance / 2) app.feat('half'); if (n.type === 'audit' && s.ok) { if (run.act === 0) app.feat('review'); if (run.t!.audit === 'race') m.flags.beatsterling = 1; } m.bestDepth = Math.max(m.bestDepth, run.records.length); if (run.daily) m.daily[run.seed.slice(6)] = run.records.length; app.go('run'); };
   void planScreen(async (s, ev) => { if (boss?.pass.length && s.ok) await talk({ bg: boss.bg, lines: boss.pass }); done(s, ev); });
 }
-function afterSettle() { toReward(app.run!); runScreen(); }
+async function afterSettle() { const run = app.run!; if (nodeOf(run).type !== 'audit') { app.show(page('blank', 'bg_depot')); await evening(); } toReward(run); runScreen(); }
 function regularsFor(run: Run, n: MapNode): { id: string; name: string }[] {
   if (n.type === 'audit' && run.act < 4) return []; const m = app.meta, r = rngFor(run, 'reg' + n.id);
   const pool = REGULARS.filter(x => x.acts.includes(run.act) && !run.metThisRun.includes(x.id) && (x.id !== 'customer' || run.act > 0 || run.circuit > 0)); if (!pool.length) return [];
   const w = (x: typeof pool[number]) => (nextScene(x.id) ? 3 : 1) * (x.id === 'edna' ? 3 : 1) * (x.id === 'stefan' ? 3 : 1) * (x.id === 'halina' && m.flags.letter && !m.flags.reply ? 6 : 1);
-  if (!m.bond.edna && m.runs === 1 && run.depth === 0) { run.metThisRun.push('edna'); return [{ id: 'edna', name: REGULAR.edna.door }]; }
+  if (!m.bond.edna && run.act === 0 && run.depth === 0) { run.metThisRun.push('edna'); return [{ id: 'edna', name: REGULAR.edna.door }]; }
   if (run.depth > 0 && r.chance(.25)) return []; const a = r.weighted(pool, w); run.metThisRun.push(a.id); return [{ id: a.id, name: a.door }];
 }
 async function chart() {

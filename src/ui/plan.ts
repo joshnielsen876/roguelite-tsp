@@ -87,7 +87,7 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
       h('div', { class: 'tray aids' }, h('label', {}, 'Planning'), h('div', { class: 'aidrow' + (meta.unlocked.includes('tidy') || meta.unlocked.includes('opinion') ? ' many' : '') },
         aid('near', 'Nearest Door', 'dutch-0', '', 'Dutch’s advice. It finishes your route by always walking to the closest door that is left.', () => { edit(nearestDoor(t, m, run.route)); audio.sound.add(4); }, !ev.missing.length),
         meta.unlocked.includes('tidy') ? aid('tidy', 'Tidy Up', 'finch-0', aids.tidy + '', 'Miss Finch’s habit. It makes the single best improvement to your route.', tidy, !aids.tidy || run.route.length < 3) : null,
-        meta.unlocked.includes('opinion') ? aid('opinion', 'Second Opinion', 'priya-0', aids.opinion + '', 'Priya’s surveyors compare your plan with the best one that they can find.', opinion, !aids.opinion || !ready()) : null,
+        meta.unlocked.includes('opinion') ? aid('opinion', 'Second Opinion', 'priya-0', aids.opinion + '', 'Miss Gokhale’s surveyors compare your plan with the best one that they can find.', opinion, !aids.opinion || !ready()) : null,
         h('div', { class: 'pair' }, h('button', { class: 'aid mini', disabled: !undo.length, onclick: click(doUndo) }, 'Undo'), h('button', { class: 'aid mini', disabled: run.route.length <= run.walked, onclick: click(() => { sel = -1; edit(run.route.slice(0, run.walked)); }) }, 'Clear')))));
   }
   function tidy() { const base = run.route, c = (o: number[]) => evaluate(t, m, kitOf(run), o, false).total; let b = base, bc = c(base); const fix = run.walked; const n = base.length;
@@ -95,7 +95,7 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
     for (let i = fix; i < n - 1; i++) for (let j = i + 1; j < n; j++) tryR([...base.slice(0, i), ...base.slice(i, j + 1).reverse(), ...base.slice(j + 1)]);
     for (let i = fix; i < n; i++) for (let j = fix; j < n; j++) if (i !== j) { const q = base.slice(), [x] = q.splice(i, 1); q.splice(j, 0, x); tryR(q); }
     if (b === base) toast('Miss Finch finds nothing to tidy. She is almost smiling.'); else { const sv = c(base) - bc; aids.tidy--; edit(b); toast(`Tidied. The route is ${mi(sv)} miles shorter.`, 'good'); audio.sound.win(); } }
-  function opinion() { const b = bestRoute(t, m, kitOf(run), 5, undefined, run.route.slice(0, run.walked)); const d = ev.total - Math.min(b.cost, ev.total); aids.opinion--; drawBottom(); toast(d < .05 ? 'Priya’s surveyors cannot find a shorter route. She has checked twice.' : `Priya says that a route ${mi(d)} miles shorter exists. She will not say where.`); }
+  function opinion() { const b = bestRoute(t, m, kitOf(run), 5, undefined, run.route.slice(0, run.walked)); const d = ev.total - Math.min(b.cost, ev.total); aids.opinion--; drawBottom(); toast(d < .05 ? 'Miss Gokhale’s surveyors cannot find a shorter route. She has checked twice.' : `Miss Gokhale says that a route ${mi(d)} miles shorter exists. She will not say where.`); }
   function pickFavor(id: string) {
     const f = FAVOR[id], held = run.favors.find(x => x.id === id)!; if (busy) return; if (favor?.id === id) { favor = null; mv.foldLine = null; refresh(); return; }
     if (held.used) { toast('That favor has been called in for this territory.'); return; } if (run.leverage < f.cost) { toast(`${f.name} costs ${f.cost} Leverage, and you hold ${run.leverage}.`); return; }
