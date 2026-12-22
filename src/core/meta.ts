@@ -34,18 +34,18 @@ export const PACKS: { id: string; name: string; cost: number; items: string[]; t
   { id: 'impossible', name: 'The Unlisted Catalog', cost: 12, items: ['mirror', 'vacuum', 'revolving', 'hourglass'], icon: 'ic_b-5', text: 'Goods that the printers decline to describe.' },
 ];
 export const AIDS = [
-  { id: 'tidy', name: 'Tidy Up', cost: 4, icon: 'ic_a-7', text: 'Miss Finch’s habit. Twice per territory, it makes the single best improvement to your route.' },
-  { id: 'opinion', name: 'Second Opinion', cost: 6, icon: 'ic_a-9', text: 'Once per territory, Miss Gokhale tells you how far your plan is above the best route that her surveyors can find.' },
+  { id: 'tidy', name: 'Tidy Up', cost: 4, icon: 'ic_a-7', text: 'Miss Finch’s habit. Twice a day, it makes the single best improvement to your route.' },
+  { id: 'opinion', name: 'Second Opinion', cost: 6, icon: 'ic_a-9', text: 'Once a day, Miss Gokhale tells you how far your plan is above the best route that her surveyors can find.' },
 ];
 const locked = new Set(PACKS.flatMap(p => p.items));
 export const poolOf = (m: Meta) => PRODUCTS.filter(p => p.by !== 'priya' || m.flags.metgokhale).map(p => p.id).filter(id => !locked.has(id) || PACKS.some(p => m.unlocked.includes(p.id) && p.items.includes(id)));
 
 export const FEATS: { id: string; name: string; text: string }[] = [
-  { id: 'first', name: 'Foot in the Door', text: 'Finish your first territory.' }, { id: 'review', name: 'Meets Expectations', text: 'Pass the Quarterly Review.' },
-  { id: 'half', name: 'Suspiciously Thrifty', text: 'Finish a territory using half of its allowance or less.' }, { id: 'par', name: 'Shortest Way Home', text: 'Match the surveyors’ best route on a map with 8 or more doors.' },
+  { id: 'first', name: 'Foot in the Door', text: 'Finish your first day.' }, { id: 'review', name: 'Meets Expectations', text: 'Pass the Quarterly Review.' },
+  { id: 'half', name: 'Suspiciously Thrifty', text: 'Finish a day using half of its allowance or less.' }, { id: 'par', name: 'Shortest Way Home', text: 'Match the surveyors’ best route on a map with 8 or more doors.' },
   { id: 'coffee', name: 'Stayed for Coffee', text: 'Accept Edna’s coffee for the first time.' }, { id: 'confidant', name: 'The Far End', text: 'Hear ten of Edna’s stories.' },
-  { id: 'cosmic', name: 'Form 27-B', text: 'Move a house without asking the people inside.' }, { id: 'drift', name: 'Load-Bearing Error', text: 'Reach 8 Drift in one run.' },
-  { id: 'circuit', name: 'Closing', text: 'Complete a circuit.' }, { id: 'circuit2', name: 'Same Time Next Year', text: 'Complete two circuits in one run.' },
-  { id: 'walker', name: 'Self-Starter, Own Shoes', text: 'Complete a circuit as Calvin, on foot.' }, { id: 'full', name: 'Full Sample Case', text: 'Fill every slot in your sample case.' },
+  { id: 'cosmic', name: 'Form 27-B', text: 'Move a house without asking the people inside.' }, { id: 'drift', name: 'Load-Bearing Error', text: 'Reach 8 Drift on one trip.' },
+  { id: 'circuit', name: 'Closing', text: 'Go all the way and home again.' }, { id: 'circuit2', name: 'Same Time Next Year', text: 'Go all the way round twice in one trip.' },
+  { id: 'walker', name: 'Self-Starter, Own Shoes', text: 'Go all the way and home again as Calvin, on foot.' }, { id: 'full', name: 'Full Sample Case', text: 'Fill every slot in your sample case.' },
   { id: 'rolodex', name: 'People Person', text: 'Meet 25 people.' }, { id: 'home', name: 'Somebody Is Home', text: 'Reach the last address on the dispatch slip.' },
 ];

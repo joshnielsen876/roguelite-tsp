@@ -112,7 +112,7 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
   function opinion() { const b = bestRoute(t, m, kitOf(run), 5, undefined, run.route.slice(0, run.walked)); const d = ev.total - Math.min(b.cost, ev.total); aids.opinion--; drawBottom(); toast(d < .05 ? 'Miss Gokhale’s surveyors cannot find a shorter route. She has checked twice.' : `Miss Gokhale says that a route ${mi(d)} miles shorter exists. She will not say where.`); }
   function pickFavor(id: string) {
     const f = FAVOR[id], held = run.favors.find(x => x.id === id)!; if (busy) return; if (favor?.id === id) { favor = null; mv.foldLine = null; refresh(); return; }
-    if (held.used) { toast('That favor has been called in for this territory.'); return; } if (run.leverage < f.cost) { toast(`${f.name} costs ${f.cost} Leverage, and you hold ${run.leverage}.`); return; }
+    if (held.used) { toast('You have already asked for that today.'); return; } if (run.leverage < f.cost) { toast(`${f.name} costs ${f.cost} Leverage, and you hold ${run.leverage}.`); return; }
     if (f.target === 'none') { applyFavor(id); return; } favor = { id, step: 0 }; sel = -1; refresh();
   }
   function applyFavor(id: string, a?: number, p?: { x: number; y: number; stop?: number }) {
@@ -178,7 +178,7 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
       if (l.to) { run.walked = k + 1; mv.walked = k + 1; mv.doneIds.add(l.to); audio.sound.door(k); } else mv.walked = k + 1;
       report.querySelectorAll('.legs li').forEach((li, i) => li.classList.toggle('done', i <= k)); report.querySelector(`[data-leg="${k}"]`)?.scrollIntoView({ block: 'nearest' });
       const at = mv.pos(l.to); for (const s of l.steps) if (s.src.startsWith('slot')) { const slot = s.src.split(':')[1]; const el = $(`[data-slot="${slot}"]`, bottom); el?.classList.remove('fire'); void el?.offsetWidth; el?.classList.add('fire'); mv.float(at.x, at.y - .25, mi(s.delta) + ' mi', s.delta < 0 ? '#8ff5e4' : '#ff9d8f'); audio.sound.save(combo++); if (speed() < 6) await wait(130 / speed()); }
-      if (l.to) { const st = t.stops[l.to]; if (!l.steps.length) mv.float(at.x, at.y, st.kind === 'gold' ? 'Gold account!' : 'Signed', '#ffe3a1'); else if (st.kind === 'gold') mv.float(at.x, at.y - .5, 'Gold account!', '#ffd873', true);
+      if (l.to) { const st = t.stops[l.to]; if (!l.steps.length) mv.float(at.x, at.y, st.kind === 'gold' ? 'Good customer!' : 'Signed', '#ffe3a1'); else if (st.kind === 'gold') mv.float(at.x, at.y - .5, 'Good customer!', '#ffd873', true);
         await wait(110 / speed()); app.save();
         if (t.phone?.stop && run.walked >= t.phone.after) { audio.sound.phone(); const s = ringPhone(run)!; await phoneScene(s); m = matrix(t); mv.set(t, m); stopHere(bar); return; }
         const visit = await doorScene(st, allowance()); if (!root.isConnected) return; if (visit) { run.visitMiles += visit; refreshQuiet(); }

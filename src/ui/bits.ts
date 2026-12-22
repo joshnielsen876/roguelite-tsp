@@ -13,7 +13,7 @@ export function productCard(id: string, held?: Held, lvl = held?.lvl ?? 0) {
   return h('div', { class: `card r-${p.rarity}` }, h('div', { class: 'card-art' }, img(p.icon)), h('div', { class: 'card-name' }, p.name, lvl ? h('span', { class: 'plus' }, '+'.repeat(lvl)) : null),
     h('p', {}, p.text(p.v[lvl], held)), h('small', {}, `${RARITY[p.rarity]} goods from ${CAST[p.by]?.name ?? 'the Depot'}`));
 }
-export function favorCard(id: string) { const f = FAVOR[id]; return h('div', { class: 'card r-favor' }, h('div', { class: 'card-art' }, img(f.icon)), h('div', { class: 'card-name' }, f.name), h('p', {}, f.text), h('small', {}, `Costs ${f.cost} Leverage${f.drift ? ` and adds ${f.drift} Drift` : ''}. Once per territory.`)); }
+export function favorCard(id: string) { const f = FAVOR[id]; return h('div', { class: 'card r-favor' }, h('div', { class: 'card-art' }, img(f.icon)), h('div', { class: 'card-name' }, f.name), h('p', {}, f.text), h('small', {}, `Costs ${f.cost} Leverage${f.drift ? ` and adds ${f.drift} Drift` : ''}. Once a day.`)); }
 
 /** The six (or five, or seven) slots of the sample case. */
 export function caseRow(run: Run, on?: (i: number) => void) {
@@ -70,7 +70,7 @@ export function describe(src: string, run: Run): string {
   switch (k) {
     case 'slot': return run.products[+v] ? PRODUCT[run.products[+v].id].name : 'Product'; case 'vehicle': return VEHICLE[v].name; case 'toll': return 'Toll';
     case 'audit': return v === 'toll' ? 'Road used again' : 'Billed twice'; case 'favor': return 'Long Morning'; case 'person': return 'Good shoes'; case 'late': return `Late at ${nm(v)}`; case 'parcel': return `No parcel at ${nm(v)}`; case 'rival': return `Sterling beat you to ${nm(v)}`;
-    case 'sales': return 'Sales'; case 'gold': return 'Gold accounts'; case 'thrift': return 'Thrift bonus'; case 'wager': return 'Wager won'; case 'rush': return 'Rush order'; case 'audit$': return 'Audit passed'; case 'territory': return 'Finished within allowance'; default: return k;
+    case 'sales': return 'Sales'; case 'gold': return 'Good customers'; case 'thrift': return 'Thrift bonus'; case 'wager': return 'Wager won'; case 'rush': return 'Rush order'; case 'audit$': return 'Audit passed'; case 'territory': return 'Finished within allowance'; default: return k;
   }
 }
 export const ART_ACT = ['bg_porch', 'bg_toll', 'bg_bridge', 'bg_shelf', 'bg_orbit'];

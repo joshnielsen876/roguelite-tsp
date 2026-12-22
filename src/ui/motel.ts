@@ -52,6 +52,8 @@ export interface MotelOptions {
 }
 export function motel(o: MotelOptions) {
   const m = app.meta; const roam = new Roam(() => app.run?.person ?? m.person); let place: Place = 'lot';
+  // Going to bed happens once, however many times it is pressed.
+  let left = false; const leave = o.leave; const once = o.mode !== 'base' || !m.runs; o = { ...o, leave: () => { if (!once) return leave(); if (left) return; left = true; roam.hold(true); leave(); } };
   audio.playTune('depot'); const fresh = () => !m.flags.opening;
 
   const where = (): Record<string, [Place, number, boolean?]> => {
@@ -71,7 +73,7 @@ export function motel(o: MotelOptions) {
     if (t?.who === id) { await say(t.e.lines, undefined, id); m.flags[t.key] = 1; if (t.e.flag) m.flags[t.e.flag] = 1; app.time = 'night'; app.save(); show(place, null); return; }
     const i = o.mode === 'base' ? chatOf(id) : -1, c = r.chats[i];
     if (!c) { m.flags.idle = (m.flags.idle ?? 0) + 1; await say([r.idle[m.flags.idle % r.idle.length]], undefined, id); return; }
-    await say(c.lines, undefined, id); m.flags[`chat:${id}#${i}`] = 1; if (c.flag) m.flags[c.flag] = 1; if (c.tenure) { m.tenure += c.tenure; app.toast(`Gained ${c.tenure} Tenure.`, 'good'); audio.sound.coin(); }
+    await say(c.lines, undefined, id); m.flags[`chat:${id}#${i}`] = 1; if (c.flag) m.flags[c.flag] = 1; if (c.tenure) { m.tenure += c.tenure; app.toast(`Gained ${c.tenure} dimes.`, 'good'); audio.sound.coin(); }
     saveMeta(m); roam.refresh(spots(place));
   }
   const look = (id: string, x: number, label: string, y?: number, wide?: number): Spot => ({ id, x, label, y, wide, act: async () => { const k = 'look:' + id, L: Look = LOOK[id], n = m.flags[k] ?? 0; const ls = L(m, workedDays()); m.flags[k] = n + 1; await say(ls[Math.min(n % Math.max(1, ls.length), ls.length - 1)]); } });

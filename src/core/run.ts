@@ -223,7 +223,7 @@ export const tenureOf = (run: Run) => Math.round((run.records.length + run.recor
 /** Checks whether a favor can be used on these targets, and applies it. Returns an error message or null. */
 export function useFavor(run: Run, id: string, a?: number, p?: { x: number; y: number; stop?: number }): string | null {
   const f = FAVOR[id], t = run.t!, held = run.favors.find(h => h.id === id)!;
-  if (held.used) return 'That favor has been called in for this territory.';
+  if (held.used) return 'You have already asked for that today.';
   if (run.leverage < f.cost) return `You need ${f.cost} Leverage and you hold ${run.leverage}.`;
   const done = (i?: number) => i !== undefined && run.route.slice(0, run.walked).includes(i);
   const pos = (i: number) => t.nodes[t.stops[i].node];

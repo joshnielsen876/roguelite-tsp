@@ -38,7 +38,7 @@ export const KEEPSAKES: Keepsake[] = [
   { id: 'k-coat', art: 'ic_d-5', x: .135, y: .845, h: .07, label: 'Shoes', when: m => (m.flags.days ?? 0) > 0, lines: ['(Your work shoes. You have put newspaper in them, the way Dutch told you to.)'] },
   { id: 'k-thermos', art: 'ic_b-0', x: .315, y: .52, h: .085, label: 'Thermos', when: m => (m.bond.lorraine ?? 0) >= 3, lines: ["(Lorraine's spare thermos. She wants it back sometime, but she said there's no hurry.)"] },
   { id: 'k-postcard', art: 'ic_d-4', x: .335, y: .3, h: .07, label: 'Postcard', when: m => (m.bond.halina ?? 0) >= 2, lines: ['(It is a picture postcard of the bridge. Someone has drawn a big ship on it in crayon.)'] },
-  { id: 'k-volume', art: 'ic_b-3', x: .665, y: .53, h: .08, label: 'Encyclopedia', when: m => !!m.flags.entry, lines: ["(The Keeper's spare volume. It's the letter C, and it has crumbs in it.)"] },
+  { id: 'k-volume', art: 'ic_b-3', x: .712, y: .597, h: .08, label: 'Encyclopedia', when: m => !!m.flags.entry, lines: ["(The Keeper's spare volume. It's the letter C, and it has crumbs in it.)"] },
   { id: 'k-brush', art: 'ic_a-4', x: .6, y: .3, h: .1, label: 'Hearth brush', when: m => !!m.flags.brush && !m.flags.delivered, lines: ["(Mrs. Kowalczyk's old brush, for her son. It still has the string on it.)"] },
-  { id: 'k-candle', art: 'ic_c-9', x: .69, y: .53, h: .06, label: 'Candle', when: m => m.wins > 0, lines: ['(There was a power cut, and this was outside your door in the morning. It is about half gone.)'] },
+  { id: 'k-candle', art: 'ic_c-9', x: .692, y: .597, h: .06, label: 'Candle', when: m => m.wins > 0, lines: ['(There was a power cut, and this was outside your door in the morning. It is about half gone.)'] },
 ];

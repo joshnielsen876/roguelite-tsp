@@ -1,7 +1,7 @@
 /** All music and sound is synthesized while the game runs, so there are no audio files to load. */
 let ac: AudioContext | null = null, master: GainNode, music: GainNode, sfx: GainNode, room: ConvolverNode;
 const vol = { music: 0.6, sfx: 0.8 };
-export function setVolume(kind: 'music' | 'sfx', v: number) { vol[kind] = v; if (ac) (kind === 'music' ? music : sfx).gain.setTargetAtTime(v * (kind === 'music' ? .5 : .8), ac.currentTime, .05); }
+export function setVolume(kind: 'music' | 'sfx', v: number) { vol[kind] = v; if (ac) (kind === 'music' ? music : sfx).gain.setTargetAtTime(v * (kind === 'music' ? .8 : .8), ac.currentTime, .05); }
 export function unlock() {
   if (ac) { if (ac.state === 'suspended') void ac.resume(); return; }
   try { ac = new AudioContext(); } catch { return; }
