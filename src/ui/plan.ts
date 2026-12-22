@@ -21,7 +21,7 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
   const run = app.run!, t = run.t!, node = nodeOf(run), meta = app.meta;
   let m: Matrix = matrix(t), ev!: Evaluation, busy = false, paused = false, sel = -1, favor: { id: string; step: number; a?: number } | null = null;
   const undo: string[] = [], redo: string[] = []; const aids = { tidy: 2, opinion: 1 };
-  const mv = new MapView(() => ({ l: 12, t: 58, r: innerWidth > 900 ? 318 : 12, b: 138 })); mv.motion = meta.opts.motion; mv.crowRides = !!VEHICLE[run.vehicle].crow;
+  const mv = new MapView(() => { const u = parseFloat(getComputedStyle(document.documentElement).fontSize), tall = innerWidth <= 900 && innerHeight > innerWidth; return { l: u, t: u * 6.4, r: tall ? u : u * (innerWidth > 900 ? 21 : 17.5), b: u * (tall ? 25 : 9.2) }; }); mv.motion = meta.opts.motion; mv.crowRides = !!VEHICLE[run.vehicle].crow;
   await preload([...Array.from({ length: 12 }, (_, i) => `map_a-${i}`), ...Array.from({ length: 12 }, (_, i) => `map_b-${i}`), ...Array.from({ length: 6 }, (_, i) => `pawns-${i}`), ...(RIDE_ART[run.vehicle] ? [RIDE_ART[run.vehicle]] : [])]);
   mv.set(t, m);
   const snap = () => JSON.stringify({ t: run.t, route: run.route, lev: run.leverage, drift: run.drift, fav: run.favors, wager: run.wager, used: run.used });
@@ -81,13 +81,13 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
   function drawBottom() {
     const c = caseRow(run); c.addEventListener('reorder', () => refresh());
     const fav = h('div', { class: 'favors' }, [0, 1, 2].map(i => { const f = run.favors[i]; if (!f) return h('button', { class: 'fav empty', disabled: true, 'aria-label': 'No favor' }); const d = FAVOR[f.id]; const b = h('button', { class: 'fav' + (f.used ? ' used' : '') + (favor?.id === f.id ? ' on' : '') + (d.cosmic ? ' cosmic' : ''), 'aria-label': d.name, 'aria-disabled': String(f.used || run.leverage < d.cost), onclick: click(() => pickFavor(f.id)) }, img(d.icon), h('i', {}, d.cost)); return tip(b, () => favorCard(f.id)); }));
-    const aid = (id: string, name: string, icon: string, n: string, text: string, f: () => void, off = false) => tip(h('button', { class: 'aid', disabled: off, 'aria-label': name, onclick: click(f) }, img(icon), h('span', {}, name), n ? h('i', {}, n) : null), () => h('div', { class: 'tipbox' }, h('b', {}, name), h('p', {}, text)));
+    const aid = (id: string, name: string, icon: string, n: string, text: string, f: () => void, off = false) => tip(h('button', { class: 'aid', disabled: off, 'aria-label': name, onclick: click(f) }, h('span', { class: 'mug' }, img(icon)), h('span', {}, name), n ? h('i', {}, n) : null), () => h('div', { class: 'tipbox' }, h('b', {}, name), h('p', {}, text)));
     bottom.replaceChildren(
       h('div', { class: 'tray' }, h('label', {}, 'Sample case'), c), h('div', { class: 'tray' }, h('label', {}, 'Favors'), fav),
       h('div', { class: 'tray aids' }, h('label', {}, 'Planning'), h('div', { class: 'aidrow' },
-        aid('near', 'Nearest Door', 'ic_d-5', '', 'Dutch’s advice. It finishes your route by always walking to the closest door that is left.', () => { edit(nearestDoor(t, m, run.route)); audio.sound.add(4); }, !ev.missing.length),
-        meta.unlocked.includes('tidy') ? aid('tidy', 'Tidy Up', 'ic_a-7', aids.tidy + '', 'Miss Finch’s habit. It makes the single best improvement to your route.', tidy, !aids.tidy || run.route.length < 3) : null,
-        meta.unlocked.includes('opinion') ? aid('opinion', 'Second Opinion', 'ic_a-9', aids.opinion + '', 'Priya’s surveyors compare your plan with the best one that they can find.', opinion, !aids.opinion || !ready()) : null,
+        aid('near', 'Nearest Door', 'dutch-0', '', 'Dutch’s advice. It finishes your route by always walking to the closest door that is left.', () => { edit(nearestDoor(t, m, run.route)); audio.sound.add(4); }, !ev.missing.length),
+        meta.unlocked.includes('tidy') ? aid('tidy', 'Tidy Up', 'finch-0', aids.tidy + '', 'Miss Finch’s habit. It makes the single best improvement to your route.', tidy, !aids.tidy || run.route.length < 3) : null,
+        meta.unlocked.includes('opinion') ? aid('opinion', 'Second Opinion', 'priya-0', aids.opinion + '', 'Priya’s surveyors compare your plan with the best one that they can find.', opinion, !aids.opinion || !ready()) : null,
         h('button', { class: 'aid mini', disabled: !undo.length, onclick: click(doUndo) }, 'Undo'), h('button', { class: 'aid mini', disabled: run.route.length <= run.walked, onclick: click(() => { sel = -1; edit(run.route.slice(0, run.walked)); }) }, 'Clear'))));
   }
   function tidy() { const base = run.route, c = (o: number[]) => evaluate(t, m, kitOf(run), o, false).total; let b = base, bc = c(base); const fix = run.walked; const n = base.length;
