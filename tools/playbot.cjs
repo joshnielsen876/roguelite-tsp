@@ -1,7 +1,7 @@
-// Plays the real game in a browser and reports errors. Usage: node tools/playbot.cjs URL OUTDIR SECONDS [WIDTH HEIGHT] [seedless]
+// Plays the real game in a browser and reports errors. Usage: node tools/playbot.cjs URL OUTDIR SECONDS [WIDTH HEIGHT] [PERSON ACT SCALE]
 const { chromium } = require('playwright');
 (async () => {
-  const [url = 'http://localhost:5199/', out = '/tmp/bot', secs = '50', w = '1280', hh = '720', person = 'june', scale = '1'] = process.argv.slice(2);
+  const [url = 'http://localhost:5199/', out = '/tmp/bot', secs = '50', w = '1280', hh = '720', person = 'june', act = '0', scale = '1'] = process.argv.slice(2);
   require('fs').mkdirSync(out, { recursive: true });
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +w, height: +hh }, deviceScaleFactor: +scale }); p.setDefaultTimeout(4000);
   const errs = []; p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', e => errs.push(e.stack));
@@ -14,9 +14,10 @@ const { chromium } = require('playwright');
     const st = await p.evaluate(() => { const q = s => document.querySelector(s); return { vn: !!q('.vn:not(.out)'), opts: !!q('.vn:not(.out) .opts button'), veil: !!q('.veil'), scr: q('.screen')?.className ?? '', rec: !!q('.receipt'), walking: !!q('.walking'), run: app.run && { a: app.run.act, c: app.run.circuit, d: app.run.depth, s: app.run.standing, m: app.run.money, ph: app.run.phase, dr: app.run.drift } }; });
     const key = JSON.stringify(st); same = key === last ? same + 1 : 0; last = key; if (same > 80) { errs.push('Stuck at ' + key); await S('stuck'); break; }
     const js = f => p.evaluate(f);
+    if (process.env.IMMORTAL) await p.evaluate(() => { if (app.run && app.run.phase === 'plan') app.run.standing = Math.max(app.run.standing, 20); });
     if (st.vn) { if (st.opts) { await S('choice', 3); await js(() => { const o = [...document.querySelectorAll('.vn:not(.out) .opts button:not(:disabled)')]; o[Math.floor(Math.random() * o.length)].click(); }); } else await js(() => document.querySelector('.vn:not(.out)').click()); }
     else if (st.veil) { await S('modal', 3); await js(() => { const v = [...document.querySelectorAll('.veil')].pop(); (v.querySelector('.pick:not(:disabled)') ?? v.querySelector('[data-first]') ?? v.querySelector('button')).click(); }); }
-    else if (/depot/.test(st.scr)) { await S('depot'); await js(() => [...document.querySelectorAll('button')].find(x => /Start a route/.test(x.textContent)).click()); }
+    else if (/depot/.test(st.scr)) { await S('depot'); await js(() => [...document.querySelectorAll('button')].find(x => /Start a route/.test(x.textContent)).click()); if (+act) { await p.waitForTimeout(150); await p.evaluate(a => { const r = app.run; r.act = a - 1; r.vehicle = ['foot', 'moped', 'sedan', 'duster', 'coat'][a]; r.phase = 'garage'; r.garage = ['tube', 'ferry']; document.querySelectorAll('.vn').forEach(v => v.remove()); app.go('run'); }, +act); } }
     else if (/chart/.test(st.scr)) { await S('chart-act' + (st.run.a + 1)); await js(() => { const o = [...document.querySelectorAll('.node.can')]; o[Math.floor(Math.random() * o.length)].click(); }); }
     else if (st.rec) { await S('receipt', 2); log.push(JSON.stringify(st.run)); await js(() => document.querySelector('.receipt .primary').click()); }
     else if (/plan/.test(st.scr)) { if (st.walking) { await p.waitForTimeout(40); continue; } await S('plan-act' + (st.run.a + 1), 1); await js(() => { const f = [...document.querySelectorAll('.fav:not(.empty):not([aria-disabled=true])')]; plan.set(plan.best()); }); await S('route-act' + (st.run.a + 1), 2); await js(() => [...document.querySelectorAll('.go .primary')][0].click()); }

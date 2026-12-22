@@ -20,7 +20,7 @@ function value(run: Run, products: Held[]): number {
 }
 for (let g = FROM; g < FROM + N; g++) {
   const rng = new Rng('bot' + g), run = newRun({ seed: 'sim' + g, person: WHO, clause: 0, pool: PRODUCTS.map(p => p.id) });
-  for (let guard = 0; guard < 200 && run.phase !== 'over'; guard++) {
+  for (let guard = 0; guard < 600 && run.phase !== 'over'; guard++) {
     if (run.phase === 'chart') {
       const opts = reachable(run); enter(run, rng.pick(opts));
     } else if (run.phase === 'plan') {

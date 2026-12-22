@@ -41,7 +41,8 @@ export const AUDIT_PCT: Record<AuditId, number> = { quarterly: 1.22, race: 1.04,
 export function allowanceShare(run: Run, node: MapNode): number {
   const next = run.act < 4 ? ACT_PCT[run.act + 1] : ACT_PCT[4] * 0.88;
   let p = ACT_PCT[run.act] + (next - ACT_PCT[run.act]) * node.col / 6;
-  p *= Math.pow(0.8, run.circuit) * (1 - 0.03 * Math.min(run.clause, 1) - (run.clause >= 5 ? 0.04 : 0));
+  if (run.circuit) p *= 0.18 * Math.pow(0.91, (run.circuit - 1) * 5 + run.act) / ACT_PCT[run.act];
+  p *= (1 - 0.03 * Math.min(run.clause, 1) - (run.clause >= 5 ? 0.04 : 0));
   if (node.type === 'audit') p *= AUDIT_PCT[AUDITS[run.act]] * (run.clause >= 3 ? 0.95 : 1);
   if (node.type === 'rush') p *= 0.96;
   return p;
