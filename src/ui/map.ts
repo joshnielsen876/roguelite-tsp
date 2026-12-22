@@ -18,6 +18,14 @@ export const LOOKS: Look[] = [
 export const HOOD_COLORS = ['#35c2b4', '#ff6a5a', '#b18cff', '#ffb52e', '#6cb6ff'];
 const GRAND = ['map_a-7', 'map_a-6', 'map_a-8', 'map_a-10', 'map_a-4'];
 
+/** The closed blocks between the roads, found by always taking the next road clockwise. */
+function blocks(t: Territory): Pt[][] {
+  const nb: number[][] = t.nodes.map(() => []); for (const e of t.edges) if (e.kind === 'road' || e.kind === 'bridge') { nb[e.a].push(e.b); nb[e.b].push(e.a); }
+  nb.forEach((q, i) => q.sort((a, b) => Math.atan2(t.nodes[a].y - t.nodes[i].y, t.nodes[a].x - t.nodes[i].x) - Math.atan2(t.nodes[b].y - t.nodes[i].y, t.nodes[b].x - t.nodes[i].x)));
+  const seen = new Set<string>(), out: Pt[][] = [];
+  nb.forEach((q, i) => q.forEach(j => { let a = i, b = j; const f: Pt[] = []; let area = 0; while (!seen.has(a + '>' + b)) { seen.add(a + '>' + b); const p = t.nodes[a], n = t.nodes[b]; f.push(p); area += p.x * n.y - n.x * p.y; const o = nb[b], c = o[(o.indexOf(a) - 1 + o.length) % o.length]; a = b; b = c; } if (area > 0 && f.length > 2) out.push(f); }));
+  return out;
+}
 export interface Floater { x: number; y: number; text: string; color: string; t0: number; big?: boolean }
 export class MapView {
   readonly el = document.createElement('canvas'); private g = this.el.getContext('2d')!; private base = document.createElement('canvas');
@@ -59,7 +67,9 @@ export class MapView {
     const r = new Rng(t.seed + 'paint'), s = this.view.s, X = (x: number) => this.X(x), Y = (y: number) => this.Y(y);
     g.fillStyle = L.ground; g.fillRect(0, 0, this.W, this.H);
     const blob = (cx: number, cy: number, R: number, squash = .8, wob = .18) => { const n = 9, a0 = r.range(0, 6); const P: Pt[] = []; for (let i = 0; i < n; i++) { const a = a0 + i / n * 6.283, q = R * r.range(1 - wob, 1 + wob); P.push({ x: X(cx + Math.cos(a) * q), y: Y(cy + Math.sin(a) * q * squash) }); } g.beginPath(); for (let i = 0; i < n; i++) { const p = P[i], q = P[(i + 1) % n], m = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 }; if (!i) { const o = P[n - 1]; g.moveTo((o.x + p.x) / 2, (o.y + p.y) / 2); } g.quadraticCurveTo(p.x, p.y, m.x, m.y); } g.closePath(); };
-    if (t.act < 3) for (let i = 0; i < 26; i++) { g.fillStyle = r.pick(L.patches); g.globalAlpha = .5; blob(r.range(-4, t.w + 4), r.range(-3, t.h + 3), r.range(1.6, 3.6)); g.fill(); } g.globalAlpha = 1;
+    if (t.act < 3) { for (let i = 0; i < 9; i++) { g.fillStyle = shade(L.ground, i % 2 ? -.14 : -.09); blob(r.range(-4, t.w + 4), r.range(-3, t.h + 3), r.range(2.4, 4.6)); g.fill(); }
+      // Each city block is a flat piece of color, and the blocks near a neighborhood take its tint.
+      for (const f of blocks(t)) { const c = { x: f.reduce((q, p) => q + p.x, 0) / f.length, y: f.reduce((q, p) => q + p.y, 0) / f.length }; let k = -1, d = 3.4; t.hoods.forEach((o, i) => { const q = dist(o, c); if (q < d) { d = q; k = i; } }); g.fillStyle = k >= 0 ? shade(L.patches[k % L.patches.length], r.range(-.06, .06)) : shade(L.ground, r.pick([.05, .1, -.05])); g.beginPath(); f.forEach((p, i) => i ? g.lineTo(X(p.x), Y(p.y)) : g.moveTo(X(p.x), Y(p.y))); g.closePath(); g.fill(); } }
     if (t.act >= 3) for (const st of this.stars) { g.fillStyle = st.p > 5 ? '#ffd98a' : '#cfc6ff'; g.beginPath(); g.arc(st.x * this.W, st.y * this.H, st.r, 0, 7); g.fill(); }
     if (t.act === 4) { for (const c of t.hoods) { g.fillStyle = r.pick(L.patches); g.globalAlpha = .55; blob(c.x, c.y, 4.6, .6, .3); g.fill(); g.globalAlpha = .5; g.fillStyle = r.pick(L.patches); blob(c.x + 1, c.y, 2.8, .6, .3); g.fill(); g.globalAlpha = 1; } }
     // Neighborhood ground
@@ -68,7 +78,7 @@ export class MapView {
     const pathAround = (P: Pt[], R: number, dy = 0) => { g.beginPath(); for (const p of P) { g.moveTo(X(p.x) + R * s, Y(p.y) + dy); g.arc(X(p.x), Y(p.y) + dy, R * s, 0, 7); } };
     if (t.act !== 4) by.forEach((P, i) => { const col = L.patches[i % L.patches.length];
       if (t.act === 3) { g.fillStyle = L.ink; pathAround(P, 1.34, s * .62); g.fill(); g.fillStyle = shade(col, -.45); pathAround(P, 1.26, s * .5); g.fill(); g.fillStyle = L.ink; pathAround(P, 1.32); g.fill(); g.fillStyle = col; pathAround(P, 1.24); g.fill(); }
-      else { g.fillStyle = shade(col, .07); pathAround(P, 1.5); g.fill(); } });
+      });
     if (t.river) { const R = () => { g.beginPath(); t.river!.forEach((p, i) => i ? g.lineTo(X(p.x), Y(p.y * 1.25 - 1.6)) : g.moveTo(X(p.x), Y(p.y * 1.25 - 1.6))); }; g.lineJoin = 'round'; g.strokeStyle = L.ink; g.lineWidth = t.riverW! * s + 6; R(); g.stroke(); g.strokeStyle = L.water; g.lineWidth = t.riverW! * s; R(); g.stroke();
       g.strokeStyle = L.wave; g.lineWidth = 2; g.lineCap = 'round'; for (let i = 0; i < (t.act === 2 ? 70 : 26); i++) { const p = r.pick(t.river), x = X(p.x + r.range(-.42, .42) * t.riverW!), y = Y(r.range(-1, t.h + 1)); const near = t.river.reduce((a, b) => Math.abs(b.y - this.world(0, y).y) < Math.abs(a.y - this.world(0, y).y) ? b : a); const xx = X(near.x + r.range(-.4, .4) * t.riverW!); void x; g.beginPath(); g.moveTo(xx - 7, y); g.quadraticCurveTo(xx, y - 4, xx + 7, y); g.stroke(); }
       if (t.act === 2) for (let i = 0; i < 3; i++) { const p = t.river[4 + i * 7]; this.stamp(g, 'map_b-8', X(p.x + r.range(-.7, .7)), Y(p.y), s * .95); } }
@@ -83,10 +93,13 @@ export class MapView {
     for (const e of t.edges.filter(e => e.kind === 'rail')) { g.strokeStyle = L.ink; g.lineWidth = 9; line(e); g.strokeStyle = '#7ff0de'; g.lineWidth = 5; line(e); g.strokeStyle = L.ink; g.lineWidth = 2; line(e); g.lineWidth = 9; g.lineCap = 'butt'; g.setLineDash([2, 9]); g.strokeStyle = '#7ff0de'; line(e); g.setLineDash([]); g.lineCap = 'round'; }
     for (const e of t.edges.filter(e => e.kind === 'path')) { g.strokeStyle = L.ink; g.lineWidth = 8; line(e); g.strokeStyle = '#8fe07a'; g.lineWidth = 4; g.setLineDash([1, 8]); line(e); g.setLineDash([]); }
     // Scenery stays off the roads and away from doors
-    const taken: Pt[] = t.stops.map((_, i) => this.pos(i)); if (t.phone?.stop) taken.push(t.nodes[t.phone.stop.node]);
+    const small: Pt[] = [], taken: Pt[] = t.stops.map((_, i) => this.pos(i)); if (t.phone?.stop) taken.push(t.nodes[t.phone.stop.node]);
     const clear = (p: Pt, d: number) => taken.every(q => dist(p, q) > d + .35) && t.edges.every(e => segD(p.x, p.y, t.nodes[e.a].x, t.nodes[e.a].y, t.nodes[e.b].x, t.nodes[e.b].y) > d * .62) && !(t.river && t.river.some(q => dist({ x: q.x, y: q.y * 1.25 - 1.6 }, p) < t.riverW! / 2 + .5));
+    // Neighbors who are not buying today: small dark houses with a lamp on, set along the roads
+    if (t.act < 3) for (const e of roads) { if (e.kind === 'bridge') continue; const a = t.nodes[e.a], c = t.nodes[e.b], len = dist(a, c); if (len < 1.2) continue; const nx = -(c.y - a.y) / len, ny = (c.x - a.x) / len; for (let q = .55; q < len - .4; q += .62) for (const sd of [-1, 1]) { if (!r.chance(.5)) continue; const u = q / len, p = { x: a.x + (c.x - a.x) * u + nx * sd * .52, y: a.y + (c.y - a.y) * u + ny * sd * .52 }; if (taken.some(o => dist(o, p) < 1.15) || t.edges.some(o => segD(p.x, p.y, t.nodes[o.a].x, t.nodes[o.a].y, t.nodes[o.b].x, t.nodes[o.b].y) < .43) || t.river && t.river.some(o => dist({ x: o.x, y: o.y * 1.25 - 1.6 }, p) < t.riverW! / 2 + .5)) continue; small.push(p); taken.push({ x: p.x, y: p.y }); } }
+    small.sort((a, b) => a.y - b.y).forEach(p => { const x = X(p.x), y = Y(p.y), w = s * .3, k = s * .2; g.fillStyle = L.ink; g.fillRect(x - w / 2 - 1.5, y - k - 1, w + 3, k + 3); g.beginPath(); g.moveTo(x - w * .72, y - k); g.lineTo(x, y - k * 2.1); g.lineTo(x + w * .72, y - k); g.closePath(); g.fill(); g.fillStyle = shade(L.road, .16); g.fillRect(x - w / 2, y - k, w, k); if (r.chance(.6)) { g.fillStyle = '#ffd36b'; g.fillRect(x + (r.chance(.5) ? w * .08 : -w * .3), y - k * .75, w * .24, k * .45); } });
     const scen: { p: Pt; a: string; z: number }[] = [];
-    if (t.act < 4) for (let i = 0; i < 520 && scen.length < 78; i++) { const p = { x: r.range(-5, t.w + 6), y: r.range(-2.5, t.h + 3) }; if (t.act === 3 && !by.some(P => P.some(q => dist(p, q) < 1))) continue; if (!clear(p, .62)) continue; const roll = r.next(); const a = roll < .82 ? r.pick(L.trees) : roll < .86 ? 'map_b-11' : roll < .9 ? 'map_b-9' : roll < .93 ? 'map_b-10' : r.pick(['map_b-2', 'map_b-0']); scen.push({ p, a, z: a === 'map_b-11' ? .8 : a === 'map_b-9' ? .55 : a === 'map_b-2' ? .6 : r.range(.85, 1.25) }); taken.push(p); }
+    if (t.act < 4) for (let i = 0; i < 520 && scen.length < 78; i++) { const p = { x: r.range(-5, t.w + 6), y: r.range(-2.5, t.h + 3) }; if (t.act === 3 && !by.some(P => P.some(q => dist(p, q) < 1))) continue; if (!clear(p, .5)) continue; const roll = r.next(); const a = roll < .82 ? r.pick(L.trees) : roll < .86 ? 'map_b-11' : roll < .9 ? 'map_b-9' : roll < .93 ? 'map_b-10' : r.pick(['map_b-2', 'map_b-0']); scen.push({ p, a, z: a === 'map_b-11' ? .8 : a === 'map_b-9' ? .55 : a === 'map_b-2' ? .6 : r.range(.85, 1.25) }); taken.push(p); }
     else for (let i = 0; i < 14; i++) { const p = { x: r.range(-2, t.w + 2), y: r.range(-1, t.h + 1) }; if (taken.every(q => dist(p, q) > 2)) { scen.push({ p, a: r.pick(['map_b-5', 'map_b-6', 'map_b-6', 'map_b-7']), z: r.range(.6, 1.1) }); taken.push(p); } }
     scen.sort((a, b) => a.p.y - b.p.y).forEach(o => this.stamp(g, o.a, X(o.p.x), Y(o.p.y) + s * .2, s * o.z));
     for (const e of t.edges) if (e.toll && !t.tollsWaived) { const a = t.nodes[e.a], c = t.nodes[e.b], x = X((a.x + c.x) / 2), y = Y((a.y + c.y) / 2); this.badge(g, x, y, `toll ${e.toll}`, '#ffb52e', '#1a1140'); }
@@ -130,6 +143,8 @@ export class MapView {
   private drawStops(g: CanvasRenderingContext2D, now: number) {
     const t = this.t, s = this.view.s, idx = new Map(this.order.map((id, i) => [id, i + 1]));
     const list = t.stops.map((st, i) => ({ st, i, p: this.pos(i) })).sort((a, b) => a.p.y - b.p.y);
+    type R = [number, number, number, number]; const boxes: R[] = [], labels: (() => void)[] = []; const hits = (a: R) => boxes.reduce((q, b) => q + Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1])), 0);
+    for (const { st, p } of list) if (!st.waived) { const x = this.X(p.x), y = this.Y(p.y); boxes.push([x - s * .5, y - s * 1.35, x + s * .5, y + s * .4]); }
     for (const { st, i, p } of list) {
       const x = this.X(p.x), y = this.Y(p.y), n = idx.get(i), hot = this.hover === i || this.drag?.over === i, sel = this.selected === i, done = this.doneIds.has(i), can = this.targets ? this.targets.includes(i) : true;
       const lift = hot || sel ? s * .12 : 0; g.globalAlpha = can ? 1 : .35;
@@ -143,13 +158,16 @@ export class MapView {
       if (st.waived) { g.globalAlpha = 1; continue; }
       const top = y - s * (st.kind === 'gold' ? 1.2 : .92) - lift;
       if (n) this.disc(g, x, top - 7, String(n), done ? '#ffd873' : '#ffb52e', '#1a1140', 12.5); else if (st.kind === 'gold') this.disc(g, x, top - 7, '$', '#fff1d6', '#b0392f', 11.5); else if (st.kind !== 'depot') this.disc(g, x, top - 7, st.letter, '#1a1140', '#fff1d6', 10.5);
-      const nm = Math.max(10.5, Math.min(14, s * .31)); g.font = `${hot || sel ? 700 : 600} ${nm}px Jost`; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = '#0f1033'; const ny = y + s * .52 + nm * .75; g.strokeText(st.name, x, ny); g.fillStyle = st.kind === 'depot' ? '#ffb52e' : st.regular ? '#ff9d8f' : '#fff1d6'; g.fillText(st.name, x, ny);
-      let ty = ny + nm * 1.25; const tag = (txt: string, bg: string, fg = '#1a1140') => { this.badge(g, x, ty, txt, bg, fg, 10.5); ty += 18; };
+      labels.push(() => { g.globalAlpha = can ? 1 : .35;
+      const nm = Math.max(10.5, Math.min(14, s * .31)); g.font = `${hot || sel ? 700 : 600} ${nm}px Jost`; const w = g.measureText(st.name).width / 2; let lx = x, ny = y + s * .52 + nm * .75, best = 1e9; for (const [dx, dy] of [[0, s * .52 + nm * .75], [w + s * .72, nm * .3], [-w - s * .72, nm * .3], [w * .8 + s * .3, s * .5 + nm * .75], [-w * .8 - s * .3, s * .5 + nm * .75]]) { const q = hits([x + dx - w, y + dy - nm, x + dx + w, y + dy + 3]) + (dx ? 6 : 0); if (q < best) { best = q; lx = x + dx; ny = y + dy; } } boxes.push([lx - w, ny - nm, lx + w, ny + 3]); g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = '#0f1033'; g.strokeText(st.name, lx, ny); g.fillStyle = st.kind === 'depot' ? '#ffb52e' : st.regular ? '#ff9d8f' : '#fff1d6'; g.fillText(st.name, lx, ny);
+      let ty = Math.max(ny, y + s * .52) + nm * 1.25; const tag = (txt: string, bg: string, fg = '#1a1140') => { this.badge(g, lx, ty, txt, bg, fg, 10.5); ty += 18; };
       if (st.by !== undefined) tag(`by ${st.by}${n ? (n <= st.by ? ' ✓' : ' late') : ''}`, n && n > st.by ? '#ff6a5a' : '#8ff5e4');
       if (st.after !== undefined && !t.stops[st.after].waived) { const an = idx.get(st.after); tag(`parcel from ${t.stops[st.after].name}`, n && (!an || an > n) ? '#ff6a5a' : '#c9b2ff'); }
       if (st.rival !== undefined) tag(`Sterling ${st.rival}`, n && n > st.rival ? '#ff6a5a' : '#fff1d6');
+      });
       g.globalAlpha = 1;
     }
+    labels.forEach(f => f()); g.globalAlpha = 1;
   }
   private disc(g: CanvasRenderingContext2D, x: number, y: number, txt: string, bg: string, fg: string, r: number) { g.fillStyle = '#0f1033'; g.beginPath(); g.arc(x, y, r + 2.5, 0, 7); g.fill(); g.fillStyle = bg; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = fg; g.font = `800 ${r * 1.25}px Jost`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, x, y + 1); g.textBaseline = 'alphabetic'; }
 }

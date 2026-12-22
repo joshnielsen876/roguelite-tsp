@@ -163,7 +163,7 @@ function placeStops(t: Territory, rng: Rng, o: GenOptions, centers: Pt[]) {
   for (let i = 0; i < total; i++) {
     const gold = i >= o.stops, h = i < o.hoods ? i : rng.int(0, o.hoods - 1), li = letters[i];
     t.stops.push({
-      id: i + 1, node: place(h, gold ? 4.4 : 3, 1.5), name: NAMES[o.act][li], letter: NAMES[o.act][li][0], hood: h,
+      id: i + 1, node: place(h, gold ? 4.4 : 3.2, 1.75), name: NAMES[o.act][li], letter: NAMES[o.act][li][0], hood: h,
       kind: gold ? 'gold' : 'door', person: people[i % people.length],
     });
   }
@@ -181,7 +181,7 @@ function placeStops(t: Territory, rng: Rng, o: GenOptions, centers: Pt[]) {
     while (cur) { left.delete(cur); t.stops[cur].rival = k++; const p = t.nodes[t.stops[cur].node]; cur = [...left].sort((a, b) => dist(t.nodes[t.stops[a].node], p) - dist(t.nodes[t.stops[b].node], p))[0]; }
   }
   if (o.conds.includes('phone')) {
-    const h = rng.int(0, o.hoods - 1), n = place(h, 4, 1.5), li = letters[total];
+    const h = rng.int(0, o.hoods - 1), n = place(h, 4, 1.75), li = letters[total];
     const stop: Stop = { id: total + 1, node: n, name: NAMES[o.act][li], letter: NAMES[o.act][li][0], hood: h, kind: 'door', phoned: true, person: people[total % people.length] };
     t.phone = { after: Math.max(2, Math.floor(o.stops * 0.4)), x: t.nodes[n].x + rng.range(-.8, .8), y: t.nodes[n].y + rng.range(-.8, .8), stop };
   }

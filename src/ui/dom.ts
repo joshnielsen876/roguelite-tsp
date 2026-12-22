@@ -19,10 +19,11 @@ export const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 export const mi = (x: number, d = 1) => (Math.abs(x) < 0.05 ? '0' : x.toFixed(d)).replace('-', '−');
 export const plural = (n: number, s: string, p = s + 's') => `${n} ${n === 1 ? s : p}`;
 /** Attaches a tooltip that opens on hover, on keyboard focus, and on touch. */
+let lastKey = false; addEventListener('keydown', e => { lastKey = e.key === 'Tab' || e.key.startsWith('Arrow'); }, true); addEventListener('pointerdown', () => { lastKey = false; }, true);
 let tipEl: HTMLElement | null = null;
 export function tip<T extends HTMLElement>(el: T, make: () => Node | string): T {
   const show = () => { hideTip(); if (!el.isConnected || [...document.querySelectorAll('.vn,.veil')].some(v => !v.contains(el))) return; tipEl = h('div', { class: 'tip', role: 'tooltip' }, make()); document.body.append(tipEl); const r = el.getBoundingClientRect(), t = tipEl.getBoundingClientRect(); const above = r.top > t.height + 14; tipEl.style.left = Math.max(8, Math.min(innerWidth - t.width - 8, r.left + r.width / 2 - t.width / 2)) + 'px'; tipEl.style.top = (above ? r.top - t.height - 10 : Math.min(innerHeight - t.height - 8, r.bottom + 10)) + 'px'; };
-  el.addEventListener('pointerenter', show); el.addEventListener('pointerleave', hideTip); el.addEventListener('focus', show); el.addEventListener('blur', hideTip); return el;
+  el.addEventListener('pointerenter', show); el.addEventListener('pointerleave', hideTip); el.addEventListener('focus', () => { if (el.matches(':focus-visible') && lastKey) show(); }); el.addEventListener('blur', hideTip); return el;
 }
 export function hideTip() { tipEl?.remove(); tipEl = null; }
 export function toast(text: string, kind = '') { document.querySelectorAll('.toast').forEach(t => t.remove()); const t = h('div', { class: 'toast ' + kind, role: 'status' }, text); document.body.append(t); setTimeout(() => t.classList.add('gone'), 2600); setTimeout(() => t.remove(), 3000); }

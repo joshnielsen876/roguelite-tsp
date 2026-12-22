@@ -11,7 +11,7 @@ export const face = (id: string, f = 0) => { const a = cast(id).art; return a[Ma
 export function meet(id: string) { if (id === 'me' || app.meta.met.includes(id)) return; app.meta.met.push(id); if (app.meta.met.length >= 25) app.feat('rolodex'); }
 
 /** Plays lines over a background, visual novel style. Resolves with the index of the chosen option, or -1 when there are no options. */
-export function talk(o: { bg: string; lines: string[]; choices?: { text: string; note?: string; off?: string }[]; title?: string; keep?: boolean }): Promise<number> {
+export function talk(o: { bg: string; lines: string[]; choices?: { text: string; note?: string; off?: string }[]; title?: string; who?: string }): Promise<number> {
   return new Promise(res => {
     const back = document.activeElement as HTMLElement | null; const left = h('div', { class: 'actor left' }), right = h('div', { class: 'actor right' }), name = h('div', { class: 'who' }), text = h('p', { class: 'say' }), more = h('div', { class: 'more' }, 'Click or press Enter'), opts = h('div', { class: 'opts' });
     const box = h('div', { class: 'box' }, name, text, opts, more); const root = h('div', { class: 'vn', role: 'dialog', 'aria-modal': 'true', 'aria-label': o.title ?? 'Conversation' }, img(o.bg, 'vn-bg'), left, right, o.title ? h('h2', { class: 'vn-title' }, o.title) : null, box);
@@ -23,14 +23,14 @@ export function talk(o: { bg: string; lines: string[]; choices?: { text: string;
       if (++i >= o.lines.length) { if (!o.choices) end(-1); return; }
       const raw = o.lines[i], mm = /^(\w+)(?::(\d))?:? ([\s\S]*)$/.exec(raw); let who = '', f = 0; full = raw;
       if (!raw.startsWith('(') && mm && (CAST[mm[1]])) { who = mm[1]; f = +(mm[2] ?? 0); full = mm[3]; }
-      if (who) { meet(who); const c = cast(who); name.textContent = c.name; name.style.background = c.color; name.hidden = false; const el = who === 'me' ? left : right; put(el, face(who, f)); left.classList.toggle('dim', who !== 'me'); right.classList.toggle('dim', who === 'me'); } else { name.hidden = true; left.classList.add('dim'); right.classList.add('dim'); }
+      if (who) { meet(who); const c = cast(who); name.textContent = c.name; name.style.background = c.color; name.hidden = false; const el = who === 'me' ? left : right; put(el, face(who, f)); left.classList.toggle('dim', who !== 'me'); right.classList.toggle('dim', who === 'me'); } else name.hidden = true;
       text.classList.toggle('aside', !who); full = full.replace(/^\(([\s\S]*)\)$/, '$1'); more.hidden = true;
       if (!app.meta.opts.motion) { text.textContent = full; after(); return; }
       let k = 0; text.textContent = ''; typing = window.setInterval(() => { k += 2; text.textContent = full.slice(0, k); if (k >= full.length) { clearInterval(typing); typing = 0; after(); } }, 16);
     };
     const after = () => { if (i === o.lines.length - 1 && o.choices) { more.hidden = true; if (opts.childElementCount) return; opts.replaceChildren(...o.choices.map((c, k) => h('button', { disabled: !!c.off, onclick: click(e => { e.stopPropagation(); end(k); }) }, h('b', {}, c.text), c.off || c.note ? h('small', {}, c.off ?? c.note) : null))); ($('button:not([disabled])', opts))?.focus(); } else more.hidden = false; };
     const key = (e: KeyboardEvent) => { if (document.querySelector('.veil')) return; if ((e.key === 'Enter' || e.key === ' ') && !(e.target instanceof HTMLButtonElement && opts.contains(e.target))) { e.preventDefault(); e.stopPropagation(); next(); } else if (e.key === 'Tab') { const b = [...opts.querySelectorAll<HTMLElement>('button:not([disabled])')]; e.preventDefault(); if (b.length) { const q = b.indexOf(document.activeElement as HTMLElement); b[(q + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus(); } } };
-    root.addEventListener('click', () => { audio.unlock(); if (!(opts.childElementCount && !typing)) next(); }); addEventListener('keydown', key, true); document.body.append(root); put(left, face('me')); left.classList.add('dim'); next();
+    root.addEventListener('click', () => { audio.unlock(); if (!(opts.childElementCount && !typing)) next(); }); addEventListener('keydown', key, true); document.body.append(root); put(left, face('me')); left.classList.add('dim'); if (o.who) put(right, face(o.who)); next();
   });
 }
 
@@ -63,7 +63,7 @@ export async function doorScene(s: Stop, allowance: number): Promise<number> {
   const sc = nextScene(r.id); const lines = sc ? sc.lines : [r.after[(meta.bond[r.id] ?? 0) % r.after.length]]; meta.bond[r.id] = (meta.bond[r.id] ?? 0) + 1;
   let gift: Gift = { lev: 1, ...(sc?.gift ?? {}) }; if (sc) { meta.flags[`${r.id}#${r.scenes.indexOf(sc)}`] = 1; if (sc.flag) meta.flags[sc.flag] = 1; }
   if (r.id === 'edna') { app.feat('coffee'); if (meta.bond.edna >= 10) { meta.flags.confidant = 1; app.feat('confidant'); } }
-  const said = give(gift); await talk({ bg: r.bg, lines: [...lines, `(${[gift.text, said].filter(Boolean).join(' ')})`] }); app.save(); return miles;
+  const said = give(gift); await talk({ bg: r.bg, who: r.id, lines: [...lines, `(${[gift.text, said].filter(Boolean).join(' ')})`] }); app.save(); return miles;
 }
 export async function phoneScene(s: Stop) {
   const L = ['Pick up a pencil. {} just called. They want a brush, and they want it today. Your allowance already covers it.', 'It is me. {} heard you were in the neighborhood. Add them in and carry on.', '{} called. I said that you were practically at the door. Do not make a liar of me.'];

@@ -58,7 +58,7 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
     const al = allowance(), tot = ev.total + run.visitMiles, pct = run.route.length ? tot / al : 0, over = tot > al * (1 + graceOf(run)) + 1e-6, full = ev.missing.length <= skipsOf(run);
     const save = (l: Evaluation['legs'][number]) => l.steps.reduce((s, x) => s + (x.src === 'toll' ? 0 : x.delta), 0);
     const rows = ev.legs.map((l, k) => { if (!run.route.length) return null; const to = t.stops[l.to], sv = save(l);
-      const li = h('li', { class: (k < run.walked ? 'done' : '') + (l.ride ? ' ride' : ''), 'data-leg': k, tabindex: 0 }, h('span', { class: 'num', style: to.hood >= 0 ? `background:${HOOD_COLORS[to.hood % 5]}` : '' }, l.to ? k + 1 : '⌂'), h('span', { class: 'nm' }, l.to ? to.name : 'Home'), l.ride ? img(VEHICLE[run.vehicle].icon, 'veh') : null, h('span', { class: 'cost' }, Math.abs(sv) > .04 ? h('s', {}, mi(l.len + l.toll)) : null, mi(l.cost)));
+      const li = h('li', { class: (k < run.walked ? 'done' : '') + (l.ride ? ' ride' : ''), 'data-leg': k, tabindex: 0 }, h('span', { class: 'num', style: to.hood >= 0 ? `background:${HOOD_COLORS[to.hood % 5]}` : '' }, l.to ? k + 1 : '⌂'), h('span', { class: 'nm' }, l.to ? to.name : 'Home'), l.ride ? img(VEHICLE[run.vehicle].icon, 'veh') : null, h('span', { class: 'cost' + (sv > .04 ? ' worse' : '') }, Math.abs(sv) > .04 ? h('s', {}, mi(l.len + l.toll)) : null, mi(l.cost)));
       li.addEventListener('pointerenter', () => { mv.hoverLeg = k; }); li.addEventListener('pointerleave', () => { mv.hoverLeg = -1; });
       return tip(li, () => h('div', { class: 'tipbox bill' }, h('b', {}, `${t.stops[l.from].name} to ${t.stops[l.to].name}`), line('Distance', l.len), l.steps.map(s => line(describe(s.src, run), s.delta, true)), line('Cost of this leg', l.cost, false, 'sum')));
     });
@@ -84,11 +84,11 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
     const aid = (id: string, name: string, icon: string, n: string, text: string, f: () => void, off = false) => tip(h('button', { class: 'aid', disabled: off, 'aria-label': name, onclick: click(f) }, h('span', { class: 'mug' }, img(icon)), h('span', {}, name), n ? h('i', {}, n) : null), () => h('div', { class: 'tipbox' }, h('b', {}, name), h('p', {}, text)));
     bottom.replaceChildren(
       h('div', { class: 'tray' }, h('label', {}, 'Sample case'), c), h('div', { class: 'tray' }, h('label', {}, 'Favors'), fav),
-      h('div', { class: 'tray aids' }, h('label', {}, 'Planning'), h('div', { class: 'aidrow' },
+      h('div', { class: 'tray aids' }, h('label', {}, 'Planning'), h('div', { class: 'aidrow' + (meta.unlocked.includes('tidy') || meta.unlocked.includes('opinion') ? ' many' : '') },
         aid('near', 'Nearest Door', 'dutch-0', '', 'Dutch’s advice. It finishes your route by always walking to the closest door that is left.', () => { edit(nearestDoor(t, m, run.route)); audio.sound.add(4); }, !ev.missing.length),
         meta.unlocked.includes('tidy') ? aid('tidy', 'Tidy Up', 'finch-0', aids.tidy + '', 'Miss Finch’s habit. It makes the single best improvement to your route.', tidy, !aids.tidy || run.route.length < 3) : null,
         meta.unlocked.includes('opinion') ? aid('opinion', 'Second Opinion', 'priya-0', aids.opinion + '', 'Priya’s surveyors compare your plan with the best one that they can find.', opinion, !aids.opinion || !ready()) : null,
-        h('button', { class: 'aid mini', disabled: !undo.length, onclick: click(doUndo) }, 'Undo'), h('button', { class: 'aid mini', disabled: run.route.length <= run.walked, onclick: click(() => { sel = -1; edit(run.route.slice(0, run.walked)); }) }, 'Clear'))));
+        h('div', { class: 'pair' }, h('button', { class: 'aid mini', disabled: !undo.length, onclick: click(doUndo) }, 'Undo'), h('button', { class: 'aid mini', disabled: run.route.length <= run.walked, onclick: click(() => { sel = -1; edit(run.route.slice(0, run.walked)); }) }, 'Clear')))));
   }
   function tidy() { const base = run.route, c = (o: number[]) => evaluate(t, m, kitOf(run), o, false).total; let b = base, bc = c(base); const fix = run.walked; const n = base.length;
     const tryR = (q: number[]) => { const v = c(q); if (v < bc - 1e-6) { bc = v; b = q; } };
