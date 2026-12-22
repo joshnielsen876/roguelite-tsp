@@ -59,5 +59,6 @@ describe('saves', () => {
 describe('the script', () => {
   const lines = [...REGULARS.flatMap(r => [...r.greet, ...r.after, ...r.scenes.flatMap(s => s.lines)]), ...CHATS.flatMap(c => c.lines), ...Object.values(BOSS).flatMap(b => [...b.first, ...b.again.flat(), ...b.pass]), ...EVENTS.flatMap(e => [...e.lines, ...e.choices.flatMap(c => c.result)])];
   it('uses only people who exist', () => { for (const l of lines) { const m = /^(\w+):\d /.exec(l); if (m) expect(CAST[m[1]], l).toBeTruthy(); } });
+  it('always offers a choice that anyone can take', () => { for (const e of EVENTS) expect(e.choices.some(c => !c.need), e.id).toBe(true); });
   it('has no em dashes', () => { for (const l of lines) expect(l).not.toContain('\u2014'); });
 });

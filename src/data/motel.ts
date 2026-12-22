@@ -74,7 +74,8 @@ export const EVENTS: RoadEvent[] = [
     { text: 'Show him how to read the map', note: 'Gain 2 Leverage.', result: ['dunmore:0 So the trick is to want to get there. They did not cover that at the academy.'], gift: { lev: 2 } }] },
   { id: 'gnome', who: 'toby', bg: 'bg_office', acts: [0, 1, 2], title: 'Toby Has an Idea', lines: ['toby:0 Hi! I reorganized your sample case! I sorted it by how it made me feel!'], choices: [
     { text: 'Let him finish', note: 'Tune up a random product.', need: { products: 1 }, result: ['toby:0 This one was sad, so I sat with it for a while. I think it works better now?', '(It does. You cannot say why.)'], gift: { tune: true } },
-    { text: 'Buy a gnome', note: 'Pay $3. Recover 1 Standing.', need: { money: 3 }, result: ['toby:0 You did not have to do that!', '(You put the gnome on the dashboard. Things go a little better all day.)'], gift: { money: -3, standing: 1 } }] },
+    { text: 'Buy a gnome', note: 'Pay $3. Recover 1 Standing.', need: { money: 3 }, result: ['toby:0 You did not have to do that!', '(You put the gnome on the dashboard. Things go a little better all day.)'], gift: { money: -3, standing: 1 } },
+    { text: 'Tell him that it looks nice', note: 'Gain 1 Leverage.', result: ['toby:1 It does! It does look nice!'], gift: { lev: 1 } }] },
   { id: 'map', who: 'odalys', bg: 'bg_shelf', acts: [2, 3, 4], title: 'An Unlicensed Survey', lines: ['odalys:0 The ground is only a rough draft with grass on it. I am leaving town tonight. Take something with you.'], choices: [
     { text: 'Take the stamp', note: 'Gain Relocation Order.', result: ['odalys:0 Press firmly. And tell the people inside first, if you can. I always forgot to.'], gift: { favor: 'relocate' } },
     { text: 'Take the crease', note: 'Gain Fold the Map and 1 Drift.', result: ['odalys:0 Never fold it the same way twice. It remembers.'], gift: { favor: 'fold', drift: 1 } },
