@@ -22,10 +22,10 @@ const page = (cls: string, bg: string, ...kids: (Node | null)[]) => h('main', { 
 const pickOf = <T,>(xs: T[], k: number) => xs[((k % xs.length) + xs.length) % xs.length];
 
 export function title(saved: Run | null) {
-  audio.playTune('title');
+  audio.playTune('title'); audio.ambience(null);
   app.show(page('title', 'keyart',
     h('div', { class: 'logo' }, h('h1', {}, 'Last Mile'), h('p', {}, 'Visit every door. Take the shortest way home.')),
-    h('nav', {}, saved && saved.phase !== 'over' ? h('button', { class: 'primary', 'data-first': true, onclick: click(() => { app.run = saved; app.go('run'); }) }, 'Continue', h('small', {}, `Act ${saved.act + 1}, ${PERSON[saved.person].name.split(' ')[0]}, ${saved.standing} Standing`)) : null,
+    h('nav', {}, saved && saved.phase !== 'over' ? h('button', { class: 'primary', 'data-first': true, onclick: click(() => { app.run = saved; app.go('run'); }) }, 'Continue', h('small', {}, `${PERSON[saved.person].name.split(' ')[0]} is in ${actName[saved.act].replace(/^The /, 'the ')}`)) : null,
       h('button', { class: saved && saved.phase !== 'over' ? '' : 'primary', onclick: click(() => app.go('depot')) }, 'Go to the Depot'), h('button', { onclick: click(() => openSettings()) }, 'Settings'), (globalThis as { desktop?: { quit(): void } }).desktop ? h('button', { onclick: () => (globalThis as { desktop?: { quit(): void } }).desktop!.quit() }, 'Quit') : null)));
   ($('.primary') as HTMLElement)?.focus();
 }
@@ -111,7 +111,7 @@ function regularsFor(run: Run, n: MapNode): { id: string; name: string }[] {
 }
 async function chart() {
   const run = app.run!, m = app.meta; app.time = 'morning'; const key = `act${run.circuit}-${run.act}-${run.seed}`;
-  audio.playTune('a' + run.act); const root = page(`chart act${run.act}`, ART_ACT[run.act], h('div', { class: 'hud-top' }, topBar(run))); app.show(root);
+  audio.playTune('a' + run.act); audio.ambience(null); const root = page(`chart act${run.act}`, ART_ACT[run.act], h('div', { class: 'hud-top' }, topBar(run))); app.show(root);
   const X = (n: MapNode) => 9 + n.col * 16.4, Y = (n: MapNode) => 50 + (n.lane - 1) * 33; const open = reachable(run), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none');
   const been = run.chart.filter(n => n.done); let lines = '';
   for (const n of run.chart) for (const i of n.to) { const q = run.chart[i]; const on = n.done && (q.done || (n.id === run.at && open.includes(q))); lines += `<line x1="${X(n)}" y1="${Y(n)}" x2="${X(q)}" y2="${Y(q)}" class="${on ? 'on' : ''}" vector-effect="non-scaling-stroke"/>`; } svg.innerHTML = lines; void been;
@@ -182,7 +182,7 @@ async function victory() {
 }
 function over(won = false) {
   const run = app.run!, m = app.meta, ten = tenureOf({ ...run, phase: won ? 'victory' : 'over' }); m.tenure += ten; m.bestDepth = Math.max(m.bestDepth, run.records.length); if (run.daily) m.daily[run.seed.slice(6)] = run.records.length;
-  saveRun(null); app.run = null; saveMeta(m); audio.playTune('depot');
+  m.flags.back = won ? 3 : run.standing > 0 ? 2 : 1; saveRun(null); app.run = null; saveMeta(m); audio.playTune('depot');
   const worst = run.records.slice().sort((a, b) => (b.total - b.best) - (a.total - a.best))[0];
   app.show(page('over', won ? 'keyart' : 'bg_office', h('section', { class: 'panel final' }, h('h1', {}, won ? 'Retired with honors' : run.standing > 0 ? 'You handed in your case' : 'Head office has let you go'), h('p', {}, won ? 'Marge has kept your peg on the wall.' : 'Marge will hire you back. She has the form ready.'),
     h('div', { class: 'grid4' }, [['Days', run.records.length], ['Furthest', actName[run.act] + (run.circuit ? `, year ${run.circuit + 1}` : '')], ['In your pocket', '$' + run.money], ['Dimes', '+' + ten]].map(([a, b]) => h('div', {}, h('b', {}, b), h('small', {}, a)))),

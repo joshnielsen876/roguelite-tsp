@@ -1,3 +1,4 @@
+import { OVERHEARD } from '../src/data/overheard';
 import { chord, pitch, tunes } from '../src/audio';
 import { describe, expect, it } from 'vitest';
 import { evaluate, ZENO } from '../src/core/evaluate';
@@ -78,6 +79,12 @@ describe('the script', () => {
   it('uses only people who exist', () => { for (const l of lines) { const m = /^(\w+):\d /.exec(l); if (m) expect(CAST[m[1]], l).toBeTruthy(); } });
   it('always offers a choice that anyone can take', () => { for (const e of EVENTS) expect(e.choices.some(c => !c.need), e.id).toBe(true); });
   it('has no em dashes', () => { for (const l of lines) expect(l).not.toMatch(/[\u2014;]/); });
+});
+
+describe('overheard talk', () => {
+  it('keeps to short lines by people who live at the motel, and uses the plain punctuation of the script', () => {
+    for (const x of OVERHEARD) for (const [id, words] of x.says) { expect(RESIDENTS.some(r => r.id === id), id).toBe(true); expect(words.length).toBeLessThan(90); expect(words).not.toMatch(/[—;]/); }
+  });
 });
 
 describe('music', () => {

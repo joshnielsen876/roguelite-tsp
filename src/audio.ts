@@ -10,7 +10,7 @@ export function unlock() {
   const n = ac.sampleRate * 1.6, b = ac.createBuffer(2, n, ac.sampleRate);
   for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); }
   room = ac.createConvolver(); room.buffer = b; const wet = ac.createGain(); wet.gain.value = .22; room.connect(wet).connect(master);
-  setVolume('music', vol.music); setVolume('sfx', vol.sfx); setInterval(schedule, 120);
+  setVolume('music', vol.music); setVolume('sfx', vol.sfx); setInterval(() => { schedule(); bits(); }, 120);
   document.addEventListener('visibilitychange', () => { if (ac) void (document.hidden ? ac.suspend() : ac.resume()); });
 }
 const hz = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
@@ -93,6 +93,25 @@ function schedule() {
     if (lead) { const L = line.split(' '), x = L[at8]; if (x !== '.' && x !== '-') { let len = 1; while (L[at8 + len] === '.') len++; play(lead, pitch(x), t + Math.random() * .012, len * q / 2, .105 + (at8 ? 0 : .015)); } }
     nextT += off ? q * (1 - T.swing) : q * T.swing; beat++;
   }
+}
+
+/* ---- The sound of a place ---- */
+export type Place = 'rain' | 'crickets' | 'birds' | 'diner' | 'clock' | null;
+let place: Place = null, nextBit = 0, bed: { f: BiquadFilterNode; g: GainNode } | null = null, muffled = false;
+/** Sets the quiet sound underneath everything. Rain can also be heard through a wall. */
+export function ambience(p: Place, rainOutside = false) { if (p !== place) nextBit = 0; place = p; muffled = rainOutside; tuneBed(); }
+function tuneBed() {
+  if (!ac) return;
+  if (!bed) { noise(ac.currentTime, .01, .0001, 400, 1, sfx); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noiseBuf; s.loop = true; f.type = 'lowpass'; g.gain.value = 0; s.connect(f).connect(g).connect(sfx); s.start(); bed = { f, g }; }
+  const [freq, gain] = muffled ? [420, .05] : place === 'rain' ? [2600, .045] : place === 'diner' ? [260, .035] : place === 'birds' || place === 'crickets' ? [320, .016] : [200, 0];
+  bed.f.frequency.setTargetAtTime(freq, ac.currentTime, .3); bed.g.gain.setTargetAtTime(gain, ac.currentTime, .4);
+}
+function bits() {
+  if (!ac || ac.state !== 'running' || !place) return; if (!bed) tuneBed(); const t = ac.currentTime; if (t < nextBit) return; const r = Math.random;
+  if (place === 'crickets') { const m = 98 + Math.floor(r() * 2); for (let i = 0; i < 3; i++) tone(m, t + i * .055, .045, .012, 'sine', sfx, .01); nextBit = t + .55 + r() * .5; }
+  else if (place === 'birds') { const m = 91 + Math.floor(r() * 7), n = 2 + Math.floor(r() * 3); for (let i = 0; i < n; i++) { const e = tone(m + (i % 2 ? 3 : 0), t + i * .11, .08, .014, 'sine', sfx, .02); e.connect(room); } nextBit = t + 2.5 + r() * 6; }
+  else if (place === 'diner') { const m = 96 + Math.floor(r() * 6); tone(m, t, .12, .014, 'triangle', sfx); if (r() < .5) tone(m + 2, t + .09, .1, .01, 'triangle', sfx); nextBit = t + 1.5 + r() * 5; }
+  else if (place === 'clock') { noise(t, .02, .03, 1900, 4, sfx); noise(t + 1, .02, .024, 1500, 4, sfx); nextBit = t + 2; }
 }
 
 /* ---- Sound effects ---- */

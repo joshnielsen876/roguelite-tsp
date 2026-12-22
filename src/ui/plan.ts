@@ -38,7 +38,7 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
   const top = h('div', { class: 'hud-top' }), report = h('aside', { class: 'report', 'aria-label': 'Expense report' }), bottom = h('div', { class: 'hud-bottom' }), hint = h('div', { class: 'hint', 'aria-live': 'polite' });
   const title = h('div', { class: 'terr' }, h('h1', {}, t.name), h('div', { class: 'conds' }));
   const root = h('main', { class: `screen plan act${run.act}${firstMap ? ' first' : ''}` }, mv.el, top, title, report, bottom, hint);
-  app.show(root); mv.start(); audio.playTune('a' + run.act);
+  app.show(root); mv.start(); audio.playTune('a' + run.act); audio.ambience(run.act < 3 ? 'birds' : null);
   const chips = $('.conds', title);
   const chip = (name: string, text: string, icon: string, cls = '') => tip(h('span', { class: 'chip ' + cls, tabindex: 0 }, img(icon), name), () => h('div', { class: 'tipbox' }, h('b', {}, name), h('p', {}, text)));
   if (t.audit) chips.append(chip(AUDIT[t.audit].name === t.name ? 'Audit rule' : AUDIT[t.audit].name, AUDIT[t.audit].text, 'ic_d-7', 'hot'));
@@ -175,6 +175,7 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
       const dur = Math.min(1500, 240 + L * 135) / speed() * (l.ride ? .7 : 1); let steps = 0; const t0 = performance.now();
       await new Promise<void>(res => { const tick = (now: number) => { if (!root.isConnected) return res(); const u = Math.min(1, (now - t0) / dur), q = along(P, u * L)!; p.x = q.x; p.y = q.y; if (Math.abs(q.dx) > .02) p.face = l.ride && !FACES_LEFT.has(V.id) ? -Math.sign(q.dx) : Math.sign(q.dx); p.bob += .32; mv.walkTrail = trail(P, u * L); if (Math.floor(u * L * 2) > steps) { steps++; if (!l.ride && speed() < 6) audio.sound.step(); } if (u < 1) requestAnimationFrame(tick); else res(); }; requestAnimationFrame(tick); });
       if (!root.isConnected) return; mv.walkTrail = []; app.time = hourOfWalk(k + 1, ev.legs.length); mv.sun = app.time === 'morning' ? 1 : Math.max(0, 1 - Math.max(0, (k + 1) / ev.legs.length - .45) * 1.9);
+      if (run.act < 3) audio.ambience(app.time === 'dusk' ? 'crickets' : 'birds');
       if (l.to) { run.walked = k + 1; mv.walked = k + 1; mv.doneIds.add(l.to); audio.sound.door(k); } else mv.walked = k + 1;
       report.querySelectorAll('.legs li').forEach((li, i) => li.classList.toggle('done', i <= k)); report.querySelector(`[data-leg="${k}"]`)?.scrollIntoView({ block: 'nearest' });
       const at = mv.pos(l.to); for (const s of l.steps) if (s.src.startsWith('slot')) { const slot = s.src.split(':')[1]; const el = $(`[data-slot="${slot}"]`, bottom); el?.classList.remove('fire'); void el?.offsetWidth; el?.classList.add('fire'); mv.float(at.x, at.y - .25, mi(s.delta) + ' mi', s.delta < 0 ? '#8ff5e4' : '#ff9d8f'); audio.sound.save(combo++); if (speed() < 6) await wait(130 / speed()); }

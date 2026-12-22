@@ -6,6 +6,7 @@ import type { Line } from '../data/script';
 import { ARRIVAL, OPENING } from '../data/story';
 import { KEEPSAKES, LOOK, type Look } from '../data/motel';
 import { CAST } from '../data/cast';
+import { OVERHEARD, WELCOME } from '../data/overheard';
 import { h, wait } from './dom';
 import { Roam, type Spot, type Stage } from './roam';
 import { meet, talk } from './scenes';
@@ -109,7 +110,25 @@ export function motel(o: MotelOptions) {
     const go = o.mode === 'evening' ? h('button', { onclick: click(() => o.leave()) }, 'Turn in') : o.mode === 'visit' ? h('button', { onclick: click(() => o.leave()) }, 'Back to work') : m.runs ? h('button', { class: 'primary', onclick: click(() => o.desk?.()) }, 'Start a route') : null;
     roam.enter({ ...STAGES[p], rain: wet && !!STAGES[p].outdoors }, spots(p), x, go ? [go] : []);
     if (p === 'room') roam.dress(KEEPSAKES.filter(k => k.when(m)).map(k => ({ ...k, act: () => say(k.lines) })));
+    const late = app.time === 'dusk' || app.time === 'night'; audio.ambience(p === 'lot' || p === 'yard' ? (wet ? 'rain' : late ? 'crickets' : 'birds') : p === 'diner' ? 'diner' : 'clock', wet && p !== 'lot'); setTimeout(() => void chatter(p));
     if (p === 'office' && fresh()) void (async () => { roam.hold(true); await wait(350); roam.cover('marge'); await say(OPENING, undefined, 'marge'); roam.cover(null); m.flags.opening = 1; meet('marge'); saveMeta(m); roam.hold(false); roam.refresh(spots(p)); })();
+  }
+  /** People talk to each other while the player is nearby. A new place or a real conversation cuts them off. */
+  let visit = 0;
+  async function chatter(p: Place) {
+    const mine = ++visit, on = () => mine === visit && roam.el.isConnected;
+    const say = async (who: string, words: string) => { roam.speak(who, words); for (let t = 0, n = 1300 + words.length * 52; t < n && on(); t += 100) { await wait(100); if (!roam.free) break; } roam.speak(who, null); return on() && roam.free; };
+    const quiet = async (ms: number) => { for (let t = 0; t < ms && on(); t += 100) { await wait(100); if (!roam.free) t = 0; } return on(); };
+    const how = (['', 'lost', 'left', 'won'] as const)[m.flags.back ?? 0];
+    if (how && p === 'office' && o.mode === 'base') { if (!await quiet(500)) return; const L = WELCOME[how]; delete m.flags.back; saveMeta(m); await say('marge', L[m.runs % L.length]); }
+    while (await quiet(3200)) {
+      const map = where(), late = app.time === 'dusk' || app.time === 'night', here = (id: string) => map[id][0] === p && about(id);
+      const can = OVERHEARD.map((x, i) => ({ x, i })).filter(({ x }) => (!x.when || (x.when === 'evening') === late) && x.says.every(([id]) => here(id))); if (!can.length || fresh()) return;
+      // The one that was heard longest ago comes next.
+      const { x, i } = can.sort((a, b) => (m.flags['heard' + a.i] ?? 0) - (m.flags['heard' + b.i] ?? 0))[0]; m.flags.heard = (m.flags.heard ?? 0) + 1; m.flags['heard' + i] = m.flags.heard;
+      for (const [id, words] of x.says) if (!await say(id, words) || !await quiet(250)) break;
+      if (!await quiet(5000)) return;
+    }
   }
   async function fade(f: () => void) { const v = h('div', { class: 'blink' }); document.body.append(v); await wait(170); f(); v.classList.add('out'); setTimeout(() => v.remove(), 240); }
 

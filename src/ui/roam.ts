@@ -55,6 +55,9 @@ export class Roam {
   hold(on: boolean) { this.holds = Math.max(0, this.holds + (on ? 1 : -1)); this.last = performance.now(); if (this.stage) this.place(); }
   /** Hides the small figures of the two people whose portraits are on the screen. */
   cover(id: string | null) { this.me.classList.toggle('away', !!id); this.bodies.forEach((b, k) => b.classList.toggle('away', k === id)); }
+  /** Somebody speaks while the player walks around. The words float over their head. */
+  speak(id: string, words: string | null) { const el = this.bodies.get(id); el?.querySelector('.says')?.remove(); if (el && words) el.append(h('p', { class: 'says' }, words)); el?.classList.toggle('talking', !!words); }
+  get free() { return this.el.isConnected && !this.busy && !$('.veil,.vn'); }
   /** Hangs up things that belong to the player. */
   dress(things: { id: string; art: string; x: number; y: number; h: number; label: string; act: () => void | Promise<unknown> }[]) {
     for (const t of things) { const i = img(t.art, 'keepsake'); i.style.cssText = `left:${t.x * 100}%;top:${t.y * 100}%;height:${t.h * 100}%`; i.setAttribute('data-spot', t.id); this.world.insertBefore(i, this.me); this.spots.push({ id: t.id, x: t.x, y: t.y - t.h, label: t.label, wide: .018, act: async () => { await t.act(); } }); }
@@ -88,7 +91,7 @@ export class Roam {
     if (push) { this.goal = null; this.then = null; d = push * speed * dt; }
     else if (this.goal !== null) { const left = this.goal - this.x; d = Math.sign(left) * Math.min(Math.abs(left), speed * dt * (Math.abs(left) > .3 ? 1.5 : 1)); if (Math.abs(left) < 1e-4) { const s = this.then; this.goal = null; this.then = null; if (s) { if (s.body) this.face = Math.sign(s.x - this.x) || this.face; this.place(); void this.use(s); return; } } }
     if (d) { const was = Math.floor(this.gone / (g.person * .6)); this.x = Math.max(g.from, Math.min(g.to, this.x + d)); this.face = Math.sign(d); this.gone += Math.abs(d) * g.ratio; if (Math.floor(this.gone / (g.person * .6)) > was) audio.sound.step(); if (!this.moved && this.gone > g.person) { this.moved = true; app.seen('walked'); } }
-    this.place(); this.el.classList.toggle('still', !this.moved);
+    this.place(); this.el.classList.toggle('unmoved', !this.moved);
   };
   private async use(s: Spot) { if (this.busy) return; this.holds++; this.keys.clear(); this.goal = null; this.place(); if (s.body) this.cover(s.id); try { await s.act(); } finally { this.hold(false); this.cover(null); this.last = performance.now(); if (this.el.isConnected) this.place(); } }
   private down = (e: KeyboardEvent) => {
