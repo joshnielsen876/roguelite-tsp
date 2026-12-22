@@ -6,7 +6,7 @@ import { bestRoute, nearestDoor, shortestTour } from '../src/core/solver';
 import { generate, matrix } from '../src/core/territory';
 import type { CondId } from '../src/core/types';
 import { PRODUCT, PRODUCTS, VEHICLES } from '../src/data/products';
-import { CHATS, EVENTS } from '../src/data/motel';
+import { BOSS, CHATS, EVENTS } from '../src/data/motel';
 import { REGULARS } from '../src/data/regulars';
 import { CAST } from '../src/data/cast';
 
@@ -57,7 +57,7 @@ describe('saves', () => {
 });
 
 describe('the script', () => {
-  const lines = [...REGULARS.flatMap(r => [...r.greet, ...r.after, ...r.scenes.flatMap(s => s.lines)]), ...CHATS.flatMap(c => c.lines), ...EVENTS.flatMap(e => [...e.lines, ...e.choices.flatMap(c => c.result)])];
+  const lines = [...REGULARS.flatMap(r => [...r.greet, ...r.after, ...r.scenes.flatMap(s => s.lines)]), ...CHATS.flatMap(c => c.lines), ...Object.values(BOSS).flatMap(b => [...b.first, ...b.again.flat(), ...b.pass]), ...EVENTS.flatMap(e => [...e.lines, ...e.choices.flatMap(c => c.result)])];
   it('uses only people who exist', () => { for (const l of lines) { const m = /^(\w+):\d /.exec(l); if (m) expect(CAST[m[1]], l).toBeTruthy(); } });
   it('has no em dashes', () => { for (const l of lines) expect(l).not.toContain('\u2014'); });
 });

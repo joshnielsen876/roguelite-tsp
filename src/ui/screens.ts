@@ -1,11 +1,12 @@
 import { app, click } from '../app';
 import * as audio from '../audio';
 import { AIDS, FEATS, PACKS, poolOf, saveMeta, saveRun } from '../core/meta';
-import { buy, enter, favorPool, gain, MAX_FAVORS, newRun, nextAct, nextCircuit, nodeOf, PEOPLE, PERSON, reachable, rngFor, rollProducts, sell, sellPrice, slotsOf, stockShop, tenureOf, toChart, toReward, type MapNode, type Run } from '../core/run';
+import { buy, enter, favorPool, gain, MAX_FAVORS, newRun, nextAct, nextCircuit, nodeOf, PEOPLE, PERSON, reachable, rngFor, rollProducts, sell, sellPrice, slotsOf, stockShop, tenureOf, toChart, toReward, type MapNode, type Run, type Settlement } from '../core/run';
 import { CAST, CUSTOMER_ART } from '../data/cast';
-import { ACT_INTRO, CHATS, EVENTS, FELLOWS, HOME, PITCH, WIN, type Chat } from '../data/motel';
+import { ACT_INTRO, BOSS, CHATS, EVENTS, FELLOWS, HOME, PITCH, WIN, type Chat } from '../data/motel';
 import { FAVOR, PRODUCT, VEHICLE } from '../data/products';
 import { REGULAR, REGULARS, type Gift } from '../data/regulars';
+import type { Evaluation } from '../core/types';
 import { actName, ART_ACT, AUDIT, caseRow, COND, favorCard, NODE, productCard, RARITY, topBar } from './bits';
 import { $, h, hideTip, img, mi, plural, tip } from './dom';
 import { planScreen } from './plan';
@@ -71,9 +72,16 @@ function rolodex() {
 export function runScreen() {
   const run = app.run!; hideTip(); app.save();
   switch (run.phase) {
-    case 'chart': return void chart(); case 'plan': case 'settle': if (run.phase === 'settle') { afterSettle(); return; } return void planScreen((s, ev) => { const m = app.meta, n = nodeOf(run); app.feat('first'); if (ev.total <= s.allowance / 2) app.feat('half'); if (n.type === 'audit' && s.ok) { if (run.act === 0) app.feat('review'); if (run.t!.audit === 'race') m.flags.beatsterling = 1; } m.bestDepth = Math.max(m.bestDepth, run.records.length); if (run.daily) m.daily[run.seed.slice(6)] = run.records.length; app.go('run'); });
+    case 'chart': return void chart(); case 'plan': case 'settle': if (run.phase === 'settle') { afterSettle(); return; } return void territory();
     case 'reward': return reward(); case 'shop': return shop(); case 'event': return void event(); case 'rest': return rest(); case 'garage': return garage(); case 'victory': return void victory(); case 'over': return over();
   }
+}
+/** Audits open and close with the auditor. Every territory reports its results here. */
+async function territory() {
+  const run = app.run!, m = app.meta, boss = run.t!.audit ? BOSS[run.t!.audit] : null, key = 'boss-' + run.t!.audit;
+  if (boss && !run.walked && !run.route.length) { app.show(page('blank', boss.bg)); await talk({ bg: boss.bg, title: AUDIT[run.t!.audit!].name, lines: m.flags[key] ? boss.again[run.depth % boss.again.length] : boss.first }); m.flags[key] = 1; }
+  const done = (s: Settlement, ev: Evaluation) => { const m = app.meta, n = nodeOf(run); app.feat('first'); if (ev.total <= s.allowance / 2) app.feat('half'); if (n.type === 'audit' && s.ok) { if (run.act === 0) app.feat('review'); if (run.t!.audit === 'race') m.flags.beatsterling = 1; } m.bestDepth = Math.max(m.bestDepth, run.records.length); if (run.daily) m.daily[run.seed.slice(6)] = run.records.length; app.go('run'); };
+  void planScreen(async (s, ev) => { if (boss?.pass.length && s.ok) await talk({ bg: boss.bg, lines: boss.pass }); done(s, ev); });
 }
 function afterSettle() { toReward(app.run!); runScreen(); }
 function regularsFor(run: Run, n: MapNode): { id: string; name: string }[] {
