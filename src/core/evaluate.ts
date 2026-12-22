@@ -99,7 +99,7 @@ export function earnings(t: Territory, kit: Kit, ev: Evaluation, order: number[]
   const gold = stops.filter(s => s.kind === 'gold').length, under = Math.max(0, allowance - ev.total);
   const ok = ev.total <= allowance;
   money.push({ src: 'sales', delta: Math.ceil(stops.length * 0.5) }); if (gold) { money.push({ src: 'gold', delta: gold * 5 }); leverage.push({ src: 'gold', delta: gold }); }
-  if (ok) money.push({ src: 'thrift', delta: Math.min(6, Math.floor(under / allowance * 20)) });
+  if (ok) money.push({ src: 'thrift', delta: Math.min(5, Math.floor(under / allowance * 20)) });
   if (kit.vehicle.perStop) money.push({ src: 'vehicle:' + kit.vehicle.id, delta: Math.floor(stops.length / 2) });
   if (ok && kit.wager) money.push({ src: 'wager', delta: [0, 5, 11][kit.wager] * (has(kit, 'wager') ? 2 : 1) });
   if (ok) leverage.push({ src: 'territory', delta: 1 });

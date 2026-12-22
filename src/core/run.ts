@@ -34,7 +34,7 @@ export interface Run {
   earned: number; used: Record<string, number>; metThisRun: string[]; best: number;
 }
 
-const ACT_PCT = [1.25, 0.76, 0.52, 0.36, 0.31];
+const ACT_PCT = [1.25, .68, .45, .32, .29];
 const AUDITS: AuditId[] = ['quarterly', 'race', 'toll', 'stretch', 'closing'];
 export const AUDIT_PCT: Record<AuditId, number> = { quarterly: 1.22, race: 1.04, toll: 1.5, stretch: 1, closing: 1.18 };
 /** The share of par that head office reimburses. This single number carries the difficulty of the whole game. */
@@ -183,17 +183,19 @@ export function sell(run: Run, i: number) { const [h] = run.products.splice(i, 1
 export function favorPool(run: Run) { return FAVORS.filter(f => (f.cosmic ? run.act >= 2 || run.circuit > 0 : true) && !(f.id === 'tollpass' && (run.act === 0 || run.act > 2)) && !run.favors.some(h => h.id === f.id) && !(f.id === 'mile' && run.act === 4)); }
 export function stockShop(run: Run) {
   const r = rngFor(run, 'shop' + run.at + run.rerolls), up = run.clause >= 4 ? 1.25 : 1;
-  const c = (n: number) => Math.round(n * up);
+  const c = (n: number) => Math.round(n * up * (1 + 0.25 * run.act + 0.4 * run.circuit));
   run.shop = rollProducts(run, r, 3).map(id => ({ kind: 'product', id, price: c(priceOf(id)), sold: false }));
   for (const f of r.shuffle(favorPool(run)).slice(0, 2)) run.shop.push({ kind: 'favor', id: f.id, price: c(f.cosmic ? 9 : 6), sold: false });
+  if (run.products.some(h => h.lvl < 2)) run.shop.push({ kind: 'tuneup', id: 'tuneup', price: c(9), sold: false });
   if (run.standing < PERSON[run.person].standing) run.shop.push({ kind: 'standing', id: 'standing', price: c(8), sold: false });
   if (run.drift > 1) run.shop.push({ kind: 'postcard', id: 'postcard', price: c(5), sold: false });
 }
 export const MAX_FAVORS = 3;
-export function buy(run: Run, it: ShopItem): string | null {
+export function buy(run: Run, it: ShopItem, pick = 0): string | null {
   if (it.sold) return 'It is already sold.'; if (run.money < it.price) return `You need $${it.price - run.money} more Commission.`;
   if (it.kind === 'product') { if (!gain(run, it.id)) return 'Your sample case is full. Sell something first.'; }
   else if (it.kind === 'favor') { if (run.favors.length >= MAX_FAVORS) return 'You can be owed three favors at most.'; run.favors.push({ id: it.id, used: false }); }
+  else if (it.kind === 'tuneup') { const h = run.products[pick]; if (!h || h.lvl >= 2) return 'That product cannot be improved any further.'; h.lvl++; }
   else if (it.kind === 'standing') run.standing++;
   else if (it.kind === 'postcard') run.drift = Math.max(0, run.drift - 3);
   run.money -= it.price; it.sold = true; return null;

@@ -41,7 +41,11 @@ export class MapView {
   resize = () => {
     this.dpr = Math.min(2, devicePixelRatio || 1); this.W = innerWidth; this.H = innerHeight; this.el.width = this.W * this.dpr; this.el.height = this.H * this.dpr; this.layout(); this.dirty = true;
   };
-  layout() { if (!this.t) return; const p = this.pad(), w = this.W - p.l - p.r, hh = this.H - p.t - p.b, s = Math.min(w / this.t.w, hh / this.t.h); this.view = { s, x: p.l + (w - s * this.t.w) / 2, y: p.t + (hh - s * this.t.h) / 2 }; }
+  layout() {
+    if (!this.t) return; const p = this.pad(), w = this.W - p.l - p.r, hh = this.H - p.t - p.b, N = this.t.nodes; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const n of N) { x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); } x0 -= 1.3; x1 += 1.3; y0 -= 1.2; y1 += 1.1;
+    const s = Math.min(w / (x1 - x0), hh / (y1 - y0)); this.view = { s, x: p.l + (w - s * (x1 - x0)) / 2 - x0 * s, y: p.t + (hh - s * (y1 - y0)) / 2 - y0 * s };
+  }
   set(t: Territory, m: Matrix) { this.t = t; this.m = m; this.layout(); this.dirty = true; const r = new Rng(t.seed + 'st'); this.stars = Array.from({ length: 170 }, () => ({ x: r.next(), y: r.next(), r: r.range(.5, 1.7), p: r.range(0, 6) })); this.el.setAttribute('aria-label', `Map of ${t.name} with ${t.stops.length - 1} doors`); }
   X(x: number) { return this.view.x + x * this.view.s; } Y(y: number) { return this.view.y + y * this.view.s; }
   pos(i: number): Pt { const s = this.t.stops[i]; return this.t.nodes[s.node]; }
