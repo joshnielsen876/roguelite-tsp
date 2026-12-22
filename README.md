@@ -60,3 +60,5 @@ Two tools test the game without a person:
 | `docs/lms-decisions.md` | How each design decision was reached, and which ones are still provisional |
 | `docs/design-brief.md` | The visual rules |
 | `docs/steam/` | Draft store images and what a Steam release still needs |
+
+The lore bible, the world history, and the full game design document are in pull request 1. The dialogue in this build follows their dates and names.
