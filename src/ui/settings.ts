@@ -11,7 +11,7 @@ export function modal(cls: string, content: (close: () => void) => Node | Node[]
   const c = content(close); const box = h('div', { class: 'modal ' + cls }, c); wrap.append(box); if (free) wrap.addEventListener('pointerdown', e => { if (e.target === wrap) close(); });
   document.body.append(wrap); addEventListener('keydown', key, true); ($('[data-first]', wrap) ?? $('button', wrap))?.focus(); return close;
 }
-export function applyOptions() { const o = app.meta.opts; audio.setVolume('music', o.music); audio.setVolume('sfx', o.sfx); document.documentElement.style.setProperty('--text', String(o.text)); document.documentElement.classList.toggle('still', !o.motion); }
+export function applyOptions() { const o = app.meta.opts; audio.setDial(audio.STATIONS[Number(app.meta.flags.station) || 0]); audio.setVolume('music', o.music); audio.setVolume('sfx', o.sfx); document.documentElement.style.setProperty('--text', String(o.text)); document.documentElement.classList.toggle('still', !o.motion); }
 export function openSettings() {
   const o = app.meta.opts; const save = () => { applyOptions(); saveMeta(app.meta); };
   const slider = (label: string, get: () => number, set: (v: number) => void) => h('label', { class: 'opt' }, label, h('input', { type: 'range', min: 0, max: 1, step: .05, value: get(), oninput: (e: Event) => { set(+(e.target as HTMLInputElement).value); save(); } }));

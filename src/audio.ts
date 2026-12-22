@@ -26,38 +26,72 @@ function noise(t: number, dur: number, g: number, f: number, q: number, out: Aud
   e.gain.setValueAtTime(g, t); e.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(fl).connect(e).connect(out); s.start(t, Math.random()); s.stop(t + dur + .02);
 }
 
-/* ---- Music: a small lounge trio that grows stranger with each act ---- */
-interface Tune { bpm: number; chords: number[][]; scale: number[]; density: number; swing: number; drums: boolean; pad: boolean }
+/* ---- Music: written tunes for a small lounge band. The theme is heard on the title, at the motel and, slowed down, among the stars. ---- */
+type Voice = 'vibe' | 'reed' | 'piano' | 'guitar';
+/** `bars` pairs a chord with a melody. Each mark lasts an eighth note: a pitch starts a note, "." holds it, and "-" is silence. */
+interface Tune { bpm: number; swing: number; beats: 3 | 4; leads: (Voice | null)[]; comp: Voice; drums: boolean; pad: boolean; bass: boolean; bars: [string, string][] }
+const THEME_A: [string, string][] = [['Fmaj7', 'c5 . . a4 c5 . d5 .'], ['Dm7', 'f5 . . . . . - -'], ['Gm7', 'd5 . . a#4 d5 . f5 .'], ['C7', 'g5 . . . e5 . - -'], ['Am7', 'a5 . g5 . e5 . c5 .'], ['D7', 'f#5 . . e5 d5 . - -'], ['Gm7', 'a#4 . d5 . f5 . g5 .'], ['Fmaj7', 'f5 . . . . . - -']];
+const THEME_B: [string, string][] = [['A#maj7', 'd5 . . . a5 . . .'], ['A#m6', 'g5 . . f5 c#5 . . .'], ['Am7', 'e5 . . . c5 . a4 .'], ['D7', 'c5 . . . . . - -'], ['Gm7', 'a#4 . c5 . d5 . f5 .'], ['G7', 'a5 . . . g5 . f5 .'], ['Gm7', 'd5 . . . f5 . . .'], ['C7', 'e5 . . . - - - -']];
+const THEME = [...THEME_A, ...THEME_A, ...THEME_B, ...THEME_A];
 const TUNES: Record<string, Tune> = {
-  title: { bpm: 74, chords: [[48, 64, 67, 71], [45, 64, 67, 72], [50, 65, 69, 72], [43, 62, 65, 71]], scale: [72, 74, 76, 79, 81, 83, 84], density: .3, swing: .62, drums: false, pad: true },
-  depot: { bpm: 88, chords: [[41, 64, 67, 69], [46, 62, 65, 69], [43, 62, 65, 70], [36, 64, 67, 70]], scale: [72, 74, 76, 77, 79, 81, 84], density: .38, swing: .64, drums: true, pad: false },
-  piano: { bpm: 63, chords: [[41, 60, 64, 67], [38, 60, 65, 69], [43, 59, 62, 65], [36, 59, 64, 67], [45, 60, 64, 67], [38, 57, 60, 65], [43, 58, 62, 65], [36, 60, 64, 67]], scale: [72, 74, 76, 79, 81, 84], density: .22, swing: .5, drums: false, pad: false },
-  guitar: { bpm: 78, chords: [[45, 60, 64, 69], [41, 60, 65, 69], [48, 60, 64, 67], [43, 59, 62, 67]], scale: [69, 72, 74, 76, 79], density: .26, swing: .56, drums: false, pad: true },
-  off: { bpm: 60, chords: [], scale: [], density: 0, swing: .5, drums: false, pad: false },
-  a0: { bpm: 104, chords: [[48, 64, 67, 71], [45, 64, 67, 72], [50, 65, 69, 72], [43, 65, 69, 71], [52, 62, 67, 71], [45, 61, 64, 67], [50, 65, 69, 72], [43, 62, 65, 71]], scale: [72, 74, 76, 79, 81, 83, 84, 86], density: .42, swing: .64, drums: true, pad: false },
-  a1: { bpm: 112, chords: [[45, 60, 64, 67], [50, 60, 65, 69], [43, 59, 65, 69], [48, 64, 67, 71], [41, 60, 64, 69], [47, 62, 65, 69], [40, 62, 68, 71], [45, 60, 64, 67]], scale: [69, 72, 74, 76, 79, 81, 84], density: .45, swing: .62, drums: true, pad: false },
-  a2: { bpm: 96, chords: [[50, 65, 69, 72], [50, 65, 69, 74], [46, 62, 65, 69], [48, 64, 67, 70], [50, 65, 69, 76], [43, 62, 65, 70]], scale: [69, 72, 74, 76, 77, 81, 84], density: .36, swing: .58, drums: true, pad: true },
-  a3: { bpm: 84, chords: [[41, 65, 69, 71], [43, 65, 69, 71], [40, 64, 67, 71], [45, 64, 67, 72]], scale: [71, 73, 77, 79, 81, 83, 85], density: .34, swing: .55, drums: true, pad: true },
-  a4: { bpm: 66, chords: [[36, 67, 71, 74], [44, 67, 70, 72], [41, 64, 69, 72], [43, 62, 67, 72]], scale: [72, 74, 79, 81, 84, 86, 91], density: .3, swing: .5, drums: false, pad: true },
+  title: { bpm: 76, swing: .6, beats: 4, leads: ['vibe', 'reed', null], comp: 'piano', drums: false, pad: true, bass: true, bars: THEME },
+  depot: { bpm: 92, swing: .64, beats: 4, leads: ['reed', null, 'vibe', null], comp: 'guitar', drums: true, pad: false, bass: true, bars: THEME },
+  piano: { bpm: 84, swing: .5, beats: 3, leads: ['piano', 'piano', null], comp: 'piano', drums: false, pad: false, bass: true, bars: [
+    ['Cmaj7', 'g5 . . . e5 .'], ['Am7', 'c5 . . . . .'], ['Dm7', 'f5 . . . d5 .'], ['G7', 'b4 . . . . .'], ['Em7', 'e5 . g5 . b5 .'], ['A7', 'a5 . . . c#5 .'], ['Dm7', 'd5 . f5 . a4 .'], ['G7', 'b4 . . . - -'],
+    ['Fmaj7', 'a4 . c5 . e5 .'], ['Fm6', 'd5 . . . g#4 .'], ['Em7', 'g4 . b4 . d5 .'], ['A7', 'c#5 . . . . .'], ['Dm7', 'f5 . e5 . d5 .'], ['G7', 'd5 . . . b4 .'], ['Cmaj7', 'c5 . . . . .'], ['Cmaj7', '- - - - - -']] },
+  guitar: { bpm: 84, swing: .54, beats: 4, leads: ['guitar', null, 'guitar'], comp: 'guitar', drums: false, pad: false, bass: true, bars: [
+    ['C', 'e5 . . d5 c5 . . .'], ['F', 'a4 . c5 . . . - -'], ['C', 'g4 . c5 . e5 . d5 .'], ['G', 'd5 . . . . . - -'], ['Am', 'c5 . . b4 a4 . c5 .'], ['F', 'a4 . f4 . a4 . . .'], ['G', 'b4 . c5 . d5 . b4 .'], ['C', 'c5 . . . . . - -']] },
+  off: { bpm: 60, swing: .5, beats: 4, leads: [null], comp: 'piano', drums: false, pad: false, bass: false, bars: [] },
+  a0: { bpm: 112, swing: .64, beats: 4, leads: ['vibe', null, 'reed', null], comp: 'guitar', drums: true, pad: false, bass: true, bars: [
+    ['C6', 'e5 . g5 . . a5 g5 .'], ['Am7', 'e5 . c5 . . . - -'], ['Dm7', 'd5 . f5 . . g5 f5 .'], ['G7', 'd5 . b4 . . . - -'], ['Em7', 'g5 . . e5 g5 . b5 .'], ['A7', 'a5 . . . c#5 . - -'], ['Dm7', 'f5 . e5 . d5 . a4 .'], ['G7', 'b4 . . . d5 . - -'],
+    ['Fmaj7', 'c5 . . a4 c5 . d5 .'], ['Fm6', 'f5 . . . . . g#5 .'], ['Em7', 'g5 . . . . . - -'], ['A7', 'e5 . . g5 e5 . c#5 .'], ['Dm7', 'd5 . f5 . a5 . . .'], ['G7', 'g5 . . f5 d5 . b4 .'], ['C6', 'c5 . . . . . . .'], ['C6', '- - - - - - - -']] },
+  a1: { bpm: 118, swing: .62, beats: 4, leads: ['guitar', null, 'vibe', null], comp: 'piano', drums: true, pad: false, bass: true, bars: [
+    ['Am7', 'a4 . c5 . e5 . . .'], ['D7', 'f#5 . e5 . c5 . - -'], ['Am7', 'a4 . c5 . e5 . g5 .'], ['D7', 'f#5 . . . . . - -'], ['Fmaj7', 'e5 . . c5 a4 . c5 .'], ['E7', 'b4 . . . g#4 . - -'], ['Am7', 'a4 . . . . . . .'], ['E7', '- - - - - - - -'],
+    ['Dm7', 'f5 . . d5 f5 . a5 .'], ['G7', 'g5 . . . . . - -'], ['Cmaj7', 'e5 . . c5 e5 . g5 .'], ['Fmaj7', 'a5 . . . . . - -'], ['Bm7b5', 'd5 . f5 . a5 . f5 .'], ['E7', 'e5 . . d5 b4 . g#4 .'], ['Am7', 'a4 . . . . . . .'], ['E7', '- - - - - - - -']] },
+  a2: { bpm: 126, swing: .5, beats: 3, leads: ['reed', null, 'vibe'], comp: 'guitar', drums: true, pad: true, bass: true, bars: [
+    ['Dm7', 'd5 . . . f5 .'], ['A#maj7', 'a5 . . . . .'], ['Gm7', 'a#5 . a5 . g5 .'], ['A7', 'e5 . . . . .'], ['Dm7', 'f5 . . . d5 .'], ['G7', 'b4 . . . d5 .'], ['Cmaj7', 'e5 . . . . .'], ['A7', 'c#5 . . . - -'],
+    ['Fmaj7', 'c5 . a4 . c5 .'], ['C7', 'e5 . . . g5 .'], ['A#maj7', 'd5 . a#4 . d5 .'], ['Fmaj7', 'f5 . . . . .'], ['Gm7', 'a#5 . . . g5 .'], ['Dm7', 'a5 . . . f5 .'], ['A7', 'e5 . c#5 . e5 .'], ['Dm7', 'd5 . . . - -']] },
+  a3: { bpm: 88, swing: .55, beats: 4, leads: ['vibe', null, 'reed', null], comp: 'vibe', drums: true, pad: true, bass: true, bars: [
+    ['Fmaj7', 'c5 . . a4 c5 . d5 .'], ['G7', 'b4 . . . . . - -'], ['Fmaj7', 'c5 . . a4 e5 . f5 .'], ['G7', 'd5 . . . . . - -'], ['Em7', 'g5 . . e5 b5 . . .'], ['Am7', 'a5 . . . . . - -'], ['Fmaj7', 'e5 . . c5 a4 . . .'], ['G7', 'b4 . . . - - - -']] },
+  a4: { bpm: 54, swing: .5, beats: 4, leads: ['vibe', null], comp: 'vibe', drums: false, pad: true, bass: false, bars: [...THEME_A, ...THEME_B, ...THEME_A] },
 };
+const NAMES = ['c', 'c#', 'd', 'd#', 'e', 'f', 'f#', 'g', 'g#', 'a', 'a#', 'b'];
+const QUALITY: Record<string, number[]> = { '': [4, 7, 12], m: [3, 7, 12], '6': [4, 7, 9], m6: [3, 7, 9], '7': [4, 7, 10], m7: [3, 7, 10], maj7: [4, 7, 11], m7b5: [3, 6, 10] };
+/** The low note and three middle notes of a chord. */
+export function chord(name: string) { const [, r, q] = /^([A-G]#?)(.*)$/.exec(name)!, root = NAMES.indexOf(r.toLowerCase()), low = root + (root < 4 ? 48 : 36); return { low, fifth: low + QUALITY[q][1], mid: QUALITY[q].map(k => { let m = root + k + 48; while (m < 57) m += 12; while (m > 69) m -= 12; return m; }).sort((a, b) => a - b) }; }
+export const pitch = (n: string) => { const [, p, o] = /^([a-g]#?)(\d)$/.exec(n)!; return NAMES.indexOf(p) + 12 * (Number(o) + 1); };
+export const tunes = TUNES;
+function play(v: Voice, m: number, t: number, dur: number, g: number) {
+  if (v === 'vibe') return vibe(m, t, g, music);
+  if (v === 'piano') { const e = tone(m, t, Math.max(.7, dur * 1.3), g * 1.05, 'triangle', music, .006); e.connect(room); tone(m + 12, t, .5, g * .22, 'sine', music); return; }
+  const o = ac!.createOscillator(), e = ac!.createGain(), f = ac!.createBiquadFilter(); f.type = 'lowpass'; o.frequency.value = hz(m); o.connect(f).connect(e); e.connect(music); e.connect(room);
+  if (v === 'guitar') { o.type = 'sawtooth'; f.Q.value = 1; f.frequency.setValueAtTime(2300, t); f.frequency.exponentialRampToValueAtTime(420, t + .35); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(g * .8, t + .006); e.gain.exponentialRampToValueAtTime(.0001, t + 1.1); o.start(t); o.stop(t + 1.2); return; }
+  // A soft reed: it swells in, and a slow waver arrives on long notes.
+  o.type = 'square'; f.frequency.value = 900 + m * 6; const w = ac!.createOscillator(), wg = ac!.createGain(); w.frequency.value = 5.1; wg.gain.setValueAtTime(0, t); wg.gain.linearRampToValueAtTime(dur > .5 ? 9 : 0, t + Math.max(.4, dur * .7)); w.connect(wg).connect(o.detune);
+  e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(g * .5, t + .05); e.gain.setValueAtTime(g * .5, t + Math.max(.06, dur - .08)); e.gain.linearRampToValueAtTime(0, t + dur + .06); for (const x of [o, w]) { x.start(t); x.stop(t + dur + .1); }
+}
 /** What the radio in the player's room can play at the motel. */
 export const STATIONS = ['depot', 'piano', 'guitar', 'off'];
 let dial = 'depot'; export const station = () => dial;
+/** Sets the radio without playing it. Used when a saved game opens. */
+export function setDial(id: unknown) { if (typeof id === 'string' && STATIONS.includes(id)) dial = id; }
 export function tuneTo(id: string) { dial = id; playTune('depot'); }
-let tune = TUNES.title, beat = 0, nextT = 0, last = 4;
-export function playTune(id: string) { const t = TUNES[id === 'depot' ? dial : id] ?? TUNES.off; if (t !== tune) { tune = t; beat = 0; } }
+let tune = TUNES.title, beat = 0, nextT = 0;
+export function playTune(id: string) { const t = TUNES[id === 'depot' ? dial : id] ?? TUNES.off; if (t !== tune) { tune = t; beat = 0; if (ac) nextT = Math.max(nextT, ac.currentTime + .5); } }
 function schedule() {
-  if (!ac || ac.state !== 'running' || vol.music === 0 || !tune.chords.length) return;
+  if (!ac || ac.state !== 'running' || vol.music === 0 || !tune.bars.length) return;
   if (nextT < ac.currentTime) nextT = ac.currentTime + .1;
   while (nextT < ac.currentTime + .4) {
-    const T = tune, q = 60 / T.bpm, eighth = beat % 2, bar = Math.floor(beat / 8), ch = T.chords[bar % T.chords.length], b8 = beat % 8, t = nextT;
-    if (b8 === 0) tone(ch[0], t, q * 1.8, .34, 'triangle', music, .01); if (b8 === 4) tone(ch[0] + (bar % 2 ? 7 : 4 + (ch[1] % 12 === (ch[0] + 3) % 12 ? -1 : 0)), t, q * 1.5, .26, 'triangle', music, .01);
-    if (b8 === 7 && Math.random() < .3) tone(T.chords[(bar + 1) % T.chords.length][0] - 1, t, q * .5, .18, 'triangle', music, .01);
-    if (b8 === (bar % 2 ? 3 : 1) || (b8 === 6 && Math.random() < .4)) ch.slice(1).forEach((m, i) => vibe(m, t + i * .012, .05, music));
-    if (T.pad && b8 === 0) ch.slice(1).forEach(m => tone(m - 12, t, q * 4.2, .035, 'sine', music, .8, 6));
-    if (T.drums) { if (!eighth) noise(t, .16, .035, 5200, .6, music); else noise(t, .05, .028, 8000, 1, music); if (b8 === 2 || b8 === 6) noise(t, .22, .05, 2600, .5, music); }
-    if (Math.random() < T.density * (eighth ? .8 : 1) && bar % 4 !== 3) { last = Math.max(0, Math.min(T.scale.length - 1, last + Math.floor(Math.random() * 5) - 2)); vibe(T.scale[last], t, .1, music); }
-    nextT += eighth ? q * (1 - T.swing) : q * T.swing; beat++;
+    const T = tune, q = 60 / T.bpm, n = T.beats * 2, bar = Math.floor(beat / n), at8 = beat % n, off = beat % 2, t = nextT, N = T.bars.length, [name, line] = T.bars[bar % N], ch = chord(name), next = chord(T.bars[(bar + 1) % N][0]);
+    // The leads take turns, and some rounds leave the melody out.
+    const lead = T.leads[Math.floor(bar / N) % T.leads.length], soft = lead ? 1 : .8;
+    if (T.bass) { if (at8 === 0) tone(ch.low, t, q * 1.8, .3 * soft, 'triangle', music, .01); if (T.beats === 4 && at8 === 4) tone(ch.fifth > 52 ? ch.fifth - 12 : ch.fifth, t, q * 1.5, .23 * soft, 'triangle', music, .01); if (at8 === n - 1 && bar % 4 === 3 && T.swing > .55) tone(next.low - 1, t, q * .5, .14, 'triangle', music, .01); }
+    else if (at8 === 0) tone(ch.low, t, q * 4, .16, 'sine', music, .3);
+    if (T.beats === 3 ? at8 === 2 || at8 === 4 : T === TUNES.guitar ? at8 > 0 && at8 !== 4 : at8 === (bar % 2 ? 3 : 2) || (bar % 4 === 1 && at8 === 6)) { if (T === TUNES.guitar) play('guitar', ch.mid[at8 % 3], t, q, .05); else ch.mid.forEach((m, i) => play(T.comp, m, t + i * .012, q * .8, .04)); }
+    if (T.pad && at8 === 0) ch.mid.forEach(m => tone(m, t, q * (T.beats + .2), .024, 'sine', music, .6, 6));
+    if (T.drums) { if (!off) noise(t, .16, .026, 5200, .6, music); else if (T.swing > .55) noise(t, .05, .02, 8000, 1, music); if (T.beats === 4 ? at8 === 2 || at8 === 6 : at8 === 2) noise(t, .2, .036, 2600, .5, music); }
+    if (lead) { const L = line.split(' '), x = L[at8]; if (x !== '.' && x !== '-') { let len = 1; while (L[at8 + len] === '.') len++; play(lead, pitch(x), t + Math.random() * .012, len * q / 2, .105 + (at8 ? 0 : .015)); } }
+    nextT += off ? q * (1 - T.swing) : q * T.swing; beat++;
   }
 }
 

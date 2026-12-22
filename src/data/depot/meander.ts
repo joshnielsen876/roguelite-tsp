@@ -136,7 +136,7 @@ export const meander: Resident = {
       bg: 'bg_depot',
       time: 'dusk',
       lines: [
-        '(A woman in a brown cardigan is on the bench outside the office, eating an apple.)',
+        '(There is somebody in a brown cardigan on the bench outside the office, eating an apple.)',
         "meander:0 You're walking on the side of that foot.",
         'me: A dog chased me. I went over on it.',
         'meander:0 Little brown one? Ear like that?',
@@ -153,8 +153,8 @@ export const meander: Resident = {
           { say: 'I might sit down a minute.', then: ["meander:0 You do that. There's half this apple if you don't mind my end."] },
         ] },
         "meander:0 Put that foot in cold water before bed. Cold, mind. Everybody goes and does hot.",
-        "me: The hot tap's the one that says cold.",
-        "meander:0 Is it? That'll be why, then. I've been doing it wrong all week.",
+        "me: Gus switched the taps over. Cold's the one that says cold now.",
+        "meander:0 Has he? That'll be why, then. I put both feet in last night, and I nearly went through the roof.",
       ],
     },
     {

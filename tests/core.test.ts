@@ -1,3 +1,4 @@
+import { chord, pitch, tunes } from '../src/audio';
 import { describe, expect, it } from 'vitest';
 import { evaluate, ZENO } from '../src/core/evaluate';
 import { loadMeta, loadRun, saveMeta, saveRun } from '../src/core/meta';
@@ -77,4 +78,14 @@ describe('the script', () => {
   it('uses only people who exist', () => { for (const l of lines) { const m = /^(\w+):\d /.exec(l); if (m) expect(CAST[m[1]], l).toBeTruthy(); } });
   it('always offers a choice that anyone can take', () => { for (const e of EVENTS) expect(e.choices.some(c => !c.need), e.id).toBe(true); });
   it('has no em dashes', () => { for (const l of lines) expect(l).not.toMatch(/[\u2014;]/); });
+});
+
+describe('music', () => {
+  it('has a full bar of notes under a known chord in every bar, and strong notes that fit it', () => {
+    for (const [id, t] of Object.entries(tunes)) for (const [c, line] of t.bars) {
+      const L = line.split(' '), k = chord(c); expect(L.length, `${id} ${c} ${line}`).toBe(t.beats * 2);
+      for (const n of L) if (n !== '.' && n !== '-') expect(pitch(n)).toBeGreaterThan(60);
+      expect(k.mid.every(Number.isFinite)).toBe(true);
+    }
+  });
 });

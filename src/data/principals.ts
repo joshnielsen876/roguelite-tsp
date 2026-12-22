@@ -3,7 +3,7 @@ export const PITCH: Record<string, string[]> = {
   halloway: [
     "Good evening. I'd have come over sooner, but you were eating. Please, finish your roll.",
     "I sold one of these to a dentist last week, and he's already written to say how much his patients like it.",
-    "People will paint a front door and then forget about it for twenty years. I do wish they wouldn't.",
+    "I saw a front door this morning that hadn't been painted in twenty years. I nearly offered to do it myself.",
     "Miss Finch says I talk too long on the step. She's very likely right. How was your day?",
     "Would it be all right if I sat down? Thank you. I've been standing about since lunch.",
     "My first customers only had a blanket hung in the doorway, so there was nothing to knock on. That was before your time, of course.",
@@ -11,7 +11,7 @@ export const PITCH: Record<string, string[]> = {
   finch: [
     "Stand up straight, dear. You've been carrying that case on the same side all day, haven't you?",
     "Wipe it down after you use it, and hang it up. People throw them in a drawer, and then they write to me.",
-    "I had a whole classroom of children cleaning with these once. Well, most of them cleaned. One boy ate paste.",
+    "I had a whole classroom of children cleaning with these once. They did very well, too, until somebody found the paste.",
     "It's “may I,” not “can I.” I heard you on that last step. Otherwise, very nicely done.",
     "Mr. Halloway is out in the hall, waiting for someone to ask him in. Now, have a look at this.",
     "We used to do all this with a goose wing, you know. I was so glad when somebody thought of a handle.",
@@ -46,11 +46,11 @@ export const PITCH: Record<string, string[]> = {
     "You look worn out. I'd go to bed, if I were you. We can do this tomorrow, I don't mind.",
     "I had the radio on the whole way here, and I couldn't tell you one song they played. It was nice.",
     "If you don't like it, call me up and I'll come and get it. I'm out this way most days.",
-    "I remember when there wasn't any carpet. There wasn't any floor, either. You got used to it.",
+    "I remember when there wasn't any carpet. It was just dirt, and you swept the dirt. I used to like doing it.",
   ],
   severin: [
     "Come a bit closer, I don't bite. Have you got a tomato? No? Nobody ever has a tomato on them.",
-    "Don't test it on your thumb. Everybody tests it on their thumb. Walt, have we got a bandage?",
+    "Don't test it on your thumb. I know you want to. Use the bread, that's what it's there for.",
     "I did a pineapple for a crowd of about thirty today, and they clapped. I had most of it for lunch after.",
     "That's a nice coat. Who did the sleeves? They've made the left one long. I could fix that for you.",
     "You don't have to decide now. I'm only going to stand here and cut up this apple. Do you want a piece?",
@@ -114,6 +114,6 @@ export const PITCH: Record<string, string[]> = {
   wendell: [
     "I've got a whole garage full of it! Well, it's Winona's garage. She'd like to park in it.",
     "My neighbor had one glass and painted his whole fence! He'd already bought the paint, I'll be honest with you.",
-    "It's got, let me see, it says here it's got minerals. It doesn't say which. Do you want it cold?",
+    "It's got, let me see, it says here it's got minerals. That's good, isn't it? Do you want it cold? I think it's better cold.",
   ],
 };
