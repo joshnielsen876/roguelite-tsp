@@ -10,4 +10,4 @@ This folder holds draft store images: a header at 920 by 430, a main capsule at 
 4. **Disclosure.** Steam asks whether a game uses content made with AI. The paintings in this build were made with an image model, and the writing and music were made with Claude, so the answer is yes.
 5. **Code signing** for Mac, and preferably for Windows.
 6. **Testing on a Steam Deck.** The layout fits its screen size of 1280 by 800, but nobody has tested it on the device.
-7. **A name check.** Nobody has searched for other games or trademarks named "Last Mile".
+7. **A name check.** Nobody has searched for other games or trademarks named "Door to Door".

@@ -1,6 +1,6 @@
 {
-  "name": "last-mile",
-  "productName": "Last Mile",
+  "name": "door-to-door",
+  "productName": "Door to Door",
   "version": "0.1.0",
   "description": "A roguelite about the shortest way to every door.",
   "author": "Josh Nielsen",
@@ -20,7 +20,7 @@
     "package:linux": "npm run build && electron-builder --linux AppImage"
   },
   "build": {
-    "appId": "com.lastmile.game",
+    "appId": "com.doortodoor.game",
     "files": [
       "dist/**",
       "desktop/**"

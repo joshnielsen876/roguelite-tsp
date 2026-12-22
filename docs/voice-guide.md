@@ -1,6 +1,6 @@
 # Voice guide
 
-How people talk in Last Mile. Everybody who writes a line for the game reads this first.
+How people talk in Door to Door. Everybody who writes a line for the game reads this first.
 
 Josh's note on the first script: the conversations were dense, clever and obviously written by a machine. The game is for people to read and enjoy. Slow down. Let characters say more than they need to. Let the player get to know the world.
 

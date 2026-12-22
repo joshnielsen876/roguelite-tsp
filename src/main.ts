@@ -17,7 +17,7 @@ if (import.meta.env.DEV || location.hash === '#test') (globalThis as Record<stri
 
 /** Loads the packed art of the one-page build and shows honest progress while it arrives. */
 async function loadPacks() {
-  const bar = h('i'), note = h('p', {}, 'Lacing up'); app.root.replaceChildren(h('main', { class: 'loading' }, h('h1', {}, 'Last Mile'), h('div', { class: 'bar' }, bar), note)); let done = 0;
+  const bar = h('i'), note = h('p', {}, 'Lacing up'); app.root.replaceChildren(h('main', { class: 'loading' }, h('h1', {}, 'Door to Door'), h('div', { class: 'bar' }, bar), note)); let done = 0;
   try {
     await Promise.all([1, 2, 3, 4, 5].map(async i => { const r = await fetch(`./art-${i}.json`); if (!r.ok) throw new Error(String(r.status)); const art = await r.json() as Record<string, string>; for (const [k, v] of Object.entries(art)) inline[k] = URL.createObjectURL(new Blob([Uint8Array.from(atob(v), c => c.charCodeAt(0))], { type: 'image/webp' })); bar.style.width = `${++done * 20}%`; }));
   } catch { note.textContent = 'The artwork did not arrive. Please reload the page.'; await new Promise(() => {}); }

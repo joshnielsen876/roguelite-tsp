@@ -1,6 +1,6 @@
-# Last Mile
+# Door to Door
 
-Last Mile is a roguelite about the travelling salesman problem. You are a door-to-door salesperson in the spring of 1968. Your job is to visit every door on the map by the shortest route and to come home within the allowance that head office pays for. The roads are getting longer, and short closed routes are what hold the world together.
+Door to Door is a roguelite about the travelling salesman problem. You are a door-to-door salesperson in the spring of 1968. Your job is to visit every door on the map by the shortest route and to come home within the allowance that head office pays for. The roads are getting longer, and short closed routes are what hold the world together.
 
 ![A planned route in Act 2](docs/screenshots/route.jpg)
 

@@ -24,7 +24,7 @@ const pickOf = <T,>(xs: T[], k: number) => xs[((k % xs.length) + xs.length) % xs
 export function title(saved: Run | null) {
   audio.playTune('title'); audio.ambience(null);
   app.show(page('title', 'keyart',
-    h('div', { class: 'logo' }, h('h1', {}, 'Last Mile'), h('p', {}, 'Visit every door. Take the shortest way home.')),
+    h('div', { class: 'logo' }, h('h1', {}, 'Door to Door'), h('p', {}, 'Visit every door. Take the shortest way home.')),
     h('nav', {}, saved && saved.phase !== 'over' ? h('button', { class: 'primary', 'data-first': true, onclick: click(() => { app.run = saved; app.go('run'); }) }, 'Continue', h('small', {}, `${PERSON[saved.person].name.split(' ')[0]} is in ${actName[saved.act].replace(/^The /, 'the ')}`)) : null,
       h('button', { class: saved && saved.phase !== 'over' ? '' : 'primary', onclick: click(() => app.go('depot')) }, 'Go to the Depot'), h('button', { onclick: click(() => openSettings()) }, 'Settings'), (globalThis as { desktop?: { quit(): void } }).desktop ? h('button', { onclick: () => (globalThis as { desktop?: { quit(): void } }).desktop!.quit() }, 'Quit') : null)));
   ($('.primary') as HTMLElement)?.focus();

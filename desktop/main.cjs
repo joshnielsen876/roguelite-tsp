@@ -1,4 +1,4 @@
-// The desktop window for Last Mile. Steam runs this program.
+// The desktop window for Door to Door. Steam runs this program.
 const { app, BrowserWindow, protocol, net, ipcMain, Menu } = require('electron');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -17,7 +17,7 @@ app.whenReady().then(() => {
   });
   Menu.setApplicationMenu(null);
   win = new BrowserWindow({
-    width: 1600, height: 900, minWidth: 960, minHeight: 540, title: 'Last Mile', backgroundColor: '#0f1033', show: false, autoHideMenuBar: true,
+    width: 1600, height: 900, minWidth: 960, minHeight: 540, title: 'Door to Door', backgroundColor: '#0f1033', show: false, autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true },
   });
   win.once('ready-to-show', () => { if (!process.argv.includes('--windowed')) win.maximize(); win.show(); });
