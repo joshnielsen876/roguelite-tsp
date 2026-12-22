@@ -69,7 +69,7 @@ export const toby: Resident = {
       lines: [
         '(Toby is sitting on the curb by the soda machine. He moves over.)',
         "toby:0 How old are you? You don't have to say. I've been asking everybody.",
-        'toby:0 Miss Voss said “before.” I said, before what, and she said, “Oh, just before, honey,” and she gave me a mint.',
+        'toby:0 Miss Haverkamp said “before.” I said, before what, and she said, “Oh, just before, honey,” and she gave me a mint.',
         'toby:0 Marge said it was rude to ask. Then she said sixty-two. Dutch started telling me about a fire.',
         'me: How old are you?',
         "toby:0 Well, that's what I didn't know. So I asked Mr. Lott. He's got everybody in that book, for the insurance.",
@@ -115,7 +115,7 @@ export const toby: Resident = {
           { say: "You're very good at it, Toby.", then: ["toby:1 Am I? I don't really do anything.", "finch:0 You're coming along nicely. Elbows."] },
         ] },
         'toby:0 Is that a product, though? How would you even do that? Would it go on a mat?',
-        'finch:0 You would have to speak to Mr. Halloway about mats.',
+        'finch:0 You would have to speak to Mr. Lathrop about mats.',
         'toby:0 Okay. Wait, go back. Why did she have two pianos?',
       ],
       tenure: 3,

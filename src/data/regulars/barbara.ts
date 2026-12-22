@@ -167,7 +167,7 @@ export const barbara: Regular = {
         "me: What happened to the sign?",
         "barbara:0 It's down to be cleaned. Don't stare at it.",
         "barbara:0 I may put it back. The screws were all rust, so I'd have to go and get screws, and the hardware store is never open when you want it.",
-        "barbara:0 Your Mr. Halloway was here. He rang the bell. I hadn't heard it in so long that I went and picked up the telephone.",
+        "barbara:0 Your Mr. Lathrop was here. He rang the bell. I hadn't heard it in so long that I went and picked up the telephone.",
         "me: What did he want?",
         "barbara:0 He'd brought back the umbrella. He'd dried it, and he'd rolled it the right way. And then he asked would I mind if he came in.",
         "barbara:0 I didn't know what you say to that. I asked him if he'd be long.",

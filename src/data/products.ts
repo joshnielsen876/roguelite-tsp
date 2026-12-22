@@ -24,7 +24,7 @@ const off = (c: number, pct: number) => c * (1 - pct / 100);
 const ord = (n: number) => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
 
 export const PRODUCTS: Product[] = [
-  // Ambrose Halloway, the first Threshold
+  // Ambrose Lathrop, the first Threshold
   { id: 'knocker', name: 'Brass Knocker', by: 'halloway', rarity: 'common', icon: 'ic_a-0', v: [40, 55, 70], text: v => `The first leg of every route costs ${v}% less.`, leg: (c, v) => c.k === 0 ? off(c.cost, v) : undefined },
   { id: 'mat', name: 'Welcome Mat', by: 'halloway', rarity: 'common', icon: 'ic_a-1', v: [40, 55, 70], text: v => `The leg home to the Depot costs ${v}% less.`, leg: (c, v) => c.k === c.last ? off(c.cost, v) : undefined },
   { id: 'chime', name: 'Three-Tone Chime', by: 'halloway', rarity: 'uncommon', icon: 'ic_a-2', v: [26, 35, 44], text: v => `Every 3rd leg costs ${v}% less.`, leg: (c, v) => c.k % 3 === 2 ? off(c.cost, v) : undefined },
@@ -46,7 +46,7 @@ export const PRODUCTS: Product[] = [
   // Everett Britt, the first Name
   { id: 'volume', name: 'Volume A to Z', by: 'britt', rarity: 'uncommon', icon: 'ic_b-3', v: [17, 23, 29], text: v => `A leg to a door later in the alphabet than the last one costs ${v}% less.`, leg: (c, v) => c.from.letter && c.to.letter && c.to.letter > c.from.letter ? off(c.cost, v) : undefined },
   { id: 'index', name: 'Card Index', by: 'britt', rarity: 'common', icon: 'ic_b-4', v: [0.7, 1, 1.3], text: v => `Doors that start with a vowel are already on file. Legs to them cost ${v} miles less.`, leg: (c, v) => c.to.letter && 'AEIOU'.includes(c.to.letter) ? c.cost - v : undefined },
-  // Nilda Voss, the Void
+  // Nilda Haverkamp, the Void
   { id: 'vacuum', name: 'Upright Vacuum', by: 'voss', rarity: 'rare', icon: 'ic_b-5', v: [1, 1, 2], tag: 'skip', text: v => `You may leave ${v === 1 ? 'one required door' : v + ' required doors'} off each route. Nobody will ever have lived there.` },
   { id: 'crevice', name: 'Crevice Tool', by: 'voss', rarity: 'common', icon: 'ic_b-6', v: [4, 6, 8], tag: 'tolls', text: v => `Tolls vanish, and the route costs ${v}% less.`, route: (c, v) => -(c.tolls + (c.total - c.tolls) * v / 100) },
   { id: 'dustbag', name: 'Dust Bag', by: 'voss', rarity: 'common', icon: 'ic_b-7', v: [1, 1.4, 1.8], text: v => `Each good customer you leave off the route saves ${v} miles.`, route: (c, v) => c.skippedGold ? -v * Math.min(3, c.skippedGold) : undefined },

@@ -582,7 +582,7 @@ export const EVENTS: RoadEvent[] = [
           "lidgate:0 That's this.",
         ] },
         { say: "Can I do anything?", then: [
-          "lidgate:1 You can hold these. And these. Come with me, and don't stop for Mr. Halloway or we'll never get by.",
+          "lidgate:1 You can hold these. And these. Come with me, and don't stop for Mr. Lathrop or we'll never get by.",
         ] },
       ] },
       "lidgate:0 That's Carol, she's had her kitchen done. Don't ask about the tile. And those are the Brandts. You have to talk to him on the right side.",

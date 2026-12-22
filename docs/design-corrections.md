@@ -13,3 +13,4 @@ Josh's own rulings on taste. They outrank any default.
 - **Freedom:** Players should be able to walk around the home base and talk to the people who work there.
 - **Teaching:** Show, don't tell. Players should understand through action, with as few words as possible.
 - **Every feature:** Consider how it is introduced, used, and experienced, and make sure that every choice serves the player.
+- **More names:** Josh agreed to drop three surnames that AI overuses. Nilda Voss is now Nilda Haverkamp, Ambrose Halloway is now Ambrose Lathrop, and Arthur Pell is now Arthur Sprague. The code ids `voss` and `halloway` stay the same.

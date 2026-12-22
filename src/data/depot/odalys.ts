@@ -133,7 +133,7 @@ export const odalys: Resident = {
         "odalys:0 If it's about some maps, I don't have them.",
         "me: It's about some maps.",
         'odalys:0 Well, okay. What else?',
-        "me: There's handwriting at the bottom. It's hard to read. H. Pell?",
+        "me: There's handwriting at the bottom. It's hard to read. H. Crum?",
         "odalys:0 That's Howard, he was my supervisor. What's Howard want?",
         'me: He says, “We have put the mountain back twice. It keeps turning up at your grandfather\'s. Would you telephone me? Not at the office.”',
         '(She takes the letter and reads it herself. She turns it over to look at the other side.)',

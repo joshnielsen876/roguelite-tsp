@@ -103,7 +103,7 @@ export const ruth: Regular = {
     },
     {
       lines: [
-        "ruth:0 Is that Halloway and Finch, on your case? I never noticed. I was always looking at the wrong half.",
+        "ruth:0 Is that Lathrop and Finch, on your case? I never noticed. I was always looking at the wrong half.",
         "ruth:0 We were started by a Miss Finch, you know. In 1911. She still comes to the jamboree.",
         'me: Still? How old is she?',
         "ruth:0 Well, there you are. She was a schoolteacher in 1911, so she can't have been a girl.",

@@ -17,7 +17,7 @@ export const PEOPLE: Person[] = [
   { id: 'june', name: 'June Albright', title: 'The Rookie', art: 'rookie', pawn: 0, slots: 6, standing: 5, cost: 0, text: 'Starts with a pair of Worn Loafers and good intentions.' },
   { id: 'calvin', name: 'Calvin Moss', title: 'The Walker', art: 'rook2-0', pawn: 1, slots: 7, standing: 5, cost: 12, text: 'Carries 7 products and never uses a vehicle. His walking legs cost less with every act.' },
   { id: 'dolores', name: 'Dolores Vega', title: 'The Rider', art: 'rook2-1', pawn: 2, slots: 6, standing: 4, cost: 18, text: 'Starts on a Mint Moped with 4 Standing. She was asked to leave the last company.' },
-  { id: 'arthur', name: 'Arthur Pell', title: 'The Good Listener', art: 'rook2-2', pawn: 3, slots: 6, standing: 5, cost: 24, text: 'Starts with Porch Party and 5 Leverage. Staying for a visit costs him no miles.' },
+  { id: 'arthur', name: 'Arthur Sprague', title: 'The Good Listener', art: 'rook2-2', pawn: 3, slots: 6, standing: 5, cost: 24, text: 'Starts with Porch Party and 5 Leverage. Staying for a visit costs him no miles.' },
   { id: 'ingrid', name: 'Ingrid Halvorsen', title: 'The Haldener', art: 'rook3-0', pawn: 4, slots: 5, standing: 5, cost: 30, text: 'Carries 5 products, and every one arrives already tuned up once.' },
 ];
 export const PERSON = Object.fromEntries(PEOPLE.map(p => [p.id, p])) as Record<string, Person>;

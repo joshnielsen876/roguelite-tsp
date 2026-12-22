@@ -13,7 +13,7 @@ export const PITCH: Record<string, string[]> = {
     "Wipe it down after you use it, and hang it up. People throw them in a drawer, and then they write to me.",
     "I had a whole classroom of children cleaning with these once. They did very well, too, until somebody found the paste.",
     "It's “may I,” not “can I.” I heard you on that last step. Otherwise, very nicely done.",
-    "Mr. Halloway is out in the hall, waiting for someone to ask him in. Now, have a look at this.",
+    "Mr. Lathrop is out in the hall, waiting for someone to ask him in. Now, have a look at this.",
     "We used to do all this with a goose wing, you know. I was so glad when somebody thought of a handle.",
   ],
   odom: [
