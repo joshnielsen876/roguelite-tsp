@@ -113,6 +113,8 @@ export function motel(o: MotelOptions) {
   }
   async function fade(f: () => void) { const v = h('div', { class: 'blink' }); document.body.append(v); await wait(170); f(); v.classList.add('out'); setTimeout(() => v.remove(), 240); }
 
-  if (fresh()) app.time = 'dusk'; show(fresh() ? 'lot' : o.mode === 'evening' ? 'lot' : m.runs === 0 ? 'room' : 'office', fresh() ? .3 : o.mode === 'evening' ? .5 : .3); roam.open();
+  /** The player comes home near whoever is waiting, so the marker is in view. */
+  function homeward() { const t = tonight(); if (!t) return .62; const [q, x] = where()[t.who]; return q === 'lot' ? Math.max(.1, x - .09) : q === 'diner' ? .8 : .17; }
+  if (fresh()) app.time = 'dusk'; show(fresh() ? 'lot' : o.mode === 'evening' ? 'lot' : m.runs === 0 ? 'room' : 'office', fresh() ? .3 : o.mode === 'evening' ? homeward() : .3); roam.open();
   if (fresh()) { roam.hold(true); void talk({ bg: 'st_lot', lines: ARRIVAL, over: true }).then(() => roam.hold(false)); }
 }
