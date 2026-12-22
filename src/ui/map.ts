@@ -126,23 +126,23 @@ export class MapView {
     this.floaters = this.floaters.filter(f => now - f.t0 < 1100);
   }
   private drawRoute(g: CanvasRenderingContext2D, now: number) {
-    const s = this.view.s; g.lineJoin = 'round'; g.lineCap = 'round';
-    if (this.preview) { g.strokeStyle = '#8ff5e4'; g.lineWidth = 4; g.setLineDash([3, 8]); for (let i = 1; i < this.preview.length; i++) { this.trace(g, this.tripPath(this.preview[i - 1], this.preview[i])); g.stroke(); } g.setLineDash([]); }
-    if (this.ghost) { const q = [0, ...this.ghost, 0]; g.lineWidth = 5; for (let i = 1; i < q.length; i++) { const P = this.tripPath(q[i - 1], q[i]); g.strokeStyle = '#0f1033'; g.lineWidth = 8; this.trace(g, P, 4, 4); g.stroke(); g.strokeStyle = '#57e6d2'; g.lineWidth = 3.5; this.trace(g, P, 4, 4); g.stroke(); } }
+    const z = Math.max(.7, Math.min(2, this.view.s / 40)); g.lineJoin = 'round'; g.lineCap = 'round';
+    if (this.preview) { g.strokeStyle = '#8ff5e4'; g.lineWidth = z * 4; g.setLineDash([3, 8]); for (let i = 1; i < this.preview.length; i++) { this.trace(g, this.tripPath(this.preview[i - 1], this.preview[i])); g.stroke(); } g.setLineDash([]); }
+    if (this.ghost) { const q = [0, ...this.ghost, 0]; g.lineWidth = z * 5; for (let i = 1; i < q.length; i++) { const P = this.tripPath(q[i - 1], q[i]); g.strokeStyle = '#0f1033'; g.lineWidth = z * 8; this.trace(g, P, 4, 4); g.stroke(); g.strokeStyle = '#57e6d2'; g.lineWidth = z * 3.5; this.trace(g, P, 4, 4); g.stroke(); } }
     if (!this.ev || !this.order.length) return; const L = this.ev.legs;
     const pulse = this.bind >= 0 ? this.bind : -1;
     for (let pass = 0; pass < 2; pass++) L.forEach((l, k) => {
       if (l.len === 0) return; const P = this.legPath(k), done = k < this.walked, home = k === L.length - 1 && !done, hot = this.hoverLeg === k || this.drag?.leg === k;
-      if (!pass) { g.setLineDash([]); g.strokeStyle = '#1a0f33'; g.lineWidth = (hot ? 12 : 9); this.trace(g, P); g.stroke(); return; }
-      g.strokeStyle = done ? '#ffd873' : hot ? '#ffffff' : home ? '#ff8f66' : '#ffb52e'; g.lineWidth = hot ? 7 : 5;
-      if (l.ride) g.setLineDash([]); else g.setLineDash([.1, 9]);
+      if (!pass) { g.setLineDash([]); g.strokeStyle = '#1a0f33'; g.lineWidth = z * (hot ? 12 : 9); this.trace(g, P); g.stroke(); return; }
+      g.strokeStyle = done ? '#ffd873' : hot ? '#ffffff' : home ? '#ff8f66' : '#ffb52e'; g.lineWidth = z * (hot ? 7 : 5);
+      if (l.ride) g.setLineDash([]); else g.setLineDash([.1, 9 * z]);
       if (done) g.setLineDash([]); this.trace(g, P); g.stroke(); g.setLineDash([]);
-      if (!done && this.motion) { const len = plen(P), u = ((now / 1000 * 1.6 + k * .7) % (len + 1.2)); const q = along(P, u); if (q && u < len) { g.fillStyle = '#fff7e0'; g.beginPath(); g.arc(this.X(q.x), this.Y(q.y), 3.4, 0, 7); g.fill(); } }
+      if (!done && this.motion) { const len = plen(P), u = ((now / 1000 * 1.6 + k * .7) % (len + 1.2)); const q = along(P, u); if (q && u < len) { g.fillStyle = '#fff7e0'; g.beginPath(); g.arc(this.X(q.x), this.Y(q.y), 3.4 * z, 0, 7); g.fill(); } }
     });
-    if (this.walkTrail.length > 1) { g.strokeStyle = '#1a0f33'; g.lineWidth = 9; this.trace(g, this.walkTrail); g.stroke(); g.strokeStyle = '#ffd873'; g.lineWidth = 5; this.trace(g, this.walkTrail); g.stroke(); }
-    if (this.showChords) { const q = [0, ...this.order, 0]; g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = 1.2; g.setLineDash([3, 5]); for (let i = 1; i < q.length; i++) { this.trace(g, [this.pos(q[i - 1]), this.pos(q[i])]); g.stroke(); } g.setLineDash([]); for (const c of this.ev.crossings) { const x = this.X(c.x), y = this.Y(c.y); g.strokeStyle = '#0f1033'; g.lineWidth = 8; cross(g, x, y, 6); g.strokeStyle = '#ff6a5a'; g.lineWidth = 4; cross(g, x, y, 6); } }
-    if (pulse >= 0) { const q = [0, ...this.order, 0]; for (let i = 1; i < q.length; i++) { const P = this.legPath(i - 1); g.strokeStyle = `rgba(255,232,160,${.8 * (1 - pulse)})`; g.lineWidth = 8 + pulse * 30; this.trace(g, P); g.stroke(); } g.strokeStyle = '#fff3c9'; g.lineWidth = 5; for (let i = 0; i < L.length; i++) { this.trace(g, this.legPath(i)); g.stroke(); } }
-    if (this.drag) { const l = L[this.drag.leg], a = this.pos(l.from), b = this.pos(l.to); g.strokeStyle = '#fff'; g.lineWidth = 3; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(this.X(a.x), this.Y(a.y)); g.lineTo(this.drag.x, this.drag.y); g.lineTo(this.X(b.x), this.Y(b.y)); g.stroke(); g.setLineDash([]); } void s;
+    if (this.walkTrail.length > 1) { g.strokeStyle = '#1a0f33'; g.lineWidth = z * 9; this.trace(g, this.walkTrail); g.stroke(); g.strokeStyle = '#ffd873'; g.lineWidth = z * 5; this.trace(g, this.walkTrail); g.stroke(); }
+    if (this.showChords) { const q = [0, ...this.order, 0]; g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = z * 1.2; g.setLineDash([3, 5]); for (let i = 1; i < q.length; i++) { this.trace(g, [this.pos(q[i - 1]), this.pos(q[i])]); g.stroke(); } g.setLineDash([]); for (const c of this.ev.crossings) { const x = this.X(c.x), y = this.Y(c.y); g.strokeStyle = '#0f1033'; g.lineWidth = z * 8; cross(g, x, y, 6); g.strokeStyle = '#ff6a5a'; g.lineWidth = z * 4; cross(g, x, y, 6); } }
+    if (pulse >= 0) { const q = [0, ...this.order, 0]; for (let i = 1; i < q.length; i++) { const P = this.legPath(i - 1); g.strokeStyle = `rgba(255,232,160,${.8 * (1 - pulse)})`; g.lineWidth = z * (8 + pulse * 30); this.trace(g, P); g.stroke(); } g.strokeStyle = '#fff3c9'; g.lineWidth = z * 5; for (let i = 0; i < L.length; i++) { this.trace(g, this.legPath(i)); g.stroke(); } }
+    if (this.drag) { const l = L[this.drag.leg], a = this.pos(l.from), b = this.pos(l.to); g.strokeStyle = '#fff'; g.lineWidth = z * 3; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(this.X(a.x), this.Y(a.y)); g.lineTo(this.drag.x, this.drag.y); g.lineTo(this.X(b.x), this.Y(b.y)); g.stroke(); g.setLineDash([]); }
   }
   private drawStops(g: CanvasRenderingContext2D, now: number) {
     const t = this.t, s = this.view.s, idx = new Map(this.order.map((id, i) => [id, i + 1]));
@@ -173,7 +173,7 @@ export class MapView {
     }
     labels.forEach(f => f()); g.globalAlpha = 1;
   }
-  private disc(g: CanvasRenderingContext2D, x: number, y: number, txt: string, bg: string, fg: string, r0: number) { const r = Math.max(r0, r0 * this.view.s / 40); g.fillStyle = '#0f1033'; g.beginPath(); g.arc(x, y, r + 2.5, 0, 7); g.fill(); g.fillStyle = bg; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = fg; g.font = `800 ${r * 1.25}px Jost`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, x, y + 1); g.textBaseline = 'alphabetic'; }
+  private disc(g: CanvasRenderingContext2D, x: number, y: number, txt: string, bg: string, fg: string, r0: number) { const r = r0 * Math.max(.72, this.view.s / 40); g.fillStyle = '#0f1033'; g.beginPath(); g.arc(x, y, r + 2.5, 0, 7); g.fill(); g.fillStyle = bg; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = fg; g.font = `800 ${r * 1.25}px Jost`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, x, y + 1); g.textBaseline = 'alphabetic'; }
 }
 function rr(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) { g.beginPath(); g.roundRect(x, y, w, h, r); }
 function cross(g: CanvasRenderingContext2D, x: number, y: number, r: number) { g.beginPath(); g.moveTo(x - r, y - r); g.lineTo(x + r, y + r); g.moveTo(x + r, y - r); g.lineTo(x - r, y + r); g.stroke(); }

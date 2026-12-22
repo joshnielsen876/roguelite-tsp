@@ -46,7 +46,7 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
   function refresh() {
     hideTip(); run.route = run.route.filter(i => !t.stops[i]?.waived); ev = evaluate(t, m, kitOf(run), run.route);
     mv.ev = ev; mv.order = run.route; mv.walked = run.walked; mv.selected = sel; mv.showChords = run.products.some(p => PRODUCT[p.id].tag === 'cross' || p.id === 'hearth'); mv.doneIds = new Set(run.route.slice(0, run.walked));
-    mv.targets = null; if (favor) { const f = FAVOR[favor.id]; mv.targets = f.id === 'depot' ? [0] : f.target === 'stop-road' && favor.step || f.target === 'hood-point' && favor.step ? [] : t.stops.filter(s => s.kind !== 'depot' && !s.waived && s.id !== favor!.a && !mv.doneIds.has(s.id)).map(s => s.id); }
+    mv.targets = null; if (favor) { const f = FAVOR[favor.id]; mv.targets = f.id === 'depot' ? [0] : favor.step && f.target !== 'two' ? null : t.stops.filter(s => s.kind !== 'depot' && !s.waived && s.id !== favor!.a && !mv.doneIds.has(s.id)).map(s => s.id); }
     top.replaceChildren(topBar(run)); drawReport(); drawBottom(); drawHint(); app.save();
   }
   function drawHint() {
