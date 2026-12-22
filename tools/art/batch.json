@@ -269,6 +269,13 @@
    "name": "cust6",
    "cast": 1,
    "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: a grinning grandfather in a cowboy shirt with a harmonica. Middle figure: a serious bespectacled girl of 11 with a clipboard and a microscope. Right figure: a bodybuilder in a tank top holding a tiny knitted sweater he is making."
+  },
+  {
+   "name": "shrine",
+   "cast": 1,
+   "raw": 1,
+   "size": "1024x1024",
+   "prompt": "One single chunky simple game icon, centered, large: a small wooden house-shaped keepsake box with a red pitched roof and two open little doors, and inside it a bright marigold five-pointed star glowing on a violet cushion. No figures, no statues, no religious symbols.\n\nArt style: modern comic ink illustration for a video game, 1968. Bold confident black ink outlines, completely flat fills with one crisp hard-edged shadow shape, no gradients. Rich saturated palette: deep teal, coral red, violet, marigold, warm cream. Crisp and clean: no texture, no grain, no halftone, no sepia. Fully transparent background, no text, no letters, no numbers, no labels, no frames, no grid lines."
   }
  ]
 }

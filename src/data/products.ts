@@ -67,8 +67,8 @@ export const PRODUCTS: Product[] = [
   { id: 'stopwatch', name: 'Stopwatch', by: 'meridian', rarity: 'common', icon: 'ic_c-7', v: [4, 6, 8], tag: 'late', text: v => `Late fees are waived, and the route costs ${v}% less.`, route: (c, v) => -(c.lateFees + (c.total - c.lateFees) * v / 100) },
   { id: 'hourglass', name: 'Second Hand', by: 'meridian', rarity: 'rare', icon: 'ic_c-8', v: [20, 26, 32], text: v => `The second half of the route costs ${v}% less.`, leg: (c, v) => c.k > c.last / 2 ? off(c.cost, v) : undefined },
   // Solomon Wick, the first Wonder
-  { id: 'candle', name: 'Votive Candle', by: 'wick', rarity: 'common', icon: 'ic_c-9', v: [1, 1, 2], text: v => `Gain ${v} extra Leverage after every territory. People like to be asked nicely.`, lev: (_c, v) => v },
-  { id: 'beads', name: 'Prayer Beads', by: 'wick', rarity: 'common', icon: 'ic_c-10', v: [8, 12, 16], tag: 'grace', text: v => `Grace: finishing up to ${v}% over the allowance still counts as within it.` },
+  { id: 'candle', name: 'Window Candle', by: 'wick', rarity: 'common', icon: 'ic_c-9', v: [1, 1, 2], text: v => `Gain ${v} extra Leverage after every territory. People like to be asked nicely.`, lev: (_c, v) => v },
+  { id: 'beads', name: 'Counting Beads', by: 'wick', rarity: 'common', icon: 'ic_c-10', v: [8, 12, 16], tag: 'grace', text: v => `Grace: finishing up to ${v}% over the allowance still counts as within it.` },
   { id: 'shrine', name: 'Household Shrine', by: 'wick', rarity: 'rare', icon: 'ic_c-11', v: [2, 2.6, 3.2], text: v => `The route costs ${v}% less for every Leverage you hold, up to 8.`, route: (c, v) => c.leverage > 0 ? -c.total * v * Math.min(8, c.leverage) / 100 : undefined },
   // Madame Vesper, the first Appearance
   { id: 'mirror', name: 'Hand Mirror', by: 'vesper', rarity: 'rare', icon: 'ic_d-0', v: [1, 1, 1], tag: 'copy', text: () => 'Copies the product to its right.' },

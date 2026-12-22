@@ -190,5 +190,9 @@
  {
   "label": "cust6",
   "cost": 0.0353
+ },
+ {
+  "label": "shrine",
+  "cost": 0.0443
  }
 ]
