@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:page": "tsc --noEmit && vite build --mode page && node tools/pack-page.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "sim": "vite-node tools/sim.ts",

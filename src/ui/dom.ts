@@ -11,8 +11,9 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props = 
   add(kids); return el;
 }
 const BASE = import.meta.env.BASE_URL;
-const inline = (globalThis as { LM_ART?: Record<string, string> }).LM_ART;
-export const artUrl = (n: string) => inline?.[n] ?? `${BASE}art/${n}.webp`;
+/** The one-page build fills this with addresses of images that it has already loaded. */
+export const inline: Record<string, string> = {};
+export const artUrl = (n: string) => inline[n] ?? `${BASE}art/${n}.webp`;
 export const img = (n: string, cls = '', alt = '') => h('img', { src: artUrl(n), class: cls, alt, draggable: 'false' });
 export const $ = <T extends HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
 export const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
