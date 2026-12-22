@@ -49,18 +49,19 @@ Four simulated players played June Albright's first circuit, ten runs each. A st
 | Router | Picks | Circuits finished | Where the others ended |
 | --- | --- | --- | --- |
 | Strong | Careful | 10 of 10 | |
-| Greedy | Careful | 3 of 10 | Mostly Act 5 |
-| Strong | Random | 0 of 10 | Mostly Act 3 |
-| Greedy | Random | 0 of 10 | Acts 2 to 5, measured on a slightly easier curve |
+| Greedy | Careful | 3 of 10 | Acts 4 and 5 |
+| Strong | Random | 0 of 10 | Acts 3 and 4 |
+| Greedy | Random | 0 of 10 | Acts 1 to 3 |
 
-Both skills matter, and careful picks matter more. The careful picker sees more than any person could, so a real player's results should fall between the first two rows. The other salespeople finished between 5 of 6 and 6 of 6 runs with the best player, and Calvin finished 10 of 10. In endless play, three runs by the best player ended in circuits 4 and 5.
+Both skills matter, and careful picks matter more. The careful picker sees more than any person could, so a real player's results should fall between the first two rows. With the best player, Dolores finished 5 of 6 runs, and Calvin, Arthur, and Ingrid finished 6 of 6. In endless play, three runs by the best player ended in Act 5 of the first circuit and twice in Act 1 of the fifth circuit. These samples are small, so treat each number as a rough guide.
 
 Findings that changed the design:
 
 1. Early products were about twice as strong as they should have been, so their percentages were cut.
 2. The Act 3 audit stopped 92% of random pickers. Its allowance was raised.
 3. Circuit 2 first gave more room than Act 5 did. Its allowance now continues from where Act 5 ended.
-4. Players had money and nothing to buy by Act 3. Prices now rise with each act, and the Commissary offers a tune-up.
+4. Early maps had many dead ends, so doors that looked close were often far apart by road. The generator no longer creates dead ends when it removes roads.
+5. Players had money and nothing to buy by Act 3. Prices now rise with each act, and the Commissary offers a tune-up.
 
 ## Commitment
 

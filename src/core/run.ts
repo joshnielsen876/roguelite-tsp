@@ -34,9 +34,9 @@ export interface Run {
   earned: number; used: Record<string, number>; metThisRun: string[]; best: number;
 }
 
-const ACT_PCT = [1.25, .68, .45, .32, .29];
+const ACT_PCT = [1.25, .7, .47, .32, .29];
 const AUDITS: AuditId[] = ['quarterly', 'race', 'toll', 'stretch', 'closing'];
-export const AUDIT_PCT: Record<AuditId, number> = { quarterly: 1.22, race: 1.04, toll: 1.5, stretch: 1, closing: 1.18 };
+export const AUDIT_PCT: Record<AuditId, number> = { quarterly: 1.22, race: 1.12, toll: 1.5, stretch: 1, closing: 1.18 };
 /** The share of par that head office reimburses. This single number carries the difficulty of the whole game. */
 export function allowanceShare(run: Run, node: MapNode): number {
   const next = run.act < 4 ? ACT_PCT[run.act + 1] : ACT_PCT[4] * 0.88;

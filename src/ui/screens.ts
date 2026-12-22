@@ -88,6 +88,7 @@ function regularsFor(run: Run, n: MapNode): { id: string; name: string }[] {
   if (n.type === 'audit' && run.act < 4) return []; const m = app.meta, r = rngFor(run, 'reg' + n.id);
   const pool = REGULARS.filter(x => x.acts.includes(run.act) && !run.metThisRun.includes(x.id) && (x.id !== 'customer' || run.act > 0 || run.circuit > 0)); if (!pool.length) return [];
   const w = (x: typeof pool[number]) => (nextScene(x.id) ? 3 : 1) * (x.id === 'edna' ? 3 : 1) * (x.id === 'stefan' ? 3 : 1) * (x.id === 'halina' && m.flags.letter && !m.flags.reply ? 6 : 1);
+  if (!m.bond.edna && m.runs === 1 && run.depth === 0) { run.metThisRun.push('edna'); return [{ id: 'edna', name: REGULAR.edna.door }]; }
   if (run.depth > 0 && r.chance(.25)) return []; const a = r.weighted(pool, w); run.metThisRun.push(a.id); return [{ id: a.id, name: a.door }];
 }
 async function chart() {

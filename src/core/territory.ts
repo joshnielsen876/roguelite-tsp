@@ -110,7 +110,9 @@ function buildRoads(t: Territory, rng: Rng, centers: Pt[]) {
   // Remove some streets so that the shape of the roads matters.
   const used = new Set<number>(t.edges.flatMap(e => [e.a, e.b]));
   for (const e of rng.shuffle(t.edges.filter(e => e.kind === 'road'))) {
-    if (!rng.chance(t.act === 0 ? 0.3 : 0.36)) continue;
+    const deg = (n: number) => t.edges.filter(x => x.a === n || x.b === n).length;
+    // Removing a road makes the map interesting. Dead ends only make neighbors seem far apart, so none are created here.
+    if (!rng.chance(t.act === 0 ? 0.24 : 0.32) || deg(e.a) < 3 || deg(e.b) < 3) continue;
     const i = t.edges.indexOf(e); if (connected(t.nodes.length, t.edges, used, i)) t.edges.splice(i, 1);
   }
   if (t.conds.includes('rail')) {
