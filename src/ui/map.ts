@@ -39,6 +39,8 @@ export class MapView {
   /** 1 is full daylight, and 0 is dusk with the lamps lit. */
   sun = 1; private sunNow = 1;
   /** A pointer that acts out the next move for a new player. */
+  /** Places to light up while something new is introduced. */
+  spot: { x: number; y: number; r?: number }[] = [];
   coach: { from: Pt; to: Pt; drag: boolean; t0: number } | null = null;
   t!: Territory; m!: Matrix; ev: Evaluation | null = null; order: number[] = []; walked = 0;
   view = { x: 0, y: 0, s: 40 }; private W = 0; private H = 0; private dpr = 1;
@@ -138,6 +140,11 @@ export class MapView {
     if (this.foldLine) { const x = this.X(this.foldLine.x); g.fillStyle = 'rgba(255,241,214,.16)'; if (this.foldLine.left) g.fillRect(0, 0, x, this.H); else g.fillRect(x, 0, this.W, this.H); g.strokeStyle = '#fff1d6'; g.lineWidth = 2; g.setLineDash([10, 8]); g.beginPath(); g.moveTo(x, 0); g.lineTo(x, this.H); g.stroke(); g.setLineDash([]); }
     this.drawRoute(g, now); this.drawStops(g, now);
     if (this.pawn) { const p = this.pawn, x = this.X(p.x), y = this.Y(p.y), hop = p.ride ? 0 : Math.abs(Math.sin(p.bob)) * s * .12; g.fillStyle = 'rgba(8,6,30,.55)'; g.beginPath(); g.ellipse(x, y, s * .3, s * .1, 0, 0, 7); g.fill(); if (p.ride) { this.stamp(g, p.ride, x, y + s * .28, s * 1.25, p.face > 0); } else this.stamp(g, p.art, x, y + s * .08 - hop, s * 1.7, p.face < 0); }
+    if (this.spot.length) {
+      // Everything goes dark except the thing that is being pointed out.
+      const p = this.motion ? Math.sin(now / 260) * 4 : 0; g.fillStyle = 'rgba(10, 11, 38, .62)'; g.beginPath(); g.rect(0, 0, this.W, this.H); for (const q of this.spot) { const r = s * (q.r ?? 1.05) + p; g.moveTo(this.X(q.x) + r, this.Y(q.y) - s * .2); g.arc(this.X(q.x), this.Y(q.y) - s * .2, r, 0, 7, true); } g.fill('evenodd');
+      g.strokeStyle = '#ffc83d'; g.lineWidth = 4; for (const q of this.spot) { g.beginPath(); g.arc(this.X(q.x), this.Y(q.y) - s * .2, s * (q.r ?? 1.05) + p, 0, 7); g.stroke(); }
+    }
     if (this.coach) {
       const c = this.coach, u = ((now - c.t0) / 2300) % 1, go = Math.min(1, Math.max(0, (u - .12) / .5)), e = go * go * (3 - 2 * go), x = this.X(c.from.x + (c.to.x - c.from.x) * e), y = this.Y(c.from.y + (c.to.y - c.from.y) * e) - s * .15, press = c.drag ? u > .08 && u < .72 : u > .64 && u < .8;
       if (u < .92) { if (c.drag && u > .12) { g.strokeStyle = '#fff'; g.lineWidth = 4; g.setLineDash([2, 8]); g.beginPath(); g.moveTo(this.X(c.from.x), this.Y(c.from.y)); g.lineTo(x, y); g.stroke(); g.setLineDash([]); }

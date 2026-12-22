@@ -94,7 +94,9 @@ export function give(g: Gift | undefined): string {
 }
 
 export function nextScene(id: string): Scene | null {
-  const r = REGULAR[id], seen = app.meta.flags; return r.scenes.find((s, i) => !seen[`${id}#${i}`] && (!s.needs || seen[s.needs])) ?? null;
+  const r = REGULAR[id], seen = app.meta.flags; 
+  // A scene that was waiting for something else to happen comes first, once it has happened.
+  const left = r.scenes.filter((s, i) => !seen[`${id}#${i}`] && (!s.needs || s.needs.split(' ').every(k => seen[k]))); return left.find(s => s.needs) ?? left[0] ?? null;
 }
 let lastPop = 0;
 /** Arriving at a door. Regulars can be visited, and everyone else says a line on the way past. Returns the miles spent. */

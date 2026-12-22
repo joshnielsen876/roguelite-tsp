@@ -28,7 +28,7 @@ export class Roam {
   readonly el = h('main', { class: 'screen roam' });
   private world = h('div', { class: 'world' }); private me = h('div', { class: 'walker' }); private cue = h('button', { class: 'cue' }); private corner = h('div', { class: 'roam-corner' });
   private stage!: Stage; private spots: Spot[] = []; private x = .5; private goal: number | null = null; private then: Spot | null = null; private near: Spot | null = null;
-  private keys = new Set<string>(); private face = 1; private gone = 0; private last = 0; private raf = 0; private W = 0; private H = 0; private S = 1; private busy = false; private moved = app.meta.seen.includes('walked'); private frame = '';
+  private keys = new Set<string>(); private face = 1; private gone = 0; private last = 0; private raf = 0; private W = 0; private H = 0; private S = 1; /** How many things are asking the player to stand still. */ private holds = 0; private moved = app.meta.seen.includes('walked'); private frame = '';
   private bodies = new Map<string, HTMLElement>();
   constructor(private who: () => string) {
     this.el.append(this.world, this.cue, this.corner);
@@ -49,9 +49,10 @@ export class Roam {
     this.world.replaceChildren(img(litArt(stage.art), 'stage'), ...spots.map(s => this.make(s)), this.me); if (stage.rain) this.world.append(h('div', { class: 'rain', 'aria-hidden': 'true' }));
     this.corner.replaceChildren(...tools, h('button', { class: 'quiet', onclick: click(() => openSettings()) }, 'Menu')); this.size(); this.place();
   }
+  private get busy() { return this.holds > 0; }
   get at() { return this.x; }
   /** Keeps the player in place while a scene plays. */
-  hold(on: boolean) { this.busy = on; this.last = performance.now(); if (this.stage) this.place(); }
+  hold(on: boolean) { this.holds = Math.max(0, this.holds + (on ? 1 : -1)); this.last = performance.now(); if (this.stage) this.place(); }
   /** Hides the small figures of the two people whose portraits are on the screen. */
   cover(id: string | null) { this.me.classList.toggle('away', !!id); this.bodies.forEach((b, k) => b.classList.toggle('away', k === id)); }
   /** Hangs up things that belong to the player. */
@@ -89,7 +90,7 @@ export class Roam {
     if (d) { const was = Math.floor(this.gone / (g.person * .6)); this.x = Math.max(g.from, Math.min(g.to, this.x + d)); this.face = Math.sign(d); this.gone += Math.abs(d) * g.ratio; if (Math.floor(this.gone / (g.person * .6)) > was) audio.sound.step(); if (!this.moved && this.gone > g.person) { this.moved = true; app.seen('walked'); } }
     this.place(); this.el.classList.toggle('still', !this.moved);
   };
-  private async use(s: Spot) { if (this.busy) return; this.busy = true; this.keys.clear(); this.goal = null; this.place(); if (s.body) this.cover(s.id); try { await s.act(); } finally { this.busy = false; this.cover(null); this.last = performance.now(); if (this.el.isConnected) this.place(); } }
+  private async use(s: Spot) { if (this.busy) return; this.holds++; this.keys.clear(); this.goal = null; this.place(); if (s.body) this.cover(s.id); try { await s.act(); } finally { this.hold(false); this.cover(null); this.last = performance.now(); if (this.el.isConnected) this.place(); } }
   private down = (e: KeyboardEvent) => {
     if ($('.veil,.vn') || this.busy) return; const k = e.key.toLowerCase();
     if (['a', 'd', 'arrowleft', 'arrowright'].includes(k)) { this.keys.add(k); e.preventDefault(); }

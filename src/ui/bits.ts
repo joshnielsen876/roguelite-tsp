@@ -33,7 +33,7 @@ export const COND: Record<CondId, { name: string; text: string; icon: string }> 
   appointments: { name: 'Appointments', icon: 'ic_c-7', text: 'A door marked “by 4” must be one of the first 4 that you visit. Arriving later costs a late fee of 3 miles.' },
   parcels: { name: 'Parcels', icon: 'ic_d-8', text: 'A door marked “parcel from Hollis” must come after Hollis. Going there first costs 4 miles, because you will have to be sorry about it.' },
   tolls: { name: 'Toll bridges', icon: 'ic_e-0', text: 'Each bridge adds its toll, in miles, every time you cross it.' },
-  rail: { name: 'Rail line', icon: 'ic_e-9', text: 'The teal line is a train. Boarding costs 1 mile, and each mile aboard costs about a fifth of a mile. Your route takes it whenever it is the shorter way.' },
+  rail: { name: 'Rail line', icon: 'ic_f-10', text: 'The teal line is a train. Boarding costs 1 mile, and each mile aboard costs about a fifth of a mile. Your route takes it whenever it is the shorter way.' },
   phone: { name: 'A call is expected', icon: 'ic_d-11', text: 'One more order will be phoned in while you are out, somewhere inside the dashed circle. Your allowance already covers it.' },
   parade: { name: 'Parade', icon: 'ic_c-4', text: 'Streets full of confetti cost 60% more to travel.' },
   expansion: { name: 'The Expansion', icon: 'ic_f-10', text: 'Every leg you travel makes all of the later legs a little longer. Long legs are cheaper when you take them early.' },

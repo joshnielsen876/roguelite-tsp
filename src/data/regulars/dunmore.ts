@@ -211,6 +211,34 @@ export const dunmore: Regular = {
       ],
       gift: { standing: 1, favor: 'phonecall', text: 'He has written down a number for you on the back of a cough drop box.' },
     },
+    // The second card
+    {
+      needs: 'jozef dunmore#4',
+      flag: 'secondcard',
+      lines: [
+        "(He has his coat on, and his hat. He's sitting on the edge of the bed.)",
+        'me: Are you going out?',
+        "dunmore:0 I've been going out since ten o'clock.",
+        "dunmore:0 I wrote to him. I don't know if I told you that. I put his name on it, care of Sorrel Crossing, and I asked if he was short of anything. Forms, or boots. I couldn't think how else to put it.",
+        '(He gives you a card. The corner is bent where he has been holding it.)',
+        "(It says: “Dear Sir. Boots would be a help. Ten and a half, wide. I am well and the mail is up to date. J. Kowalczyk, Carrier.” The seven in the date has a line through it.)",
+        'me: Oh, Mr. Dunmore.',
+        'dunmore:0 The mail is up to date, he says.',
+        '(He takes his hat off, looks inside it, and puts it back on.)',
+        { pick: [
+          { say: 'You have to go and tell her.', then: ["dunmore:0 Yes. I know that. I've got the address, I've got the car. I got as far as the ice machine."] },
+          { say: "That's two cards.", then: ["dunmore:0 It is two. I did say two, didn't I? I was rather hoping that you wouldn't remember."] },
+        ] },
+        "dunmore:0 What if I say it wrong? I could say that we've found him, and we haven't found him. I can't get to him. I couldn't take her there. I've got a card about boots.",
+        "me: She'll want to see it.",
+        'dunmore:0 Do you think so?',
+        "me: She'll give you coffee. You just sit down where she tells you.",
+        "dunmore:0 Would you come? I don't mean that you'd have to say anything. If you were on that street anyway.",
+        "me: I'm on that street all the time.",
+        "dunmore:0 Well, then. The next time that you're there. Is it all right to bring something? My sister always says to bring something. I've only got the cough drops.",
+      ],
+      gift: { lev: 2 },
+    },
   ],
   after: [
     // 211
@@ -223,14 +251,13 @@ export const dunmore: Regular = {
       "dunmore:1 Little Bean Hollow. The driver says that he came around a bend, and there it was, and a man came out and asked him about some seeds he'd ordered.",
       "dunmore:0 They had two sacks to go out. Would you mind doing it once more? I'll make us some tea.",
     ],
-    // A card for Jozef
+    // Boots
     [
-      "dunmore:0 I mailed him a card. The carrier. I put his name on it, and care of Sorrel Crossing.",
-      'me: What did you say?',
-      "dunmore:0 I asked if he was short of anything. Forms, or boots. I couldn't think how else to put it.",
-      'me: Did it come back?',
-      "dunmore:0 No. They do come back, as a rule. It's three days, and there's a stamp on them, a hand with a finger.",
-      "dunmore:0 It's been two weeks. It may only be slow. Do you know what size he'd take? In a boot?",
+      "dunmore:0 I sent the boots. I had to put a value on the slip, and I didn't know what to put, so I put boots.",
+      'me: How long will it take?',
+      "dunmore:0 The card was three weeks. But that was a card. The man at the counter asked did I want it insured.",
+      'me: Did you?',
+      "dunmore:0 I did, yes. I've got the receipt here somewhere. You don't happen to know if he likes a thick sock?",
     ],
     // The goose
     [

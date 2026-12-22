@@ -72,8 +72,8 @@ describe('the script', () => {
   it('fits every line in the box', () => { for (const l of lines) expect(l.length, l).toBeLessThanOrEqual(235); });
   it('keeps every flag that a scene waits for', () => {
     const talks = [...REGULARS.flatMap(r => r.scenes), ...RESIDENTS.flatMap(r => [...r.chats, ...r.evenings])], set = new Set(['win', 'beatsterling', 'confidant', ...talks.map(t => t.flag)]);
-    for (const t of talks) if (t.needs) expect(set.has(t.needs), t.needs).toBe(true);
-    for (const f of ['homekey', 'dutchhome', 'tobyfound', 'letter', 'reply', 'reconciled', 'stefanmet', 'brush', 'delivered', 'entry', 'truth', 'sat']) expect(set.has(f), f).toBe(true);
+    for (const t of talks) for (const k of t.needs?.split(' ') ?? []) { const [who, n] = k.split('#'); expect(n ? REGULARS.find(r => r.id === who)!.scenes.length > +n : set.has(k), k).toBe(true); }
+    for (const f of ['homekey', 'dutchhome', 'tobyfound', 'letter', 'reply', 'reconciled', 'stefanmet', 'brush', 'delivered', 'entry', 'truth', 'sat', 'secondcard', 'told']) expect(set.has(f), f).toBe(true);
   });
   it('uses only people who exist', () => { for (const l of lines) { const m = /^(\w+):\d /.exec(l); if (m) expect(CAST[m[1]], l).toBeTruthy(); } });
   it('always offers a choice that anyone can take', () => { for (const e of EVENTS) expect(e.choices.some(c => !c.need), e.id).toBe(true); });

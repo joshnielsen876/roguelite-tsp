@@ -209,15 +209,26 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
   }
 
   refresh();
-  // A new idea always arrives with one card that explains it.
-  const intro: [string, string, string, string][] = [];
-  if (t.stops.some(s => s.kind === 'gold') && !app.seen('intro-gold')) intro.push(['ic_f-7', 'Good customers', 'The doors with a $ on them are extra. You can leave them out. If you do call, each one pays $5 and somebody will owe you a good turn.', '']);
-  for (const c of t.conds) if (!app.seen('intro-' + c)) intro.push([COND[c].icon, COND[c].name, COND[c].text, '']);
-  if (run.favors.length && !app.seen('intro-favor')) intro.push(['ic_f-8', 'Favors', 'Somebody owes you one. Use it once on each map, and the map itself will change. If you don’t like what it does, undo it before you set out.', '']);
-  if (run.vehicle !== 'foot' && !app.seen('intro-vehicle')) intro.push([VEHICLE[run.vehicle].icon, VEHICLE[run.vehicle].name, `It is worth it for the long stretches. Where the thread is solid you ride, and where it is dotted you walk. You always do whichever is cheaper.`, '']);
+  // A new idea is pointed out on the map itself, where it will be used.
+  type Note = { icon: string; name: string; text: string; spot: { x: number; y: number; r?: number }[]; el?: string };
+  const notes: Note[] = [], at = (id: number, r = 1.45) => ({ ...mv.pos(id), r }), doors = (f: (s: (typeof t.stops)[number]) => unknown) => t.stops.filter(s => s.id && f(s)).map(s => at(s.id));
+  if (t.stops.some(s => s.kind === 'gold') && !app.seen('intro-gold')) notes.push({ icon: 'ic_f-7', name: 'You can leave this one out', text: 'If you do call, it pays $5 and somebody will owe you a good turn.', spot: doors(s => s.kind === 'gold') });
+  for (const c of t.conds) if (!app.seen('intro-' + c)) {
+    const by = t.stops.find(s => s.by), late = t.stops.find(s => s.after);
+    const own = c === 'appointments' && by ? { name: `${by.name}, by ${by.by}`, text: `Go here among your first ${by.by} doors. If you come later, it costs you 3 miles.`, spot: [at(by.id)] }
+      : c === 'parcels' && late ? { name: `Pick up at ${t.stops[late.after!].name}`, text: `Then take the parcel to ${late.name}. If you go to ${late.name} first, it costs you 4 miles.`, spot: [at(late.after!), at(late.id)] }
+      : c === 'phone' && t.phone ? { name: 'Somebody will telephone', text: 'While you are out, one more door will turn up in this circle. Head office has already allowed for it.', spot: [{ x: t.phone.x, y: t.phone.y, r: 1.9 }] } : { name: COND[c].name, text: COND[c].text, spot: [] };
+    notes.push({ icon: COND[c].icon, ...own });
+  }
+  if (run.favors.length && !app.seen('intro-favor')) notes.push({ icon: 'ic_f-8', name: 'Somebody owes you one', text: 'Use it once on each map, and the map itself will change. If you don’t like what it does, undo it before you set out.', spot: [], el: '.fav:not(.empty)' });
+  if (run.vehicle !== 'foot' && !app.seen('intro-vehicle')) notes.push({ icon: VEHICLE[run.vehicle].icon, name: VEHICLE[run.vehicle].name, text: 'It is worth it for the long stretches. Where the thread is solid you ride, and where it is dotted you walk. You always do whichever is cheaper.', spot: [] });
   app.save();
-  if (t.audit && !run.route.length) { const a = AUDIT[t.audit]; intro.unshift(['ic_d-7', a.name, a.text, '']); }
-  for (const [ic, nm, a, b] of intro) await new Promise<void>(r => { modal('intro', close => [img(ic, 'intro-art'), h('h2', {}, nm), h('p', {}, a), b ? h('p', { class: 'soft' }, b) : null, h('button', { class: 'primary', 'data-first': true, onclick: click(() => { close(); r(); }) }, 'All right')].filter(Boolean) as Node[], false); });
+  if (t.audit && !run.route.length) { const a = AUDIT[t.audit]; notes.unshift({ icon: 'ic_d-7', name: a.name, text: a.text, spot: [] }); }
+  for (const n of notes) await new Promise<void>(r => {
+    mv.spot = n.spot; const lit = n.el ? $(n.el, bottom) : null; lit?.classList.add('lit');
+    modal('note', close => [img(n.icon, 'intro-art'), h('div', {}, h('h2', {}, n.name), h('p', {}, n.text)), h('button', { class: 'primary', 'data-first': true, onclick: click(() => { close(); mv.spot = []; lit?.classList.remove('lit'); r(); }) }, 'All right')], false);
+    const veil = [...document.querySelectorAll('.veil')].pop()!; veil.classList.add('clear'); if (n.spot.length) veil.classList.add('low'); if (lit || n.spot.some(q => mv.Y(q.y) > innerHeight * .6)) veil.classList.add('high');
+  });
   void node; void search; void Rng;
   teach();
   if (import.meta.env.DEV || location.hash === '#test') (globalThis as Record<string, unknown>).plan = { mv, run, set: (o: number[]) => edit(o), best: () => bestRoute(t, m, kitOf(run), 3).order, walk };
