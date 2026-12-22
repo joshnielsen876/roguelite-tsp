@@ -11,6 +11,7 @@ const { chromium } = require('playwright');
   await p.evaluate(() => { app.meta.opts.speed = 6; app.meta.opts.motion = false; document.documentElement.classList.add('still'); app.go('depot'); });
   const end = Date.now() + secs * 1000; const log = []; let last = '', same = 0;
   while (Date.now() < end && !errs.length) {
+    if (process.env.RELOAD && Math.random() < .06 && await p.evaluate(() => !!app.run)) { await p.reload(); await p.waitForTimeout(350); const c = await p.$('text=Continue'); if (!c) { errs.push('No Continue button after a reload'); break; } await c.click(); shot.reloads = (shot.reloads || 0) + 1; await p.waitForTimeout(150); continue; }
     const st = await p.evaluate(() => { const q = s => document.querySelector(s); return { vn: !!q('.vn:not(.out)'), opts: !!q('.vn:not(.out) .opts button'), veil: !!q('.veil'), scr: q('.screen')?.className ?? '', rec: !!q('.receipt'), walking: !!q('.walking'), run: app.run && { a: app.run.act, c: app.run.circuit, d: app.run.depth, s: app.run.standing, m: app.run.money, ph: app.run.phase, dr: app.run.drift } }; });
     const key = JSON.stringify(st); same = key === last ? same + 1 : 0; last = key; if (same > 80) { errs.push('Stuck at ' + key); await S('stuck'); break; }
     const js = f => p.evaluate(f);

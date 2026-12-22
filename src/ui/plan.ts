@@ -75,7 +75,7 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
   }
   function line(name: string, d: number, sign = false, cls = '') { return h('div', { class: `line ${cls} ${sign ? d < 0 ? 'good' : 'bad' : ''}` }, h('span', {}, name), h('span', {}, (sign && d > 0 ? '+' : '') + mi(d, 2))); }
   function wagerBox() {
-    if (run.walked || (run.act === 0 && run.circuit === 0 && !meta.wins && meta.runs < 1)) return null;
+    if (run.walked || (run.act === 0 && run.circuit === 0 && !meta.wins && meta.runs <= 1)) return null;
     return tip(h('div', { class: 'wager' }, h('span', {}, 'Wager'), h('div', { class: 'seg' }, ['None', '$5', '$11'].map((x, i) => h('button', { 'aria-pressed': String(run.wager === i), onclick: click(() => { push(); run.wager = i; refresh(); }) }, x)))), () => h('div', { class: 'tipbox' }, h('b', {}, 'Wager'), h('p', {}, 'Give up 6% of your allowance to win $5, or 12% to win $11. You are paid only if you finish within the smaller allowance.')));
   }
   function drawBottom() {
@@ -143,7 +143,9 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
     if ($('.veil') || (e.target as HTMLElement).tagName === 'INPUT') return; const k = e.key.toLowerCase();
     if (k === ' ' && busy) { paused = true; e.preventDefault(); return; } if (busy) return;
     if (k === 'z') doUndo(); else if (k === 'y') doRedo(); else if (k === 'c') { sel = -1; if (run.route.length > run.walked) edit(run.route.slice(0, run.walked)); } else if (k === 'n' && ev.missing.length) edit(nearestDoor(t, m, run.route)); else if (k === 'escape') { sel = -1; favor = null; mv.foldLine = null; refresh(); }
-    else if (k === 'enter' && ready() && !(e.target instanceof HTMLButtonElement)) void walk(); else if (/^[a-z]$/.test(k)) { /* reserved */ }
+    else if (k === 'arrowright' || k === 'arrowleft') { const ids = t.stops.filter(x => x.id && !x.waived && !locked(x.id)).sort((p, q) => mv.pos(p.id).x - mv.pos(q.id).x).map(x => x.id), i = ids.indexOf(mv.hover); mv.hover = ids[(i + (k === 'arrowright' ? 1 : i < 0 ? 0 : -1) + ids.length) % ids.length]; e.preventDefault(); }
+    else if (k === 'e' && mv.hover > 0) { if (favor && !favor.step) favorClick(mv.hover, mv.pos(mv.hover)); else clickStop(mv.hover); }
+    else if (k === 'enter' && ready() && !(e.target instanceof HTMLButtonElement)) void walk();
   };
   addEventListener('keydown', keys); app.leave = () => { mv.stop(); removeEventListener('keydown', keys); hideTip(); };
 
