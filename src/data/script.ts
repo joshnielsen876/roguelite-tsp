@@ -31,7 +31,7 @@ export interface Resident { id: string; chats: Chat[]; evenings: Evening[]; idle
 export interface Choice { text: string; note?: string; need?: { money?: number; lev?: number; standing?: number; products?: number }; result: Line[]; gift?: Gift & { product?: string; lose?: boolean; reveal?: boolean } }
 export interface RoadEvent { id: string; who: string; bg: string; acts: number[]; title: string; lines: Line[]; choices: Choice[]; time?: Time }
 export interface Fellow { id: string; lines: Line[]; gift: Gift & { product?: string }; note: string }
-export interface Auditor { bg: string; time?: Time; first: Line[]; again: Line[][]; pass: Line[] }
+export interface Auditor { bg: string; time?: Time; first: Line[]; again: Line[][]; pass: Line[]; fail?: Line[] }
 
 /** Every string in a list of lines, including the ones behind choices. */
 export const flat = (ls: Line[]): string[] => ls.flatMap(l => typeof l === 'string' ? [l] : l.pick.flatMap(p => ['me: ' + p.say, ...flat(p.then)]));

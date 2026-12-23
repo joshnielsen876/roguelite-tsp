@@ -31,7 +31,7 @@ export const KNOCK: StoryScene = {
     ['Says who he is and what he sells.', "dutch:1 Good afternoon! My name is Dutch Vandermeer, and I sell brushes."],
     ['Shows what kind of goods these are, and gives him a voice.', "dutch:0 I've got hairbrushes, and scrub brushes, and a little one that goes inside a bottle. Would you like to see them?"],
     ['Tells the player what June is missing. This is what she wants for the rest of the story.', "me: I'd like to see them, but I can't buy anything. The shoe store where I worked closed in January, and I haven't found another job."],
-    ['Shows that he is kind.', "dutch:2 Oh, I'm sorry. That's a hard thing, in the middle of winter."],
+    ['Shows that he is kind.', "dutch:2 Oh, I'm sorry. That's a hard thing, and right after Christmas, too."],
     ['Gives him a reason to stay. It also shows that this work is done on foot, all day.', "dutch:0 Then I won't try to sell you anything. But would you mind if I sat down on your step for a minute? I've been walking since eight o'clock."],
     { why: 'The player decides how to treat a tired stranger. Being kind to people at a door is what the game is about.', pick: [
       { say: "Of course. I'll get you some water.", then: [
@@ -46,7 +46,7 @@ export const KNOCK: StoryScene = {
     ['Answers it, and shows that he is an experienced walker.', "dutch:0 Those are my dry ones. If these get wet, I change. You can walk all day if your feet are dry."],
     ['Brings out the map, which is the thing the player will use for the rest of the game.', '(He takes a folded map out of his coat, and he sighs.)'],
     ['States his problem: how much is left, and the deadline.', "dutch:2 I've still got four houses to visit. The last bus home stops right here, in front of your house, at six o'clock."],
-    ['Shows that this happens to him often, so there is something to fix.', "dutch:0 I missed it yesterday, too. I had to walk home in the dark."],
+    ['Shows that this happens to him often, so there is something to fix.', "dutch:0 I missed it yesterday, and I had to walk home in the dark."],
     ['The player would ask this.', 'me: How do you decide which house to go to first?'],
     ['Describes the simplest way to choose. The player will see it fail in a moment.', "dutch:0 I go to the closest one. When I'm finished there, I go to the closest one from there. I've always done it that way."],
     ['Says plainly what goes wrong with it, so that the map can prove it.', "dutch:0 The trouble is that there's always one left at the end, and it's always a long way from everything else."],
@@ -84,6 +84,7 @@ export const OFFER: StoryScene = {
     ['Rules out the ordinary explanation.', "dutch:0 They must have moved."],
     ['Rules it out completely.', "me: We never saw a truck. Does the house still have a green roof, and a big white porch?"],
     ['Shows that Dutch does not know either. The question stays open.', "dutch:2 That's the one. Hm. Mrs. Coleman told me that they've never lived anywhere else."],
+    ['Shows that June missed it too. Nobody notices while it is happening, and Marge explains that later.', "me: I walk past there every day. How did I not see that?"],
     ['Ends the subject the way that people do, and brings back the deadline.', "(Neither of you knows what to say about that. He folds up the map and gets to his feet.)"],
     ['Offers the job, and says why June would be good at it.', "dutch:0 Listen. You need a job, and you're better at this than I am. The woman who runs our office is named Marge, and she's looking for somebody."],
     ['June has a doubt that the player would share.', "me: I've never sold anything except shoes."],
@@ -126,7 +127,7 @@ export const OFFICE: StoryScene = {
     ['She shows instead of only telling.', '(She opens a drawer. It is full of small white cards, and every one has been filled out by hand.)'],
     ['Explains why these houses are on the map and no others.', "marge:0 We put an advertisement in the magazines. If people want a brush, they fill out a card and mail it to us. It says, please send somebody to my house."],
     ['Checks the idea, so that nobody can miss it.', "me: So everybody that I visit has already asked for us?"],
-    ['Confirms it, and connects the cards to the map.', "marge:0 Every one of them. I mark their houses on a map, and you visit all of them in one day."],
+    ['Confirms it, and connects the cards to the map.', "marge:0 Every one of them. Dutch still knocks on doors to find new people, but you won't have to do that. I mark their houses on a map, and you visit all of them in one day."],
     ['Explains what happens at the door.', "marge:0 You find out what they need, and you show them the right brush. If they like it, they sign an order, and we mail them a new one the next day."],
     ['The player would wonder whether she has to carry everything that she sells.', "me: So I don't have to carry all of the brushes with me?"],
     ['Answers it, and hands over the case.', "marge:0 No, just one of each, so that people can try them. That's what this is for."],
@@ -145,7 +146,7 @@ export const SUPPER: StoryScene = {
   beats: [
     ['He is glad to see the player.', "dutch:1 You came! I told Marge that you would. Sit down, sit down."],
     ['Follows up on the first map.', 'me: Did you catch your bus?'],
-    ['Shows the player what their work did for a person.', "dutch:1 I did, with four minutes to spare! I had a hot supper for the first time all week."],
+    ['Shows the player what their work did for a person.', "dutch:1 I did, with four minutes to spare! I had a hot supper, and I had my shoes off by seven."],
     ['Offers food, says what it is, and names the cook.', "dutch:0 Are you hungry? It's Thursday, so it's meatloaf. Walt! Could we have one more, please?"],
     ['Shows where Walt is, and why the player cannot see him.', '(A hand comes out through the window to the kitchen. It puts down a plate of meatloaf, and then it goes away again.)'],
     ['The player would ask this.', "me: Who's Walt?"],
@@ -168,7 +169,7 @@ export const MORNING: StoryScene = {
     ['Starts the first day.', "marge:1 Good morning! Here's your map. This part of town is called Maple Hollow."],
     ['States the goal of every map.', "marge:0 Five people have sent us cards. You start here, you visit all five of them, and you come back here at the end."],
     ['Says which part is up to the player.', "marge:0 You choose the order. That's the part that you're good at."],
-    ['States the limit, and why there is one.', "marge:0 The company pays you for the walking, so it decides how many blocks you should need. You'll see the limit next to your map."],
+    ['States the limit, and why there is one.', "marge:0 The company pays for your time, so it sets a limit on how many blocks you can walk in a day. You'll see it next to your map."],
     ['The player would ask this.', 'me: What happens if I walk farther than that?'],
     ['Names Standing, and says what happens when it runs out.', "marge:0 You lose some of your Standing. That's how patient the company is with you. You have five, and if you run out, they make me let you go."],
     ['Takes the fear out of it, and explains why the player can start again.', "marge:1 Don't be too afraid of it. They've let Dutch go four times. I always wait until the next morning, and I hire him back."],
@@ -275,7 +276,7 @@ export const GOODTURN: StoryScene = {
     ['Shows that Marge is not surprised.', "marge:2 Mr. Petrie's fence. Yes. I know about the fence."],
     ['The player would ask this.', 'me: How can a yard get wider?'],
     ['Promises an answer, so that the player looks forward to it.', "marge:0 It's late, and that's a long talk. Keep your eyes open for a couple of days. Then come and tell me what you've seen, and I'll show you what I've seen."],
-    ['Gives the next step.', "marge:0 Go and get some sleep, sweetheart. You did well today."],
+    ['Gives the next step.', "marge:0 Go and get some sleep, sweetheart. That was a long first day."],
   ],
 };
 export const GOODTURN2: StoryScene = {
@@ -288,7 +289,7 @@ export const GOODTURN2: StoryScene = {
     ['Forgives it.', "marge:0 I know, and she isn't cross. She'll send another card. But I'll tell you why I would have stayed."],
     ['Says why visits matter, which is the clue that friends pay off later.', "marge:0 People like that will do you a good turn, if you've sat down with them. They'll ring up a neighbor for you, or somebody's nephew runs you across town."],
     ['Gives a reason to look forward.', "marge:0 And they notice things. There's something odd going on with the streets around here. Keep your eyes open for a couple of days, and then come and tell me what you've seen."],
-    ['Gives the next step.', "marge:0 Go and get some sleep, sweetheart. You did well today."],
+    ['Gives the next step.', "marge:0 Go and get some sleep, sweetheart. That was a long first day."],
   ],
 };
 
@@ -303,7 +304,7 @@ export const CHOOSE: StoryScene = {
     ['Tells the player how to compare.', "marge:0 Point at a place, and it will tell you what's different about it. Some days are harder, and some of them pay better."],
     ['Gives the area an ending.', "marge:0 At the far end is Miss Gokhale. She comes from the company to look over your work. We call that your review."],
     ['The player would ask this.', 'me: What happens if she likes it?'],
-    ['Gives the larger goal.', "marge:0 Then they give you the whole county, and something with wheels to get around it. So pick up what you can before you get to her."],
+    ['Gives the larger goal.', "marge:0 Then they give you the whole county, and something with wheels to get around it. She's stricter than I am, so try to have a few things in your sample case before you meet her."],
   ],
 };
 
@@ -390,7 +391,7 @@ export const WALLMAP: StoryScene = {
     ['Makes that real.', "marge:2 That was Pell Street. Nobody went there for two years. I had a friend on Pell Street."],
     ['June understands the job for the first time.', "me: So it isn't really about the brushes."],
     ['Says why the player is needed. This is the point of the whole game.', "marge:0 The brushes are how you get in the door. Somebody has to keep going to see these people. And it has to be somebody who can find the short way, because there is more ground to cover every year."],
-    ['Ends the day and gives the player a reason to go on.', "marge:1 That's you. Go and have some supper. There are more houses tomorrow, and I'd like to keep them."],
+    ['Ends the day and gives the player a reason to go on.', "marge:1 That's you. Now go to bed. There are more houses tomorrow, and I'd like to keep them."],
   ],
 };
 

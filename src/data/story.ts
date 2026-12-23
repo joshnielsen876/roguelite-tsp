@@ -3,8 +3,8 @@ import type { Auditor, Line } from './script';
 
 /** The dispatcher telephones with an extra order. `{customer}` becomes the name on the door. */
 export const PHONE: Line[][] = [
-  ["marge:0 Oh good, you're by a phone. It's Marge. Listen, {customer} just rang up, and they'd like a brush, and I said you were right around there.", "marge:0 You are, aren't you? Well, I've said it now. It's already counted in your limit, so you'll be all right.", "me: I'll go by."],
-  ["marge:0 It's only me. Have you got a pencil?", 'me: Yes.', "marge:0 {customer}. They saw you go past, and now they're cross that you didn't stop. I said I'd send you back.", "marge:0 It's already counted in your limit."],
+  ["marge:0 Oh good, you're by a phone. It's Marge. Listen, {customer} sent us a card, and it only came in the mail this morning. I said you were right around there.", "marge:0 You are, aren't you? Well, I've said it now. It's already counted in your limit, so you'll be all right.", "me: I'll go by."],
+  ["marge:0 It's only me. Have you got a pencil?", 'me: Yes.', "marge:0 {customer}. Their card was stuck to the back of another one, and I only just found it. Could you stop there too?", "marge:0 It's already counted in your limit."],
   ["marge:0 Is that you? It's a terrible line. I've got one more for you. {customer}.", 'me: Now?', "marge:0 If you wouldn't mind. I said you'd be along, and I think they've gone and put the kettle on."],
 ];
 
@@ -209,6 +209,13 @@ export const BOSS: Record<string, Auditor> = {
       'me: What if I go over the limit?',
       "priya:0 Then I have to write it down, and you lose some of your Standing. I don't enjoy it. I would much rather give you the whole county.",
       'priya:0 Please take your time. I am here until five.',
+    ],
+    fail: [
+      '(She checks every number twice. Then she puts down her pencil.)',
+      'priya:0 You went over the limit. I had to write that down.',
+      "me: So I didn't pass.",
+      'priya:0 No, not this time. But you visited every house on the list, and the company needs somebody in the county. I am sending you there anyway.',
+      'priya:0 It is too far to walk. Gus is our mechanic, and he is waiting for you with two sets of keys.',
     ],
     again: [
       [

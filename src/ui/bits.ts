@@ -13,7 +13,7 @@ export function productCard(id: string, held?: Held, lvl = held?.lvl ?? 0) {
   return h('div', { class: `card r-${p.rarity}` }, h('div', { class: 'card-art' }, img(p.icon)), h('div', { class: 'card-name' }, p.name, lvl ? h('span', { class: 'plus' }, '+'.repeat(lvl)) : null),
     h('p', {}, local(p.text(p.v[lvl], held))), h('small', {}, `From ${CAST[p.by]?.name ?? 'the Depot'}`));
 }
-export function favorCard(id: string) { const f = FAVOR[id]; return h('div', { class: 'card r-favor' }, h('div', { class: 'card-art' }, img(f.icon)), h('div', { class: 'card-name' }, f.name), h('p', {}, local(f.text)), h('small', {}, `Costs ${f.cost} Leverage${f.drift ? ` and adds ${f.drift} Drift` : ''}. Once a day.`)); }
+export function favorCard(id: string) { const f = FAVOR[id]; return h('div', { class: 'card r-favor' }, h('div', { class: 'card-art' }, img(f.icon)), h('div', { class: 'card-name' }, f.name), h('p', {}, local(f.text)), h('small', {}, `Costs ${f.cost} Leverage${f.drift ? ` and adds ${f.drift} Drift` : ''} each time`)); }
 
 /** The six (or five, or seven) slots of the sample case. */
 export function caseRow(run: Run, on?: (i: number) => void) {
@@ -39,7 +39,7 @@ export const COND: Record<CondId, { name: string; text: string; icon: string }> 
   expansion: { name: 'The Expansion', icon: 'ic_f-10', text: 'The roads are growing while you walk. Every trip makes the later ones a little longer, so take the long ones early.' },
 };
 export const AUDIT: Record<AuditId, { name: string; who: string; text: string }> = {
-  quarterly: { name: 'The Quarterly Review', who: 'priya', text: 'Your longest walk between two houses counts twice.' },
+  quarterly: { name: 'The Review', who: 'priya', text: 'Your longest walk between two houses counts twice.' },
   race: { name: 'Straightline Direct', who: 'sterling', text: 'Sterling Vance works the same doors in the order shown. Any house that he reaches before you counts as 2 more miles, because you have to win the customer back.' },
   toll: { name: 'The Toll Authority', who: 'lorraine', text: 'Any stretch of road that you use a second time counts twice.' },
   stretch: { name: 'The Stretch', who: 'odom', text: 'The map is expanding much faster than usual. Every trip makes the later ones longer.' },

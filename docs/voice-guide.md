@@ -4,6 +4,29 @@ How people talk in Door to Door. Everybody who writes a line for the game reads 
 
 Josh's note on the first script: the conversations were dense, clever and obviously written by a machine. The game is for people to read and enjoy. Slow down. Let characters say more than they need to. Let the player get to know the world.
 
+## The first rule: purpose
+
+This rule comes from Josh, and it outranks everything below it.
+
+1. Before writing a scene, write down its **goal**, **how the player can tell that it is done**, **what changes for the player**, and **one question that a new player must be able to answer afterward**. These fields are in `src/data/opening.ts`, and a test checks them.
+2. Write the **purpose of each line** beside the line. If you cannot, cut the line.
+3. Read the purposes alone, in order. They must make a chain in which each one follows from the last.
+4. **The player knows only what the game has shown.** `LEDGER` in the same file lists each word and the scene that introduces it, and a test fails when a scene uses a word too early.
+5. June knows as much as the player does. She asks what the player would ask.
+6. Use people as the subjects of verbs. Use common word pairs. Keep "that" and the other small words. Do not stack nouns.
+7. Have somebody who knows nothing read the whole script in order. Ask what confused them. An AI reader is useful for this, and it is useless as a judge of whether the writing is good.
+
+### What the player learns, and when
+
+| When | What is new |
+|---|---|
+| June's house | Dutch, brushes, the map, why the closest house first goes wrong, the Colemans' house that is suddenly far away |
+| Thursday evening | The motel, Marge, cards in the mail, samples and orders, the sample case, Walt, Nearest Door |
+| Friday | The limit, Standing, Edna, Leverage, a sale by hand, the review of a route, Miss Finch and her bargain |
+| Saturday | Choosing where to go, houses with a $, the other suppliers, Toby and the Commissary |
+| Sunday | Gerald, whose house moved in the night, and then Marge's wall map |
+| After that | Miss Gokhale and the review, then Gus and something to drive |
+
 ## What the good scripts do
 
 These notes come from game writers' own talks and from transcripts of real people.

@@ -29,3 +29,7 @@ Josh asked for this on 2026-12-23, after he rejected two scripts. He also asked 
 - The bad features were chosen with the rejected scripts in view, so the gap between old and new is partly built in. Only Josh's choices can test the method.
 
 The comparison page is private to Josh: https://claude.ai/artifact/7LDnvJqzeTAcAncUrhYHa4. His choices are stored in its database under `runs/scene1-round1`.
+
+## Verdict, 2026-12-23
+
+Josh compared two pairs and stopped. He would not play a game with any of these versions. The search varied how people talk, and it held fixed a scene that had no objective and assumed too much. Round 2 was not run. The replacement is the purpose rule at the top of `docs/voice-guide.md`.

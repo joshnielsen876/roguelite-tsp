@@ -41,7 +41,7 @@ const locked = new Set(PACKS.flatMap(p => p.items));
 export const poolOf = (m: Meta) => PRODUCTS.filter(p => p.by !== 'priya' || m.flags.metgokhale).map(p => p.id).filter(id => !locked.has(id) || PACKS.some(p => m.unlocked.includes(p.id) && p.items.includes(id)));
 
 export const FEATS: { id: string; name: string; text: string }[] = [
-  { id: 'first', name: 'Foot in the Door', text: 'Finish your first day.' }, { id: 'review', name: 'Meets Expectations', text: 'Pass the Quarterly Review.' },
+  { id: 'first', name: 'Foot in the Door', text: 'Finish your first day.' }, { id: 'review', name: 'Meets Expectations', text: 'Pass your first review.' },
   { id: 'half', name: 'Suspiciously Thrifty', text: 'Finish a day using half of its allowance or less.' }, { id: 'par', name: 'Shortest Way Home', text: 'Match the surveyors’ best route on a map with 8 or more doors.' },
   { id: 'coffee', name: 'Stayed for Coffee', text: 'Accept Edna’s coffee for the first time.' }, { id: 'confidant', name: 'The Far End', text: 'Hear ten of Edna’s stories.' },
   { id: 'cosmic', name: 'Form 27-B', text: 'Move a house without asking the people inside.' }, { id: 'drift', name: 'Load-Bearing Error', text: 'Reach 8 Drift on one trip.' },

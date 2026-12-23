@@ -81,7 +81,7 @@ export const PRODUCTS: Product[] = [
   { id: 'resoled', name: 'Resoled Loafers', by: 'dutch', rarity: 'uncommon', icon: 'ic_d-6', v: [1, 1.4, 1.8], tag: 'grow', text: (v, h) => `Every trip costs ${v}% less for each day that you finished within the limit since you got these. Now ${Math.min(40, Math.round(v * (h?.n ?? 0) * 10) / 10)}%.`, leg: (c, v) => c.held.n ? off(c.cost, Math.min(40, v * c.held.n)) : undefined },
   { id: 'carbon', name: 'Carbon Paper', by: 'priya', rarity: 'common', icon: 'ic_b-11', v: [2, 3, 4], text: v => `Every good customer pays $${v} more, and the first one each day pays twice.`, money: (c, v) => { const g = c.stops.filter(s => s.kind === 'gold').length; return g ? g * v + 5 : 0; } },
   { id: 'ledger', name: 'Green Ledger', by: 'priya', rarity: 'uncommon', icon: 'ic_d-7', v: [1, 1.5, 2], text: (v, h) => `The route costs ${v}% less for each $5 that you carry, up to 15%. Now ${Math.min(15, v * Math.floor((h?.n ?? 0) / 5))}%.`, route: (c, v) => c.held.n ? -c.total * Math.min(15, v * Math.floor(c.held.n / 5)) / 100 : undefined },
-  { id: 'tonic', name: 'Plunkett Tonic', by: 'wendell', rarity: 'uncommon', icon: 'ic_d-8', v: [18, 23, 28], text: v => `The first half of the route costs ${v}% less. The last trip costs double. Results are typical.`, leg: (c, v) => c.k === c.last ? c.cost * 2 : c.k < c.last / 2 ? off(c.cost, v) : undefined },
+  { id: 'tonic', name: 'Plunkett Tonic', by: 'wendell', rarity: 'uncommon', icon: 'ic_d-8', v: [18, 23, 28], text: v => `The first half of the route costs ${v}% less. The last trip costs double.`, leg: (c, v) => c.k === c.last ? c.cost * 2 : c.k < c.last / 2 ? off(c.cost, v) : undefined },
 ];
 export const PRODUCT = Object.fromEntries(PRODUCTS.map(p => [p.id, p])) as Record<string, Product>;
 

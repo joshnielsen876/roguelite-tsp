@@ -3,7 +3,7 @@ import type { AuditId, CondId, Held, Stop, Territory } from './types';
 import { FAVOR, FAVORS, PRODUCT, PRODUCTS, VEHICLE, VEHICLES, type Product } from '../data/products';
 import { earnings, evaluate, has, type Kit } from './evaluate';
 import { dist, generate, matrix, nodeAt, H, W, type Matrix } from './territory';
-import { parOf } from './solver';
+import { bestRoute, parOf } from './solver';
 
 export type NodeType = 'territory' | 'rush' | 'shop' | 'event' | 'rest' | 'audit';
 export interface MapNode { id: string; col: number; lane: number; type: NodeType; conds: CondId[]; stops: number; gold: number; to: number[]; done?: boolean }
@@ -124,12 +124,17 @@ function startTerritory(run: Run, node: MapNode, regulars: { id: string; name: s
   run.t = t; run.route = []; run.walked = 0; run.visitMiles = 0; run.wager = 0; run.phase = 'plan'; run.allowPct = allowanceShare(run, node);
   run.favors.forEach(f => f.used = false);
 }
-export const AUDIT_NAMES: Record<AuditId, string> = { quarterly: 'The Quarterly Review', race: 'Straightline Direct', toll: 'The Toll Authority', stretch: 'The Stretch', closing: 'The Closing' };
+export const AUDIT_NAMES: Record<AuditId, string> = { quarterly: 'The Review', race: 'Straightline Direct', toll: 'The Toll Authority', stretch: 'The Stretch', closing: 'The Closing' };
 
 export function allowanceOf(run: Run, allowPct: number): number {
   const x = run.t!.par * (run.allowPct + allowPct / 100) * (1 - [0, .06, .12][run.wager]);
   // In town the limit is a whole number of blocks.
   return run.act || run.circuit ? x : Math.ceil(x - 1e-6);
+}
+/** In the player's first town, the limit always leaves room for the best route that they could walk with what they carry. */
+export function fairLimit(run: Run) {
+  const t = run.t!, m = matrix(t), kit = kitOf(run), r = bestRoute(t, m, kit, 4), need = Math.ceil(r.cost * 1.06), have = allowanceOf(run, evaluate(t, m, kit, r.order).allowPct);
+  if (have < need) run.allowPct += (need - have) / t.par;
 }
 /** Finishing up to this share over the allowance is forgiven. */
 export const graceOf = (run: Run) => { const b = run.products.find(h => h.id === 'beads'); return b ? PRODUCT.beads.v[b.lvl] / 100 : 0; };
@@ -164,7 +169,9 @@ export function settle(run: Run, m: Matrix, best: number): Settlement {
 const RARITY_W = (depth: number, rush: boolean) => ({ common: Math.max(28, 66 - depth * 1.6) - (rush ? 18 : 0), uncommon: 30 + depth * .5 + (rush ? 8 : 0), rare: 4 + depth * .7 + (rush ? 10 : 0) });
 export function rollProducts(run: Run, r: Rng, n: number, rush = false): string[] {
   const w = RARITY_W(run.depth + run.circuit * 25, rush), out: Product[] = [];
-  const pool = PRODUCTS.filter(p => run.pool.includes(p.id) && !(run.products.find(h => h.id === p.id && h.lvl >= 2)) && !(p.id === 'mirror' && run.products.some(h => h.id === 'mirror')) && !(p.id === 'odometer' && run.products.some(h => h.id === 'odometer')));
+  // Nobody offers a cure for a problem that the first town does not have.
+  const early = run.act === 0 && run.circuit === 0;
+  const pool = PRODUCTS.filter(p => run.pool.includes(p.id) && !(early && ['crevice', 'hotwater', 'indemnity'].includes(p.id)) && !(run.products.find(h => h.id === p.id && h.lvl >= 2)) && !(p.id === 'mirror' && run.products.some(h => h.id === 'mirror')) && !(p.id === 'odometer' && run.products.some(h => h.id === 'odometer')));
   while (out.length < n) { const rar = r.weighted(['common', 'uncommon', 'rare'] as const, k => w[k]); const c = pool.filter(p => p.rarity === rar && !out.includes(p) && !out.some(q => q.by === p.by)); if (c.length) out.push(r.pick(c)); else if (pool.length <= out.length) break; }
   return out.map(p => p.id);
 }
