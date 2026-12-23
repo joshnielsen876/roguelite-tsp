@@ -9,7 +9,7 @@ export interface Meta {
   opts: { music: number; sfx: number; speed: number; motion: boolean; text: number };
 }
 /** The edition of the dialogue. A save from an older edition keeps its progress and meets everybody again. */
-const SCRIPT = 2;
+const SCRIPT = 3;
 export const fresh = (): Meta => ({
   v: 1, script: SCRIPT, tenure: 0, runs: 0, wins: 0, bestDepth: 0, bestCircuit: 0, clause: 0, person: 'june', unlocked: ['june'], seen: [], talk: {}, bond: {}, met: [], flags: {}, daily: {}, feats: [], bestRating: 0,
   opts: { music: .6, sfx: .8, speed: 1, motion: !matchMedia('(prefers-reduced-motion: reduce)').matches, text: 1 },

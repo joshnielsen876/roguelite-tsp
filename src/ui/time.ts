@@ -20,3 +20,12 @@ export const litArt = (bg: string, time: Time = app.time) => LIGHT[bg]?.[time] ?
 
 /** The hour moves with the walk: a route starts in the morning and brings the player home at dusk. */
 export const hourOfWalk = (walked: number, doors: number): Time => { const u = walked / Math.max(1, doors); return u < .3 ? 'morning' : u < .85 ? 'day' : 'dusk'; };
+
+/** The diner cooks the same thing on the same day of every week, so everybody who mentions supper agrees. */
+const MENU = ['roast chicken', 'vegetable soup', 'spaghetti', 'chicken pie', 'meatloaf', 'fried fish', 'beef stew'];
+const PIES = ['a cherry pie', 'an apple pie', 'a lemon pie', 'a rhubarb pie', 'a coconut pie'];
+/** June arrives on Thursday, March 14, 1968, and starts work the next morning. */
+export const dateOf = (days: number) => new Date(1968, 2, 14 + days);
+const days = () => (app.meta.flags.days ?? 0) + (app.time === 'morning' ? 1 : 0);
+export const supper = () => MENU[dateOf(days()).getDay()];
+export const pie = () => PIES[days() % PIES.length];

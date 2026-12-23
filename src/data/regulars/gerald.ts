@@ -1,3 +1,4 @@
+import { GERALD, lines } from '../opening';
 import type { Regular } from '../script';
 
 export const gerald: Regular = {
@@ -6,47 +7,18 @@ export const gerald: Regular = {
   acts: [0, 1, 2, 3],
   bg: 'bg_porch',
   miles: 1.2,
-  ask: 'A man in a bathrobe is standing on his front lawn with a road atlas.',
-  stay: 'Help him look',
-  leave: 'Wish him luck',
+  ask: 'A man is standing on his front lawn in his bathrobe. He looks worried.',
+  stay: 'Stop and help him',
+  leave: 'Tell him, and keep walking',
   greet: [
-    "gerald:0 Oh, excuse me. I'm sorry to bother you. Would you happen to know what street this is?",
+    "gerald:2 Excuse me. I'm sorry to bother you. Could you tell me what street this is?",
     "gerald:1 Oh, it's you. Oh, good. I wasn't sure anyone would be able to find it.",
     "gerald:0 Hello! I'm sorry about the walk. I know it's a bit out of the way.",
     "gerald:0 Hello again. I do have trousers on under this. I realize it doesn't look like it.",
     "gerald:0 There you are. Mind the hose, please, I've had two people over it already.",
   ],
   scenes: [
-    {
-      lines: [
-        "me: It's on my slip somewhere. Here.",
-        '(You show him the slip. He holds it next to the atlas.)',
-        "gerald:2 Ah. No. That's not it, then.",
-        "me: Not what?",
-        "gerald:0 Well, I live on Cutler Street. Number twenty-two. And this is twenty-two, you can see the number there, I put it up myself. So the house is right.",
-        'me: But not the street.',
-        "gerald:0 No. No, that's the part I can't work out.",
-        "gerald:0 I came out for the paper and I thought, that's funny, the Nolans have painted. But it isn't the Nolans. It's some people called Reese. They were very nice about it.",
-        { pick: [
-          { say: "Are you sure it's your house?", then: ["gerald:0 Oh, yes. That's my chair in the window. That's my hose."] },
-          { say: 'Did you move lately?', then: ['gerald:0 Not that I know of. I think I\'d remember the truck.'] },
-        ] },
-        "gerald:0 I have the mortgage papers here, if you'd like to... no, I'm sorry, of course you don't. It's habit. I'm in insurance. Claims.",
-        "gerald:0 People never have the papers, you see. It'd save them so much trouble. So I'm careful with mine.",
-        'gerald:0 I telephoned the city. They have men digging out past the school, and the girl thought it might be to do with that. The numbering, or something along those lines.',
-        'me: That sounds right.',
-        "gerald:0 I expect so. Only the milkman was so late, and he looked terrible. He said he'd been everywhere. I gave him a cup of coffee and he drank it standing up.",
-        'me: Has it happened before?',
-        "gerald:2 It has, a bit. I don't like to make a fuss.",
-        "gerald:0 It's a good house, that's the thing. I wouldn't want you to think there was anything the matter with the house. It has a very dry basement.",
-        'me: It looks nice.',
-        "gerald:1 Oh, thank you. The shutters are new.",
-        '(A telephone starts ringing inside.)',
-        "gerald:0 That'll be Mrs. Vickers. She has a piano with water damage. She's put it down as a concert grand, and I've seen the photograph, and it's an upright.",
-        'me: Do you need to get that?',
-        "gerald:0 She lets it ring. What was the name of the street again? Could you write it down for me? I ought to tell the office.",
-      ],
-    },
+    { lines: lines(GERALD.beats) },
     {
       lines: [
         "gerald:0 Would you read this and tell me if it sounds rude?",
@@ -66,7 +38,7 @@ export const gerald: Regular = {
           { say: 'I think a dollar is fine.', then: ["gerald:0 That's what I thought. It's a lot of hills."] },
           { say: 'You could still go over.', then: ["gerald:0 I could. I could take him something. Do people still take a pie? I can't make a pie."] },
         ] },
-        "gerald:0 Mrs. Vickers has sent a second photograph, by the way. She's opened the lid. It's still an upright.",
+        "gerald:0 I work in insurance, you know. A Mrs. Vickers wants us to pay for her grand piano. She sent me a photograph of it, and it isn't a grand piano. It's an ordinary upright one.",
         "gerald:0 Are those brushes? I could do with something for the front step. It picks up mud, going around. I mean, it gets muddy.",
         '(He looks at three of them and buys the stiff one. He wants a receipt with the date on it.)',
         "me: What should I put for the address?",

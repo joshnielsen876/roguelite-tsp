@@ -3,6 +3,8 @@ const m = (name: string, role: string, art: string | string[], color: string, bi
 /** Art index 0 is the usual face, 1 is glad, and 2 is troubled. */
 export const CAST: Record<string, Member> = {
   me: m('You', 'Salesperson', 'rookie', '#35c2b4', ''),
+  /** The first customer. Her name is whatever the door says. */
+  buyer: m('Customer', 'First customer', ['cust1-2'], '#ff5f58', ''),
   marge: m('Marge Okonkwo-Bell', 'Dispatcher', 'marge', '#ffb52e', "Marge runs the office and answers both of the telephones. She'll want to know if you've eaten. She's usually looking for the stapler."),
   dutch: m('Dutch Vandermeer', 'Salesman', 'dutch', '#c98a55', "Dutch has been selling door to door longer than anybody else here. He's usually in the window booth with a piece of pie. He can't stand the new interchange, and he'll tell you about it."),
   priya: m('Vasanti Gokhale', 'Auditor', 'priya', '#c06adf', "Miss Gokhale goes over everybody's expenses. She's very polite about it, and she really does read every receipt. She likes them folded."),
@@ -44,25 +46,46 @@ export const CAST: Record<string, Member> = {
   basho: m('Matsuo Basho', 'Poet', ['fellow-2'], '#b28be8', "He's walked an awfully long way, and he writes down what he sees. He'll want to know what you do about blisters."),
 };
 export const CUSTOMER_ART = ['cust1-0', 'cust1-1', 'cust1-2', 'cust2-0', 'cust2-1', 'cust2-2', 'cust3-0', 'cust3-1', 'cust3-2', 'cust4-0', 'cust4-1', 'cust4-2', 'cust5-0', 'cust5-1', 'cust5-2', 'cust6-0', 'cust6-1', 'cust6-2'];
-/** What each generated customer says at the door. The order matches CUSTOMER_ART. */
+/** What each of them says the first time: why they sent in a card. */
+export const CUSTOMER_FIRST: string[] = [
+  "I sent in the card! We're out of clean bottles, and he's going to wake up any minute.",
+  "You're the one from the magazine! I need something for my boots.",
+  "Oh, it's you! That pot is as good as new.",
+  "I found your card in a magazine. Have you got anything that would clean a guitar?",
+  "I'm the one who wrote. I need a very soft brush, for the lens on my telescope.",
+  "I sent the card on Monday, and here you are. I need a brush for flour.",
+  "You came for the card? Good. I need a stiff one, for my chopping block.",
+  "I wrote to you about a brush for a birdcage. He makes an awful mess.",
+  "I sent you a card! The baby's coming in May, and I haven't got one bottle brush.",
+  "My mom sent the card. She says to get the one for bathtubs.",
+  "I mailed you that card weeks ago. I need something for my white shoes.",
+  "You must be here about my card. I need something small. These chess pieces collect dust.",
+  "I wrote to you! I need a brush that doesn't mind getting hot.",
+  "I sent in for a good hard brush. It's for mud. There's a lot of mud here.",
+  "I sent the card before I knew the date of the wedding! Come in, I need a clothes brush.",
+  "I wrote in about a brush for a felt hat. I've only got the one hat.",
+  "I filled out the card myself. I would like the smallest brush that you make, please.",
+  "I sent you a card about dog hair. It's my sister's dog, and it's my good sofa.",
+];
+/** What each customer says after that. The first two lines show that the sale went well and that people come back. The third is a sign that the streets are getting longer. */
 export const CUSTOMER_LINES: string[][] = [
-  ["Could you hold him? Just for a second. I've got glue on my hands.", "Shh, he only just went down. Come around the side.", "It says four screws, and I've got five. Does yours come put together?"],
-  ["Come in, come in! I knew a fella who had one just like that. Sit down.", "What's that? Speak up, I've got the radio on.", "My wife always bought two, so give me two."],
-  ["Oh, thank God, a person. Come in. Do you want a drink?", "Harold says we have one already. Harold's never touched it.", "I'd take you to lunch, but I've got these things in my hair till two."],
-  ["My mom's at work. I've got four dollars, what can I get for that?", "Do you know how to tune one of these? It keeps going flat.", "There's a march on Saturday, if you're not doing anything. You can bring the case."],
-  ["Careful of the tripod. I just got it lined up.", "Is it supposed to cloud over tonight? The paper said clear.", "Sorry, I only got up a little while ago. I was out with the telescope."],
-  ["You're too thin. Wait there, I've got parathas on the stove.", "I brought this rolling pin all the way from Poona. Is yours made that well?", "My grandson did the shopping, and he got the wrong lentils. Look at these."],
-  ["You know that commercial with the old dog? I had to leave the room.", "Let me wipe my hands. Okay. Can I see the stiff one?", "Take a couple of chops with you. Go on, I cut too many."],
-  ["Keep your fingers away from him. He had a piece out of the mailman.", "Forty years at sea, and I never had a decent brush the whole time.", "He's saying hello. He says it to the toaster, too."],
-  ["Ooh, he kicked. He does that every time somebody rings the bell.", "We're painting the nursery. Does this look yellow to you, or green?", "I'm having a pickle. Do you want one? There's a whole jar."],
-  ["My mom's in the tub. Are you an astronaut?", "I can't come out. I don't fit through the door in this.", "Do you have a brush for rockets? It can't be a wet one. It's cardboard."],
-  ["I just got off. I'm about asleep standing up, but go ahead.", "Thanks for not leaning on the bell. The paper boy leans on the bell.", "I'm on nights till June. Could you come around the back next time?"],
-  ["Come in. Do you play? My nephew moved away, and he was the only one who did.", "One moment. I've been looking at this bishop since breakfast.", "I'll take it. Put it down over there, please, away from the board."],
-  ["Don't touch the doorknob! Sorry. Use your sleeve.", "What's inside it? Can I take it apart? I'd pay for it first.", "Do you smell smoke? Hang on. Stay there."],
-  ["This is Loretta. She's not supposed to be in the house, so don't say anything.", "Seems like a longer walk to the back field this year. Could be my knees.", "Would that take mud off? She tracks it all over the kitchen."],
-  ["Is that the car? Oh, you're not the car. Come in, I'm going crazy up here.", "Do you have a pin? Any kind of pin. I'll buy whatever you want.", "I've got ten minutes, and they're all downstairs arguing about the flowers."],
-  ["Hang on, let me finish this one. It's only got the two verses.", "I sold saddles for years. You look like you could use a chair.", "My wife likes me to play it outside. Do you know “Shenandoah”?"],
-  ["How many bristles does it have? You can say approximately.", "May I have a receipt? I keep all my receipts.", "My father's napping. I can sign for things, I've done it before."],
-  ["It's for my sister's dog. He's about that big. Do you think it's too long?", "You walked up? The elevator's been out since New Year's. Sit down.", "Hold this yarn a second. No, up a little. Okay, what've you got?"],
+  ["That brush got into every bottle we have. I slept for four hours!", "Could I order one more? My sister's having a baby too.", "My sister used to walk over here. Now she has to take the bus."],
+  ["I polished my boots, and my wife asked me who I was. Give me another one.", "I'd like one to send to my brother. He'll never buy one himself.", "I used to walk to the barber and back before lunch. I don't get back until two now."],
+  ["I'm not burning anything these days, but I'd like a spare. You never know.", "I told the whole street about you. I hope you like coffee.", "My friend across the way says she still lives across the way. Well, I can't see her house anymore."],
+  ["The guitar looks brand new. My mom wants a brush for the piano now.", "Two of my friends want one. Can I sign for all three?", "I was late for school all week. I leave at the same time, and I walk the same way."],
+  ["I can see the moon perfectly now. Do you have one for the eyepiece?", "I need another one. I dropped the first one off the roof.", "The stars are all where they should be. It's the houses that I'm not sure about."],
+  ["No more flour on the floor! Now I want one for the shelves.", "My daughter used mine and took it home. So I need another.", "My daughter lives four streets away. It was three when she moved in."],
+  ["Best brush I ever had for a chopping block. Give me two for the shop.", "A customer saw mine and wanted it. So here I am, buying another.", "I used to deliver on foot. I had to buy a van."],
+  ["The birdcage is clean, and he hates it. I'll take another one.", "He ate the handle. Do you have one made of metal?", "I can hear the harbor from my bed. At least, I could until this winter."],
+  ["All of the bottles are ready. Now I need something for the crib.", "My mother wants one just like it. She says I have to order it for her.", "The hospital used to be ten minutes from here. My husband timed it again, and he won't tell me."],
+  ["The bathtub is so clean that I have to take a bath now. Mom wants another one.", "Do you have a brush for a space helmet? I have my own money.", "I can't hit my friend's house with a paper airplane anymore. I used to do it every time."],
+  ["Everybody at the hospital asked how I got my shoes so white. I need three more.", "I'd like one to keep at work, if you still have them.", "I walk home from work every night. I was sure that it used to be shorter."],
+  ["My chess pieces are all clean. Now I would like one for the clock.", "I lent mine to a neighbor, and I don't think I'm getting it back. One more, please.", "My friend and I play by mail now. He lives on the next street, but it takes so long to get there."],
+  ["It didn't melt! Can I have another one? I have a bigger experiment.", "I took it apart to see how it works. So I need a new one.", "I measured my street twice, and I got two different answers. I don't make mistakes like that."],
+  ["The mud came right off. Now I need one for the truck.", "My neighbor wants one. I said I'd order it for him, since you're here.", "It's a longer walk to my back field this year. I thought it was my knees."],
+  ["The dress was perfect, and nobody saw a speck on it. I'll take one for his suit.", "I'm sending thank-you presents. Could I order six?", "Half of the guests got here late. Every one of them said that the drive was longer than they remembered."],
+  ["The hat looks fine. Now I'm embarrassed about the boots.", "I'd like one for my wife. She has four hats.", "I used to be able to hear the train from this porch. They tell me it still runs."],
+  ["Yours was the right size. I would like another, in case I lose it.", "I am saving up for the big one. Today I would like the small one again, please.", "It was 212 steps to my school in the fall. Now it is 260. I counted twice."],
+  ["There isn't one hair on that sofa. I'd like one for the car.", "My sister wants to know where I got it. Put her down for one.", "My sister says I never visit. I do! It just takes me all day now."],
 ];
 export const TROUBLED = 2;

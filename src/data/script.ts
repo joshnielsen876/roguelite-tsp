@@ -25,7 +25,7 @@ export interface Regular {
 /** A talk at the Depot between runs. It waits for `runs` finished runs and for `needs`. */
 export interface Chat { runs?: number; needs?: string; lines: Line[]; tenure?: number; flag?: string; time?: Time }
 /** A short scene at the Depot at the end of a day's route. `after` is how many days the player has worked in total. */
-export interface Evening { after: number; needs?: string; bg?: string; lines: Line[]; flag?: string; time?: Time }
+export interface Evening { after: number; needs?: string; /** The scene is skipped when this flag is set. */ unless?: string; bg?: string; lines: Line[]; flag?: string; time?: Time }
 export interface Resident { id: string; chats: Chat[]; evenings: Evening[]; idle: string[] }
 
 export interface Choice { text: string; note?: string; need?: { money?: number; lev?: number; standing?: number; products?: number }; result: Line[]; gift?: Gift & { product?: string; lose?: boolean; reveal?: boolean } }

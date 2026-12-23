@@ -127,7 +127,9 @@ function startTerritory(run: Run, node: MapNode, regulars: { id: string; name: s
 export const AUDIT_NAMES: Record<AuditId, string> = { quarterly: 'The Quarterly Review', race: 'Straightline Direct', toll: 'The Toll Authority', stretch: 'The Stretch', closing: 'The Closing' };
 
 export function allowanceOf(run: Run, allowPct: number): number {
-  return run.t!.par * (run.allowPct + allowPct / 100) * (1 - [0, .06, .12][run.wager]);
+  const x = run.t!.par * (run.allowPct + allowPct / 100) * (1 - [0, .06, .12][run.wager]);
+  // In town the limit is a whole number of blocks.
+  return run.act || run.circuit ? x : Math.ceil(x - 1e-6);
 }
 /** Finishing up to this share over the allowance is forgiven. */
 export const graceOf = (run: Run) => { const b = run.products.find(h => h.id === 'beads'); return b ? PRODUCT.beads.v[b.lvl] / 100 : 0; };
@@ -193,7 +195,7 @@ export function stockShop(run: Run) {
 }
 export const MAX_FAVORS = 3;
 export function buy(run: Run, it: ShopItem, pick = 0): string | null {
-  if (it.sold) return 'It is already sold.'; if (run.money < it.price) return `You need $${it.price - run.money} more Commission.`;
+  if (it.sold) return 'It is already sold.'; if (run.money < it.price) return `You need $${it.price - run.money} more.`;
   if (it.kind === 'product') { if (!gain(run, it.id)) return 'Your sample case is full. Sell something first.'; }
   else if (it.kind === 'favor') { if (run.favors.length >= MAX_FAVORS) return 'You can be owed three favors at most.'; run.favors.push({ id: it.id, used: false }); }
   else if (it.kind === 'tuneup') { const h = run.products[pick]; if (!h || h.lvl >= 2) return 'That product cannot be improved any further.'; h.lvl++; }

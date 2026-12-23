@@ -39,7 +39,7 @@ export const odalys: Resident = {
         'me: Nearly four.',
         "odalys:0 It can't be. I sat down right after breakfast.",
         "odalys:0 I used to work for the Bureau. Weights, Measures, and it goes on, it's a long name. They rang a bell for lunch. I hated that bell. So now I don't have a bell, and I don't have lunch either.",
-        "me: The diner's open. I think it's meatloaf.",
+        "me: The diner's open. I think it's {supper} tonight.",
         "odalys:0 Would you get me some? I'd go, but if I get up the wind's going to have all this. I'll pay you. I've got money somewhere.",
         "odalys:0 And bring me what you do next week, when you've done it. I want to see how you go around the quarry.",
         "odalys:0 And ask Walt for napkins! The plain ones, the ink runs on the other ones.",

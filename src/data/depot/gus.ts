@@ -1,3 +1,4 @@
+import { GUS, lines } from '../opening';
 import type { Resident } from '../script';
 
 export const gus: Resident = {
@@ -11,34 +12,6 @@ export const gus: Resident = {
     "gus:0 You didn't see a half-inch socket anywhere, did you?",
   ],
   chats: [
-    {
-      time: 'dusk',
-      lines: [
-        '(There is a man in coveralls behind the desk. He is taking a big brass pipe apart.)',
-        'gus:0 Marge? Hand me the flat one.',
-        "me: I'm not Marge. This one?",
-        "gus:0 That's it. Thanks. Gus.",
-        'me: {name}. I just started.',
-        'gus:0 Okay.',
-        '(He works for a while.)',
-        'me: What is it?',
-        "gus:0 Pneumatic tube. You know how they've got them in a department store, for the money? Same thing. You put your paper in a can, you put the can in, it goes up to head office.",
-        'me: How far is that?',
-        "gus:0 Couldn't tell you. You send one Monday and it's back Wednesday. That's a lot of pipe.",
-        "gus:0 It's a good system. It's all your seals. You get one bad seal, and the can sits there. Fella before me used leather. I use rubber, I cut them out of inner tubes.",
-        "gus:0 Don't put your lunch in it.",
-        { pick: [
-          { say: 'Did somebody do that?', then: ['gus:0 Toby. Tuna fish.', 'me: Did they send it back?', 'gus:0 No. They sent a form.'] },
-          { say: 'Can I see it go?', then: ["gus:0 I can't send an empty. They get upset. Come by at five, she does the slips at five."] },
-        ] },
-        "gus:0 You'll be on foot to begin with. When Marge gives you more ground to cover, you come out back and see me, and I'll find you something with wheels.",
-        "me: I'm not a very good driver.",
-        "gus:0 That's all right. It doesn't go very fast.",
-        'gus:0 Try that hatch. Pull it. Does it stick?',
-        'me: A bit.',
-        'gus:0 Yeah. Give me the flat one again.',
-      ],
-    },
     {
       runs: 3,
       lines: [
@@ -91,8 +64,9 @@ export const gus: Resident = {
     },
   ],
   evenings: [
+    { after: 5, time: 'dusk', bg: 'bg_yard', lines: lines(GUS.beats) },
     {
-      after: 5,
+      after: 9,
       time: 'dusk',
       lines: [
         '(Gus is at the counter with a radio, a cup of coffee and a boiled egg. There is a ball game on.)',
@@ -111,7 +85,7 @@ export const gus: Resident = {
         "gus:0 Bring in Tully. He's got a lousy temper, but he throws strikes. Lupe can't stand him. She met him at a car wash.",
         '(Ball four. Somewhere in the crowd, a man is selling peanuts.)',
         { pick: [
-          { say: 'Gus, is the hot tap supposed to be cold?', then: ["gus:0 Which room? Four? I'll look at it. That was the fella before me, he was left-handed."] },
+          { say: 'Gus, why is the hot tap cold?', then: ["gus:0 Which room? Four? I'll look at it. That was the fella before me, he was left-handed."] },
           { say: "Couldn't you fix the ice machine?", then: ["gus:0 I could fix it with a butter knife. It's got a sticker on it. If I open it up, the guarantee's no good.", "gus:0 Marge wants the guarantee. So I leave it alone. It's driving me nuts."] },
         ] },
         '(The radio says something about the bullpen.)',

@@ -113,7 +113,7 @@ export const lorraine: Regular = {
           { say: "You could stop reading it.", then: ["lorraine:0 I could. No, I can't, I'd just sit here all day wondering. Would you? I'd call up Vern's wife, is what I'd do."] },
           { say: 'You could skip to the end and check.', then: ["lorraine:0 Who does that? Do you do that?", 'me: Sometimes.', 'lorraine:0 Hon.'] },
         ] },
-        "lorraine:0 Did you eat? I've got half a meatloaf sandwich. It's from the diner, I didn't make it.",
+        "lorraine:0 Did you eat? I've got half a ham sandwich. It's from the diner, I didn't make it.",
         "me: Half would be good.",
         "lorraine:0 What do you do for lunch, usually? Out there?",
         "me: I find a wall to sit on.",

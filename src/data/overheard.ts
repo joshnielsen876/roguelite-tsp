@@ -21,7 +21,7 @@ export const OVERHEARD: Overheard[] = [
   { says: [['priya', 'Marge, does this say seven or one?'], ['marge', 'Let me see. Oh, I wrote that. I have no idea.']] },
   { says: [['ignatius', 'Good morning, Miss Gokhale. Good morning, Marge.'], ['marge', 'You said good morning already, honey.'], ['ignatius', 'I went out and came in again.']], when: 'day' },
   { says: [['ignatius', 'Nine is not on its hook.'], ['marge', 'Nine is in the door, Ignatius.'], ['ignatius', 'Ah. Yes. I left it for them.']] },
-  { when: 'evening', says: [['marge', 'Are you still here? Go and eat.'], ['priya', 'I have two more columns.'], ['marge', "They'll keep. The soup won't."]] },
+  { when: 'evening', says: [['marge', 'Are you still here? Go and eat.'], ['priya', 'I have two more columns.'], ['marge', "They'll keep. Supper won't."]] },
   { says: [['gus', 'Come on. Come on, you had it a minute ago.']] },
   { says: [['gus', "Now where's the ten? I just had the ten."], ['meander', 'You are standing on it.'], ['gus', 'Thanks.']] },
   { when: 'day', says: [['meander', 'It might rain.'], ['gus', 'The radio says no.'], ['meander', 'Well, the radio is indoors.']] },

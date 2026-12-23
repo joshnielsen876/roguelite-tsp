@@ -1,3 +1,4 @@
+import { EDNA, lines } from '../opening';
 import type { Regular } from '../script';
 
 /**
@@ -10,11 +11,11 @@ export const edna: Regular = {
   acts: [0],
   bg: 'bg_porch',
   miles: 1.5,
-  ask: 'She holds the screen door open with her hip. You can smell coffee.',
+  ask: 'Edna holds the door open for you.',
   stay: 'Come in for coffee',
-  leave: 'Just get the signature',
+  leave: 'Not today, thank you',
   greet: [
-    "edna:0 You'll be from the brushes. I don't need any, I'll tell you that now so you're not standing there waiting for it. Do you want some coffee?",
+    "edna:1 You must be from the brush company! I'm Edna Kowalczyk. I don't need any brushes, but I've just made coffee. Would you like some?",
     "edna:1 Oh, it's you. Wipe your feet, I've just done the floor.",
     "edna:0 It's open! Give it a push. He's only barking because he can't see who it is.",
     "edna:0 I wondered if you'd be by. Come in, come in, you're letting the flies in.",
@@ -24,50 +25,7 @@ export const edna: Regular = {
   ],
   scenes: [
     // 1. The first visit
-    {
-      lines: [
-        "edna:0 Give me your coat. No, don't use the hook, the hook comes out of the wall. I'll put it over the chair.",
-        'biscuit:0 (A wiry little dog comes out from under the table and barks at your sample case.)',
-        "edna:0 Biscuit! That's enough. He's not usually this bad. Somebody gave him a lamb bone at the church supper, and he's had a stomach since Sunday.",
-        'me: Does he bite?',
-        'edna:0 He bit the man from the gas. But that man stepped right over him.',
-        "edna:0 Sit, sit. You can move the newspaper.",
-        '(The table is laid for two. She gets a third cup down from the cupboard and puts it in front of you.)',
-        'me: Is somebody coming?',
-        'edna:0 Hm? No. Do you take milk?',
-        "edna:0 It wants another minute. You can hear it, it gets going and then it stops, and then you're supposed to leave it alone a bit. I never know how long a bit is.",
-        "edna:0 My daughter sent me a jar of the instant. She means well, she's very busy. I did try it. I think it went to the rummage sale.",
-        "edna:0 Now, who are you? They had a tall fellow doing this street. He had a cough.",
-        "me: I'm {name}. It's my first week.",
-        "edna:1 Your first week! And they gave you Larch Lane? Everybody says it's out of the way. The bread man quit coming. He said it got so it wasn't worth the gas.",
-        'edna:0 What did you do before this?',
-        'me: I sold shoes. I was on the counter.',
-        "edna:1 Did you! Then you can tell me something. Look at this. Is that foot bigger than that one?",
-        '(She sticks both feet out in front of her. She has on brown slippers.)',
-        { pick: [
-          { say: 'The left one, a little.', then: ["edna:1 I knew it. I've been telling the girl at the shoe store that for years, and she says it's my stockings."] },
-          { say: 'They look about the same to me.', then: ["edna:0 That's what the doctor says. Well, the left one hurts."] },
-          { say: "I'd need the metal thing to be sure.", then: ["edna:1 Oh, the metal thing! I always liked that. It's so cold."] },
-        ] },
-        "edna:0 There, it's stopped. Now, where are your people?",
-        { pick: [
-          { say: 'Not far. A couple of hours on the bus.', then: ["edna:0 Oh, I don't care for the bus. They've turned the seats sideways. You sit there the whole way looking at some man's belt."] },
-          { say: 'A long way off. I should write to them.', then: ["edna:0 Oh, you should. They worry. If it's stamps, I've got stamps, they're in the drawer with the string."] },
-          { say: 'We moved around a lot.', then: ["edna:0 That must have been hard on your mother. I've only moved the once, and I still can't find my good scissors."] },
-        ] },
-        '(She pours yours, and then her own.)',
-        "edna:0 You'll have seen the fence, coming up. That's Mr. Petrie. He bought all the boards for that side, and now he's come up short.",
-        "edna:0 He says it's the lumberyard. He was out there on his knees with a piece of string for an hour. He's not a young man.",
-        'me: Maybe he measured it wrong.',
-        "edna:0 He was a bricklayer. I wouldn't say that to him.",
-        "edna:0 Is that all right? I put an eggshell in. Mrs. Ostrander next door thinks it's the pot, she went and bought the same pot.",
-        "me: I'm supposed to show you the catalog.",
-        '(She gets her glasses and looks at every page. It takes a while.)',
-        "edna:0 No. They're nice, though. I didn't know there were that many.",
-        "edna:0 Is he at your shoelace? Biscuit. Get out of there. That's the last thing he needs, with his stomach.",
-        "edna:0 Now, you want me to sign something, don't you? I had a pen here a minute ago. Is it by you? Look under the paper.",
-      ],
-    },
+    { lines: lines(EDNA.beats) },
     // 2. The teaspoon
     {
       lines: [

@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
   await p.addInitScript(who => { if (!localStorage.getItem('lastmile.meta')) localStorage.setItem('lastmile.meta', JSON.stringify({ v: 1, runs: 0, tenure: 200, unlocked: ['june', 'tidy', 'opinion', who], person: who, opts: undefined })); }, person);
   await p.goto(url + '#test'); await p.waitForFunction(() => globalThis.app?.meta, null, { timeout: 20000 }); await p.waitForTimeout(300);
   const shot = {}; const S = async (k, n = 1) => { shot[k] = (shot[k] || 0) + 1; if (shot[k] <= n) { await p.waitForTimeout(450); await p.screenshot({ path: `${out}/${k}-${shot[k]}.jpg`, type: 'jpeg', quality: 88 }); } };
-  await p.evaluate(() => { app.meta.opts.speed = 6; app.meta.opts.motion = false; document.documentElement.classList.add('still'); app.go('depot'); });
+  await p.evaluate(() => { app.meta.opts.speed = 6; app.meta.flags.prologue = 1; app.meta.opts.motion = false; document.documentElement.classList.add('still'); app.go('depot'); });
   const end = Date.now() + secs * 1000; const log = []; let last = '', same = 0;
   while (Date.now() < end && !errs.length) {
     if (process.env.RELOAD && Math.random() < .06 && await p.evaluate(() => !!app.run)) { await p.reload(); await p.waitForTimeout(350); const c = await p.$('text=Continue'); if (!c) { errs.push('No Continue button after a reload'); break; } await c.click(); shot.reloads = (shot.reloads || 0) + 1; await p.waitForTimeout(150); continue; }

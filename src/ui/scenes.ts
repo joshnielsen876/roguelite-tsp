@@ -2,22 +2,27 @@ import { app, click } from '../app';
 import * as audio from '../audio';
 import type { Stop } from '../core/types';
 import { PERSON, slotsOf } from '../core/run';
-import { CAST, CUSTOMER_ART, CUSTOMER_LINES } from '../data/cast';
+import { CAST, CUSTOMER_ART, CUSTOMER_FIRST, CUSTOMER_LINES } from '../data/cast';
 import { REGULAR, type Gift, type Scene } from '../data/regulars';
 import type { Line, Time } from '../data/script';
 import { PHONE } from '../data/story';
-import { $, h, img, mi, wait } from './dom';
-import { litArt } from './time';
+import { $, far, h, img, wait } from './dom';
+import { litArt, pie, supper } from './time';
+import { LEVERAGE_CARD, SALE, lines as beats } from '../data/opening';
+import { modal } from './settings';
 
 export const cast = (id: string) => { if (id !== 'me') return CAST[id]; const p = PERSON[app.run?.person ?? app.meta.person] ?? PERSON.june; return { ...CAST.me, name: p.name.split(' ')[0], art: p.art === 'rookie' ? CAST.me.art : [p.art] }; };
 export const face = (id: string, f = 0) => { const a = cast(id).art; return a[Math.min(f, a.length - 1)] ?? a[0]; };
-export function meet(id: string) { if (id === 'me' || app.meta.met.includes(id)) return; app.meta.met.push(id); if (app.meta.met.length >= 25) app.feat('rolodex'); }
+export function meet(id: string) { if (id === 'me' || id === 'buyer' || app.meta.met.includes(id)) return; app.meta.met.push(id); if (app.meta.met.length >= 25) app.feat('rolodex'); }
 
 /** The first name of whoever the player is playing. */
 const myName = () => PERSON[app.run?.person ?? app.meta.person]?.name.split(' ')[0] ?? 'June';
+/** Fills in the words that depend on the day or on what the player has done. */
+export const fill = (s: string) => s.replace(/\{(\w+)\}/g, (all, k: string) => k === 'name' ? myName() : k === 'supper' ? supper() : k === 'pie' ? pie() : words[k] ?? all);
+export const words: Record<string, string> = {};
 /** How long the voice rests after a character, in ticks. People breathe at commas and stop at full stops. */
 const rest = (text: string, k: number) => { const c = text[k - 1], n = text[k]; if (n !== undefined && !/[\s”’)]/.test(n)) return 0; return /[.!?…]/.test(c) ? 16 : /[,;:]/.test(c) ? 7 : 0; };
-interface TalkOptions { bg: string; lines: Line[]; choices?: { text: string; note?: string; off?: string }[]; title?: string; who?: string; time?: Time; /** Leaves the place behind the talk on the screen. */ over?: boolean }
+interface TalkOptions { bg: string; lines: Line[]; choices?: { text: string; note?: string; off?: string }[]; title?: string; who?: string; time?: Time; /** Leaves the place behind the talk on the screen. */ over?: boolean; /** Keeps the player's own portrait off the screen, for scenes seen through their eyes. */ alone?: boolean }
 
 /** Plays lines over a background, visual novel style. Resolves with the index of the chosen option, or -1 when there are no options. */
 export function talk(o: TalkOptions): Promise<number> {
@@ -36,7 +41,7 @@ export function talk(o: TalkOptions): Promise<number> {
     const put = (el: HTMLElement, art: string) => { if ($('img', el)?.getAttribute('data-a') === art) return; const n = img(art); n.setAttribute('data-a', art); el.replaceChildren(n); };
     const parse = (raw: string) => {
       const m = /^(\w+)(?::(\d))?:? ([\s\S]*)$/.exec(raw), who = !raw.startsWith('(') && m && CAST[m[1]] ? m[1] : '';
-      return { who, face: +(who && m![2] || 0), text: (who ? m![3] : raw.replace(/^\(([\s\S]*)\)$/, '$1')).replaceAll('{name}', myName()) };
+      return { who, face: +(who && m![2] || 0), text: fill(who ? m![3] : raw.replace(/^\(([\s\S]*)\)$/, '$1')) };
     };
     const finishLine = () => { clearInterval(typing); typing = 0; text.textContent = full; after(); };
     const next = () => {
@@ -48,7 +53,7 @@ export function talk(o: TalkOptions): Promise<number> {
       const l = parse(raw); full = l.text; said.push({ who: l.who, text: full });
       if (l.who) {
         meet(l.who); const c = cast(l.who); name.textContent = c.name; name.style.background = c.color;
-        put(l.who === 'me' ? left : right, face(l.who, l.face)); left.classList.toggle('dim', l.who !== 'me'); right.classList.toggle('dim', l.who === 'me');
+        if (l.who !== 'me' || !o.alone) put(l.who === 'me' ? left : right, face(l.who, l.face)); left.classList.toggle('dim', l.who !== 'me'); right.classList.toggle('dim', l.who === 'me');
       }
       name.hidden = !l.who; text.classList.toggle('aside', !l.who); more.hidden = true;
       if (!app.meta.opts.motion) return finishLine();
@@ -60,7 +65,7 @@ export function talk(o: TalkOptions): Promise<number> {
       const up = queue[0];
       if (up && typeof up !== 'string') {
         opts.classList.add('replies');
-        offer(up.pick.map(p => h('button', { onclick: click(e => { e.stopPropagation(); queue.shift(); queue.unshift(...p.then); said.push({ who: 'me', text: p.say }); opts.replaceChildren(); opts.classList.remove('replies'); put(left, face('me')); next(); }) }, p.say)));
+        offer(up.pick.map(p => h('button', { onclick: click(e => { e.stopPropagation(); queue.shift(); queue.unshift(...p.then); said.push({ who: 'me', text: p.say }); opts.replaceChildren(); opts.classList.remove('replies'); if (!o.alone) put(left, face('me')); next(); }) }, p.say)));
       } else if (!queue.length && o.choices) offer(o.choices.map((c, k) => h('button', { disabled: !!c.off, onclick: click(e => { e.stopPropagation(); end(k); }) }, h('b', {}, c.text), c.off || c.note ? h('small', {}, c.off ?? c.note) : null)));
       else more.hidden = false;
     };
@@ -78,7 +83,7 @@ export function talk(o: TalkOptions): Promise<number> {
       else if (e.key === 'Tab') { const b = [...root.querySelectorAll<HTMLElement>('button:not([disabled])')].sort((p, q) => +opts.contains(q) - +opts.contains(p)); e.preventDefault(); const q = b.indexOf(document.activeElement as HTMLElement); b[(q + (e.shiftKey ? -1 : 1) + b.length) % b.length]?.focus(); }
     };
     root.addEventListener('click', () => { audio.unlock(); if (log) look(); else next(); });
-    addEventListener('keydown', key, true); document.body.append(root); (document.activeElement as HTMLElement | null)?.blur(); if (!o.over && !o.lines.every(l => typeof l === 'string' && l.startsWith('('))) { put(left, face('me')); left.classList.add('dim'); } if (o.who) put(right, face(o.who)); next();
+    addEventListener('keydown', key, true); document.body.append(root); (document.activeElement as HTMLElement | null)?.blur(); if (!o.over && !o.alone && !o.lines.every(l => typeof l === 'string' && l.startsWith('('))) { put(left, face('me')); left.classList.add('dim'); } if (o.who) put(right, face(o.who)); next();
   });
 }
 
@@ -99,21 +104,40 @@ export function nextScene(id: string): Scene | null {
   const left = r.scenes.filter((s, i) => !seen[`${id}#${i}`] && (!s.needs || s.needs.split(' ').every(k => seen[k]))); return left.find(s => s.needs) ?? left[0] ?? null;
 }
 let lastPop = 0;
+/** Which of the townspeople has the burned pot. */
+export const FIRST_BUYER = 2;
+/** The first house of the first day. The player makes the sale by hand, once. */
+async function firstSale(s: Stop) {
+  CAST.buyer.name = `Mrs. ${s.name}`; app.meta.flags.sale = 1; await wait(250);
+  await talk({ bg: 'bg_porch', lines: beats(SALE.beats) }); audio.sound.coin(); app.save();
+}
+/** Explains Leverage on a card, the first time that the player has any. */
+export async function firstLeverage() {
+  if (!app.run || app.run.leverage <= 0 || app.meta.runs > 1 || app.seen('intro-leverage')) return;
+  await card('ic_f-8', LEVERAGE_CARD.name, LEVERAGE_CARD.text); app.save();
+}
+/** A card that says one new thing. Resolves when the player has read it. */
+export const card = (icon: string, name: string, text: string, button = 'All right') => new Promise<void>(r => { audio.sound.win(); modal('intro', close => [img(icon, 'intro-art'), h('h2', {}, name), h('p', {}, text), h('button', { class: 'primary', 'data-first': true, onclick: click(() => { close(); r(); }) }, button)], false); });
 /** Arriving at a door. Regulars can be visited, and everyone else says a line on the way past. Returns the miles spent. */
 export async function doorScene(s: Stop, allowance: number): Promise<number> {
   const run = app.run!, meta = app.meta;
   if (!s.regular) {
-    if (s.person === undefined || meta.opts.speed >= 6) return 0; const now = performance.now(); if (now - lastPop < 1500) return 0; lastPop = now;
-    const L = CUSTOMER_LINES[s.person]; document.querySelectorAll('.pop').forEach(p => p.remove()); const el = h('div', { class: 'pop', 'aria-hidden': 'true' }, h('div', { class: 'pop-face' }, img(CUSTOMER_ART[s.person])), h('div', {}, h('b', {}, s.name), h('p', {}, L[(run.depth + s.id) % L.length]))); document.body.append(el); setTimeout(() => el.classList.add('gone'), 2300); setTimeout(() => el.remove(), 2600); return 0;
+    if (s.person === undefined) return 0;
+    if (!meta.flags.sale && meta.runs <= 1 && !run.act) { if (s.person === FIRST_BUYER) await firstSale(s); return 0; }
+    if (meta.opts.speed >= 6) return 0; const now = performance.now(); if (now - lastPop < 1500) return 0; lastPop = now;
+    // The first time, people say why they sent a card. After that they talk about whatever is going on.
+    const known = 'cust' + s.person, n = meta.flags[known] ?? 0, L = CUSTOMER_LINES[s.person], line = n ? L[(n - 1) % L.length] : CUSTOMER_FIRST[s.person]; meta.flags[known] = n + 1;
+    document.querySelectorAll('.pop').forEach(p => p.remove()); const el = h('div', { class: 'pop', 'aria-hidden': 'true' }, h('div', { class: 'pop-face' }, img(CUSTOMER_ART[s.person])), h('div', {}, h('b', {}, s.name), h('p', {}, line))); document.body.append(el); const hold = 1500 + line.length * 28; setTimeout(() => el.classList.add('gone'), hold); setTimeout(() => el.remove(), hold + 300); return 0;
   }
   const r = REGULAR[s.regular], first = !meta.bond[r.id]; meet(r.id); await wait(250);
-  const miles = run.person === 'arthur' ? 0 : r.miles * Math.max(.45, 1 - run.act * .13) * Math.min(1, allowance / 14);
-  const k = await talk({ bg: r.bg, lines: [r.greet[Math.min(r.greet.length - 1, first ? 0 : 1 + ((meta.bond[r.id] + run.depth) % Math.max(1, r.greet.length - 1)))], `(${r.ask})`], choices: [{ text: r.stay, note: miles ? `Costs ${mi(miles)} miles` : 'Costs nothing. You are a good listener.' }, { text: r.leave, note: 'Costs nothing' }] });
+  const cost = r.miles * Math.max(.45, 1 - run.act * .13) * Math.min(1, allowance / 14), miles = run.person === 'arthur' ? 0 : run.act ? cost : Math.ceil(cost);
+  const k = await talk({ bg: r.bg, lines: [r.greet[Math.min(r.greet.length - 1, first ? 0 : 1 + ((meta.bond[r.id] + run.depth) % Math.max(1, r.greet.length - 1)))], `(${r.ask})`], choices: [{ text: r.stay, note: miles ? `Adds ${far(miles)} to today` : 'Costs nothing. You are a good listener.' }, { text: r.leave, note: 'Adds nothing' }] });
   if (k !== 0) return 0;
   const sc = nextScene(r.id); const lines = sc ? sc.lines : r.after[(meta.bond[r.id] ?? 0) % r.after.length]; meta.bond[r.id] = (meta.bond[r.id] ?? 0) + 1;
   let gift: Gift = { lev: 1, ...(sc?.gift ?? {}) }; if (sc) { meta.flags[`${r.id}#${r.scenes.indexOf(sc)}`] = 1; if (sc.flag) meta.flags[sc.flag] = 1; }
   if (r.id === 'edna') { app.feat('coffee'); if (meta.bond.edna >= 10) { meta.flags.confidant = 1; app.feat('confidant'); } }
-  const said = give(gift); await talk({ bg: r.bg, who: r.id, time: sc?.time, lines: [...lines, `(${[gift.text, said].filter(Boolean).join(' ')})`] }); app.save(); return miles;
+  if (r.id === 'gerald') meta.flags.sawgerald = 1;
+  const said = give(gift); await talk({ bg: r.bg, who: r.id, time: sc?.time, lines: [...lines, `(${[gift.text, said].filter(Boolean).join(' ')})`] }); app.save(); await firstLeverage(); return miles;
 }
 export async function phoneScene(s: Stop) {
   const lines = PHONE[app.run!.depth % PHONE.length].map(l => typeof l === 'string' ? l.replaceAll('{customer}', s.name) : l);

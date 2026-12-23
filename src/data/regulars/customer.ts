@@ -217,7 +217,7 @@ export const customer: Regular = {
         'customer:2 Even with a truck?',
         'me: Even with a truck.',
         "customer:0 I don't know if I can do it backwards. I've never tried it backwards.",
-        "me: I have to go in a minute. It's meatloaf.",
+        "me: I have to go in a minute. It's {supper} tonight.",
         "customer:0 Is that good?",
         "me: It's all right. Walt puts too much pepper in it.",
       ],

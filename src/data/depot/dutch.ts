@@ -1,42 +1,18 @@
+import { lines, SUPPER } from '../opening';
 import type { Resident } from '../script';
 
 export const dutch: Resident = {
   id: 'dutch',
   idle: [
     "dutch:0 Well, hello there. Pull up a stool, if you've got a minute.",
-    "dutch:1 It's cherry today. I'd get a slice now, if I were you.",
+    "dutch:1 There's {pie} today. I'd get a slice now, if I were you.",
     'dutch:0 I was out by that new interchange. I had to go around it twice to get off.',
     'dutch:0 How are the feet? You want to change your socks at noon. People laugh, but you do.',
-    "dutch:0 Now, what was I going to tell you? It was about a mule. Well, it'll come back.",
+    "dutch:0 Did you try my way? Look at the last house. If it's far from everything else, that's the part to fix.",
     "dutch:0 I'm just having my coffee. You go on, don't let me keep you.",
   ],
   chats: [
-    {
-      time: 'dusk',
-      lines: [
-        "dutch:1 You're the new one! Marge said you were tall. Well, she said you might be tall. Sit down, sit down.",
-        "dutch:0 Dutch Vandermeer. Move that hat. It's nobody's, it's been here since New Year's.",
-        'me: {name}. Marge said you might have some advice for me.',
-        "dutch:0 Did she? I've got one piece. You go to whatever door is nearest. Then you look around, and you go to the nearest one from there.",
-        "me: That's all?",
-        "dutch:0 That's all of it. I've been on the road since 1934, and I never once stood on a corner scratching my head.",
-        { pick: [
-          { say: 'And it works?', then: ["dutch:0 I've about finished my route.", "me: Today's route?", 'dutch:0 No, no. The route. The one they gave me. Did you try the pie?'] },
-          { say: 'What if two are the same distance?', then: ['dutch:0 Now, that did happen to me, in Pella. I went to the one with the dog.', 'me: Why?', "dutch:0 I like dogs. He bit me, but I'd still go that way."] },
-        ] },
-        'me: Can I ask about the shoes?',
-        'dutch:0 Which shoes?',
-        'me: The ones around your neck.',
-        "dutch:0 Oh, these. They're my other pair. You always want another pair.",
-        'dutch:0 I knew this fella, Hal Brewster, he sold lightning rods. Big fella.',
-        'dutch:0 He only ever had the one pair of shoes, and he was crossing the river at Harlow, no, below Harlow, where the old mill was.',
-        "dutch:0 And there'd been a lot of rain that year. They'd lost the corn. My cousin lost his whole bottom field.",
-        'dutch:0 He raised hogs after that. He did all right with hogs.',
-        'me: What happened to Hal?',
-        "dutch:0 Oh, Hal's fine. He's at the coast with his sister.",
-        "dutch:0 You ought to eat something. Walt's cooking, he just won't come out and say so. And turn in early. The first day, your calves will talk to you.",
-      ],
-    },
+    { time: 'dusk', lines: lines(SUPPER.beats) },
     {
       runs: 2,
       lines: [
@@ -141,30 +117,7 @@ export const dutch: Resident = {
   ],
   evenings: [
     {
-      after: 1,
-      time: 'dusk',
-      lines: [
-        'dutch:1 There you are! I said to Walt, give it ten more minutes. How are the feet?',
-        { pick: [
-          { say: 'They hurt.', then: ["dutch:0 Sure they do. Take them off. The shoes. Nobody minds, there's only me in here."] },
-          { say: "Fine. It's my knuckles that hurt.", then: ["dutch:0 You're knocking too hard. You want to use the one finger, like this. Or some of them have a bell."] },
-        ] },
-        "dutch:0 It's meatloaf. He'll bring it. Did you sell anything?",
-        'me: Some. One lady wanted to tell me about her sister first.',
-        'dutch:0 Which was it, the sister with the gallbladder?',
-        'me: You know her?',
-        "dutch:0 No, no. There's just usually a gallbladder.",
-        'dutch:0 Now, did you go to the nearest one? Like I told you?',
-        'me: Mostly. Marge said to look at the whole map.',
-        'dutch:0 Well, Marge. Marge would look at the whole map to cross the street.',
-        '(Walt puts down two plates of meatloaf and goes back to the kitchen.)',
-        "dutch:0 Pass the ketchup when you're done. My first day, I sold a whisk broom to a man with one arm, and I spent the afternoon wondering if I should have carried it in for him.",
-        'me: Did he ask you to?',
-        "dutch:0 No, he didn't say anything about it. He said thank you. It was hot that day, I remember that. I should have asked him.",
-      ],
-    },
-    {
-      after: 6,
+      after: 7,
       time: 'night',
       lines: [
         "(There is a card table set up by the window. Marge and Dutch have a jigsaw most of the way done. It's a harbor with sailboats.)",

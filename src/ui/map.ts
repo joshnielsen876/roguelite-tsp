@@ -46,6 +46,10 @@ export class MapView {
   view = { x: 0, y: 0, s: 40 }; private W = 0; private H = 0; private dpr = 1;
   hover = -1; selected = -1; hoverLeg = -1; targets: number[] | null = null; drag: { leg: number; x: number; y: number; over: number } | null = null; ghost: number[] | null = null; preview: number[] | null = null;
   pawn: { x: number; y: number; face: number; art: string; bob: number; ride: string | null } | null = null; walkTrail: Pt[] = [];
+  /** What stop 0 looks like, and the color of a second route that is drawn beside the player's. */
+  homeArt = 'map_a-9'; homeSize = 2; ghostColor = '#57e6d2'; ghostBy = 4;
+  /** Stretches to compare: the ones to leave out in red, and the ones to walk instead in green. */
+  marks: { a: number; b: number; good: boolean; text: string }[] = [];
   floaters: Floater[] = []; bind = -1; showChords = false; doneIds = new Set<number>(); foldLine: { x: number; left: boolean } | null = null; motion = true; cursorPt: Pt | null = null;
   private raf = 0; private dirty = true; private stars: { x: number; y: number; r: number; p: number }[] = [];
   constructor(private pad: () => { l: number; t: number; r: number; b: number }) { this.el.className = 'map'; this.el.setAttribute('role', 'img'); }
@@ -61,7 +65,7 @@ export class MapView {
     const D = this.t.stops.map((_, i) => this.pos(i)); if (this.t.phone) D.push({ x: this.t.phone.x, y: this.t.phone.y }); const near = 2.6; x0 = Math.max(x0, Math.min(...D.map(q => q.x)) - near); x1 = Math.min(x1, Math.max(...D.map(q => q.x)) + near); y0 = Math.max(y0, Math.min(...D.map(q => q.y)) - near); y1 = Math.min(y1, Math.max(...D.map(q => q.y)) + near);
     const s = Math.min(w / (x1 - x0), hh / (y1 - y0)); this.view = { s, x: p.l + (w - s * (x1 - x0)) / 2 - x0 * s, y: p.t + (hh - s * (y1 - y0)) / 2 - y0 * s };
   }
-  set(t: Territory, m: Matrix) { this.t = t; this.m = m; this.layout(); this.dirty = true; const r = new Rng(t.seed + 'st'); this.stars = Array.from({ length: 170 }, () => ({ x: r.next(), y: r.next(), r: r.range(.5, 1.7), p: r.range(0, 6) })); this.el.setAttribute('aria-label', `Map of ${t.name} with ${t.stops.length - 1} doors`); }
+  set(t: Territory, m: Matrix) { this.t = t; this.m = m; this.layout(); this.dirty = true; const r = new Rng(t.seed + 'st'); this.stars = Array.from({ length: 170 }, () => ({ x: r.next(), y: r.next(), r: r.range(.5, 1.7), p: r.range(0, 6) })); this.el.setAttribute('aria-label', `Map of ${t.name} with ${t.stops.length - 1} houses`); }
   X(x: number) { return this.view.x + x * this.view.s; } Y(y: number) { return this.view.y + y * this.view.s; }
   pos(i: number): Pt { const s = this.t.stops[i]; return this.t.nodes[s.node]; }
   world(px: number, py: number): Pt { return { x: (px - this.view.x) / this.view.s, y: (py - this.view.y) / this.view.s }; }
@@ -138,7 +142,7 @@ export class MapView {
     for (const fp of t.freePairs) { const [a, b] = fp.split('-').map(Number); g.strokeStyle = '#ff6a5a'; g.lineWidth = 3; g.setLineDash([2, 7]); this.trace(g, [this.pos(a), this.pos(b)]); g.stroke(); g.setLineDash([]); }
     if (t.phone?.stop) { const x = this.X(t.phone.x), y = this.Y(t.phone.y), R = s * 1.35; g.strokeStyle = '#ffb52e'; g.lineWidth = 3; g.setLineDash([7, 7]); g.lineDashOffset = this.motion ? -now / 60 : 0; g.beginPath(); g.arc(x, y, R, 0, 7); g.stroke(); g.setLineDash([]); g.lineDashOffset = 0; g.fillStyle = 'rgba(255,181,46,.16)'; g.fill(); this.badge(g, x, y, `a call after door ${t.phone.after}`, '#ffb52e', '#1a1140'); }
     if (this.foldLine) { const x = this.X(this.foldLine.x); g.fillStyle = 'rgba(255,241,214,.16)'; if (this.foldLine.left) g.fillRect(0, 0, x, this.H); else g.fillRect(x, 0, this.W, this.H); g.strokeStyle = '#fff1d6'; g.lineWidth = 2; g.setLineDash([10, 8]); g.beginPath(); g.moveTo(x, 0); g.lineTo(x, this.H); g.stroke(); g.setLineDash([]); }
-    this.drawRoute(g, now); this.drawStops(g, now);
+    this.drawRoute(g, now); this.drawMarks(g, now); this.drawStops(g, now); this.drawMarkTexts(g);
     if (this.pawn) { const p = this.pawn, x = this.X(p.x), y = this.Y(p.y), hop = p.ride ? 0 : Math.abs(Math.sin(p.bob)) * s * .12; g.fillStyle = 'rgba(8,6,30,.55)'; g.beginPath(); g.ellipse(x, y, s * .3, s * .1, 0, 0, 7); g.fill(); if (p.ride) { this.stamp(g, p.ride, x, y + s * .28, s * 1.25, p.face > 0); } else this.stamp(g, p.art, x, y + s * .08 - hop, s * 1.7, p.face < 0); }
     if (this.spot.length) {
       // Everything goes dark except the thing that is being pointed out.
@@ -156,7 +160,7 @@ export class MapView {
   private drawRoute(g: CanvasRenderingContext2D, now: number) {
     const z = Math.max(.7, Math.min(2, this.view.s / 40)); g.lineJoin = 'round'; g.lineCap = 'round';
     if (this.preview) { g.strokeStyle = '#8ff5e4'; g.lineWidth = z * 4; g.setLineDash([3, 8]); for (let i = 1; i < this.preview.length; i++) { this.trace(g, this.tripPath(this.preview[i - 1], this.preview[i])); g.stroke(); } g.setLineDash([]); }
-    if (this.ghost) { const q = [0, ...this.ghost, 0]; g.lineWidth = z * 5; for (let i = 1; i < q.length; i++) { const P = this.tripPath(q[i - 1], q[i]); g.strokeStyle = '#0f1033'; g.lineWidth = z * 8; this.trace(g, P, 4, 4); g.stroke(); g.strokeStyle = '#57e6d2'; g.lineWidth = z * 3.5; this.trace(g, P, 4, 4); g.stroke(); } }
+    if (this.ghost) { const q = [0, ...this.ghost, 0]; g.lineWidth = z * 5; for (let i = 1; i < q.length; i++) { const P = this.tripPath(q[i - 1], q[i]); g.strokeStyle = '#0f1033'; g.lineWidth = z * 8; this.trace(g, P, this.ghostBy, this.ghostBy); g.stroke(); g.strokeStyle = this.ghostColor; g.lineWidth = z * 4; this.trace(g, P, this.ghostBy, this.ghostBy); g.stroke(); } }
     if (!this.ev || !this.order.length) return; const L = this.ev.legs;
     const pulse = this.bind >= 0 ? this.bind : -1;
     for (let pass = 0; pass < 2; pass++) L.forEach((l, k) => {
@@ -172,6 +176,20 @@ export class MapView {
     if (pulse >= 0) { const q = [0, ...this.order, 0]; for (let i = 1; i < q.length; i++) { const P = this.legPath(i - 1); g.strokeStyle = `rgba(255,232,160,${.8 * (1 - pulse)})`; g.lineWidth = z * (8 + pulse * 30); this.trace(g, P); g.stroke(); } g.strokeStyle = '#fff3c9'; g.lineWidth = z * 5; for (let i = 0; i < L.length; i++) { this.trace(g, this.legPath(i)); g.stroke(); } }
     if (this.drag) { const l = L[this.drag.leg], a = this.pos(l.from), b = this.pos(l.to); g.strokeStyle = '#fff'; g.lineWidth = z * 3; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(this.X(a.x), this.Y(a.y)); g.lineTo(this.drag.x, this.drag.y); g.lineTo(this.X(b.x), this.Y(b.y)); g.stroke(); g.setLineDash([]); }
   }
+  private drawMarks(g: CanvasRenderingContext2D, now: number) {
+    if (!this.marks.length) return; const z = Math.max(.7, Math.min(2, this.view.s / 40)); g.lineJoin = 'round'; g.lineCap = 'round';
+    // Everything else steps back, so that only the difference is bright.
+    g.fillStyle = 'rgba(10, 11, 38, .45)'; g.fillRect(0, 0, this.W, this.H);
+    for (const m of [...this.marks].sort((a, b) => +a.good - +b.good)) {
+      const P = this.tripPath(m.a, m.b), d = m.good ? -3 * z : 3 * z; g.setLineDash([]); g.strokeStyle = '#0f1033'; g.lineWidth = z * 13; this.trace(g, P, d, d); g.stroke();
+      g.strokeStyle = m.good ? '#57e6a0' : '#ff5a4d'; g.lineWidth = z * 7; if (!m.good) g.setLineDash([z * 2, z * 12]); this.trace(g, P, d, d); g.stroke(); g.setLineDash([]);
+      if (m.good && this.motion) { const len = plen(P), q = along(P, (now / 1000 * 2.2) % Math.max(.1, len)); if (q) { g.fillStyle = '#fff'; g.beginPath(); g.arc(this.X(q.x) + d, this.Y(q.y) + d, 4 * z, 0, 7); g.fill(); } }
+    }
+  }
+  private drawMarkTexts(g: CanvasRenderingContext2D) {
+    const used: Pt[] = [];
+    for (const m of this.marks) { const P = this.tripPath(m.a, m.b), len = plen(P); let q = along(P, len / 2); for (const u of [.5, .35, .65, .22, .78]) { const c = along(P, len * u); if (c && used.every(o => Math.hypot(this.X(o.x) - this.X(c.x), this.Y(o.y) - this.Y(c.y)) > 46)) { q = c; break; } } if (!q) continue; used.push(q); this.badge(g, this.X(q.x), this.Y(q.y), m.text, m.good ? '#57e6a0' : '#ff5a4d', m.good ? '#0f1033' : '#fff', 14); }
+  }
   private drawStops(g: CanvasRenderingContext2D, now: number) {
     const t = this.t, s = this.view.s, idx = new Map(this.order.map((id, i) => [id, i + 1]));
     const list = t.stops.map((st, i) => ({ st, i, p: this.pos(i) })).sort((a, b) => a.p.y - b.p.y);
@@ -180,7 +198,7 @@ export class MapView {
     for (const { st, i, p } of list) {
       const x = this.X(p.x), y = this.Y(p.y), n = idx.get(i), hot = this.hover === i || this.drag?.over === i, sel = this.selected === i, done = this.doneIds.has(i), can = this.targets ? this.targets.includes(i) : true;
       const lift = hot || sel ? s * .12 : 0; g.globalAlpha = can ? 1 : .35;
-      if (st.kind === 'depot') { this.stamp(g, 'map_a-9', x, y + s * .5 - lift, s * 2); }
+      if (st.kind === 'depot') { this.stamp(g, this.homeArt, x, y + s * .5 - lift, s * this.homeSize); }
       else {
         const col = HOOD_COLORS[st.hood % 5]; g.lineWidth = sel ? 5 : 3.5; g.fillStyle = '#0f1033'; g.beginPath(); g.ellipse(x, y + s * .16, s * .66 + 3, s * .34 + 3, 0, 0, 7); g.fill(); g.fillStyle = sel ? '#fff1d6' : col; g.beginPath(); g.ellipse(x, y + s * .16, s * .66, s * .34, 0, 0, 7); g.fill();
         const art = st.waived ? 'map_b-10' : t.act === 4 ? (st.kind === 'gold' ? 'map_a-10' : st.regular ? 'map_b-7' : ['map_a-11', 'map_b-5', 'map_a-11'][i % 3]) : st.kind === 'gold' ? GRAND[i % GRAND.length] : `map_a-${st.hood % 4}`;

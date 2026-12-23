@@ -17,7 +17,13 @@ export const artUrl = (n: string) => inline[n] ?? `${BASE}art/${n}.webp`;
 export const img = (n: string, cls = '', alt = '') => h('img', { src: artUrl(n), class: cls, alt, draggable: 'false' });
 export const $ = <T extends HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
 export const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
-export const mi = (x: number, d = 1) => (Math.abs(x) < 0.05 ? '0' : x.toFixed(d)).replace('-', '−');
+/** People on foot count blocks. Once there are wheels and a county to cross, everybody counts miles. */
+export const measure = { word: 'mile' as 'block' | 'mile' };
+export const mi = (x: number, d = 1) => (Math.abs(x) < 0.05 ? '0' : measure.word === 'block' ? x.toFixed(1).replace(/\.0$/, '') : x.toFixed(d)).replace('-', '−');
+/** A length with its unit, such as "12 blocks" or "4.5 miles". */
+export const far = (x: number) => `${mi(x)} ${measure.word}${mi(x) === '1' ? '' : 's'}`;
+/** Puts the unit of the day into a sentence that was written in miles. */
+export const local = (s: string) => measure.word === 'block' ? s.replace(/\bmile(s?)\b/g, 'block$1') : s;
 export const plural = (n: number, s: string, p = s + 's') => `${n} ${n === 1 ? s : p}`;
 /** Attaches a tooltip that opens on hover, on keyboard focus, and on touch. */
 let lastKey = false; addEventListener('keydown', e => { lastKey = e.key === 'Tab' || e.key.startsWith('Arrow'); }, true); addEventListener('pointerdown', () => { lastKey = false; }, true);

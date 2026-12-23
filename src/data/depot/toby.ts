@@ -1,3 +1,4 @@
+import { lines, TOBY } from '../opening';
 import type { Resident } from '../script';
 
 export const toby: Resident = {
@@ -11,34 +12,6 @@ export const toby: Resident = {
     'toby:0 Walt let me do the toast today. It was mostly fine.',
   ],
   chats: [
-    {
-      time: 'dusk',
-      lines: [
-        '(There is a young man in the hallway outside room four with a lanyard around his neck. He is holding a garden gnome.)',
-        "toby:0 So then the lid came off, and that's why there's staples on the stairs. Sorry. Hi. Did you come up the stairs?",
-        "me: No, I'm on the ground floor.",
-        "toby:1 Oh, good. Okay, good. I'm Toby. I'm the intern.",
-        'me: {name}. I sell brushes. I start tomorrow.',
-        "toby:0 I do staplers. This week. They want everybody to have a product, and I hadn't got one, so I just picked the thing that was closest.",
-        "me: How's it going?",
-        "toby:0 I sold one to Marge. But then she lost it, so now she thinks I'm the person to ask.",
-        { pick: [
-          { say: "And who's this?", then: ["toby:0 This is a gnome. He's a sample. I think I might be more of a gnome person, but I don't want to say so till I'm sure."] },
-          { say: 'Are you selling the gnome, too?', then: ["toby:0 I don't know yet. He came in the mail. I think I might be more of a gnome person, though. Do you ever just get a feeling?"] },
-        ] },
-        "toby:0 Do you want him? For your room? You don't have to buy him. It's just that there's nothing in there except the bed and that picture of a duck pond.",
-        "me: I don't mind the duck pond.",
-        'toby:0 I had four before you. I moved upstairs because of the ice machine. It clicks.',
-        'me: Have you worked here long?',
-        "toby:0 Yeah. No. I don't think so? It was raining when I started.",
-        'me: Where were you before?',
-        'toby:0 Before what?',
-        '(He waits. The gnome is getting heavy, and he moves it to his other arm.)',
-        "toby:0 What does it say on the inside of your key? Mine says “Property of.” That's all. It doesn't say of who.",
-        'me: It just says four.',
-        "toby:0 Huh. Okay. Well, I should do the stairs. Someone's going to step on those.",
-      ],
-    },
     {
       runs: 2,
       lines: [
@@ -123,8 +96,9 @@ export const toby: Resident = {
     },
   ],
   evenings: [
+    { after: 2, time: 'dusk', bg: 'bg_office', lines: lines(TOBY.beats) },
     {
-      after: 4,
+      after: 6,
       time: 'dusk',
       lines: [
         '(Toby is standing in front of the pantry door in the diner. He knocks on it, steps back, and straightens his tie.)',
@@ -135,7 +109,7 @@ export const toby: Resident = {
         'me: Maybe pick one.',
         "toby:0 But I don't know who it is yet. That's the part I hate. How do you know what to say if you don't know who's in there?",
         { pick: [
-          { say: 'I just say hello. Marge told me to.', then: ["toby:0 That's it? Hello? I've got a whole card written out."] },
+          { say: 'I just say hello.', then: ["toby:0 That's it? Hello? I've got a whole card written out."] },
           { say: "I don't. I'm scared every time.", then: ["toby:1 Really? You too? Okay. That's good. I mean, it's not good."] },
         ] },
         'toby:0 What do they do, when they open it? Do they look at you, or do they look at the case?',

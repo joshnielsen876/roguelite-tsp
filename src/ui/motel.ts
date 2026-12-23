@@ -3,13 +3,14 @@ import * as audio from '../audio';
 import { saveMeta } from '../core/meta';
 import { RESIDENT, RESIDENTS } from '../data/depot';
 import type { Line } from '../data/script';
-import { ARRIVAL, OPENING } from '../data/story';
+import { ARRIVE, clues, lines as beats, OFFICE } from '../data/opening';
 import { KEEPSAKES, LOOK, type Look } from '../data/motel';
 import { CAST } from '../data/cast';
 import { OVERHEARD, WELCOME } from '../data/overheard';
 import { h, wait } from './dom';
 import { Roam, type Spot, type Stage } from './roam';
-import { meet, talk } from './scenes';
+import { card, meet, talk, words } from './scenes';
+import { dateOf } from './time';
 
 type Place = 'lot' | 'office' | 'diner' | 'room' | 'yard';
 const STAGES: Record<Place, Stage> = {
@@ -26,7 +27,7 @@ const BODY: Record<string, { art: string; h: number }> = {
 /** Where people spend the day, and where they are once the sun is down. */
 const DAYTIME: Record<string, [Place, number, boolean?]> = { marge: ['office', .44], priya: ['office', .79], dutch: ['diner', .56], toby: ['lot', .77, true], gus: ['yard', .655], odalys: ['lot', .29], meander: ['yard', .9], ignatius: ['office', .2, true], wendell: ['diner', .3], winona: ['diner', .4, true], sterling: ['lot', .16], finch: ['diner', .82] };
 const EVENING: Record<string, [Place, number, boolean?]> = { ...DAYTIME, meander: ['lot', .41], odalys: ['diner', .2], ignatius: ['office', .2, true] };
-const PLACE: Record<string, Place> = { bg_diner: 'diner', bg_office: 'office', bg_depot: 'lot' };
+const PLACE: Record<string, Place> = { bg_diner: 'diner', bg_office: 'office', bg_depot: 'lot', bg_yard: 'yard' };
 const SEAT: Record<Place, number> = { lot: .64, office: .56, diner: .7, room: .5, yard: .3 };
 
 const holds = (needs?: string) => { const m = app.meta; return !needs || (needs === 'win' ? m.wins > 0 : !!m.flags[needs]); };
@@ -36,12 +37,12 @@ export const workedDays = () => app.meta.flags.days ?? 0;
 /** The scene that is waiting at the motel tonight, if there is one. */
 export function tonight() {
   const m = app.meta, day = workedDays();
-  return RESIDENTS.flatMap(r => r.evenings.map((e, i) => ({ e, who: r.id, key: `eve:${r.id}#${i}` }))).filter(x => !m.flags[x.key] && x.e.after <= day && holds(x.e.needs)).sort((a, b) => a.e.after - b.e.after)[0] ?? null;
+  return RESIDENTS.flatMap(r => r.evenings.map((e, i) => ({ e, who: r.id, key: `eve:${r.id}#${i}` }))).filter(x => !m.flags[x.key] && x.e.after <= day && holds(x.e.needs) && !(x.e.unless?.split(' ') ?? []).some(k => m.flags[k])).sort((a, b) => a.e.after - b.e.after)[0] ?? null;
 }
 
 /** A card with the date, while the motel sleeps. */
 export async function nextMorning() {
-  const d = new Date(1968, 2, 13 + workedDays()); const card = h('div', { class: 'dateline' }, h('p', {}, d.toLocaleDateString('en-US', { weekday: 'long' })), h('small', {}, d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })));
+  const d = dateOf(workedDays() + 1); const card = h('div', { class: 'dateline' }, h('p', {}, d.toLocaleDateString('en-US', { weekday: 'long' })), h('small', {}, d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })));
   document.body.append(card); await wait(app.meta.opts.motion ? 1700 : 900); app.time = 'morning'; setTimeout(() => { card.classList.add('out'); setTimeout(() => card.remove(), 500); }, 150);
 }
 
@@ -59,22 +60,26 @@ export function motel(o: MotelOptions) {
 
   const where = (): Record<string, [Place, number, boolean?]> => {
     const late = app.time === 'dusk' || app.time === 'night', map = { ...(late ? EVENING : DAYTIME) }; const t = o.mode === 'evening' ? tonight() : null;
-    if (m.runs === 0) map.gus = ['office', .66];
     if (t) { const at = PLACE[t.e.bg ?? 'bg_diner'] ?? 'diner'; if (map[t.who][0] !== at) map[t.who] = [at, SEAT[at]]; }
     return map;
   };
+  const newcomer = () => o.mode === 'base' && m.runs > 0 ? RESIDENTS.find(r => !m.met.includes(r.id) && chatOf(r.id) >= 0)?.id : undefined;
   const about = (id: string) => {
-    if (['marge', 'dutch', 'toby', 'gus'].includes(id)) return true; if (id === 'ignatius' && app.time === 'day' || id === 'ignatius' && app.time === 'morning') return chatOf(id) >= 0 && o.mode === 'base';
+    if (['marge', 'dutch'].includes(id)) return true;
+    // In the first week one new person turns up at a time. They come when their own scene does.
+    if (!m.met.includes(id) && !(o.mode === 'evening' && tonight()?.who === id) && newcomer() !== id) return false;
+    if (id === 'ignatius' && app.time === 'day' || id === 'ignatius' && app.time === 'morning') return chatOf(id) >= 0 && o.mode === 'base';
     return m.met.includes(id) || (o.mode === 'evening' ? tonight()?.who === id : chatOf(id) >= 0);
   };
   const say = (lines: Line[], bg = 'st_' + place, who?: string) => talk({ bg, lines, who, over: true });
 
   async function meetSomebody(id: string) {
     const r = RESIDENT[id], t = o.mode === 'evening' ? tonight() : null;
-    if (t?.who === id) { await say(t.e.lines, undefined, id); m.flags[t.key] = 1; if (t.e.flag) m.flags[t.e.flag] = 1; app.time = 'night'; app.save(); show(place, null); return; }
+    if (t?.who === id) { if (t.e.flag === 'wallmap') words.clues = clues(!!m.flags['edna#0'], !!m.flags['gerald#0']); await say(t.e.lines, undefined, id); m.flags[t.key] = 1; if (t.e.flag) m.flags[t.e.flag] = 1; app.time = 'night'; app.save(); show(place, null); return; }
     const i = o.mode === 'base' ? chatOf(id) : -1, c = r.chats[i];
     if (!c) { m.flags.idle = (m.flags.idle ?? 0) + 1; await say([r.idle[m.flags.idle % r.idle.length]], undefined, id); return; }
     await say(c.lines, undefined, id); m.flags[`chat:${id}#${i}`] = 1; if (c.flag) m.flags[c.flag] = 1; if (c.tenure) { m.tenure += c.tenure; app.toast(`Gained ${c.tenure} dimes.`, 'good'); audio.sound.coin(); }
+    if (id === 'dutch' && !i) await card('dutch-0', 'Dutch’s way', 'You can use this on the map from now on. The Nearest Door button draws a route that always goes to the closest house. It is a quick way to start, but look for a house that gets left for the end.');
     saveMeta(m); roam.refresh(spots(place));
   }
   const look = (id: string, x: number, label: string, y?: number, wide?: number): Spot => ({ id, x, label, y, wide, act: async () => { const k = 'look:' + id, L: Look = LOOK[id], n = m.flags[k] ?? 0; const ls = L(m, workedDays()); m.flags[k] = n + 1; await say(ls[Math.min(n % Math.max(1, ls.length), ls.length - 1)]); } });
@@ -95,7 +100,7 @@ export function motel(o: MotelOptions) {
     } else if (p === 'diner') out.push(door('out', .065, 'Outside', 'lot', .885, .2), look('window', .24, 'Window booth', .5), look('pie', .6, 'Pie', .37), look('phone', .865, 'Telephone', .3), look('jigsaw', .92, 'Jigsaw', .54, .05));
     else if (p === 'room') {
       out.push(door('out', .08, 'Outside', 'lot', .69, .25), look('mirror', .21, 'Mirror', .3), look('ducks', .38, 'Picture', .28), look('view', .765, 'Window', .28), look('tap', .92, 'Bathroom', .3));
-      out.push({ id: 'radio', x: .28, label: 'Radio', y: .5, act: radio }, { id: 'bed', x: .52, label: o.mode === 'base' && !firstNight ? 'Get an early start' : 'Go to bed', y: .56, wide: .09, news: firstNight ? !['marge', 'dutch', 'toby'].some(i => chatOf(i) >= 0) : o.mode === 'evening' && !tonight(), act: () => o.leave() });
+      out.push({ id: 'radio', x: .28, label: 'Radio', y: .5, act: radio }, { id: 'bed', x: .52, label: o.mode === 'base' && !firstNight ? 'Get an early start' : 'Go to bed', y: .56, wide: .09, news: firstNight ? !['dutch'].some(i => chatOf(i) >= 0) : o.mode === 'evening' && !tonight(), act: () => o.leave() });
     } else out.push(door('back', .02, 'Out front', 'lot', .03, .45), look('ladder', .09, 'Ladder', .25), look('laundry', .28, 'Laundry', .45), look('moped', .76, 'Moped', .57), look('car', .47, 'The sedan', .5, .06), look('tree', .95, 'Tree', .4));
     for (const [id, [q, x, flip]] of Object.entries(map)) if (q === p && !fresh() && about(id)) out.push({ id, x, label: CAST[id].name.split(' ')[id === 'meander' || id === 'priya' || id === 'finch' ? 1 : 0], body: { ...BODY[id], flip }, news: hasNews(id), act: () => meetSomebody(id) });
     return out;
@@ -107,11 +112,11 @@ export function motel(o: MotelOptions) {
 
   function show(p: Place, at: number | null) {
     const same = p === place && at === null, x = same ? roam.at : at ?? .5; place = p; const wet = fresh() || (m.runs === 0 && p === 'lot');
-    const go = o.mode === 'evening' ? h('button', { onclick: click(() => o.leave()) }, 'Turn in') : o.mode === 'visit' ? h('button', { onclick: click(() => o.leave()) }, 'Back to work') : m.runs ? h('button', { class: 'primary', onclick: click(() => o.desk?.()) }, 'Start a route') : null;
+    const go = o.mode === 'evening' ? m.runs <= 1 && workedDays() <= 5 && tonight() ? null : h('button', { onclick: click(() => o.leave()) }, 'Turn in') : o.mode === 'visit' ? h('button', { onclick: click(() => o.leave()) }, 'Back to work') : m.runs ? h('button', { class: 'primary', onclick: click(() => o.desk?.()) }, 'Start a route') : null;
     roam.enter({ ...STAGES[p], rain: wet && !!STAGES[p].outdoors }, spots(p), x, go ? [go] : []);
     if (p === 'room') roam.dress(KEEPSAKES.filter(k => k.when(m)).map(k => ({ ...k, act: () => say(k.lines) })));
     const late = app.time === 'dusk' || app.time === 'night'; audio.ambience(p === 'lot' || p === 'yard' ? (wet ? 'rain' : late ? 'crickets' : 'birds') : p === 'diner' ? 'diner' : 'clock', wet && p !== 'lot'); setTimeout(() => void chatter(p));
-    if (p === 'office' && fresh()) void (async () => { roam.hold(true); await wait(350); roam.cover('marge'); await say(OPENING, undefined, 'marge'); roam.cover(null); m.flags.opening = 1; meet('marge'); saveMeta(m); roam.hold(false); roam.refresh(spots(p)); })();
+    if (p === 'office' && fresh()) void (async () => { roam.hold(true); await wait(350); roam.cover('marge'); await talk({ bg: 'st_office', lines: beats(OFFICE.beats), who: 'marge', over: true, alone: true }); roam.cover(null); m.flags.opening = 1; meet('marge'); saveMeta(m); roam.hold(false); roam.refresh(spots(p)); })();
   }
   /** People talk to each other while the player is nearby. A new place or a real conversation cuts them off. */
   let visit = 0;
@@ -123,7 +128,7 @@ export function motel(o: MotelOptions) {
     if (how && p === 'office' && o.mode === 'base') { if (!await quiet(500)) return; const L = WELCOME[how]; delete m.flags.back; saveMeta(m); await say('marge', L[m.runs % L.length]); }
     while (await quiet(3200)) {
       const map = where(), late = app.time === 'dusk' || app.time === 'night', here = (id: string) => map[id][0] === p && about(id);
-      const can = OVERHEARD.map((x, i) => ({ x, i })).filter(({ x }) => (!x.when || (x.when === 'evening') === late) && x.says.every(([id]) => here(id))); if (!can.length || fresh()) return;
+      const can = OVERHEARD.map((x, i) => ({ x, i })).filter(({ x }) => (!x.when || (x.when === 'evening') === late) && x.says.every(([id]) => here(id) && m.met.includes(id))); if (!can.length || fresh() || workedDays() < 3 && m.runs <= 1) return;
       // The one that was heard longest ago comes next.
       const { x, i } = can.sort((a, b) => (m.flags['heard' + a.i] ?? 0) - (m.flags['heard' + b.i] ?? 0))[0]; m.flags.heard = (m.flags.heard ?? 0) + 1; m.flags['heard' + i] = m.flags.heard;
       for (const [id, words] of x.says) if (!await say(id, words) || !await quiet(250)) break;
@@ -135,5 +140,5 @@ export function motel(o: MotelOptions) {
   /** The player comes home near whoever is waiting, so the marker is in view. */
   function homeward() { const t = tonight(); if (!t) return .62; const [q, x] = where()[t.who]; return q === 'lot' ? Math.max(.1, x - .09) : q === 'diner' ? .8 : .17; }
   if (fresh()) app.time = 'dusk'; show(fresh() ? 'lot' : o.mode === 'evening' ? 'lot' : m.runs === 0 ? 'room' : 'office', fresh() ? .3 : o.mode === 'evening' ? homeward() : .3); roam.open();
-  if (fresh()) { roam.hold(true); void talk({ bg: 'st_lot', lines: ARRIVAL, over: true }).then(() => roam.hold(false)); }
+  if (fresh()) { roam.hold(true); void talk({ bg: 'st_lot', lines: beats(ARRIVE.beats), over: true }).then(() => roam.hold(false)); }
 }

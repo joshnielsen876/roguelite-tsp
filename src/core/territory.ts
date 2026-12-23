@@ -44,6 +44,8 @@ export function generate(o: GenOptions): Territory {
   t.hoods = centers.map((c, i) => ({ name: hoodNames[i % hoodNames.length], x: c.x, y: c.y }));
   if (!t.crow) buildRoads(t, rng, centers); 
   placeStops(t, rng, o, centers);
+  // The first act is walked in city blocks, and nobody counts half a block.
+  if (o.act === 0) t.edges.forEach(e => { e.len = Math.max(1, Math.round(e.len)); });
   return t;
 }
 
@@ -149,6 +151,7 @@ function placeStops(t: Territory, rng: Rng, o: GenOptions, centers: Pt[]) {
   const mid = { x: W / 2 + rng.range(-4, 4), y: H / 2 + rng.range(-2.5, 2.5) };
   t.stops.push({ id: 0, node: nodeAt(t, mid), name: 'The Depot', letter: '', hood: -1, kind: 'depot' });
   const letters = rng.shuffle([...NAMES[o.act].keys()]);
+  // In town, a face always goes with the same name, so the player can recognize people.
   const people = rng.shuffle(Array.from({ length: 18 }, (_, i) => i));
   const place = (h: number, spread: number, gap: number): number => {
     for (let k = 0; ; k++) {
@@ -163,14 +166,14 @@ function placeStops(t: Territory, rng: Rng, o: GenOptions, centers: Pt[]) {
   };
   const total = o.stops + o.gold;
   for (let i = 0; i < total; i++) {
-    const gold = i >= o.stops, h = i < o.hoods ? i : rng.int(0, o.hoods - 1), li = letters[i];
+    const gold = i >= o.stops, h = i < o.hoods ? i : rng.int(0, o.hoods - 1), who = people[i % people.length], li = o.act ? letters[i] : who;
     t.stops.push({
       id: i + 1, node: place(h, gold ? 4.4 : 3.2, 1.75), name: NAMES[o.act][li], letter: NAMES[o.act][li][0], hood: h,
-      kind: gold ? 'gold' : 'door', person: people[i % people.length],
+      kind: gold ? 'gold' : 'door', person: who,
     });
   }
   const doors = () => rng.shuffle(t.stops.filter(s => s.kind === 'door' && s.by === undefined && s.after === undefined && !s.regular));
-  for (const r of o.regulars ?? []) { const s = doors()[0]; if (s) { s.regular = r.id; s.name = r.name; } }
+  for (const r of o.regulars ?? []) { const s = doors()[0]; if (s) { s.regular = r.id; s.name = r.name; s.letter = r.name.split(' ').pop()![0]; } }
   if (o.conds.includes('appointments')) doors().slice(0, o.act >= 3 ? 3 : 2).forEach(s => { s.by = rng.int(2, Math.ceil(o.stops * 0.55)); });
   if (o.conds.includes('parcels')) {
     const free = doors(); const n = o.act >= 3 ? 2 : 1;
@@ -183,7 +186,7 @@ function placeStops(t: Territory, rng: Rng, o: GenOptions, centers: Pt[]) {
     while (cur) { left.delete(cur); t.stops[cur].rival = k++; const p = t.nodes[t.stops[cur].node]; cur = [...left].sort((a, b) => dist(t.nodes[t.stops[a].node], p) - dist(t.nodes[t.stops[b].node], p))[0]; }
   }
   if (o.conds.includes('phone')) {
-    const h = rng.int(0, o.hoods - 1), n = place(h, 4, 1.75), li = letters[total];
+    const h = rng.int(0, o.hoods - 1), n = place(h, 4, 1.75), li = o.act ? letters[total] : people[total % people.length];
     const stop: Stop = { id: total + 1, node: n, name: NAMES[o.act][li], letter: NAMES[o.act][li][0], hood: h, kind: 'door', phoned: true, person: people[total % people.length] };
     t.phone = { after: Math.max(2, Math.floor(o.stops * 0.4)), x: t.nodes[n].x + rng.range(-.8, .8), y: t.nodes[n].y + rng.range(-.8, .8), stop };
   }

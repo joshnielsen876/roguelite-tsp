@@ -11,7 +11,10 @@ import { PRODUCT, PRODUCTS, VEHICLES } from '../src/data/products';
 import { RESIDENTS } from '../src/data/depot';
 import { EVENTS, FELLOWS } from '../src/data/road';
 import { flat } from '../src/data/script';
-import { ACT_INTRO, BOSS, HOME, OPENING, PHONE, WIN } from '../src/data/story';
+import { ACT_INTRO, BOSS, HOME, PHONE, WIN } from '../src/data/story';
+import { beatsOf, clues, LEDGER, lines as storyLines, STORY } from '../src/data/opening';
+import { bestChange } from '../src/core/advice';
+import { PITCH } from '../src/data/principals';
 import { REGULARS } from '../src/data/regulars';
 import { CAST } from '../src/data/cast';
 
@@ -63,7 +66,7 @@ describe('saves', () => {
 
 describe('the script', () => {
   const lines = flat([
-    ...OPENING, ...PHONE.flat(), ...ACT_INTRO.flatMap(a => a.lines), ...WIN, ...HOME, ...FELLOWS.flatMap(f => f.lines),
+    ...STORY.flatMap(x => storyLines(x.beats)), ...PHONE.flat(), ...ACT_INTRO.flatMap(a => a.lines), ...WIN, ...HOME, ...FELLOWS.flatMap(f => f.lines),
     ...REGULARS.flatMap(r => [...r.greet, ...r.after.flat(), ...r.scenes.flatMap(s => s.lines)]),
     ...RESIDENTS.flatMap(r => [...r.idle, ...r.chats.flatMap(c => c.lines), ...r.evenings.flatMap(e => e.lines)]),
     ...Object.values(BOSS).flatMap(b => [...b.first, ...b.again.flat(), ...b.pass]),
@@ -79,6 +82,29 @@ describe('the script', () => {
   it('uses only people who exist', () => { for (const l of lines) { const m = /^(\w+):\d /.exec(l); if (m) expect(CAST[m[1]], l).toBeTruthy(); } });
   it('always offers a choice that anyone can take', () => { for (const e of EVENTS) expect(e.choices.some(c => !c.need), e.id).toBe(true); });
   it('has no em dashes', () => { for (const l of lines) expect(l).not.toMatch(/[\u2014;]/); });
+});
+
+describe('the first days', () => {
+  it('gives every scene a goal, an ending, a change and a question that tests it', () => { for (const s of STORY) for (const k of ['goal', 'done', 'change', 'ask', 'answer'] as const) expect(s[k].length, s.id + ' ' + k).toBeGreaterThan(4); });
+  it('says how to use every product that a supplier offers', () => { for (const p of PRODUCTS) if (p.by) expect(PITCH[p.id], p.id).toBeTruthy(); });
+  it('gives every line a purpose', () => { for (const s of STORY) for (const [why, line] of beatsOf(s.beats)) expect(why.length, line).toBeGreaterThan(10); });
+  it('uses no word of this world before the scene that introduces it', () => {
+    STORY.forEach((s, i) => { for (const [, line] of beatsOf(s.beats)) for (const [word, where] of LEDGER) if (word.test(line.replace(/^\w+:\d? ?/, ''))) expect(STORY.findIndex(x => x.id === where), `${s.id} says ${word}: ${line}`).toBeLessThanOrEqual(i); });
+    expect(clues(true, true).length).toBeLessThan(235);
+  });
+  it('keeps the measure of the day in blocks', () => { for (const s of STORY.slice(0, 13)) for (const l of storyLines(s.beats).filter(x => typeof x === 'string')) expect(l).not.toMatch(/\bmiles?\b/); });
+});
+
+describe('looking back at a route', () => {
+  it('finds the door that is out of place, and says what it cost there', () => {
+    const at = [0, 1, 2, 3, 4], cost = (o: number[]) => { const s = [0, ...o, 0]; return s.slice(1).reduce((c, b, i) => c + Math.abs(at[b] - at[s[i]]), 0); };
+    const c = bestChange([1, 3, 4, 2], cost, { order: [1, 2, 3, 4], cost: 8 }); expect(c).toBeNull();
+    const d = bestChange([3, 1, 4, 2], cost, { order: [1, 2, 3, 4], cost: 8 })!; expect(d.saves).toBeGreaterThan(0); expect(cost(d.order)).toBeCloseTo(cost([3, 1, 4, 2]) - d.saves);
+  });
+  it('always gets a plan to the best route in a few steps', () => {
+    for (let k = 0; k < 20; k++) { const r = start('advice' + k), t = r.t!, m = matrix(t), kit = kitOf(r), best = bestRoute(t, m, kit, 4), cost = (o: number[]) => evaluate(t, m, kit, o, false).total; let o = nearestDoor(t, m, []).reverse(), n = 0;
+      for (let c = bestChange(o, cost, best); c; c = bestChange(o, cost, best)) { expect(cost(c.order)).toBeLessThan(cost(o)); o = c.order; if (++n > 9) break; } expect(n).toBeLessThan(9); expect(cost(o)).toBeLessThan(best.cost + .06); }
+  });
 });
 
 describe('overheard talk', () => {
