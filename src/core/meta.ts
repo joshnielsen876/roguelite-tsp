@@ -8,7 +8,7 @@ export interface Meta {
   daily: Record<string, number>; feats: string[]; bestRating: number;
   opts: { music: number; sfx: number; speed: number; motion: boolean; text: number };
 }
-/** The edition of the dialogue. A save from an older edition keeps its progress and meets everybody again. */
+/** The edition of the dialogue. A save from an older edition keeps its unlocks, meets everybody again, and starts at the first scene. A route in progress cannot carry over, because its distances were in miles. */
 const SCRIPT = 3;
 export const fresh = (): Meta => ({
   v: 1, script: SCRIPT, tenure: 0, runs: 0, wins: 0, bestDepth: 0, bestCircuit: 0, clause: 0, person: 'june', unlocked: ['june'], seen: [], talk: {}, bond: {}, met: [], flags: {}, daily: {}, feats: [], bestRating: 0,
@@ -18,6 +18,7 @@ const read = <T>(k: string): T | null => { try { return JSON.parse(localStorage.
 const write = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* Private windows refuse storage. The game still runs. */ } };
 export const loadMeta = (): Meta => { const f = fresh(), m = read<Partial<Meta>>('lastmile.meta'); if (!m) return f;
   const kept = { ...f, ...m, opts: { ...f.opts, ...m.opts } }; if (m.script === SCRIPT) return kept;
+  try { localStorage.removeItem('lastmile.run'); } catch { /* Nothing was saved. */ }
   const flags = Object.fromEntries(Object.entries(kept.flags).filter(([k]) => ['maxclause', 'beatsterling'].includes(k))); return { ...kept, script: SCRIPT, runs: 0, seen: [], talk: {}, bond: {}, met: [], flags };
 };
 export const saveMeta = (m: Meta) => write('lastmile.meta', m);
