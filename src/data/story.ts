@@ -1,4 +1,4 @@
-import { lines, MORNING } from './opening';
+import { COUNTY, lines, MORNING } from './opening';
 import type { Auditor, Line } from './script';
 
 /** The dispatcher telephones with an extra order. `{customer}` becomes the name on the door. */
@@ -11,30 +11,7 @@ export const PHONE: Line[][] = [
 /** The start of each act. */
 export const ACT_INTRO: { bg: string; lines: Line[] }[] = [
   { bg: 'bg_office', lines: lines(MORNING.beats) },
-  {
-    bg: 'bg_toll',
-    lines: [
-      "(There's a telephone on the wall by the toll booths. It starts ringing as you get up to it.)",
-      "marge:1 There you are! I've been ringing that thing on and off for an hour. I got a truck driver. He was very nice, he's on his way to see his brother.",
-      "marge:0 Well, you did it. Miss Gokhale sent your papers over, and there wasn't a mark on them. I turned them over to make sure.",
-      { pick: [
-        { say: 'Is that good?', then: ["marge:1 Sweetheart, I've had them come back so red you couldn't read them."] },
-        { say: 'She made me nervous.', then: ["marge:0 She makes everybody nervous. She's nice, though. She sharpened all my pencils."] },
-      ] },
-      "marge:0 So now you've got the whole county. It's farms and little towns, and it's more spread out, so you'll want to eat something first.",
-      "marge:0 There are toll bridges, so keep some quarters on you. And there's a train. I've got a timetable here for it, but I wouldn't lean on it too hard.",
-      "marge:0 And if the road's closed it'll be a parade. There's always one going on somewhere out there. You just have to stand and wave until it's gone by.",
-      'me: What are the parades for?',
-      "marge:0 Oh, all sorts. The fire department, or somebody's a hundred years old. One had a cow in it.",
-      "marge:0 And don't trust the map too far. I only measure once a year, and it's grown since January.",
-      'me: Everything out here is getting farther apart, too?',
-      "marge:0 More than in town. There aren't as many people to go around and visit.",
-      '(There is a crash at her end.)',
-      "marge:0 That was the hat stand. I'm all right. Which shoes have you got on?",
-      'me: The brown ones.',
-      "marge:0 Good, those are the good ones. Oh, there's my other telephone. It's been going this whole time, I thought it was yours!",
-    ],
-  },
+  { bg: 'bg_toll', lines: lines(COUNTY.beats) },
   {
     bg: 'bg_bridge',
     lines: [
@@ -58,6 +35,7 @@ export const ACT_INTRO: { bg: string; lines: Line[] }[] = [
       "marge:0 I told him. He said that he always thought so. Then he had some pie.",
       '(You look at the gap in the middle of the bridge for a long time.)',
       'me: Then I had better get started.',
+      "marge:0 It's all highway out here, so I've put your limit down in miles. A mile is about a dozen blocks.",
       "marge:1 I hoped you'd say that. Take the sandwich with you.",
     ],
   },

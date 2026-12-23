@@ -11,6 +11,7 @@ import { h, wait } from './dom';
 import { Roam, type Spot, type Stage } from './roam';
 import { card, meet, talk, words } from './scenes';
 import { dateOf } from './time';
+import { chooseFirst } from './firstcase';
 
 type Place = 'lot' | 'office' | 'diner' | 'room' | 'yard';
 const STAGES: Record<Place, Stage> = {
@@ -116,7 +117,7 @@ export function motel(o: MotelOptions) {
     roam.enter({ ...STAGES[p], rain: wet && !!STAGES[p].outdoors }, spots(p), x, go ? [go] : []);
     if (p === 'room') roam.dress(KEEPSAKES.filter(k => k.when(m)).map(k => ({ ...k, act: () => say(k.lines) })));
     const late = app.time === 'dusk' || app.time === 'night'; audio.ambience(p === 'lot' || p === 'yard' ? (wet ? 'rain' : late ? 'crickets' : 'birds') : p === 'diner' ? 'diner' : 'clock', wet && p !== 'lot'); setTimeout(() => void chatter(p));
-    if (p === 'office' && fresh()) void (async () => { roam.hold(true); await wait(350); roam.cover('marge'); await talk({ bg: 'st_office', lines: beats(OFFICE.beats), who: 'marge', over: true, alone: true }); roam.cover(null); m.flags.opening = 1; meet('marge'); saveMeta(m); roam.hold(false); roam.refresh(spots(p)); })();
+    if (p === 'office' && fresh()) void (async () => { roam.hold(true); await wait(350); roam.cover('marge'); await talk({ bg: 'st_office', lines: beats(OFFICE.beats), who: 'marge', over: true }); await chooseFirst('st_office'); roam.cover(null); m.flags.opening = 1; meet('marge'); saveMeta(m); roam.hold(false); roam.refresh(spots(p)); })();
   }
   /** People talk to each other while the player is nearby. A new place or a real conversation cuts them off. */
   let visit = 0;

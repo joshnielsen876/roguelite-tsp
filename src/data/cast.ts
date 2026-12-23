@@ -3,6 +3,7 @@ const m = (name: string, role: string, art: string | string[], color: string, bi
 /** Art index 0 is the usual face, 1 is glad, and 2 is troubled. */
 export const CAST: Record<string, Member> = {
   me: m('You', 'Salesperson', 'rookie', '#35c2b4', ''),
+  mother: m('Your mother', 'Bus driver', 'mother', '#e5533d', ''),
   /** The first customer. Her name is whatever the door says. */
   buyer: m('Customer', 'First customer', ['cust1-2'], '#ff5f58', ''),
   marge: m('Marge Okonkwo-Bell', 'Dispatcher', 'marge', '#ffb52e', "Marge runs the office and answers both of the telephones. She'll want to know if you've eaten. She's usually looking for the stapler."),
@@ -50,7 +51,7 @@ export const CUSTOMER_ART = ['cust1-0', 'cust1-1', 'cust1-2', 'cust2-0', 'cust2-
 export const CUSTOMER_FIRST: string[] = [
   "I sent in the card! We're out of clean bottles, and he's going to wake up any minute.",
   "You're the one from the magazine! I need something for my boots.",
-  "Oh, it's you! That pot is as good as new.",
+  "Oh, it's you! My sister wants to know when hers is coming.",
   "I found your card in a magazine. Have you got anything that would clean a guitar?",
   "I'm the one who wrote. I need a very soft brush, for the lens on my telescope.",
   "I sent the card on Monday, and here you are. I need a brush for flour.",

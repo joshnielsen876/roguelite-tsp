@@ -286,5 +286,21 @@
  {
   "label": "body4",
   "cost": 0.0481
+ },
+ {
+  "label": "junehome",
+  "cost": 0.0433
+ },
+ {
+  "label": "mother",
+  "cost": 0.0435
+ },
+ {
+  "label": "case",
+  "cost": 0.0349
+ },
+ {
+  "label": "bg_bus",
+  "cost": 0.035
  }
 ]

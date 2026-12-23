@@ -1,7 +1,7 @@
 import { app, click } from '../app';
 import * as audio from '../audio';
 import { allowanceOf, graceOf, kitOf, nodeOf, PERSON, ringPhone, settle, skipsOf, useFavor, type Settlement } from '../core/run';
-import { evaluate } from '../core/evaluate';
+import { evaluate, lateFees } from '../core/evaluate';
 import { bestRoute, nearestDoor, search } from '../core/solver';
 import { Rng } from '../core/rng';
 import { matrix, type Matrix } from '../core/territory';
@@ -9,10 +9,11 @@ import type { Evaluation } from '../core/types';
 import { FAVOR, PRODUCT, VEHICLE } from '../data/products';
 import { AUDIT, caseRow, COND, describe, favorCard, topBar } from './bits';
 import { $, far, h, hideTip, img, local, measure, mi, plural, tip, toast, wait } from './dom';
-import { bestChange } from '../core/advice';
+import { bestChange, keepingPromises } from '../core/advice';
+import { BET, lines as beats } from '../data/opening';
 import { along, HOOD_COLORS, MapView, plen, preload } from './map';
 import { modal } from './settings';
-import { card, doorScene, firstLeverage, phoneScene } from './scenes';
+import { card, doorScene, firstLeverage, phoneScene, talk } from './scenes';
 import { hourOfWalk } from './time';
 
 const FACES_LEFT = new Set(['sedan', 'duster', 'ferry', 'rocket']);
@@ -81,8 +82,8 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
     });
     report.replaceChildren(...[
       h('div', { class: 'rep-head' }, h('h2', {}, 'Today’s walk')),
-      h('div', { class: 'gauge ' + (!run.route.length ? '' : over ? 'over' : pct > .92 ? 'near' : 'under') }, h('div', { class: 'big' }, h('b', {}, mi(tot)), h('span', {}, ` of ${far(al)}`)), h('div', { class: 'bar' }, h('i', { style: `width:${Math.min(100, pct * 100)}%` }), h('u', {})),
-        over && run.route.length ? h('div', { class: 'lose', 'aria-label': 'This route would cost you Standing' }, Array.from({ length: Math.min(3, Math.ceil((tot / al - 1) * 10 - 1e-6)) }, () => img('ic_f-9'))) : null, h('small', {}, !run.route.length ? 'This is your limit for today.' : over ? `${far(tot - al)} over the limit` : full ? `${far(al - tot)} to spare` : `${plural(ev.missing.length, 'more house')} to go`)),
+      tip(h('div', { class: 'gauge ' + (!run.route.length ? '' : over ? 'over' : pct > .92 ? 'near' : 'under') }, h('div', { class: 'big' }, h('b', {}, mi(tot)), h('span', {}, ` of ${far(al)}`)), h('div', { class: 'bar' }, h('i', { style: `width:${Math.min(100, pct * 100)}%` }), h('u', {})),
+        over && run.route.length ? h('div', { class: 'lose', 'aria-label': 'This route would cost you Standing' }, Array.from({ length: Math.min(3, Math.ceil((tot / al - 1) * 10 - 1e-6)) }, () => img('ic_f-9'))) : null, h('small', {}, !run.route.length ? 'This is your limit for today.' : over ? `${far(tot - al)} over the limit` : full ? `${far(al - tot)} to spare` : `${plural(ev.missing.length, 'more house')} to go`)), () => h('div', { class: 'tipbox' }, h('b', {}, 'Going over the limit'), h('p', {}, 'Up to 10% over costs 1 Standing. Up to 20% over costs 2. Anything more costs 3.'))),
       h('ol', { class: 'legs' }, rows),
       ev.extra.length || run.visitMiles ? h('div', { class: 'extras' }, ev.extra.map(x => line(describe(x.src, run), x.delta, true)), run.visitMiles ? line('Time spent visiting', run.visitMiles, true) : null) : null,
       wagerBox(),
@@ -92,8 +93,8 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
   }
   function line(name: string, d: number, sign = false, cls = '') { return h('div', { class: `line ${cls} ${sign ? d < 0 ? 'good' : 'bad' : ''}` }, h('span', {}, name), h('span', {}, (sign && d > 0 ? '+' : '') + mi(d, 2))); }
   function wagerBox() {
-    if (run.walked || novice) return null;
-    return tip(h('div', { class: 'wager' }, h('span', {}, 'Wager'), h('div', { class: 'seg' }, ['None', '$5', '$11'].map((x, i) => h('button', { 'aria-pressed': String(run.wager === i), onclick: click(() => { push(); run.wager = i; refresh(); }) }, x)))), () => h('div', { class: 'tipbox' }, h('b', {}, 'Wager'), h('p', {}, 'Lower your own limit by 6% to win $5, or by 12% to win $11. You are paid only if you finish within the lower limit.')));
+    if (run.walked || novice || !meta.flags.bet) return null;
+    return tip(h('div', { class: 'wager' }, h('span', {}, 'Dutch’s bet'), h('div', { class: 'seg' }, ['No', '$5', '$11'].map((x, i) => h('button', { 'aria-pressed': String(run.wager === i), onclick: click(() => { push(); run.wager = i; refresh(); }) }, x)))), () => h('div', { class: 'tipbox' }, h('b', {}, 'Dutch’s bet'), h('p', {}, 'Your limit goes down for today, by 6% for $5 or by 12% for $11. If you stay within the lower limit, Dutch pays you. If you go over it, you lose Standing as usual.')));
   }
   function drawBottom() {
     const c = caseRow(run); c.addEventListener('reorder', () => refresh());
@@ -213,16 +214,19 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
       review, h('button', { class: 'primary big', 'data-first': true, onclick: click(() => { mv.marks = []; onDone(s, ev); }) }, run.standing <= 0 ? 'Go and see Marge' : 'Go home'));
     report.replaceChildren(panel); bottom.querySelectorAll('.tray').forEach(x => x.classList.add('dim')); hint.textContent = ''; mv.pawn = null; mv.walked = 0; mv.doneIds.clear(); $('.primary', panel).focus(); if (s.ok) audio.sound.coin(); else audio.sound.bad();
     lookBack(review, bestOrder, best, tight, s.ok);
-    void (async () => { if (s.lost && !app.seen('intro-standing')) { await wait(500); await card('ic_f-9', 'You lost some Standing', `You walked ${far(s.total - s.allowance)} more than the limit, so the company is less patient with you now. The farther you go over, the more you lose. You have ${run.standing} left. When you have none, Marge has to let you go. She will hire you back the next morning, but you will start over with an empty sample case.`); } if (s.leverage.length) await firstLeverage(); app.save(); })();
+    void (async () => { if (s.lost && !app.seen('intro-standing')) { await wait(500); await card('ic_f-9', 'You lost some Standing', `You walked ${far(s.total - s.allowance)} more than the limit, so the company is less patient with you now. Up to 10% over the limit costs 1 shoe, up to 20% costs 2, and anything more costs 3. You have ${run.standing} left. When you have none, Marge has to let you go. She will hire you back the next morning, but you will start over with an empty sample case.`); } if (s.leverage.length) await firstLeverage(); app.save(); })();
   }
   /** Goes over the finished route with the player. Each step shows one change on the map and says why it is shorter. */
   function lookBack(box: HTMLElement, bestOrder: number[], best: number, tight: boolean, ok: boolean) {
-    const kit = kitOf(run), cost = (o: number[]) => evaluate(t, m, kit, o, false).total, nm = (i: number) => i ? t.stops[i].name : 'the Depot', len = (a: number, b: number) => m.len[a][b];
+    const kit = kitOf(run), promised = lateFees(t, run.route), cost = keepingPromises(t, run.route, o => evaluate(t, m, kit, o, false).total), nm = (i: number) => i ? t.stops[i].name : 'the Depot', len = (a: number, b: number) => m.len[a][b];
+    // Nobody is helped by a shorter route that makes them late, so the advice keeps every promise that the player kept.
+    if (lateFees(t, bestOrder) > promised) { const r = search(bestOrder, cost, new Rng(t.seed + 'kept'), 6, run.route); const own = cost(run.route); bestOrder = r.cost < own ? r.order : run.route.slice(); best = Math.min(r.cost, own); tight = own - best < .06; }
+    const timed = t.stops.some(s => s.by || s.after !== undefined) || t.audit === 'race', kept = timed ? h('p', { class: 'kept' }, promised ? 'This counts the time that you lost by coming late.' : 'You kept all of your appointments, and this way keeps them, too.') : null;
     let order = run.route.slice(), step = 0; const show = (o: number[]) => { order = o; mv.order = o; mv.ev = evaluate(t, m, kit, o); mv.marks = []; };
     const button = (label: string, f: () => void, cls = '') => h('button', { class: cls, onclick: click(f) }, label);
     if (tight) { box.replaceChildren(h('h3', {}, 'This was the shortest way'), h('p', {}, ok ? `Nobody could have done it in less than ${far(best)}.` : `With what is in your sample case, nobody could have done it in less than ${far(best)}. A different sample would have helped.`)); return; }
     const saved = () => far(cost(order) - best);
-    const start = () => box.replaceChildren(h('h3', {}, 'There was a shorter way'), h('p', {}, `You could have visited the same houses and walked ${saved()} less. Today is finished, so this is only to help you next time.`), button('Show me what to change', next, novice ? 'pulse' : ''));
+    const start = () => box.replaceChildren(h('h3', {}, 'There was a shorter way'), h('p', {}, `You could have visited the same houses and walked ${saved()} less. Today is finished, so this is only to help you next time.`), ...(kept ? [kept] : []), button('Show me what to change', next, novice ? 'pulse' : ''));
     const end = () => { mv.marks = []; box.replaceChildren(h('h3', {}, 'This is the shortest way'), h('p', {}, `It is ${far(best)} long. The map shows it now.`)); };
     function next() {
       const c = step < 3 ? bestChange(order, cost, { order: bestOrder, cost: best }) : cost(order) - best > .06 ? { ...bestChange(order, cost, { order: bestOrder, cost: best })!, kind: 'whole' as const, order: bestOrder } : null; if (!c) { end(); return; } step++;
@@ -243,7 +247,7 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
   // A new idea is pointed out on the map itself, where it will be used.
   type Note = { icon: string; name: string; text: string; spot: { x: number; y: number; r?: number }[]; el?: string };
   const notes: Note[] = [], at = (id: number, r = 1.45) => ({ ...mv.pos(id), r }), doors = (f: (s: (typeof t.stops)[number]) => unknown) => t.stops.filter(s => s.id && f(s)).map(s => at(s.id));
-  if (firstMap && !run.route.length && !app.seen('intro-limit')) notes.push({ icon: 'ic_d-5', name: `Today’s limit is ${far(allowance())}`, text: 'As you draw your route, this shows how long it is. Try to stay under the limit, and end up back at the Depot.', spot: [], el: '.gauge' });
+  if (firstMap && !run.route.length && !app.seen('intro-limit')) notes.push({ icon: 'ic_d-5', name: `Today’s limit is ${far(allowance())}`, text: 'As you draw your route, this shows how long it is. Today is your first day, so going over costs you 1 Standing at the most. After today, up to 10% over the limit costs 1, up to 20% over costs 2, and anything more costs 3.', spot: [], el: '.gauge' });
   if (firstMap && !run.route.length && !app.seen('intro-edna')) notes.push({ icon: 'edna-0', name: 'This is Edna’s house', text: `The others are people who want to buy something. If you stay for coffee here, leave a few blocks to spare.`, spot: doors(s => s.regular === 'edna') });
   if (!firstMap && novice && canNear && !meta.flags['chat:dutch#0'] && !app.seen('intro-near')) notes.push({ icon: 'dutch-0', name: 'Dutch’s way', text: 'This button draws the route that Dutch would take, always to the closest house. Use it when you want a place to start, and then make it better.', spot: [], el: '.aid:not(.mini)' });
   if (t.stops.some(s => s.kind === 'gold') && !app.seen('intro-gold')) notes.push({ icon: 'ic_f-7', name: 'You can skip this house', text: 'The houses with a $ did not send in a card, but they often buy something anyway. If you go there, you earn $5 and 1 Leverage. See if it is close enough to be worth it.', spot: doors(s => s.kind === 'gold') });
@@ -256,6 +260,8 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
   }
   if (run.favors.length && !app.seen('intro-favor')) notes.push({ icon: 'ic_f-8', name: 'You can ask for a favor', text: 'A favor costs Leverage, and it changes the map for you. You can use each one once a day. Try it, and press Undo if you don’t like what it did.', spot: [], el: '.fav:not(.empty)' });
   if (run.vehicle !== 'foot' && !app.seen('intro-vehicle')) notes.push({ icon: VEHICLE[run.vehicle].icon, name: VEHICLE[run.vehicle].name, text: 'It is worth it for the long stretches. Where your route is a solid line you ride, and where it is dotted you walk. You always do whichever is cheaper.', spot: [] });
+  // Dutch offers his bet once the player knows how a day works, and never on the first morning in a new place.
+  if (!novice && !meta.flags.bet && run.records.length && meta.flags.introday !== meta.flags.days && !run.route.length && !t.audit) { await talk({ bg: 'bg_office', time: 'morning', lines: beats(BET.beats) }); meta.flags.bet = 1; refresh(); notes.push({ icon: 'dutch-0', name: 'Dutch’s bet', text: 'Choose $5 or $11 here before you set out, and your limit will change. Leave it on No if you would like an ordinary day.', spot: [], el: '.wager' }); }
   app.save();
   if (t.audit && !run.route.length) { const a = AUDIT[t.audit]; notes.unshift({ icon: 'ic_d-7', name: a.name, text: a.text, spot: [] }); }
   for (const n of notes) await new Promise<void>(r => {

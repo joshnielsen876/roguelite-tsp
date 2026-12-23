@@ -165,3 +165,13 @@ button.danger { background: var(--coral); color: #fff; } button.danger:hover:not
 @media (max-width: 900px) and (orientation: portrait) { .report.lesson { height: 20rem; overflow-y: auto; } .verdict { min-height: 0; } .lesson > p:first-of-type { display: none; } }
 .shop .headline { margin-top: -2.3rem; }
 @media (max-width: 900px) { .shop .headline { margin-top: 0; } }
+
+/* The first look at the sample case. */
+.firstcase > section { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem; align-items: center; width: min(68rem, calc(100% - 2rem)); padding: 1.8rem 2rem; color: var(--ink); background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: 8px 8px 0 var(--ink); max-height: calc(100% - 2rem); overflow-y: auto; }
+.bigcase { position: relative; } .bigcase > img { width: 100%; display: block; }
+.pocket { position: absolute; left: 11%; top: 50.5%; width: 25%; height: 13.5%; display: grid; place-items: center; } .pocket img { position: absolute; left: -2%; bottom: -4%; width: 108%; animation: settle .5s ease-out; filter: drop-shadow(0 4px 0 rgb(0 0 0 / .45)); } @keyframes settle { from { transform: translateY(-140%) rotate(-14deg); opacity: 0; } 70% { transform: translateY(6%); } }
+.firstcase .side { display: grid; gap: .8rem; justify-items: start; } .firstcase h1 { font-size: 2rem; } .firstcase p { font-size: 1.1rem; } .three { display: grid; gap: .7rem; width: 100%; }
+.brush { display: flex; align-items: center; gap: 1rem; width: 100%; padding: .6rem 1rem; text-align: left; } .brush img { width: 4.6rem; height: 4.6rem; object-fit: contain; } .brush b, .brush small { display: block; } .brush b { font-size: 1.15rem; } .brush small { font-size: .98rem; font-weight: 400; } .brush.tried { opacity: .82; }
+@media (max-width: 900px) and (orientation: portrait) { .firstcase > section { grid-template-columns: 1fr; gap: 1rem; padding: 1.2rem; } .bigcase { width: 70%; margin: 0 auto; } .brush img { width: 3.4rem; height: 3.4rem; } }
+.shoes { display: inline-flex; gap: .15rem; }
+/* June at home was painted facing right, so she is not turned around. */ .left img[data-a^="junehome"] { transform: none; }

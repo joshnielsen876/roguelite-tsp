@@ -57,7 +57,7 @@ export const PRODUCTS: Product[] = [
   // Mortimer Lott, the first Chance
   { id: 'wholelife', name: 'Whole Life Policy', by: 'lott', rarity: 'uncommon', icon: 'ic_c-0', v: [3, 5, 7], tag: 'shield', text: v => `Prevents the next loss of Standing, then lapses. Until then, the route costs ${v}% less.`, route: (c, v) => c.held.n ? undefined : -c.total * v / 100 },
   { id: 'term', name: 'Term Policy', by: 'lott', rarity: 'common', icon: 'ic_c-1', v: [1, 1.4, 1.8], text: v => `Pays $${v} for every mile that you finish under the limit, up to $12.`, money: (_c, v, under) => Math.min(12, Math.floor(under * v)) },
-  { id: 'indemnity', name: 'Double Indemnity', by: 'lott', rarity: 'common', icon: 'ic_c-2', v: [5, 8, 11], tag: 'wager', text: v => `Wagers pay double, and the route costs ${v}% less while a wager is placed.` },
+  { id: 'indemnity', name: 'Double Indemnity', by: 'lott', rarity: 'common', icon: 'ic_c-2', v: [5, 8, 11], tag: 'wager', text: v => `Dutch’s bet pays double, and the route costs ${v}% less on a day when you take it.` },
   // Dot Lidgate, the first Container
   { id: 'bowls', name: 'Nesting Bowls', by: 'lidgate', rarity: 'common', icon: 'ic_c-3', v: [13, 18, 23], text: v => `Trips between two doors in the same neighborhood cost ${v}% less.`, leg: (c, v) => c.from.hood >= 0 && c.from.hood === c.to.hood ? off(c.cost, v) : undefined },
   { id: 'party', name: 'Party Tray', by: 'lidgate', rarity: 'uncommon', icon: 'ic_c-4', v: [1.2, 1.7, 2.2], text: v => `Saves ${v} miles for every neighborhood that you finish in one unbroken visit.`, route: (c, v) => { const whole = c.hoods - (c.hoodRuns - c.hoods); return whole > 0 ? -v * whole : undefined; } },
@@ -87,7 +87,7 @@ export const PRODUCT = Object.fromEntries(PRODUCTS.map(p => [p.id, p])) as Recor
 
 export interface Vehicle { id: string; name: string; start: number; rate: number; crow?: boolean; perStop?: number; act: number; icon: string; text: string }
 export const VEHICLES: Vehicle[] = [
-  { id: 'foot', name: 'On Foot', start: 0, rate: 1, act: 0, icon: 'ic_d-5', text: 'Every mile costs a mile.' },
+  { id: 'foot', name: 'On Foot', start: 0, rate: 1, act: 0, icon: 'ic_d-5', text: 'You walk every bit of it.' },
   { id: 'bicycle', name: 'Company Bicycle', start: .4, rate: .72, act: 1, icon: 'ic_e-9', text: 'Good for trips of a mile and a half or more.' },
   { id: 'moped', name: 'Mint Moped', start: .8, rate: .6, act: 1, icon: 'ic_e-10', text: 'It sounds like a hornet in a coffee can.' },
   { id: 'sedan', name: 'Company Sedan', start: 1.5, rate: .42, act: 2, icon: 'ic_e-11', text: 'Park it, walk the block, and drive to the next one.' },

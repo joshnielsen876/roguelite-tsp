@@ -17,7 +17,7 @@ export const artUrl = (n: string) => inline[n] ?? `${BASE}art/${n}.webp`;
 export const img = (n: string, cls = '', alt = '') => h('img', { src: artUrl(n), class: cls, alt, draggable: 'false' });
 export const $ = <T extends HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
 export const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
-/** People on foot count blocks. Once there are wheels and a county to cross, everybody counts miles. */
+/** The town and the county are counted in blocks. Beyond the bridge it is all highway, and everybody counts miles. */
 export const measure = { word: 'mile' as 'block' | 'mile' };
 export const mi = (x: number, d = 1) => (Math.abs(x) < 0.05 ? '0' : measure.word === 'block' ? x.toFixed(1).replace(/\.0$/, '') : x.toFixed(d)).replace('-', '−');
 /** A length with its unit, such as "12 blocks" or "4.5 miles". */

@@ -9,7 +9,7 @@ export interface Meta {
   opts: { music: number; sfx: number; speed: number; motion: boolean; text: number };
 }
 /** The edition of the dialogue. A save from an older edition keeps its unlocks, meets everybody again, and starts at the first scene. A route in progress cannot carry over, because its distances were in miles. */
-const SCRIPT = 3;
+const SCRIPT = 4;
 export const fresh = (): Meta => ({
   v: 1, script: SCRIPT, tenure: 0, runs: 0, wins: 0, bestDepth: 0, bestCircuit: 0, clause: 0, person: 'june', unlocked: ['june'], seen: [], talk: {}, bond: {}, met: [], flags: {}, daily: {}, feats: [], bestRating: 0,
   opts: { music: .6, sfx: .8, speed: 1, motion: !matchMedia('(prefers-reduced-motion: reduce)').matches, text: 1 },

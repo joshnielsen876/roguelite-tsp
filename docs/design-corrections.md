@@ -35,3 +35,21 @@ Josh's own rulings on taste. They outrank any default.
 - **Pop-ups at doors** are liked. They begin after the player has met the kind of person who is talking.
 - **Kept, because he liked it:** Marge's line that people "will do you a good turn, if you've sat down with them."
 - **The paper he sent** (Clark, Martin, and Mahowald, arXiv 2610.29162) finds that AI text is hard to read because it gives verbs of action to things, picks rare word pairs, separates related words, stacks nouns, and drops small connecting words.
+
+## 2026-12-23, after the third version
+
+He called it "an order of magnitude or two better." These are the rulings that last.
+
+- **Liked:** helping Dutch as the first lesson, the way that the player gets introduced to things, Marge's lines, the second talk with Dutch and how it unlocks Nearest Door, and the review that shows a shorter route.
+- **Everybody has a plain reason for what they do.** Dutch goes to four houses because those people are on his list. June leaves a home that she likes because it is time to have her own start. A sale has steps, and each step has a reason.
+- **Get ahead of the player's doubts.** If two facts seem to disagree, a character says so and somebody answers.
+- **The mystery** should intrigue without disorienting. The clue has to be exact, the people in it stay cheerful, and Dutch never looks sad about it. The first route is ordinary apart from one or two hints.
+- **Each product is a pitch.** The player tries it, wants it, and chooses it. Offer a few at a time.
+- **June's mother** is a character in her own right.
+- **Walt** stays hidden, so every room has to agree with that. Whether he is somebody important is still open.
+- **Rules need numbers.** Say what five Standing is, how it is lost, and how far over the limit costs one.
+- **Advice respects appointments.** A shorter route that makes the player late is bad advice.
+- **One unit.** Town and county are both counted in blocks. Miles begin at the bridge.
+- **Every mechanic enters through the story,** the bet included.
+- **Reply options** should be interesting to choose between. This can be polished over time.
+- **The painted art** has a look that some people connect with ChatGPT. He is curious about art drawn in code and has not asked for a change. A sample is in `tools/art/code-scene/`.

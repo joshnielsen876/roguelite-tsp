@@ -20,12 +20,12 @@ This rule comes from Josh, and it outranks everything below it.
 
 | When | What is new |
 |---|---|
-| June's house | Dutch, brushes, the map, why the closest house first goes wrong, the Colemans' house that is suddenly far away |
-| Thursday evening | The motel, Marge, cards in the mail, samples and orders, the sample case, Walt, Nearest Door |
+| June's house | Dutch, brushes, the map, why the closest house first goes wrong, the empty field where the Colemans lived, June's mother |
+| Thursday evening | The motel, Marge, cards in the mail, why somebody visits before the goods are mailed, the sample case and a first brush that the player chooses, Walt behind his shutter, Nearest Door |
 | Friday | The limit, Standing, Edna, Leverage, a sale by hand, the review of a route, Miss Finch and her bargain |
 | Saturday | Choosing where to go, houses with a $, the other suppliers, Toby and the Commissary |
-| Sunday | Gerald, whose house moved in the night, and then Marge's wall map |
-| After that | Miss Gokhale and the review, then Gus and something to drive |
+| After that | Miss Gokhale and the review, then Gus and something to ride, and Dutch's bet |
+| The county, or a second route | Edna's fence, Gerald, whose house moved in the night, and then Marge's wall map |
 
 ## What the good scripts do
 

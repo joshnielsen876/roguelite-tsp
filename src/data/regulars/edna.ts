@@ -1,4 +1,4 @@
-import { EDNA, lines } from '../opening';
+import { EDNA, FENCE, lines } from '../opening';
 import type { Regular } from '../script';
 
 /**
@@ -586,6 +586,7 @@ export const edna: Regular = {
       ],
       gift: { lev: 4, standing: 1, text: 'She gives you both a slice of something to take along.' },
     },
+    { needs: 'later edna#0', lines: lines(FENCE.beats) },
   ],
   after: [
     // The Armistice Ball

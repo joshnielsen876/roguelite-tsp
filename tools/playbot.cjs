@@ -17,7 +17,7 @@ const { chromium } = require('playwright');
     const js = f => p.evaluate(f);
     if (process.env.IMMORTAL) await p.evaluate(() => { if (app.run && app.run.phase === 'plan') app.run.standing = Math.max(app.run.standing, 20); });
     if (st.vn) { if (st.opts) { await S('choice', 3); await js(() => { const o = [...document.querySelectorAll('.vn:not(.out) .opts button:not(:disabled)')]; o[Math.floor(Math.random() * o.length)].click(); }); } else await js(() => document.querySelector('.vn:not(.out)').click()); }
-    else if (st.veil) { await S('modal', 3); await js(() => { const v = [...document.querySelectorAll('.veil')].pop(); (v.querySelector('.pick:not(:disabled)') ?? v.querySelector('[data-first]') ?? v.querySelector('button')).click(); }); }
+    else if (st.veil) { await S('modal', 3); await js(() => { const v = [...document.querySelectorAll('.veil')].pop(); (v.querySelector('.pick:not(:disabled)') ?? v.querySelector('[data-first]') ?? v.querySelector('button'))?.click(); }); }
     else if (/roam/.test(st.scr)) {
       await S('motel', 6);
       if (+act && !st.run) { await p.evaluate(a => { const m = app.meta; m.flags.opening = 1; m.runs = 2; app.go('depot'); }, +act); await p.waitForTimeout(200); await js(() => roamTo('desk')); await p.waitForTimeout(300); await js(() => document.querySelector('.starting .primary')?.click()); await p.waitForTimeout(1300);

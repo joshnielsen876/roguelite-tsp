@@ -487,6 +487,35 @@
    ],
    "style": "style_body",
    "cast": true
+  },
+  {
+   "name": "junehome",
+   "cast": 1,
+   "refs": [
+    "ref_june.png"
+   ],
+   "prompt": "The woman in the reference picture is June, 24, with dark brown hair in a loose bun with stray strands. Draw the SAME woman, with the identical face and hair, three times, at home on an ordinary afternoon and facing slightly RIGHT. She wears a marigold cardigan with the sleeves pushed up over a plain cream blouse, and a dark teal skirt. Her hands are empty. No bag, no strap, no case, no suit jacket. Left figure: friendly and curious, one hand resting on her hip. Middle figure: pleased, laughing, with one hand open. Right figure: puzzled, one eyebrow raised, looking to the side, a finger at her chin."
+  },
+  {
+   "name": "mother",
+   "cast": 1,
+   "refs": [
+    "ref_june.png"
+   ],
+   "prompt": "The woman in the reference picture is June. Do NOT draw June. Draw her MOTHER three times, the SAME person with identical face, hair and clothes, facing slightly left. She is 52, a city bus driver, sturdy and upright, with June's eyebrows and nose, and dark brown hair with a wide streak of gray, pinned up under a navy bus driver's cap with a shiny black brim and a plain gold badge. She wears a navy uniform jacket with brass buttons, a pale blue shirt, a coral red scarf at the neck, and a man's wristwatch. No text on the badge. Left figure: dry amused look, checking her wristwatch. Middle figure: big warm laugh, cap pushed back, one hand on her hip. Right figure: soft and proud, a little sad, holding her cap in both hands in front of her."
+  },
+  {
+   "name": "case",
+   "cast": 1,
+   "raw": 1,
+   "size": "1536x1024",
+   "prompt": "One single object, centered, seen straight on from the front and slightly above: a traveling salesman's brown leather sample case lying wide OPEN on nothing. The lid stands up behind the tray. The lid is lined with deep teal velvet. The tray at the bottom is lined with teal velvet and divided into exactly six equal empty square compartments, in two rows of three, with thin leather dividers. Brass corners, brass latches, a leather handle at the front. All six compartments are completely EMPTY. Fully transparent background, no shadow on the ground, no text.\n\nArt style: modern comic ink illustration for a video game, 1968. Bold confident black ink outlines, completely flat fills with one crisp hard-edged shadow shape per area, no gradients. Rich saturated palette: warm brown leather, deep teal, brass gold. Crisp and clean, no texture, no grain, no halftone."
+  },
+  {
+   "name": "bg_bus",
+   "size": "1536x1024",
+   "quality": "medium",
+   "prompt": "Interior of a 1960s American city bus on a rainy dusk, seen from the front passenger seat looking toward the driver's end: the big windshield with wipers and rain streaks, a dark county road and a small motel with lit marigold windows ahead, the large empty steering wheel and driver's seat on the left, chrome poles, a coin box, teal vinyl seats with coral piping. Nobody is on the bus. No text on anything."
   }
  ],
  "style_day": "Art style: modern comic ink illustration for a video game, set in an invented 1968. Confident black ink outlines, completely flat fills with crisp hard-edged shadow shapes, no gradients except simple flat color bands in the sky. Rich saturated palette: clear blue sky, deep teal, coral red, marigold, violet shadows, warm cream. Crisp and clean: no texture, no grain, no halftone, no haze, no fog, no paper, no sepia. No people unless asked. No text, no letters, no signage writing.",

@@ -4,7 +4,7 @@ import { nearestDoor } from '../core/solver';
 import { evaluate } from '../core/evaluate';
 import { generate, matrix } from '../core/territory';
 import { VEHICLE } from '../data/products';
-import { FIRST_MAP, KNOCK, lines, OFFER } from '../data/opening';
+import { FIRST_MAP, KNOCK, lines, MOTHER, OFFER, RIDE } from '../data/opening';
 import { far, h, img, measure, mi, wait } from './dom';
 import { HOOD_COLORS, MapView, preload } from './map';
 import { modal } from './settings';
@@ -29,10 +29,13 @@ export async function prologue() {
     hall.replaceChildren(h('div', { class: 'dateline still' }, h('p', {}, 'Knock, knock, knock.'), h('small', {}, 'Somebody is at your front door.'), h('div', {}, h('button', { class: 'primary big', 'data-first': true, onclick: click(() => { clearInterval(knock); r(); }) }, 'Open the door')))); (hall.querySelector('button') as HTMLElement).focus();
   });
   audio.ambience('birds'); app.show(h('main', { class: 'screen blank' }, img(litArt('bg_porch', 'day'), 'bg')));
-  await talk({ bg: 'bg_porch', time: 'day', alone: true, lines: lines(KNOCK.beats) });
+  await talk({ bg: 'bg_porch', time: 'day', lines: lines(KNOCK.beats) });
   const saved = await firstMap(); words.saved = String(saved);
   app.show(h('main', { class: 'screen blank' }, img(litArt('bg_porch', 'day'), 'bg')));
-  await talk({ bg: 'bg_porch', time: 'day', alone: true, lines: lines(OFFER.beats) });
+  await talk({ bg: 'bg_porch', time: 'day', lines: lines(OFFER.beats) });
+  app.time = 'dusk'; audio.ambience('crickets'); app.show(h('main', { class: 'screen blank' }, img(litArt('bg_porch', 'dusk'), 'bg')));
+  await talk({ bg: 'bg_porch', time: 'dusk', lines: lines(MOTHER.beats) });
+  audio.ambience('rain'); app.show(h('main', { class: 'screen blank' }, img('bg_bus', 'bg'))); await talk({ bg: 'bg_bus', lines: lines(RIDE.beats) });
   app.meta.flags.prologue = 1; app.save();
 }
 

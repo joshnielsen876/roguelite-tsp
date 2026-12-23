@@ -1,3 +1,6 @@
+import { lateFees } from './evaluate';
+import type { Territory } from './types';
+
 /** Looks at a finished route the way a teacher would: what is the one change that would have helped the most, and why? */
 export interface Change {
   kind: 'move' | 'turn' | 'whole';
@@ -8,6 +11,8 @@ export interface Change {
   /** The stretches that go away, and the ones that replace them. */
   off: [number, number][]; on: [number, number][];
 }
+/** The cost of a route for advice about `route`. Coming late somewhere that the player reached on time is never worth it, however short the walk is. */
+export const keepingPromises = (t: Territory, route: number[], cost: (o: number[]) => number) => { const now = lateFees(t, route); return (o: number[]) => cost(o) + Math.max(0, lateFees(t, o) - now) * 100; };
 const pairs = (o: number[]): [number, number][] => { const s = [0, ...o, 0]; return s.slice(1).map((b, i) => [s[i], b]); };
 /** Compares two routes. A stretch counts as the same in both directions. */
 export function swapped(from: number[], to: number[]) {

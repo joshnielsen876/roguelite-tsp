@@ -6,6 +6,17 @@ export interface Kit { products: Held[]; vehicle: Vehicle; leverage: number; mon
 /** No leg can cost less than this share of its length. Zeno insists that arriving is never free. */
 export const ZENO = 0.1;
 export const LATE_FEE = 3, RIVAL_FEE = 2, PARCEL_FEE = 4;
+/** What a route adds for coming late, for carrying a parcel the wrong way around, and for losing a door to the rival. */
+export function lateFees(t: Territory, order: number[]): number {
+  let fee = 0; const at = new Map(order.map((id, i) => [id, i + 1]));
+  for (const id of order) {
+    const s = t.stops[id], k = at.get(id)!;
+    if (s.by !== undefined && k > s.by) fee += LATE_FEE;
+    if (s.after !== undefined && !t.stops[s.after].waived && !((at.get(s.after) ?? 1e9) < k)) fee += PARCEL_FEE;
+    if (t.audit === 'race' && s.rival !== undefined && k > s.rival) fee += RIVAL_FEE;
+  }
+  return fee;
+}
 
 /** Resolves mirrors: each mirror stands in for the product to its right. */
 export function resolve(products: Held[]): { p: Product; h: Held; slot: number }[] {

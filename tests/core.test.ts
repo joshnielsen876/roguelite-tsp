@@ -1,19 +1,20 @@
 import { OVERHEARD } from '../src/data/overheard';
 import { chord, pitch, tunes } from '../src/audio';
 import { describe, expect, it } from 'vitest';
-import { evaluate, ZENO } from '../src/core/evaluate';
+import { evaluate, lateFees, ZENO } from '../src/core/evaluate';
 import { loadMeta, loadRun, saveMeta, saveRun } from '../src/core/meta';
 import { allowanceOf, buy, enter, gain, kitOf, newRun, reachable, ringPhone, settle, slotsOf, toReward, useFavor, type Run } from '../src/core/run';
-import { bestRoute, nearestDoor, shortestTour } from '../src/core/solver';
+import { search, bestRoute, nearestDoor, shortestTour } from '../src/core/solver';
 import { generate, matrix } from '../src/core/territory';
 import type { CondId } from '../src/core/types';
 import { PRODUCT, PRODUCTS, VEHICLES } from '../src/data/products';
 import { RESIDENTS } from '../src/data/depot';
 import { EVENTS, FELLOWS } from '../src/data/road';
+import { Rng } from '../src/core/rng';
 import { flat } from '../src/data/script';
 import { ACT_INTRO, BOSS, HOME, PHONE, WIN } from '../src/data/story';
 import { beatsOf, clues, LEDGER, lines as storyLines, STORY } from '../src/data/opening';
-import { bestChange } from '../src/core/advice';
+import { bestChange, keepingPromises } from '../src/core/advice';
 import { PITCH } from '../src/data/principals';
 import { REGULARS } from '../src/data/regulars';
 import { CAST } from '../src/data/cast';
@@ -75,7 +76,7 @@ describe('the script', () => {
   it('marks every line as speech or narration', () => { for (const l of lines) expect(l).toMatch(/^(\w+:\d |me: |\()/); });
   it('fits every line in the box', () => { for (const l of lines) expect(l.length, l).toBeLessThanOrEqual(235); });
   it('keeps every flag that a scene waits for', () => {
-    const talks = [...REGULARS.flatMap(r => r.scenes), ...RESIDENTS.flatMap(r => [...r.chats, ...r.evenings])], set = new Set(['win', 'beatsterling', 'confidant', ...talks.map(t => t.flag)]);
+    const talks = [...REGULARS.flatMap(r => r.scenes), ...RESIDENTS.flatMap(r => [...r.chats, ...r.evenings])], set = new Set(['win', 'later', 'beatsterling', 'confidant', ...talks.map(t => t.flag)]);
     for (const t of talks) for (const k of t.needs?.split(' ') ?? []) { const [who, n] = k.split('#'); expect(n ? REGULARS.find(r => r.id === who)!.scenes.length > +n : set.has(k), k).toBe(true); }
     for (const f of ['homekey', 'dutchhome', 'tobyfound', 'letter', 'reply', 'reconciled', 'stefanmet', 'brush', 'delivered', 'entry', 'truth', 'sat', 'secondcard', 'told']) expect(set.has(f), f).toBe(true);
   });
@@ -104,6 +105,16 @@ describe('looking back at a route', () => {
   it('always gets a plan to the best route in a few steps', () => {
     for (let k = 0; k < 20; k++) { const r = start('advice' + k), t = r.t!, m = matrix(t), kit = kitOf(r), best = bestRoute(t, m, kit, 4), cost = (o: number[]) => evaluate(t, m, kit, o, false).total; let o = nearestDoor(t, m, []).reverse(), n = 0;
       for (let c = bestChange(o, cost, best); c; c = bestChange(o, cost, best)) { expect(cost(c.order)).toBeLessThan(cost(o)); o = c.order; if (++n > 9) break; } expect(n).toBeLessThan(9); expect(cost(o)).toBeLessThan(best.cost + .06); }
+  });
+  it('never tells the player to come late to a house that they reached on time', () => {
+    let tried = 0;
+    for (let k = 0; k < 40; k++) {
+      const t = generate({ seed: 'kept' + k, act: 0, stops: 8, gold: 0, hoods: 3, conds: ['appointments'], growth: 0 }), m = matrix(t), kit = kitOf(start('kept')), by = t.stops.filter(x => x.by).sort((a, b) => a.by! - b.by!).map(x => x.id);
+      let o = [...by, ...t.stops.filter(x => x.id && !x.by).map(x => x.id)]; if (lateFees(t, o)) continue; tried++;
+      const cost = keepingPromises(t, o, q => evaluate(t, m, kit, q, false).total), r = search(o, cost, new Rng('kept' + k), 4, o), best = { order: r.order, cost: r.cost }; let n = 0; expect(lateFees(t, best.order)).toBe(0);
+      for (let c = bestChange(o, cost, best); c && n++ < 9; c = bestChange(o, cost, best)) { o = c.order; expect(lateFees(t, o)).toBe(0); }
+    }
+    expect(tried).toBeGreaterThan(20);
   });
 });
 

@@ -61,7 +61,7 @@ export function topBar(run: Run) {
     cash === null ? null : stat('ic_f-7', '$' + run.money, 'Money', 'Your share of what you sell. You can spend it at the Commissary.', cash),
     owed === null ? null : stat('ic_f-8', run.leverage + '', 'Leverage', 'How many good turns people would do for you. You spend it when you ask for a favor. You can hold 10.', owed),
     drift === null ? null : stat('ic_f-10', run.drift + '', 'Drift', `Some favors pull the roads out of shape. Right now every road is ${(run.drift * 1.5).toFixed(1)}% longer than it should be.`, (run.drift > 5 ? 'hot ' : '') + drift),
-    run.person !== 'calvin' && v.id !== 'foot' ? stat(v.icon, v.name, v.name, `Each ride counts as ${v.start} miles to start, plus ${v.rate} for every mile${v.crow ? ' in a straight line' : ''}. When walking is cheaper, you walk. ${v.text}`, 'wide') : null,
+    run.person !== 'calvin' && v.id !== 'foot' ? stat(v.icon, v.name, v.name, local(`Each ride counts as ${v.start} miles to start, plus ${v.rate} for every mile${v.crow ? ' in a straight line' : ''}. When walking is cheaper, you walk. ${v.text}`), 'wide') : null,
     h('div', { class: 'grow' }), h('button', { class: 'quiet', onclick: click(() => openSettings()) }, 'Menu'));
 }
 export const actName = ['Maple Hollow', 'The County', 'The Coast', 'The Far Country', 'The Last Mile'];
@@ -70,7 +70,7 @@ export function describe(src: string, run: Run): string {
   switch (k) {
     case 'slot': return run.products[+v] ? PRODUCT[run.products[+v].id].name : 'Product'; case 'vehicle': return VEHICLE[v].name; case 'toll': return 'Toll';
     case 'audit': return v === 'toll' ? 'Road used again' : 'Counts twice'; case 'favor': return 'Long Morning'; case 'person': return 'Good shoes'; case 'late': return `Late at ${nm(v)}`; case 'parcel': return `No parcel at ${nm(v)}`; case 'rival': return `Sterling beat you to ${nm(v)}`;
-    case 'sales': return 'Your share of the sales'; case 'gold': return 'The $ houses'; case 'thrift': return 'Bonus for a short walk'; case 'wager': return 'Wager won'; case 'rush': return 'Rush order'; case 'audit$': return 'Audit passed'; case 'territory': return 'You finished on time, and people noticed'; default: return k;
+    case 'sales': return 'Your share of the sales'; case 'gold': return 'The $ houses'; case 'thrift': return 'Bonus for a short walk'; case 'wager': return 'You won Dutch’s bet'; case 'rush': return 'Rush order'; case 'audit$': return 'Audit passed'; case 'territory': return 'You finished on time, and people noticed'; default: return k;
   }
 }
 export const ART_ACT = ['bg_porch', 'bg_toll', 'bg_bridge', 'bg_shelf', 'bg_orbit'];
