@@ -18,4 +18,4 @@ Josh's own rulings on taste. They outrank any default.
 ## 2026-12-22, after the second version
 
 - **The name of the game** is Door to Door. It was Last Mile. The final act is still called The Last Mile, and saved games keep their old internal keys.
-- **Dialogue:** The second script still reads as machine-written, and it mentions people, places and things that nobody has introduced. Josh is rewriting the first scenes himself as the example to follow. Do not rewrite more dialogue until his versions exist.
+- **Dialogue:** The second script still reads as machine-written, and it mentions people, places and things that nobody has introduced. On 2026-12-23 Josh chose to try layered morphological search on Scene 1 first, with bad features mapped so that the solution sits far from them. The work is in `tools/lms/writing/`. If the result is still bad, he rewrites the scenes himself. Do not change dialogue in the game until one of the two has settled the voice.
