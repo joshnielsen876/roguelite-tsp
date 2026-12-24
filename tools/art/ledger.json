@@ -1,0 +1,310 @@
+[
+ {
+  "label": "bg_porch",
+  "cost": 0.0349
+ },
+ {
+  "label": "edna",
+  "cost": 0.0355
+ },
+ {
+  "label": "prin1",
+  "cost": 0.0356
+ },
+ {
+  "label": "voss",
+  "cost": 0.0355
+ },
+ {
+  "label": "marge",
+  "cost": 0.0354
+ },
+ {
+  "label": "rookie",
+  "cost": 0.0354
+ },
+ {
+  "label": "customer",
+  "cost": 0.0355
+ },
+ {
+  "label": "priya",
+  "cost": 0.0354
+ },
+ {
+  "label": "finch",
+  "cost": 0.0355
+ },
+ {
+  "label": "dutch",
+  "cost": 0.0354
+ },
+ {
+  "label": "sterling",
+  "cost": 0.0354
+ },
+ {
+  "label": "stefan",
+  "cost": 0.0354
+ },
+ {
+  "label": "thermidor",
+  "cost": 0.0355
+ },
+ {
+  "label": "odom",
+  "cost": 0.0354
+ },
+ {
+  "label": "prin2",
+  "cost": 0.0355
+ },
+ {
+  "label": "prin3",
+  "cost": 0.0356
+ },
+ {
+  "label": "reg1",
+  "cost": 0.0354
+ },
+ {
+  "label": "depot2",
+  "cost": 0.0355
+ },
+ {
+  "label": "reg2",
+  "cost": 0.0355
+ },
+ {
+  "label": "depot1",
+  "cost": 0.0355
+ },
+ {
+  "label": "reg3",
+  "cost": 0.0354
+ },
+ {
+  "label": "rook2",
+  "cost": 0.0355
+ },
+ {
+  "label": "fellow",
+  "cost": 0.0354
+ },
+ {
+  "label": "rook3",
+  "cost": 0.0354
+ },
+ {
+  "label": "bg_depot",
+  "cost": 0.035
+ },
+ {
+  "label": "cust1",
+  "cost": 0.0352
+ },
+ {
+  "label": "cust2",
+  "cost": 0.0352
+ },
+ {
+  "label": "bg_diner",
+  "cost": 0.0348
+ },
+ {
+  "label": "bg_toll",
+  "cost": 0.0347
+ },
+ {
+  "label": "bg_office",
+  "cost": 0.0348
+ },
+ {
+  "label": "bg_shelf",
+  "cost": 0.0348
+ },
+ {
+  "label": "bg_orbit",
+  "cost": 0.0348
+ },
+ {
+  "label": "bg_bridge",
+  "cost": 0.0348
+ },
+ {
+  "label": "bg_last",
+  "cost": 0.0347
+ },
+ {
+  "label": "keyart",
+  "cost": 0.0417
+ },
+ {
+  "label": "ic_c",
+  "cost": 0.0353
+ },
+ {
+  "label": "ic_e",
+  "cost": 0.0354
+ },
+ {
+  "label": "ic_d",
+  "cost": 0.0353
+ },
+ {
+  "label": "ic_b",
+  "cost": 0.0353
+ },
+ {
+  "label": "ic_a",
+  "cost": 0.0352
+ },
+ {
+  "label": "ic_f",
+  "cost": 0.0353
+ },
+ {
+  "label": "map_b",
+  "cost": 0.0353
+ },
+ {
+  "label": "map_a",
+  "cost": 0.0354
+ },
+ {
+  "label": "cust3",
+  "cost": 0.0352
+ },
+ {
+  "label": "pawns",
+  "cost": 0.0353
+ },
+ {
+  "label": "cust4",
+  "cost": 0.0352
+ },
+ {
+  "label": "cust5",
+  "cost": 0.0352
+ },
+ {
+  "label": "cust6",
+  "cost": 0.0353
+ },
+ {
+  "label": "shrine",
+  "cost": 0.0443
+ },
+ {
+  "label": "st_lot",
+  "cost": 0.0292
+ },
+ {
+  "label": "st_diner",
+  "cost": 0.0353
+ },
+ {
+  "label": "st_room",
+  "cost": 0.0352
+ },
+ {
+  "label": "st_office",
+  "cost": 0.0353
+ },
+ {
+  "label": "st_yard",
+  "cost": 0.0353
+ },
+ {
+  "label": "st_room-night",
+  "cost": 0.0468
+ },
+ {
+  "label": "st_yard-night",
+  "cost": 0.0468
+ },
+ {
+  "label": "st_lot-dusk",
+  "cost": 0.0396
+ },
+ {
+  "label": "st_diner-night",
+  "cost": 0.0468
+ },
+ {
+  "label": "st_office-night",
+  "cost": 0.0468
+ },
+ {
+  "label": "st_lot-night",
+  "cost": 0.0396
+ },
+ {
+  "label": "bg_toll-day",
+  "cost": 0.0468
+ },
+ {
+  "label": "bg_porch-day",
+  "cost": 0.0468
+ },
+ {
+  "label": "bg_bridge-day",
+  "cost": 0.0468
+ },
+ {
+  "label": "bg_porch-dusk",
+  "cost": 0.0468
+ },
+ {
+  "label": "bg_shelf-day",
+  "cost": 0.0468
+ },
+ {
+  "label": "walk_june",
+  "cost": 0.0407
+ },
+ {
+  "label": "walk_a",
+  "cost": 0.0446
+ },
+ {
+  "label": "walk_b",
+  "cost": 0.045
+ },
+ {
+  "label": "body2",
+  "cost": 0.0492
+ },
+ {
+  "label": "body3",
+  "cost": 0.0487
+ },
+ {
+  "label": "body1",
+  "cost": 0.0493
+ },
+ {
+  "label": "body4",
+  "cost": 0.0481
+ },
+ {
+  "label": "junehome",
+  "cost": 0.0433
+ },
+ {
+  "label": "mother",
+  "cost": 0.0435
+ },
+ {
+  "label": "case",
+  "cost": 0.0349
+ },
+ {
+  "label": "bg_bus",
+  "cost": 0.035
+ },
+ {
+  "label": "dutch-1-hands",
+  "cost": 0.0471
+ }
+]

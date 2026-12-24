@@ -1,0 +1,534 @@
+{
+ "style_cast": "Art style: modern comic ink illustration for a video game, set in an invented 1968. Confident black ink outlines of varying weight, completely flat fills with one crisp hard-edged shadow shape per area, no gradients. Slightly elongated figures, long hands, simple readable faces with strong brows and clear expressive eyes. Rich saturated palette: deep teal, coral red, violet, marigold, warm cream, indigo shadows. Crisp and clean: no texture, no grain, no halftone, no haze, no paper, no sepia. Layout: one wide sheet with exactly three separate half-body figures side by side, cut at the hip by the bottom edge, equal size, heads near the same height with some space above, each figure entirely inside its own third with a wide empty gap between figures. Fully transparent background, no scenery, no shadows on the ground, no text, no letters, no frames.",
+ "style_scene": "Art style: modern comic ink illustration for a video game, set in an invented 1968. Confident black ink outlines, completely flat fills with crisp hard-edged shadow shapes, no gradients except simple flat color bands in the sky. Rich saturated palette: indigo and violet night, deep teal, coral red, marigold window light, warm cream. Crisp and clean: no texture, no grain, no halftone, no haze, no fog, no paper, no sepia. No people unless asked. No text, no letters, no signage writing.",
+ "items": [
+  {
+   "name": "edna",
+   "cast": 1,
+   "prompt": "The SAME person drawn three times with identical face, hair and clothes, facing slightly left. Edna, a 69-year-old widow, tall and straight-backed, silver hair in a soft bun, round glasses, lilac cardigan over a cream blouse, small pearl earrings. Left figure: dry, knowing half-smile, holding a coffee cup and saucer. Middle figure: laughing with real delight, one hand on her chest. Right figure: wistful, looking down and away, cup held in both hands."
+  },
+  {
+   "name": "rookie",
+   "cast": 1,
+   "prompt": "The SAME person drawn three times with identical face, hair and clothes, facing slightly left. June, a 24-year-old traveling saleswoman, dark brown hair in a loose bun with stray strands, teal suit jacket over an open cream collar, brown strap across the shoulder, sample case in hand. Left figure: confident, gesturing with an open palm. Middle figure: delighted grin, sample case held up. Right figure: worried, biting her lip, clutching the case to her chest."
+  },
+  {
+   "name": "marge",
+   "cast": 1,
+   "prompt": "The SAME person drawn three times with identical face, hair and clothes, facing slightly left. Marge, a Black woman who looks about 55, dispatcher, hair in a neat short natural crop with a grey streak, cat-eye glasses on a chain, mustard blouse, telephone headset around her neck, pencil behind the ear. Left figure: deadpan, eyebrow raised, holding a clipboard. Middle figure: small rare warm smile, pencil in hand. Right figure: grave and tired, taking her glasses off."
+  },
+  {
+   "name": "priya",
+   "cast": 1,
+   "prompt": "The SAME person drawn three times with identical face, hair and clothes, facing slightly left. Priya, a 34-year-old Indian woman, company auditor, sleek black hair in a low chignon, sharp plum suit, silver pen, ledger under one arm. Left figure: severe and skeptical, pen pointed at the viewer. Middle figure: trying and failing to hide admiration, small smile. Right figure: unsettled, frowning at her open ledger."
+  },
+  {
+   "name": "customer",
+   "cast": 1,
+   "prompt": "The SAME person drawn three times with identical face, hair and clothes, facing slightly left. The Customer, a tall ageless courteous figure in a long pale grey overcoat and a wide hat, very long fingers, androgynous gentle face with entirely dark starry eyes, faint impossible length to the limbs, a fountain pen in hand. Left figure: polite small smile, pen ready to sign. Middle figure: beaming with overwhelming joy, hands clasped. Right figure: lonely, hat held to the chest, looking far away."
+  },
+  {
+   "name": "finch",
+   "cast": 1,
+   "prompt": "The SAME person drawn three times with identical face, hair and clothes, facing slightly left. Philippa Finch, a brisk trim woman of about 60 who is secretly an eternal being of tidiness, silver-white bob, coral red tailored coat, green scout neckerchief, holding a beautiful hearth brush like a sceptre, faint tiny stars orbiting the brush. Left figure: brisk and exacting, chin up. Middle figure: moved almost to tears with pride, brush held to her heart. Right figure: sternly disappointed, arms folded with the brush."
+  },
+  {
+   "name": "voss",
+   "cast": 1,
+   "prompt": "The SAME person drawn three times with identical face, hair and clothes, facing slightly left. Nilda Voss, an elegant woman who is secretly the primordial Void, glossy black wavy hair, off-shoulder black gown whose folds show deep starless space, star earrings, one hand on a gleaming teal and orange upright vacuum cleaner. Left figure: soft inviting smile, presenting the vacuum. Middle figure: serene amusement, eyes half closed. Right figure: vast and solemn, eyes entirely black with tiny stars."
+  },
+  {
+   "name": "dutch",
+   "cast": 1,
+   "prompt": "The SAME person drawn three times with identical face, hair and clothes, facing slightly left. Dutch, a weathered cheerful man who looks 60, white moustache, flat cap, worn brown corduroy jacket, thick scarf, very worn shoes hung around his neck by the laces. Left figure: hearty grin, thumb pointing over the shoulder. Middle figure: telling a tall tale, both hands wide. Right figure: quiet grief, cap in hand."
+  },
+  {
+   "name": "sterling",
+   "cast": 1,
+   "prompt": "The SAME person drawn three times with identical face, hair and clothes, facing slightly left. Sterling Vance, a dazzling 35-year-old mail-order salesman, slick blond hair, white suit with a turquoise tie, glossy catalog in hand, perfect teeth. Left figure: smug dazzling grin offering the catalog. Middle figure: laughing at his own joke. Right figure: for once uncertain, smile gone, looking at his own knuckles."
+  },
+  {
+   "name": "odom",
+   "cast": 1,
+   "prompt": "The SAME person drawn three times with identical face, hair and clothes, facing slightly left. Big Dale Odom, a huge jovial broad-shouldered man with a red beard and a ten-gallon hat, who is secretly the first Measure, yellow checked shirt, bolo tie, a glowing tape measure stretched between his hands. Left figure: booming laugh. Middle figure: proud, measuring the air. Right figure: quietly frightened, staring at the tape."
+  },
+  {
+   "name": "thermidor",
+   "cast": 1,
+   "prompt": "The SAME person drawn three times with identical face, hair and clothes, facing slightly left. Auntie Thermidor, an enveloping generous woman of about 65 of Mediterranean look, big curly auburn-grey hair, quilted orange housecoat, oven mitts, secretly the first Warmth, holding a steaming tartan flask that glows softly. Left figure: beaming welcome, offering the flask. Middle figure: fussing with worry, hand on cheek. Right figure: fierce and protective, flask held like a lantern."
+  },
+  {
+   "name": "stefan",
+   "cast": 1,
+   "prompt": "The SAME person drawn three times with identical face, hair and clothes, facing slightly left. Commander Stefan Kowalczyk, a lean 38-year-old astronaut with tousled fair hair and tired kind eyes, silver flight suit with orange piping, headset, floating slightly. Left figure: wry smile, hand raised in greeting. Middle figure: overcome, holding an old worn hearth brush to his chest. Right figure: homesick, looking down past the viewer."
+  },
+  {
+   "name": "prin1",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: Ambrose Halloway, courtly formal old gentleman with white side-whiskers, burgundy tailcoat, brass doorbell on a velvet cushion, secretly the first Threshold. Middle figure: Everett Britt, gentle bookish Black man in his 60s with round spectacles, forest-green cardigan, arms full of encyclopedia volumes, secretly the first Name. Right figure: Cass Severin, charming sharp-featured person in a slim black turtleneck and white jacket, silver-blond swept hair, holding a gleaming kitchen knife and a penny cut in half, secretly the first Division."
+  },
+  {
+   "name": "prin2",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: Mortimer Lott, soft kind pale man in a dove-grey suit with a white carnation, briefcase of insurance papers, very gentle smile, secretly the first Chance. Middle figure: Dot Lidgate, sociable plump woman in a turquoise party dress and beehive hairdo, stack of colorful sealed food containers, secretly the first Container. Right figure: Tick Meridian, hurried thin young man with wild hair opening a long coat lined with dozens of glowing wristwatches, secretly the first Moment."
+  },
+  {
+   "name": "prin3",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: Solomon Wick, gentle bald scholarly man of 70 in a dark blue suit cupping a lit candle, open case of small invented household shrines, secretly the first Wonder. Middle figure: Madame Vesper, glamorous East Asian woman in her 50s, emerald gown and dramatic makeup, holding a hand mirror that reflects a starfield, secretly the first Appearance. Right figure: Toby, eager 19-year-old intern with a lanyard, freckles, messy ginger hair, oversized shirt and tie, holding a garden gnome, faint halo of sparks he has not noticed."
+  },
+  {
+   "name": "depot1",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: Gus, stocky unbothered 50-year-old mechanic of Mexican descent, navy coveralls, moustache, wrench, a pneumatic tube canister under the arm. Middle figure: Odalys Ferro, intense 40-year-old Cuban cartographer, wind-blown black hair, khaki field jacket, compass, a map that peels up into the air. Right figure: Sister Meander, serene wandering woman of about 50 with a long grey braid, patched rust-colored cloak, walking stick, bare feet, amused eyes."
+  },
+  {
+   "name": "depot2",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: Ignatius, pale thin night clerk in a maroon bellhop uniform, holding a ring of far too many keys, sleepy all-knowing look. Middle figure: Wendell Plunkett, sweet hopeful man of 40 in a loud plaid jacket and bow tie, proudly holding a dubious bottle of tonic. Right figure: Winona Plunkett, charming calculating woman of 45, red bouffant hair, teal suit with a gold pyramid brooch, hand out for a handshake."
+  },
+  {
+   "name": "reg1",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: Barbara Stint, homeowners association president aged 52, stiff blond set hair, pink twinset, clipboard, disapproving pursed lips. Middle figure: Gerald Ames, bewildered ordinary man of 45 in a bathrobe and slippers holding a road atlas. Right figure: Lorraine, wry toll collector of 48, short dark curls, blue uniform cap and jacket, holding out a hand for coins."
+  },
+  {
+   "name": "reg2",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: the Pruitt twins, two mischievous 9-year-old children (a boy and a girl) in matching striped shirts standing close together behind a pitcher of lemonade. Middle figure: Scoutmistress Ruth Abernathy, sturdy cheerful woman of 50 in a green scout uniform with badges and a wide-brimmed hat, boxes of cookies stacked in her arms. Right figure: the Keeper, an old bearded lighthouse keeper in a navy sweater and oilskin coat, reading an encyclopedia volume by lantern."
+  },
+  {
+   "name": "reg3",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: Halina, 34-year-old woman who runs a diner on a bridge, fair hair under a headscarf, yellow apron, coffee pot, guarded eyes. Middle figure: Inspector Lyle Dunmore, honest rumpled postal inspector of 44, grey trench coat, notebook, thick eyebrows. Right figure: Robert Frost-like elderly New England poet with unruly white hair, tweed jacket, pointing in two directions at once."
+  },
+  {
+   "name": "fellow",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: a delighted 18th century mathematician in a soft cap and robe with one squinting eye, holding a small model of seven bridges. Middle figure: an ancient Greek philosopher in a white and teal draped robe, finger raised, a tortoise under his arm. Right figure: a 17th century Japanese haiku poet in travelling robe and straw hat with a walking staff, calm smile."
+  },
+  {
+   "name": "rook2",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: Calvin, tall broad Black salesman of 28 with a straw boater hat, indigo suit, marigold tie, sample case, big easy smile. Middle figure: Dolores, 31-year-old Latina saleswoman with a long black braid, coral red suit, motorcycle goggles pushed up on her head, sample case, daring look. Right figure: Arthur, round-faced young man of 26 with a flat cap, red bow tie, violet suit, sample case, shy hopeful smile."
+  },
+  {
+   "name": "rook3",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: Ingrid, precise 40-year-old Scandinavian-looking saleswoman with a pale blond bob and cat-eye glasses, cream trench coat, slide rule in hand, cool look. Middle figure: a small wire-haired terrier dog sitting, wearing a red collar with a yellow star tag, suspicious glare. Right figure: a different moment of a small wire-haired terrier dog, joyful, tongue out, brush in its mouth."
+  },
+  {
+   "name": "cust1",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: a harried young father holding a baby and a wrench. Middle figure: an elderly man in suspenders and a hearing aid, delighted. Right figure: a glamorous bored housewife with curlers in her hair and sunglasses."
+  },
+  {
+   "name": "cust2",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: a teenage girl with a guitar and long straight hair. Middle figure: a nervous thin man with a telescope and a cardigan. Right figure: a formidable grandmother in a sari with a rolling pin, amused."
+  },
+  {
+   "name": "bg_porch",
+   "prompt": "The front porch of a small suburban house at night seen straight on from the walk: open front door with warm marigold light inside, porch lamp, shrubs, street lamp and a parked teal sedan and other houses far off on the left, deep violet sky with a thin crescent moon that has a slender ring around it like Saturn.",
+   "size": "1536x1024",
+   "quality": "medium"
+  },
+  {
+   "name": "bg_depot",
+   "prompt": "A lonely 1960s roadside motel with a diner at a crossroads at night, wide establishing shot: long low motel with glowing doors, tall blank neon star sign in pink and teal, one parked sedan, telephone poles, an enormous violet starry sky in which the constellations are joined by thin lines like a route map. Large calm area of sky in the upper left.",
+   "size": "1536x1024",
+   "quality": "medium"
+  },
+  {
+   "name": "bg_diner",
+   "prompt": "Interior of a 1960s roadside diner at night seen from a stool at the counter: teal counter, coral red stools, chrome, pie case, big window showing the road and stars.",
+   "size": "1536x1024",
+   "quality": "medium"
+  },
+  {
+   "name": "bg_office",
+   "prompt": "A cramped dispatcher's office at night: wall covered with pinned maps and red thread, telephone switchboard, desk lamp, filing cabinets, a pneumatic tube, a window with violet night.",
+   "size": "1536x1024",
+   "quality": "medium"
+  },
+  {
+   "name": "bg_toll",
+   "prompt": "A highway toll plaza at dusk with one lit toll booth, empty road running to a vanishing point that seems too far away, coral and violet banded sky.",
+   "size": "1536x1024",
+   "quality": "medium"
+  },
+  {
+   "name": "bg_bridge",
+   "prompt": "A small town built on an unfinished colossal bridge over a dark sea at night: diner, chapel and houses on the bridge deck, cranes at the end where the bridge stops in mid-air, lighthouse on a tiny island far away.",
+   "size": "1536x1024",
+   "quality": "medium"
+  },
+  {
+   "name": "bg_shelf",
+   "prompt": "Surreal night landscape seen from a hill: whole neighborhoods and hills drifting apart from each other like continents with starry gaps between them, front doors still lit, a road stretching like taffy between them.",
+   "size": "1536x1024",
+   "quality": "medium"
+  },
+  {
+   "name": "bg_orbit",
+   "prompt": "Interior of a cozy 1960s-futurist space station cupola: round windows with the night side of the earth joined by glowing threads between cities, console with coral buttons, a teacup floating.",
+   "size": "1536x1024",
+   "quality": "medium"
+  },
+  {
+   "name": "bg_last",
+   "prompt": "A single front door with a warm lit porch standing alone among stars and galaxies, a very long thin road curving to it from the foreground.",
+   "size": "1536x1024",
+   "quality": "medium"
+  },
+  {
+   "name": "keyart",
+   "prompt": "Epic key art for a video game: a young traveling saleswoman with dark hair in a loose bun and a teal suit, seen from behind three-quarters, stands at the end of a suburban street at night with her sample case; in front of her the street, lit houses and whole town curl upward into the starry sky, each lit doorway joined to the next by one glowing marigold thread that forms a loop through the stars. Awe and warmth. Leave the upper left third as calm dark sky.",
+   "size": "1536x1024",
+   "quality": "high"
+  },
+  {
+   "name": "ic_a",
+   "cast": 1,
+   "raw": 1,
+   "size": "1536x1024",
+   "prompt": "A sheet of exactly 12 separate chunky simple game icons, arranged in a strict grid of 4 columns and 3 rows, each centered in its cell, all the same visual size, with wide empty gaps between them. In reading order: 1) ornate brass lion door knocker; 2) rolled coir welcome mat; 3) brass three-tube door chime; 4) miniature revolving door; 5) round hearth brush with wooden handle; 6) bottle brush; 7) lint roller; 8) wide push broom head; 9) wooden yardstick crossed with pencil; 10) folding carpenter's ruler; 11) car odometer dial; 12) golden tape measure.\n\nArt style: modern comic ink illustration for a video game, 1968. Bold confident black ink outlines, completely flat fills with one crisp hard-edged shadow shape, no gradients. Rich saturated palette: deep teal, coral red, violet, marigold, warm cream. Crisp and clean: no texture, no grain, no halftone, no sepia. Fully transparent background, no text, no letters, no numbers, no labels, no frames, no grid lines."
+  },
+  {
+   "name": "ic_b",
+   "cast": 1,
+   "raw": 1,
+   "size": "1536x1024",
+   "prompt": "A sheet of exactly 12 separate chunky simple game icons, arranged in a strict grid of 4 columns and 3 rows, each centered in its cell, all the same visual size, with wide empty gaps between them. In reading order: 1) tartan thermos flask steaming; 2) orange casserole dish with lid; 3) red hot water bottle; 4) thick encyclopedia volume with ribbon; 5) wooden card index drawer; 6) teal upright vacuum cleaner; 7) vacuum crevice nozzle; 8) bulging vacuum dust bag; 9) small paring knife; 10) heavy cleaver; 11) scissors cutting a penny in half; 12) two sheets of carbon paper with purple smudge.\n\nArt style: modern comic ink illustration for a video game, 1968. Bold confident black ink outlines, completely flat fills with one crisp hard-edged shadow shape, no gradients. Rich saturated palette: deep teal, coral red, violet, marigold, warm cream. Crisp and clean: no texture, no grain, no halftone, no sepia. Fully transparent background, no text, no letters, no numbers, no labels, no frames, no grid lines."
+  },
+  {
+   "name": "ic_c",
+   "cast": 1,
+   "raw": 1,
+   "size": "1536x1024",
+   "prompt": "A sheet of exactly 12 separate chunky simple game icons, arranged in a strict grid of 4 columns and 3 rows, each centered in its cell, all the same visual size, with wide empty gaps between them. In reading order: 1) rolled insurance policy with red ribbon and wax seal; 2) open umbrella; 3) pair of dice; 4) stack of nested colorful mixing bowls; 5) round party tray with canapes; 6) sealed food container; 7) wind-up wristwatch; 8) stopwatch; 9) hourglass with stars instead of sand; 10) lit votive candle in glass; 11) string of wooden prayer beads; 12) small house-shaped shrine glowing inside.\n\nArt style: modern comic ink illustration for a video game, 1968. Bold confident black ink outlines, completely flat fills with one crisp hard-edged shadow shape, no gradients. Rich saturated palette: deep teal, coral red, violet, marigold, warm cream. Crisp and clean: no texture, no grain, no halftone, no sepia. Fully transparent background, no text, no letters, no numbers, no labels, no frames, no grid lines."
+  },
+  {
+   "name": "ic_d",
+   "cast": 1,
+   "raw": 1,
+   "size": "1536x1024",
+   "prompt": "A sheet of exactly 12 separate chunky simple game icons, arranged in a strict grid of 4 columns and 3 rows, each centered in its cell, all the same visual size, with wide empty gaps between them. In reading order: 1) ornate hand mirror reflecting stars; 2) open powder compact; 3) jar of vanishing cream half invisible; 4) bent brass compass; 5) picture postcard with a winding road; 6) pair of worn brown loafers; 7) pair of gleaming polished loafers with new soles; 8) green ledger book with coins; 9) dubious tonic bottle with swirl; 10) open garden gate with footpath; 11) porch rocking chair with a coffee cup; 12) red rotary telephone.\n\nArt style: modern comic ink illustration for a video game, 1968. Bold confident black ink outlines, completely flat fills with one crisp hard-edged shadow shape, no gradients. Rich saturated palette: deep teal, coral red, violet, marigold, warm cream. Crisp and clean: no texture, no grain, no halftone, no sepia. Fully transparent background, no text, no letters, no numbers, no labels, no frames, no grid lines."
+  },
+  {
+   "name": "ic_e",
+   "cast": 1,
+   "raw": 1,
+   "size": "1536x1024",
+   "prompt": "A sheet of exactly 12 separate chunky simple game icons, arranged in a strict grid of 4 columns and 3 rows, each centered in its cell, all the same visual size, with wide empty gaps between them. In reading order: 1) hand palming a silver coin; 2) rubber stamp lifting a tiny house; 3) road map folded in half with a crease of light; 4) two matching red doors joined by a glowing thread; 5) thread being snipped by a knife; 6) engraved brass bar on velvet; 7) chunk of land with houses floating away; 8) neon star motel sign; 9) alarm clock with a sunrise; 10) bicycle with a sample case in the basket; 11) mint green moped; 12) teal 1960s sedan.\n\nArt style: modern comic ink illustration for a video game, 1968. Bold confident black ink outlines, completely flat fills with one crisp hard-edged shadow shape, no gradients. Rich saturated palette: deep teal, coral red, violet, marigold, warm cream. Crisp and clean: no texture, no grain, no halftone, no sepia. Fully transparent background, no text, no letters, no numbers, no labels, no frames, no grid lines."
+  },
+  {
+   "name": "ic_f",
+   "cast": 1,
+   "raw": 1,
+   "size": "1536x1024",
+   "prompt": "A sheet of exactly 12 separate chunky simple game icons, arranged in a strict grid of 4 columns and 3 rows, each centered in its cell, all the same visual size, with wide empty gaps between them. In reading order: 1) cream and coral milk truck; 2) yellow crop duster biplane; 3) brass pneumatic tube capsule; 4) small night ferry with lit windows; 5) folded overcoat with starry lining; 6) retro coral rocket; 7) single red door ajar with golden light; 8) stack of banknotes and coins; 9) two hands shaking; 10) polished single shoe with a heart on it; 11) road stretching like taffy; 12) gold lapel pin shaped like a doorbell.\n\nArt style: modern comic ink illustration for a video game, 1968. Bold confident black ink outlines, completely flat fills with one crisp hard-edged shadow shape, no gradients. Rich saturated palette: deep teal, coral red, violet, marigold, warm cream. Crisp and clean: no texture, no grain, no halftone, no sepia. Fully transparent background, no text, no letters, no numbers, no labels, no frames, no grid lines."
+  },
+  {
+   "name": "map_a",
+   "cast": 1,
+   "raw": 1,
+   "size": "1536x1024",
+   "prompt": "A sheet of exactly 12 separate tiny buildings for a night-time board game map, seen from the front at a slight angle from above, arranged in a strict grid of 4 columns and 3 rows, each centered in its cell, all the same visual size, with wide empty gaps between them. In reading order: 1) small teal bungalow with lit windows; 2) small coral red bungalow with lit windows; 3) small violet bungalow with lit windows; 4) small marigold bungalow with lit windows; 5) white farmhouse with lit windows; 6) water tower on legs; 7) small chapel with steeple; 8) chrome diner; 9) lighthouse with beam; 10) roadside motel with neon star sign; 11) round observatory dome; 12) grand front door standing alone with golden light.\n\nArt style: modern comic ink illustration for a video game, 1968. Bold confident black ink outlines, completely flat fills with one crisp hard-edged shadow shape, no gradients. Rich saturated palette: deep teal, coral red, violet, marigold, warm cream. Crisp and clean: no texture, no grain, no halftone, no sepia. Fully transparent background, no text, no letters, no numbers, no labels, no frames, no grid lines."
+  },
+  {
+   "name": "map_b",
+   "cast": 1,
+   "raw": 1,
+   "size": "1536x1024",
+   "prompt": "A sheet of exactly 12 separate tiny scenery pieces for a night-time board game map, arranged in a strict grid of 4 columns and 3 rows, each centered in its cell, all the same visual size, with wide empty gaps between them. In reading order: 1) round leafy tree dark teal; 2) pine tree dark green; 3) low bush with coral flowers; 4) clump of tall grass; 5) crescent moon with a thin ring; 6) small banded planet; 7) cluster of four-pointed stars; 8) round satellite with antennae; 9) small sailing boat; 10) roadside mailbox; 11) telephone booth lit at night; 12) parked teal sedan seen from the side.\n\nArt style: modern comic ink illustration for a video game, 1968. Bold confident black ink outlines, completely flat fills with one crisp hard-edged shadow shape, no gradients. Rich saturated palette: deep teal, coral red, violet, marigold, warm cream. Crisp and clean: no texture, no grain, no halftone, no sepia. Fully transparent background, no text, no letters, no numbers, no labels, no frames, no grid lines."
+  },
+  {
+   "name": "pawns",
+   "cast": 1,
+   "raw": 1,
+   "size": "1536x1024",
+   "prompt": "Exactly six separate full-body figures in one row, head to shoes, each walking briskly to the right in profile, equal height, wide empty gaps between them, chunky board-game-piece proportions with slightly large heads: 1) young woman with dark brown loose bun, teal skirt suit, brown sample case; 2) tall Black man with straw boater hat, indigo suit, marigold tie, sample case; 3) Latina woman with long black braid, coral red suit, motorcycle goggles on her head, sample case; 4) round-faced young man with flat cap, red bow tie, violet suit, sample case; 5) woman with pale blond bob, glasses, cream trench coat, slide rule and case; 6) tall slim blond man in a white suit with turquoise tie holding a catalog.\n\nArt style: modern comic ink illustration for a video game, 1968. Bold confident black ink outlines, completely flat fills with one crisp hard-edged shadow shape, no gradients. Rich saturated palette: deep teal, coral red, violet, marigold, warm cream. Crisp and clean: no texture, no grain, no halftone, no sepia. Fully transparent background, no text, no letters, no numbers, no labels, no frames, no grid lines."
+  },
+  {
+   "name": "cust3",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: a big gentle butcher in a striped apron, blushing. Middle figure: a stern retired sea captain with a pipe and a parrot on the shoulder. Right figure: a cheerful pregnant woman in a yellow dress eating a pickle."
+  },
+  {
+   "name": "cust4",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: a suspicious boy of 8 in a cardboard rocket costume. Middle figure: an exhausted night-shift nurse with a thermos cup. Right figure: an elegant old Black gentleman in a silk dressing gown holding a chess piece."
+  },
+  {
+   "name": "cust5",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: a wild-haired woman inventor with welding goggles. Middle figure: a very tall shy farmer holding a hen. Right figure: a young bride in a wedding dress checking her watch."
+  },
+  {
+   "name": "cust6",
+   "cast": 1,
+   "prompt": "Three DIFFERENT people, each facing slightly left. Left figure: a grinning grandfather in a cowboy shirt with a harmonica. Middle figure: a serious bespectacled girl of 11 with a clipboard and a microscope. Right figure: a bodybuilder in a tank top holding a tiny knitted sweater he is making."
+  },
+  {
+   "name": "shrine",
+   "cast": 1,
+   "raw": 1,
+   "size": "1024x1024",
+   "prompt": "One single chunky simple game icon, centered, large: a small wooden house-shaped keepsake box with a red pitched roof and two open little doors, and inside it a bright marigold five-pointed star glowing on a violet cushion. No figures, no statues, no religious symbols.\n\nArt style: modern comic ink illustration for a video game, 1968. Bold confident black ink outlines, completely flat fills with one crisp hard-edged shadow shape, no gradients. Rich saturated palette: deep teal, coral red, violet, marigold, warm cream. Crisp and clean: no texture, no grain, no halftone, no sepia. Fully transparent background, no text, no letters, no numbers, no labels, no frames, no grid lines."
+  },
+  {
+   "name": "st_lot",
+   "size": "2560x1024",
+   "style": "style_day",
+   "prompt": "Side-scrolling adventure game stage, seen exactly straight on from the side like a theater set, eye level, no perspective tilt. A flat empty floor strip runs unbroken along the whole bottom fifth of the picture so that characters can walk across it. Bright clear spring MORNING. The forecourt of a small 1960s roadside motel, long low building, cream walls and teal roof. From left to right: a glass office door with a window beside it and a wall lamp; then four coral red room doors in a row, each with a window with curtains and a potted plant or a folding chair; between the second and third door a big old ice machine and a bright soda vending machine side by side; at the far right the rounded chrome and coral end of a diner with a glass door and big windows. Tall pink and teal star sign above the diner. Behind the roof: pale blue sky, two small clouds, telephone poles, low green hills. In front: a clean walkway and grey-teal asphalt."
+  },
+  {
+   "name": "st_diner",
+   "size": "1536x1024",
+   "style": "style_day",
+   "prompt": "Side-scrolling adventure game stage, seen exactly straight on from the side like a theater set, eye level, no perspective tilt. A flat empty floor strip runs unbroken along the whole bottom fifth of the picture so that characters can walk across it. Bright MORNING. Interior of a small 1960s roadside diner: from left to right a glass entrance door, a wide window with a red booth and table in front of it, then a long teal counter with coral stools in front of it, a coffee urn, a pie case, a kitchen pass-through window with a bell, a wall phone, a jigsaw puzzle on a small round table at the far right. Checkerboard floor. Sunny blue sky and an empty road outside the window."
+  },
+  {
+   "name": "st_office",
+   "size": "1536x1024",
+   "style": "style_day",
+   "prompt": "Side-scrolling adventure game stage, seen exactly straight on from the side like a theater set, eye level, no perspective tilt. A flat empty floor strip runs unbroken along the whole bottom fifth of the picture so that characters can walk across it. Bright MORNING. Interior of a cramped motel office used by a dispatcher: from left to right a door, a wall of brass room keys on hooks, a tall wooden desk with two red telephones, a stapler and a big paper map spread on it, a huge wall map covered with pins and red thread, a brass pneumatic tube that goes up through the ceiling, filing cabinets with a potted fern, a small neat second desk with a green ledger and an adding machine, a sunny window."
+  },
+  {
+   "name": "st_room",
+   "size": "1536x1024",
+   "style": "style_day",
+   "prompt": "Side-scrolling adventure game stage, seen exactly straight on from the side like a theater set, eye level, no perspective tilt. A flat empty floor strip runs unbroken along the whole bottom fifth of the picture so that characters can walk across it. Bright MORNING. Interior of a small plain 1960s motel room: from left to right a coral red door with a coat hook, a dresser with a mirror and a radio, a framed picture of a duck pond, a bed with a teal blanket that dips in the middle, a nightstand with a lamp, a window with thin yellow curtains and sun, a narrow bathroom door with a sink inside."
+  },
+  {
+   "name": "st_yard",
+   "size": "1536x1024",
+   "style": "style_day",
+   "prompt": "Side-scrolling adventure game stage, seen exactly straight on from the side like a theater set, eye level, no perspective tilt. A flat empty floor strip runs unbroken along the whole bottom fifth of the picture so that characters can walk across it. Bright clear MORNING. The yard behind a 1960s roadside motel: from left to right the back wall of the motel with a metal ladder to the flat roof, a clothesline with white sheets, an open garage workshop with a teal sedan with its hood up, tool boards, tires and an upturned bucket, a mint green moped, a wooden bench under a leafy tree, a wire fence, open green fields and low hills under a blue sky."
+  },
+  {
+   "name": "st_lot-night",
+   "size": "2560x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is NIGHT. Deep indigo and violet sky with a few crisp stars, lamps and windows glowing flat marigold, surfaces in cool teal, violet and indigo shadow shapes, small pools of warm light under each lamp. Flat colors, crisp ink, no haze, no glow blur, no gradients, no text.",
+   "refs": [
+    "st_lot.png"
+   ],
+   "raw": true
+  },
+  {
+   "name": "st_diner-night",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is NIGHT. Deep indigo and violet sky with a few crisp stars, lamps and windows glowing flat marigold, surfaces in cool teal, violet and indigo shadow shapes, small pools of warm light under each lamp. Flat colors, crisp ink, no haze, no glow blur, no gradients, no text.",
+   "refs": [
+    "st_diner.png"
+   ],
+   "raw": true
+  },
+  {
+   "name": "st_office-night",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is NIGHT. Deep indigo and violet sky with a few crisp stars, lamps and windows glowing flat marigold, surfaces in cool teal, violet and indigo shadow shapes, small pools of warm light under each lamp. Flat colors, crisp ink, no haze, no glow blur, no gradients, no text.",
+   "refs": [
+    "st_office.png"
+   ],
+   "raw": true
+  },
+  {
+   "name": "st_room-night",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is NIGHT. Deep indigo and violet sky with a few crisp stars, lamps and windows glowing flat marigold, surfaces in cool teal, violet and indigo shadow shapes, small pools of warm light under each lamp. Flat colors, crisp ink, no haze, no glow blur, no gradients, no text.",
+   "refs": [
+    "st_room.png"
+   ],
+   "raw": true
+  },
+  {
+   "name": "st_yard-night",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is NIGHT. Deep indigo and violet sky with a few crisp stars, lamps and windows glowing flat marigold, surfaces in cool teal, violet and indigo shadow shapes, small pools of warm light under each lamp. Flat colors, crisp ink, no haze, no glow blur, no gradients, no text.",
+   "refs": [
+    "st_yard.png"
+   ],
+   "raw": true
+  },
+  {
+   "name": "st_lot-dusk",
+   "size": "2560x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is DUSK just after sunset. Sky in crisp flat bands of coral, rose and violet, first lamps and windows lit marigold, long violet shadows, warm coral edge light. Flat colors, crisp ink, no haze, no glow blur, no gradients, no text.",
+   "refs": [
+    "st_lot.png"
+   ],
+   "raw": true
+  },
+  {
+   "name": "bg_porch-day",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is a bright clear spring DAY. Clean blue sky with one or two small flat clouds, sunlit colors, lamps switched off, violet-blue hard-edged shadows. No moon and no stars. Flat colors, crisp ink, no haze, no gradients, no text.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/bg_porch.webp"
+   ],
+   "raw": true
+  },
+  {
+   "name": "bg_toll-day",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is a bright clear spring DAY. Clean blue sky with one or two small flat clouds, sunlit colors, lamps switched off, violet-blue hard-edged shadows. No moon and no stars. Flat colors, crisp ink, no haze, no gradients, no text.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/bg_toll.webp"
+   ],
+   "raw": true
+  },
+  {
+   "name": "bg_bridge-day",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is a bright clear spring DAY. Clean blue sky with one or two small flat clouds, sunlit colors, lamps switched off, violet-blue hard-edged shadows. No moon and no stars. Flat colors, crisp ink, no haze, no gradients, no text.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/bg_bridge.webp"
+   ],
+   "raw": true
+  },
+  {
+   "name": "bg_shelf-day",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is a bright clear spring DAY. Clean blue sky with one or two small flat clouds, sunlit colors, lamps switched off, violet-blue hard-edged shadows. No moon and no stars. Flat colors, crisp ink, no haze, no gradients, no text.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/bg_shelf.webp"
+   ],
+   "raw": true
+  },
+  {
+   "name": "bg_porch-dusk",
+   "size": "1536x1024",
+   "prompt": "Repaint this exact picture. Keep every object, line and position exactly where it is, the same framing and the same comic ink style. Change only the light: it is DUSK just after sunset. Sky in crisp flat bands of coral, rose and violet, first lamps and windows lit marigold, long violet shadows, warm coral edge light. Flat colors, crisp ink, no haze, no glow blur, no gradients, no text.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/bg_porch.webp"
+   ],
+   "raw": true
+  },
+  {
+   "name": "walk_june",
+   "size": "1536x1024",
+   "prompt": "One wide sheet with exactly 4 separate FULL-BODY figures in a row. The SAME young woman from the reference four times, identical face, hair and clothes: teal skirt suit, brown heels, brown sample case in one hand. All in side view facing RIGHT: 1) standing relaxed, 2) walking, right leg forward heel down, long stride, 3) walking, legs passing close together, one foot lifted, 4) walking, left leg forward heel down, long stride.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/rookie-0.webp",
+    "/home/user/roguelite-tsp/public/art/pawns-0.webp"
+   ],
+   "style": "style_body",
+   "cast": true
+  },
+  {
+   "name": "walk_a",
+   "size": "1536x1024",
+   "prompt": "One wide sheet with exactly 4 separate FULL-BODY figures in a row. Side view facing RIGHT. Figures 1 and 2 are the man from the first reference (straw boater, indigo suit, marigold tie, sample case): 1) standing relaxed, 2) walking with a long stride. Figures 3 and 4 are the woman from the third reference (long black braid, goggles on her head, coral red skirt suit, sample case): 3) standing relaxed, 4) walking with a long stride.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/rook2-0.webp",
+    "/home/user/roguelite-tsp/public/art/pawns-1.webp",
+    "/home/user/roguelite-tsp/public/art/rook2-1.webp"
+   ],
+   "style": "style_body",
+   "cast": true
+  },
+  {
+   "name": "walk_b",
+   "size": "1536x1024",
+   "prompt": "One wide sheet with exactly 4 separate FULL-BODY figures in a row. Side view facing RIGHT. Figures 1 and 2 are the man from the first reference (flat cap, purple suit, red bow tie, sample case): 1) standing relaxed, 2) walking with a long stride. Figures 3 and 4 are the woman from the second reference (pale blond bob, cat-eye glasses, cream trench coat, sample case): 3) standing relaxed, 4) walking with a long stride.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/rook2-2.webp",
+    "/home/user/roguelite-tsp/public/art/rook3-0.webp"
+   ],
+   "style": "style_body",
+   "cast": true
+  },
+  {
+   "name": "body1",
+   "size": "1536x1024",
+   "prompt": "One wide sheet with exactly 3 separate FULL-BODY figures in a row. The three people from the references, same faces and clothes. 1) the woman in the marigold blouse and long navy skirt, standing, holding a red telephone receiver to her ear and laughing, other hand on her hip. 2) the old man in the corduroy jacket and flat cap, SITTING in side view facing left on a round chrome diner stool with a coral seat, holding a coffee cup, shoes on the foot ring, old shoes hanging round his neck. 3) the red-haired young man with the lanyard, standing a little awkwardly, holding a garden gnome in both arms.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/marge-0.webp",
+    "/home/user/roguelite-tsp/public/art/dutch-0.webp",
+    "/home/user/roguelite-tsp/public/art/prin3-2.webp"
+   ],
+   "style": "style_body",
+   "cast": true
+  },
+  {
+   "name": "body2",
+   "size": "1536x1024",
+   "prompt": "One wide sheet with exactly 3 separate FULL-BODY figures in a row. The three people from the references, same faces and clothes. 1) the woman in the plum skirt suit with the low bun, standing, reading an open green ledger with a pencil in her other hand, mild thoughtful face. 2) the mechanic in navy coveralls, side view facing left, bent forward at the waist, working with a wrench on something at waist height in front of him. 3) the woman in the olive field jacket and dark curls, standing, sketching on a paper napkin with a pencil, absorbed and pleased.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/priya-0.webp",
+    "/home/user/roguelite-tsp/public/art/depot1-0.webp",
+    "/home/user/roguelite-tsp/public/art/depot1-1.webp"
+   ],
+   "style": "style_body",
+   "cast": true
+  },
+  {
+   "name": "body3",
+   "size": "1536x1024",
+   "prompt": "One wide sheet with exactly 3 separate FULL-BODY figures in a row. The three people from the references, same faces and clothes. 1) the grey-braided woman in the patched coral cloak, SITTING comfortably in front view on a plain wooden crate, holding her walking stick across her knees and rubbing one foot, boot off. 2) the bellhop in the maroon uniform and cap, standing, absorbed in a yellow paperback, keys on his belt. 3) the smiling man in the bright plaid jacket and bow tie, standing with both arms open in welcome, a brown bottle in one hand.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/depot1-2.webp",
+    "/home/user/roguelite-tsp/public/art/depot2-0.webp",
+    "/home/user/roguelite-tsp/public/art/depot2-1.webp"
+   ],
+   "style": "style_body",
+   "cast": true
+  },
+  {
+   "name": "body4",
+   "size": "1536x1024",
+   "prompt": "One wide sheet with exactly 3 separate FULL-BODY figures in a row. The three people from the references, same faces and clothes. 1) the woman with the tall red hair and teal suit, standing, holding a clipboard and a gold pen, pleasant smile. 2) the blond man in the white suit, standing, one hand in his pocket, looking at a catalog as if unsure. 3) the silver-haired woman in the red suit, standing very straight, holding a cup of tea on a saucer.",
+   "refs": [
+    "/home/user/roguelite-tsp/public/art/depot2-2.webp",
+    "/home/user/roguelite-tsp/public/art/sterling-0.webp",
+    "/home/user/roguelite-tsp/public/art/finch-0.webp"
+   ],
+   "style": "style_body",
+   "cast": true
+  },
+  {
+   "name": "junehome",
+   "cast": 1,
+   "refs": [
+    "ref_june.png"
+   ],
+   "prompt": "The woman in the reference picture is June, 24, with dark brown hair in a loose bun with stray strands. Draw the SAME woman, with the identical face and hair, three times, at home on an ordinary afternoon and facing slightly RIGHT. She wears a marigold cardigan with the sleeves pushed up over a plain cream blouse, and a dark teal skirt. Her hands are empty. No bag, no strap, no case, no suit jacket. Left figure: friendly and curious, one hand resting on her hip. Middle figure: pleased, laughing, with one hand open. Right figure: puzzled, one eyebrow raised, looking to the side, a finger at her chin."
+  },
+  {
+   "name": "mother",
+   "cast": 1,
+   "refs": [
+    "ref_june.png"
+   ],
+   "prompt": "The woman in the reference picture is June. Do NOT draw June. Draw her MOTHER three times, the SAME person with identical face, hair and clothes, facing slightly left. She is 52, a city bus driver, sturdy and upright, with June's eyebrows and nose, and dark brown hair with a wide streak of gray, pinned up under a navy bus driver's cap with a shiny black brim and a plain gold badge. She wears a navy uniform jacket with brass buttons, a pale blue shirt, a coral red scarf at the neck, and a man's wristwatch. No text on the badge. Left figure: dry amused look, checking her wristwatch. Middle figure: big warm laugh, cap pushed back, one hand on her hip. Right figure: soft and proud, a little sad, holding her cap in both hands in front of her."
+  },
+  {
+   "name": "case",
+   "cast": 1,
+   "raw": 1,
+   "size": "1536x1024",
+   "prompt": "One single object, centered, seen straight on from the front and slightly above: a traveling salesman's brown leather sample case lying wide OPEN on nothing. The lid stands up behind the tray. The lid is lined with deep teal velvet. The tray at the bottom is lined with teal velvet and divided into exactly six equal empty square compartments, in two rows of three, with thin leather dividers. Brass corners, brass latches, a leather handle at the front. All six compartments are completely EMPTY. Fully transparent background, no shadow on the ground, no text.\n\nArt style: modern comic ink illustration for a video game, 1968. Bold confident black ink outlines, completely flat fills with one crisp hard-edged shadow shape per area, no gradients. Rich saturated palette: warm brown leather, deep teal, brass gold. Crisp and clean, no texture, no grain, no halftone."
+  },
+  {
+   "name": "bg_bus",
+   "size": "1536x1024",
+   "quality": "medium",
+   "prompt": "Interior of a 1960s American city bus on a rainy dusk, seen from the front passenger seat looking toward the driver's end: the big windshield with wipers and rain streaks, a dark county road and a small motel with lit marigold windows ahead, the large empty steering wheel and driver's seat on the left, chrome poles, a coin box, teal vinyl seats with coral piping. Nobody is on the bus. No text on anything."
+  },
+  {
+   "name": "dutch-1-hands",
+   "size": "1024x1536",
+   "quality": "medium",
+   "cast": true,
+   "raw": true,
+   "refs": [
+    "/tmp/dutch-ref.png"
+   ],
+   "prompt": "Repaint this exact character with the same face, laughing expression, cap, hair, scarf, corduroy jacket, waistcoat, hanging shoes, line weight and flat colors. Change only the hands, which are drawn wrong. Both hands are open, palms toward us, at chest height, in a relaxed gesture of a man telling a story. Each hand is anatomically correct: exactly one thumb and four separate fingers, five digits in all, with a clear short pinky set apart from the wrist, natural knuckles and natural proportions. The hands do not overlap the hanging shoes. Transparent background, whole figure from the cap to the thighs, nothing else in the picture, no marks around the figure, no text."
+  }
+ ],
+ "style_day": "Art style: modern comic ink illustration for a video game, set in an invented 1968. Confident black ink outlines, completely flat fills with crisp hard-edged shadow shapes, no gradients except simple flat color bands in the sky. Rich saturated palette: clear blue sky, deep teal, coral red, marigold, violet shadows, warm cream. Crisp and clean: no texture, no grain, no halftone, no haze, no fog, no paper, no sepia. No people unless asked. No text, no letters, no signage writing.",
+ "style_body": "Art style: modern comic ink illustration for a video game, set in an invented 1968. Confident black ink outlines of varying weight, completely flat fills with one crisp hard-edged shadow shape per area, no gradients. Slightly elongated figures, long hands, simple readable faces with strong brows and clear expressive eyes. Rich saturated palette: deep teal, coral red, violet, marigold, warm cream, indigo shadows. Crisp and clean: no texture, no grain, no halftone, no haze, no paper, no sepia. Fully transparent background, no scenery, no shadows on the ground, no text, no letters, no frames. Every figure is complete from the top of the hair to the soles of the shoes, same scale, feet on one common line, entirely inside its own equal share of the sheet with a wide empty gap between figures."
+}
