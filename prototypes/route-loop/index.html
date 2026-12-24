@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Route loop prototype</title>
+<meta name="claude:search" content="A playable roguelite prototype about routing, in the manner of Balatro. The player holds eight address cards, draws a loop through up to five houses on an illustrated town map, and beats a rising sales target. Shops sell products that change which route is best, and the game shows the best possible route after each round.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="app">
+  <aside id="side"></aside>
+  <main>
+    <div id="shelf"></div>
+    <div id="mapbox"><svg id="map" viewBox="0 0 1000 600" role="group" aria-label="Map of the town"></svg><div id="toast" aria-live="polite"></div></div>
+    <section id="tray"></section>
+  </main>
+</div>
+<dialog id="help">
+  <h2>How it works</h2>
+  <ol>
+    <li>You hold eight address cards. Each one is a house on the map.</li>
+    <li>Click up to five houses. You leave the motel, visit them in that order, and walk home again.</li>
+    <li>Your score is the sales of those houses times a multiplier. The multiplier starts at 11 and loses 0.1 for every block you walk, so a shorter route pays more.</li>
+    <li>You have three routes to reach the target. You can also swap the cards you have selected for new ones, three times a round.</li>
+    <li>Between rounds you spend your pay on products, which change what a good route looks like, and on jobs, which change the town itself.</li>
+  </ol>
+  <p><b>To fix a route,</b> click a house again to take it out, or drag one numbered house onto another to trade their places.</p>
+  <p><b>On a keyboard,</b> press 1 to 8 to choose cards, Backspace to take the last one out, Enter to walk, and S to swap.</p>
+  <form method="dialog"><button class="go">Back to the map</button></form>
+</dialog>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body></html>
