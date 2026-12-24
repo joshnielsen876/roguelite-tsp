@@ -516,6 +516,17 @@
    "size": "1536x1024",
    "quality": "medium",
    "prompt": "Interior of a 1960s American city bus on a rainy dusk, seen from the front passenger seat looking toward the driver's end: the big windshield with wipers and rain streaks, a dark county road and a small motel with lit marigold windows ahead, the large empty steering wheel and driver's seat on the left, chrome poles, a coin box, teal vinyl seats with coral piping. Nobody is on the bus. No text on anything."
+  },
+  {
+   "name": "dutch-1-hands",
+   "size": "1024x1536",
+   "quality": "medium",
+   "cast": true,
+   "raw": true,
+   "refs": [
+    "/tmp/dutch-ref.png"
+   ],
+   "prompt": "Repaint this exact character with the same face, laughing expression, cap, hair, scarf, corduroy jacket, waistcoat, hanging shoes, line weight and flat colors. Change only the hands, which are drawn wrong. Both hands are open, palms toward us, at chest height, in a relaxed gesture of a man telling a story. Each hand is anatomically correct: exactly one thumb and four separate fingers, five digits in all, with a clear short pinky set apart from the wrist, natural knuckles and natural proportions. The hands do not overlap the hanging shoes. Transparent background, whole figure from the cap to the thighs, nothing else in the picture, no marks around the figure, no text."
   }
  ],
  "style_day": "Art style: modern comic ink illustration for a video game, set in an invented 1968. Confident black ink outlines, completely flat fills with crisp hard-edged shadow shapes, no gradients except simple flat color bands in the sky. Rich saturated palette: clear blue sky, deep teal, coral red, marigold, violet shadows, warm cream. Crisp and clean: no texture, no grain, no halftone, no haze, no fog, no paper, no sepia. No people unless asked. No text, no letters, no signage writing.",

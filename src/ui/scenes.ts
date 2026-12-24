@@ -2,7 +2,7 @@ import { app, click } from '../app';
 import * as audio from '../audio';
 import type { Stop } from '../core/types';
 import { PERSON, slotsOf } from '../core/run';
-import { CAST, CUSTOMER_ART, CUSTOMER_FIRST, CUSTOMER_LINES } from '../data/cast';
+import { CAST, CUSTOMER_ART, CUSTOMER_FIRST, CUSTOMER_LINES, TROUBLED } from '../data/cast';
 import { REGULAR, type Gift, type Scene } from '../data/regulars';
 import type { Line, Time } from '../data/script';
 import { PHONE } from '../data/story';
@@ -146,7 +146,7 @@ export async function doorScene(s: Stop, allowance: number): Promise<number> {
     if (!meta.flags.sale && meta.runs <= 1 && !run.act) { if (s.person === FIRST_BUYER) await firstSale(s); return 0; }
     if (meta.opts.speed >= 6) return 0; const now = performance.now(); if (now - lastPop < 1500) return 0; lastPop = now;
     // The first time, people say why they sent a card. After that they talk about whatever is going on.
-    const known = 'cust' + s.person, n = meta.flags[known] ?? 0, day = (meta.flags.days ?? 0) + 1, L = CUSTOMER_LINES[s.person], line = n ? L[(n - 1) % L.length] : CUSTOMER_FIRST[s.person]; 
+    const known = 'cust' + s.person, n = meta.flags[known] ?? 0, day = (meta.flags.days ?? 0) + 1, L = CUSTOMER_LINES[s.person].slice(0, meta.flags.later ? undefined : TROUBLED), line = n ? L[(n - 1) % L.length] : CUSTOMER_FIRST[s.person]; 
     // An order takes a few days to arrive, so nobody talks about it the next morning.
     if (n && day - (meta.flags[known + 'day'] ?? -9) < 3) return 0; meta.flags[known] = n + 1; meta.flags[known + 'day'] = day;
     document.querySelectorAll('.pop').forEach(p => p.remove()); const el = h('div', { class: 'pop', 'aria-hidden': 'true' }, h('div', { class: 'pop-face' }, img(CUSTOMER_ART[s.person])), h('div', {}, h('b', {}, s.name), h('p', {}, line))); document.body.append(el); const hold = 1500 + line.length * 28; setTimeout(() => el.classList.add('gone'), hold); setTimeout(() => el.remove(), hold + 300); return 0;

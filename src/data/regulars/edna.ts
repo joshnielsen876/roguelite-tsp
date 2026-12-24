@@ -586,7 +586,7 @@ export const edna: Regular = {
       ],
       gift: { lev: 4, standing: 1, text: 'She gives you both a slice of something to take along.' },
     },
-    { needs: 'later edna#0', lines: lines(FENCE.beats) },
+    { needs: 'later edna#0', lines: lines(FENCE.beats), flag: 'fence' },
   ],
   after: [
     // The Armistice Ball

@@ -43,3 +43,27 @@ export function bestChange(order: number[], cost: (o: number[]) => number, best:
   if (pick && pick.saves >= Math.min(1, (base - best.cost) * .34)) return pick;
   return { kind: 'whole', order: best.order, saves: base - best.cost, door: 0, between: [0, 0], was: 0, now: 0, ...swapped(order, best.order) };
 }
+
+/** What a day would have come to. `lost` is Standing, and `worth` is the money and the Leverage that it would have paid. */
+export interface Outcome { lost: number; money: number; leverage: number }
+export interface DayAdvice { kind: 'add' | 'drop'; houses: number[]; order: number[]; now: Outcome; then: Outcome }
+/**
+ * Asks whether a different choice of houses would have made a better day, once the walk itself is as short as it can be.
+ * It only talks about the houses that nobody has to visit, and it never says that a house was a mistake while the day stayed within the limit.
+ */
+export function betterDay(t: Territory, order: number[], shortest: (ids: number[]) => number[], outcome: (order: number[]) => Outcome): DayAdvice | null {
+  const extra = t.stops.filter(s => s.kind === 'gold' && !s.waived).map(s => s.id), now = outcome(order), worth = (o: Outcome) => o.money + o.leverage * 2;
+  let best = { order, o: now, houses: [] as number[] };
+  if (now.lost) {
+    for (let left = order.filter(i => extra.includes(i)); left.length;) {
+      const tries = left.map(id => { const q = shortest(best.order.filter(i => i !== id)); return { order: q, o: outcome(q), houses: [...best.houses, id] }; });
+      best = tries.reduce((a, b) => a.o.lost < b.o.lost || a.o.lost === b.o.lost && worth(a.o) >= worth(b.o) ? a : b); left = left.filter(i => !best.houses.includes(i)); if (!best.o.lost) break;
+    }
+    return best.o.lost < now.lost ? { kind: 'drop', houses: best.houses, order: best.order, now, then: best.o } : null;
+  }
+  for (;;) {
+    const tries = extra.filter(i => !best.order.includes(i)).map(id => { const q = shortest([...best.order, id]); return { order: q, o: outcome(q), houses: [...best.houses, id] }; }).filter(x => !x.o.lost && worth(x.o) > worth(best.o));
+    if (!tries.length) break; best = tries.reduce((a, b) => worth(a.o) >= worth(b.o) ? a : b);
+  }
+  return best.houses.length ? { kind: 'add', houses: best.houses, order: best.order, now, then: best.o } : null;
+}

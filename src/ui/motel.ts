@@ -3,7 +3,7 @@ import * as audio from '../audio';
 import { saveMeta } from '../core/meta';
 import { RESIDENT, RESIDENTS } from '../data/depot';
 import type { Line } from '../data/script';
-import { ARRIVE, clues, lines as beats, OFFICE } from '../data/opening';
+import { ARRIVE, lines as beats, OFFICE, told } from '../data/opening';
 import { KEEPSAKES, LOOK, type Look } from '../data/motel';
 import { CAST } from '../data/cast';
 import { OVERHEARD, WELCOME } from '../data/overheard';
@@ -76,7 +76,7 @@ export function motel(o: MotelOptions) {
 
   async function meetSomebody(id: string) {
     const r = RESIDENT[id], t = o.mode === 'evening' ? tonight() : null;
-    if (t?.who === id) { if (t.e.flag === 'wallmap') words.clues = clues(!!m.flags['edna#0'], !!m.flags['gerald#0']); await say(t.e.lines, undefined, id); m.flags[t.key] = 1; if (t.e.flag) m.flags[t.e.flag] = 1; app.time = 'night'; app.save(); show(place, null); return; }
+    if (t?.who === id) { if (t.e.flag === 'wallmap') words.clues = told(m.flags); await say(t.e.lines, undefined, id); m.flags[t.key] = 1; if (t.e.flag) m.flags[t.e.flag] = 1; app.time = 'night'; app.save(); show(place, null); return; }
     const i = o.mode === 'base' ? chatOf(id) : -1, c = r.chats[i];
     if (!c) { m.flags.idle = (m.flags.idle ?? 0) + 1; await say([r.idle[m.flags.idle % r.idle.length]], undefined, id); return; }
     await say(c.lines, undefined, id); m.flags[`chat:${id}#${i}`] = 1; if (c.flag) m.flags[c.flag] = 1; if (c.tenure) { m.tenure += c.tenure; app.toast(`Gained ${c.tenure} dimes.`, 'good'); audio.sound.coin(); }

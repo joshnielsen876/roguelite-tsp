@@ -12,6 +12,7 @@ export const ignatius: Resident = {
   chats: [
     {
       runs: 1,
+      needs: 'later',
       time: 'dusk',
       lines: [
         '(Ignatius is behind the desk with a paperback held close to the lamp. He puts up one finger.)',

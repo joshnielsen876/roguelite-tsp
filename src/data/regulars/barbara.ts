@@ -109,6 +109,7 @@ export const barbara: Regular = {
       ],
     },
     {
+      needs: 'later',
       lines: [
         "barbara:0 You walk for a living. How long would it take you to go five blocks?",
         'me: Ten minutes? Maybe not that.',

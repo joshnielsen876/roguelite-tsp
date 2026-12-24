@@ -39,6 +39,7 @@ export const marge: Resident = {
     },
     {
       runs: 3,
+      needs: 'later',
       lines: [
         '(Marge is up on the step stool, taking pins out of the wall map and putting them in a saucer.)',
         "marge:0 Hold the saucer, would you? If one goes in the carpet, I'll find it with my foot.",
@@ -119,7 +120,7 @@ export const marge: Resident = {
   evenings: [
     { after: 1, needs: 'edna#0', unless: 'goodturn', flag: 'goodturn', time: 'dusk', bg: 'bg_office', lines: lines(GOODTURN.beats) },
     { after: 1, unless: 'edna#0 goodturn', flag: 'goodturn', time: 'dusk', bg: 'bg_office', lines: lines(GOODTURN2.beats) },
-    { after: 3, needs: 'gerald#0', time: 'dusk', bg: 'bg_office', lines: lines(WALLMAP.beats), flag: 'wallmap' },
+    { after: 3, needs: 'gerald#0', unless: 'wallmap', time: 'dusk', bg: 'bg_office', lines: lines(WALLMAP.beats), flag: 'wallmap' },
     {
       after: 12,
       time: 'night',

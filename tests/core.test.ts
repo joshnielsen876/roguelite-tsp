@@ -13,8 +13,8 @@ import { EVENTS, FELLOWS } from '../src/data/road';
 import { Rng } from '../src/core/rng';
 import { flat } from '../src/data/script';
 import { ACT_INTRO, BOSS, HOME, PHONE, WIN } from '../src/data/story';
-import { beatsOf, clues, LEDGER, lines as storyLines, STORY } from '../src/data/opening';
-import { bestChange, keepingPromises } from '../src/core/advice';
+import { beatsOf, clues, LEDGER, lines as storyLines, STORY, TOO_EARLY } from '../src/data/opening';
+import { bestChange, betterDay, keepingPromises } from '../src/core/advice';
 import { PITCH } from '../src/data/principals';
 import { REGULARS } from '../src/data/regulars';
 import { CAST } from '../src/data/cast';
@@ -93,6 +93,7 @@ describe('the first days', () => {
     STORY.forEach((s, i) => { for (const [, line] of beatsOf(s.beats)) for (const [word, where] of LEDGER) if (word.test(line.replace(/^\w+:\d? ?/, ''))) expect(STORY.findIndex(x => x.id === where), `${s.id} says ${word}: ${line}`).toBeLessThanOrEqual(i); });
     expect(clues(true, true).length).toBeLessThan(235);
   });
+  it('keeps the first hour ordinary', () => { const end = STORY.findIndex(x => x.id === 'fence'); for (const s of STORY.slice(0, end)) for (const [, line] of beatsOf(s.beats)) expect(line).not.toMatch(TOO_EARLY); });
   it('keeps the measure of the day in blocks', () => { for (const s of STORY.slice(0, 13)) for (const l of storyLines(s.beats).filter(x => typeof x === 'string')) expect(l).not.toMatch(/\bmiles?\b/); });
 });
 
@@ -116,6 +117,14 @@ describe('looking back at a route', () => {
     }
     expect(tried).toBeGreaterThan(20);
   });
+});
+
+describe('looking back at a day', () => {
+  const t = { stops: [0, 1, 2, 3].map(id => ({ id, kind: id === 0 ? 'depot' : id === 3 ? 'gold' : 'door' })) } as unknown as Parameters<typeof betterDay>[0];
+  const day = (limit: number, far: number) => (o: number[]) => { const walk = o.reduce((a, i) => a + (i === 3 ? far : 10), 0); return { lost: walk > limit ? 1 : 0, money: o.length + (o.includes(3) ? 5 : 0), leverage: o.includes(3) ? 1 : 0 }; };
+  it('points out a $ house that would have fitted under the limit', () => { const d = betterDay(t, [1, 2], x => x, day(30, 5))!; expect(d.kind).toBe('add'); expect(d.houses).toEqual([3]); });
+  it('says nothing against a $ house that did fit, or about one that did not', () => { expect(betterDay(t, [1, 2, 3], x => x, day(30, 5))).toBeNull(); expect(betterDay(t, [1, 2], x => x, day(30, 25))).toBeNull(); });
+  it('says when there was no room for one', () => { const d = betterDay(t, [1, 2, 3], x => x, day(30, 25))!; expect(d.kind).toBe('drop'); expect(d.houses).toEqual([3]); expect(d.then.lost).toBe(0); });
 });
 
 describe('overheard talk', () => {

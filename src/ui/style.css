@@ -175,3 +175,7 @@ button.danger { background: var(--coral); color: #fff; } button.danger:hover:not
 @media (max-width: 900px) and (orientation: portrait) { .firstcase > section { grid-template-columns: 1fr; gap: 1rem; padding: 1.2rem; } .bigcase { width: 70%; margin: 0 auto; } .brush img { width: 3.4rem; height: 3.4rem; } }
 .shoes { display: inline-flex; gap: .15rem; }
 /* June at home was painted facing right, so she is not turned around. */ .left img[data-a^="junehome"] { transform: none; }
+
+.modal.shoes { width: min(38rem, 100%); display: grid; gap: .9rem; justify-items: stretch; text-align: left; } .modal.shoes button { justify-self: end; }
+.filecard { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: .1rem 1rem; padding: .8rem 1.1rem; color: var(--ink); background: #fffdf4; border: var(--line); border-top: .6rem solid #c3232b; border-radius: var(--r); transform: rotate(-1deg); } .filecard small { grid-column: 1 / -1; opacity: .7; } .filecard b { font: 400 1.9rem/1.1 Yellowtail, cursive; }
+.modal.shoes .shoe img { width: 2rem; height: 2rem; object-fit: contain; } .modal.shoes table { width: 100%; border-collapse: collapse; } .modal.shoes th { font-weight: 500; text-align: left; } .modal.shoes tr { border-top: 2px dashed var(--ink); } .modal.shoes :is(th, td) { padding: .4rem 0; height: 2.9rem; vertical-align: middle; } .modal.shoes td { text-align: right; white-space: nowrap; } .modal.shoes td .shoe { display: inline-block; vertical-align: middle; } .modal.shoes td .shoe img { display: block; }

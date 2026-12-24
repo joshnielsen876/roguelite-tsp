@@ -89,4 +89,5 @@ export const CUSTOMER_LINES: string[][] = [
   ["Yours was the right size. I would like another, in case I lose it.", "I am saving up for the big one. Today I would like the small one again, please.", "It was 212 steps to my school in the fall. Now it is 260. I counted twice."],
   ["There isn't one hair on that sofa. I'd like one for the car.", "My sister wants to know where I got it. Put her down for one.", "My sister says I never visit. I do! It just takes me all day now."],
 ];
+/** Where those signs begin in each list. Nobody says them until the player has the hang of the job. */
 export const TROUBLED = 2;

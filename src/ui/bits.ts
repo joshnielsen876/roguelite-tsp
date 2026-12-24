@@ -55,7 +55,7 @@ export function topBar(run: Run) {
   const v = VEHICLE[run.vehicle], full = PERSON[run.person].standing;
   // Each of these turns up when the player first has some, and stays from then on.
   const known = (id: string, has: boolean) => { const s = app.meta.seen; if (app.meta.runs <= 1 && !run.records.length) return null; if (has && !s.includes('has-' + id)) { s.push('has-' + id); return 'fresh'; } return s.includes('has-' + id) ? '' : null; };
-  const lost = known('standing', run.standing < full || app.meta.runs > 1), cash = known('money', run.money > 0), owed = known('leverage', run.leverage > 0), drift = known('drift', run.drift > 0);
+  const lost = known('standing', !!app.meta.flags.shoes || app.meta.runs > 1), cash = known('money', run.money > 0), owed = known('leverage', run.leverage > 0), drift = known('drift', run.drift > 0);
   return h('header', { class: 'topbar' },
     lost === null ? null : tip(h('div', { class: 'stat standing ' + lost, tabindex: 0, 'aria-label': `Standing: ${run.standing} of ${full}` }, Array.from({ length: Math.max(full, run.standing) }, (_, i) => h('span', { class: i < run.standing ? 'shoe' : 'shoe off' }, img('ic_f-9')))), () => h('div', { class: 'tipbox' }, h('b', {}, `Standing: ${run.standing}`), h('p', {}, 'How patient the company is with you. You lose some when you walk past your limit. When it runs out, Marge has to let you go.'))),
     cash === null ? null : stat('ic_f-7', '$' + run.money, 'Money', 'Your share of what you sell. You can spend it at the Commissary.', cash),

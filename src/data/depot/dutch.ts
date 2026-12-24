@@ -36,6 +36,7 @@ export const dutch: Resident = {
     },
     {
       runs: 4,
+      needs: 'later',
       lines: [
         "dutch:0 They've put a cloverleaf in out by Fenton. Have you seen it? You want to turn left, so you've got to go right, three times. I'd like to meet the fella.",
         'me: Dutch, you told me once that you were about finished with your route.',
@@ -63,6 +64,7 @@ export const dutch: Resident = {
     },
     {
       runs: 6,
+      needs: 'later',
       lines: [
         "(Dutch is shaving in the men's room with the door propped open. He sees you in the mirror.)",
         "dutch:0 Come on in, I'm nearly done. The light's better in here than in my room.",

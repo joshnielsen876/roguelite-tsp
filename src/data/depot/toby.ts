@@ -38,6 +38,7 @@ export const toby: Resident = {
     },
     {
       runs: 4,
+      needs: 'later',
       time: 'dusk',
       lines: [
         '(Toby is sitting on the curb by the soda machine. He moves over.)',
@@ -120,9 +121,8 @@ export const toby: Resident = {
         '(You think about it. He waits for the answer.)',
         'me: Onions.',
         "toby:0 Okay. I'm going to try it with just hello.",
-        '(He knocks. The pantry door opens, and Walt comes out with a sack of potatoes.)',
-        'toby:2 Hello!',
-        '(Walt says hello. He asks if somebody could get the light.)',
+        '(He knocks twice, and he says hello to the door. From behind the shutter over the counter, somebody knocks twice, too.)',
+        'toby:1 Walt! Did you hear that? He answered! That counts, right? That was a whole visit!',
       ],
     },
     {

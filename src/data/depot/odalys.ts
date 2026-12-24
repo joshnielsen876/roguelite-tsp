@@ -12,6 +12,7 @@ export const odalys: Resident = {
   chats: [
     {
       runs: 2,
+      needs: 'later',
       time: 'day',
       lines: [
         '(Somebody has carried a card table out onto the walkway. It is covered in maps and napkins, with ketchup bottles standing on the corners.)',
@@ -47,6 +48,7 @@ export const odalys: Resident = {
     },
     {
       runs: 5,
+      needs: 'later',
       time: 'day',
       lines: [
         '(Odalys has the trunk of her car open. She is carrying an armful of cardboard tubes, and she is dropping some.)',

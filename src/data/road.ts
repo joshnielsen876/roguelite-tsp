@@ -192,7 +192,7 @@ export const EVENTS: RoadEvent[] = [
     id: 'census',
     who: 'dunmore',
     bg: 'bg_toll',
-    acts: [1, 2, 3],
+    acts: [2, 3],
     title: 'Undeliverable',
     lines: [
       "dunmore:0 Excuse me. You're with the brush people, aren't you? I thought so. Don't shake hands, I've got a cold.",

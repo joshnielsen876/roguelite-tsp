@@ -13,7 +13,7 @@ import { REGULAR, REGULARS, type Gift } from '../data/regulars';
 import type { Evaluation } from '../core/types';
 import { actName, ART_ACT, AUDIT, caseRow, COND, favorCard, NODE, productCard, RARITY, topBar } from './bits';
 import { $, far, h, hideTip, img, local, measure, mi, plural, tip } from './dom';
-import { CHOOSE, FINCH, lines as beats, SUPPLIERS } from '../data/opening';
+import { CHOOSE, FINCH, lines as beats, STANDING, STANDING_CARD, SUPPLIERS, told, WALLMAP } from '../data/opening';
 import { NAMES } from '../data/names';
 import { prologue } from './lesson';
 import { planScreen } from './plan';
@@ -46,7 +46,7 @@ export function depot() {
 }
 async function setOut(who: string, daily: boolean) {
   const m = app.meta; m.person = who; m.runs++; if (daily) m.daily[today()] = 0; await nextMorning();
-  app.run = newRun({ seed: daily ? 'daily-' + today() : Math.random().toString(36).slice(2, 9), person: daily ? 'june' : who, clause: daily ? 0 : m.clause, daily, pool: daily ? Object.keys(PRODUCT) : poolOf(m) }); if (m.runs === 1) firstWeek(app.run); else m.flags.later = 1; app.save(); app.go('run');
+  app.run = newRun({ seed: daily ? 'daily-' + today() : Math.random().toString(36).slice(2, 9), person: daily ? 'june' : who, clause: daily ? 0 : m.clause, daily, pool: daily ? Object.keys(PRODUCT) : poolOf(m) }); if (m.runs === 1) firstWeek(app.run); app.save(); app.go('run');
 }
 /** The first trip starts with nothing that has not been explained, and leaves out the stranger stops along the way. */
 function firstWeek(run: Run) {
@@ -101,9 +101,9 @@ async function territory() {
   void planScreen(async (s, ev) => { const said = s.ok ? boss?.pass : run.standing > 0 ? boss?.fail : undefined; if (boss && said?.length) await talk({ bg: boss.bg, lines: said }); done(s, ev); });
 }
 function afterSettle() {
-  const run = app.run!, m = app.meta; m.flags.days = (m.flags.days ?? 0) + 1; app.time = 'dusk';
-  // Somebody is up every evening in the first week, and every other evening after that.
-  if (nodeOf(run).type !== 'audit' && (m.flags.days <= 7 || m.flags.days % 2 === 0) && tonight()) m.flags.tonight = 1;
+  const run = app.run!, m = app.meta; m.flags.days = (m.flags.days ?? 0) + 1; app.time = 'dusk'; if (m.flags.days >= ORDINARY_DAYS) m.flags.later = 1;
+  // Somebody is up every evening in the first week, and every other evening after that. Nobody has to wait to talk about Gerald.
+  if (nodeOf(run).type !== 'audit' && (m.flags.days <= 7 || m.flags.days % 2 === 0 || m.flags['gerald#0'] && !m.flags.wallmap) && tonight()) m.flags.tonight = 1;
   toReward(run);
   // The first night Miss Finch pays for the brush that the player already carries. After that the gifts are ones that explain themselves on the next map.
   if (m.runs <= 1 && run.records.length === 2) run.offers = ['mat', 'paring', 'windup'];
@@ -113,14 +113,20 @@ function afterSettle() {
 const GENTLE = ['mat', 'paring', 'windup', 'bottle', 'lint', 'knocker'];
 /** The motel at the end of a day. The bed brings the next morning. */
 function evening() { app.time = 'dusk'; motel({ mode: 'evening', leave: () => void nextMorning().then(() => { delete app.meta.flags.tonight; app.save(); runScreen(); }) }); }
+/** How many days of work go by before anything strange happens. It comes to about an hour of play. */
+const ORDINARY_DAYS = 8;
+/** People whose stories give away that the ground is growing. They wait until those days are over. */
+const STRANGE = ['gerald', 'dunmore', 'lorraine', 'customer'];
 function regularsFor(run: Run, n: MapNode): { id: string; name: string }[] {
   if (n.type === 'audit' && run.act < 4) return []; const m = app.meta, r = rngFor(run, 'reg' + n.id);
-  const pool = REGULARS.filter(x => (x.id !== 'gerald' || m.flags.later) && x.acts.includes(run.act) && !run.metThisRun.includes(x.id) && (x.id !== 'customer' || run.act > 0 || run.circuit > 0)); if (!pool.length) return [];
+  const pool = REGULARS.filter(x => (m.flags.later || !STRANGE.includes(x.id)) && x.acts.includes(run.act) && !run.metThisRun.includes(x.id) && (x.id !== 'customer' || run.act > 0 || run.circuit > 0)); if (!pool.length) return [];
   const w = (x: typeof pool[number]) => (nextScene(x.id) ? 3 : 1) * (x.id === 'edna' ? 3 : 1) * (x.id === 'stefan' ? 3 : 1) * (x.id === 'halina' && m.flags.letter && !m.flags.reply ? 6 : 1);
   if (m.runs === 1 && run.act === 0 && run.records.length < 3) {
     const id = m.bond.edna ? '' : 'edna'; if (!id) return []; run.metThisRun.push(id); return [{ id, name: REGULAR[id].door }];
   }
   if (!m.bond.edna && run.act === 0 && run.depth === 0) { run.metThisRun.push('edna'); return [{ id: 'edna', name: REGULAR.edna.door }]; }
+  // Once the ordinary days are over, Gerald is the first person who needs help with something that is not ordinary.
+  if (m.flags.later && !m.bond.gerald && pool.some(x => x.id === 'gerald')) { run.metThisRun.push('gerald'); return [{ id: 'gerald', name: REGULAR.gerald.door }]; }
   if (run.depth > 0 && r.chance(.25)) return []; const a = r.weighted(pool, w); run.metThisRun.push(a.id); return [{ id: a.id, name: a.door }];
 }
 async function chart() {
@@ -134,11 +140,23 @@ async function chart() {
     return tip(b, () => h('div', { class: 'tipbox' }, h('b', {}, au ? au.name : N.name), h('p', {}, au ? au.text : N.text), n.stops && ['territory', 'rush', 'audit'].includes(n.type) ? h('p', {}, `${n.stops} houses to visit${n.gold ? `, and ${plural(n.gold, 'more')} that you can skip`.replace(' mores', ' more') : ''}.`) : null, !['territory', 'rush', 'audit'].includes(n.type) ? null : n.conds.map(c => h('p', {}, h('b', {}, COND[c].name + '. '), local(COND[c].text))))); }));
   root.append(h('div', { class: 'chart-title' }, h('h1', {}, actName[run.act]), run.circuit ? h('p', {}, `Year ${run.circuit + 1}`) : null), board, h('div', { class: 'hud-bottom chart-case' }, h('button', { onclick: click(() => motel({ mode: 'visit', leave: () => runScreen() })) }, 'Walk around the motel'), h('div', { class: 'tray' }, h('label', {}, 'Sample case. You can drag things to change their order. They work from left to right.'), caseRow(run, i => sellDialog(i)))));
   ($('.node.can', root))?.focus({ preventScroll: true });
-  if (!m.flags[key]) { m.flags[key] = 1; for (const k of Object.keys(m.flags)) if (k.startsWith('act') && k !== key) delete m.flags[k]; if (!m.flags['intro' + run.act]) { m.flags['intro' + run.act] = 1; if (run.act) { m.flags.later = 1; m.flags.introday = m.flags.days ?? 0; } await talk({ bg: ACT_INTRO[run.act].bg, lines: ACT_INTRO[run.act].lines, title: actName[run.act] }); } saveMeta(m); }
-  if (m.runs === 1 && run.records.length === 1 && !m.flags.choose) { m.flags.choose = 1; await talk({ bg: 'bg_office', lines: beats(CHOOSE.beats) }); app.save(); }
+  if (!m.flags[key]) { m.flags[key] = 1; for (const k of Object.keys(m.flags)) if (k.startsWith('act') && k !== key) delete m.flags[k]; if (!m.flags['intro' + run.act]) { m.flags['intro' + run.act] = 1; if (run.act) { m.flags.introday = m.flags.days ?? 0; }
+      // On the coast Marge talks about the streets, so the player has to have seen her wall map by then.
+      if (run.act > 1) { m.flags.later = 1; if (!m.flags.wallmap) { words.clues = told(m.flags); await talk({ bg: 'bg_office', time: 'dusk', lines: beats(WALLMAP.beats) }); m.flags.wallmap = 1; } }
+      await talk({ bg: ACT_INTRO[run.act].bg, lines: ACT_INTRO[run.act].lines, title: actName[run.act] }); } saveMeta(m); }
+  if (m.runs === 1 && run.records.length === 1 && !m.flags.choose) {
+    if (!m.flags.shoes) { await talk({ bg: 'bg_office', lines: beats(STANDING.beats) }); await standingCard(run); m.flags.shoes = 1; app.save(); $('.hud-top', root).replaceChildren(topBar(run)); }
+    m.flags.choose = 1; await talk({ bg: 'bg_office', lines: beats(CHOOSE.beats) }); app.save(); }
   // On the very first morning Marge has already chosen the streets.
   if (m.runs === 1 && !run.at && !run.act) { const n = open.find(q => q.type === 'territory') ?? open[0]; n.stops = 5; n.gold = 0; n.conds = []; enter(run, n, regularsFor(run, n)); run.t!.name = actName[0]; const S = run.t!.stops; if (!S.some(q => q.person === FIRST_BUYER && !q.regular)) { const q = S.find(q => q.id && !q.regular)!; q.person = FIRST_BUYER; q.name = NAMES[0][FIRST_BUYER]; q.letter = q.name[0]; } app.save(); return runScreen(); }
 }
+/** The card that Marge fills in for the player, and the list that says how many shoes each mistake costs. */
+const standingCard = (run: Run) => new Promise<void>(done => modal('shoes', close => [
+  h('div', { class: 'filecard' }, h('small', {}, 'Harmon Household Supply'), h('b', {}, PERSON[run.person].name), h('div', { class: 'stat standing' }, Array.from({ length: PERSON[run.person].standing }, () => h('span', { class: 'shoe' }, img('ic_f-9'))))),
+  h('h2', {}, STANDING_CARD.name),
+  h('table', {}, h('tbody', {}, STANDING_CARD.rows.map(([n, text]) => h('tr', {}, h('th', { scope: 'row' }, text), h('td', { 'aria-label': n ? plural(n, 'shoe') : 'No shoes' }, n ? Array.from({ length: n }, () => h('span', { class: 'shoe' }, img('ic_f-9'))) : 'Nothing'))))),
+  h('p', {}, STANDING_CARD.text),
+  h('button', { class: 'primary', 'data-first': true, onclick: click(() => { close(); done(); }) }, 'I understand')], false));
 function sellDialog(i: number, then?: () => void) { const run = app.run!, p = run.products[i]; modal('small', close => [productCard(p.id, p), h('div', { class: 'row' }, h('button', { class: 'danger', onclick: click(() => { close(); sell(run, i); audio.sound.coin(); app.save(); then ? then() : runScreen(); }) }, `Sell for $${sellPrice(p)}`), h('button', { class: 'primary', 'data-first': true, onclick: click(close) }, 'Keep it'))]); }
 
 /** Supper. The people who make the goods offer the player something for the sample case. */

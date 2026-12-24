@@ -53,3 +53,15 @@ He called it "an order of magnitude or two better." These are the rulings that l
 - **Every mechanic enters through the story,** the bet included.
 - **Reply options** should be interesting to choose between. This can be polished over time.
 - **The painted art** has a look that some people connect with ChatGPT. He is curious about art drawn in code and has not asked for a change. A sample is in `tools/art/code-scene/`.
+
+## 2026-12-24, after the fourth version
+
+- **Audience:** This is a passion project that Josh does not plan to sell. It is for industrial engineering students who are learning about optimal routing, so what the route review teaches matters as much as the story.
+- **The first hour is wholly ordinary.** Hints that the ground is growing come only after the player has the hang of the game. The code waits for eight days of work (`ORDINARY_DAYS` in `src/ui/screens.ts`), and a test rejects early hints in the opening scenes. How the reveal should go is still open, and Josh may write some of it himself.
+- **Dialogue takes its time.** Nobody is in a rush. Lines may be long and plain, and trimming comes later. Never add a second half to a line only to be witty, such as "there were three people on the bus, and one of them was asleep."
+- **Nothing is implicit.** A speaker never assumes that the listener knows what they mean.
+- **The company is introduced as an ordinary firm.** Harmon Household Supply takes the orders and pays the salespeople. Small family factories make the goods, drop off their stock at the motel, and stay for supper.
+- **Standing is introduced when it starts to count.** The first day is practice. On the second morning Marge shows a real card and says what is lost, what is kept, and how to win a shoe back.
+- **The best route is about more than distance.** The review accepts the houses, visits, and appointments that the player chose, finds the best way to do that, and then says whether another $ house would have fitted under the limit.
+- **Units:** Blocks in town and in the county are fine. Consistency is what matters.
+- **Art:** Painted art is better than art drawn in code, but the current style feels generic, and some hands are wrong. He likes Hades, classic superhero comics, Into the Spider-Verse, and well-done pixel art. He doubts that anime fits. The look should feel a little retro and older than computers, without being old-timey. He prefers to choose by comparing two pictures at a time. There is no budget for an illustrator.
