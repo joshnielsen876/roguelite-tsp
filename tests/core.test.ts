@@ -6,7 +6,7 @@ import { loadMeta, loadRun, saveMeta, saveRun } from '../src/core/meta';
 import { allowanceOf, buy, enter, gain, kitOf, newRun, reachable, ringPhone, settle, slotsOf, toReward, useFavor, type Run } from '../src/core/run';
 import { search, bestRoute, nearestDoor, shortestTour } from '../src/core/solver';
 import { generate, matrix } from '../src/core/territory';
-import type { CondId } from '../src/core/types';
+import type { CondId, Territory } from '../src/core/types';
 import { PRODUCT, PRODUCTS, VEHICLES } from '../src/data/products';
 import { RESIDENTS } from '../src/data/depot';
 import { EVENTS, FELLOWS } from '../src/data/road';
@@ -14,7 +14,7 @@ import { Rng } from '../src/core/rng';
 import { flat } from '../src/data/script';
 import { ACT_INTRO, BOSS, HOME, PHONE, WIN } from '../src/data/story';
 import { beatsOf, clues, LEDGER, lines as storyLines, STORY, TOO_EARLY } from '../src/data/opening';
-import { bestChange, betterDay, keepingPromises } from '../src/core/advice';
+import { bestChange, betterDay, keepingPromises, reviewCopy, reviewRoute } from '../src/core/advice';
 import { PITCH } from '../src/data/principals';
 import { REGULARS } from '../src/data/regulars';
 import { CAST } from '../src/data/cast';
@@ -107,6 +107,56 @@ describe('looking back at a route', () => {
     for (let k = 0; k < 20; k++) { const r = start('advice' + k), t = r.t!, m = matrix(t), kit = kitOf(r), best = bestRoute(t, m, kit, 4), cost = (o: number[]) => evaluate(t, m, kit, o, false).total; let o = nearestDoor(t, m, []).reverse(), n = 0;
       for (let c = bestChange(o, cost, best); c; c = bestChange(o, cost, best)) { expect(cost(c.order)).toBeLessThan(cost(o)); o = c.order; if (++n > 9) break; } expect(n).toBeLessThan(9); expect(cost(o)).toBeLessThan(best.cost + .06); }
   });
+  it('cannot trade one missed appointment for another, even at equal total late fees', () => {
+    const t = { stops: Array.from({ length: 6 }, (_, id) => ({ id, by: id === 1 || id === 2 ? 2 : undefined })) } as Territory;
+    const points = [[18, 0], [1, 11], [5, 2], [8, 16], [7, 7], [12, 12]];
+    const original = [1, 3, 2, 4, 5], lateElsewhere = [2, 4, 1, 3, 5];
+    const raw = (o: number[]) => { const seq = [0, ...o, 0]; return lateFees(t, o) + seq.slice(1).reduce((a, b, i) => a + Math.hypot(points[b][0] - points[seq[i]][0], points[b][1] - points[seq[i]][1]), 0); };
+    expect(lateFees(t, original)).toBe(lateFees(t, lateElsewhere));
+    const cost = keepingPromises(t, original, raw);
+    expect(cost(lateElsewhere)).toBe(Infinity);
+    const best = reviewRoute(original, cost, new Rng('promise'));
+    expect(best.proven).toBe(true);
+    expect(best.cost).toBeGreaterThan(raw(lateElsewhere));
+    expect(best.order.indexOf(1)).toBeLessThan(2);
+    let o = original;
+    for (let c = bestChange(o, cost, best, raw); c; c = bestChange(o, cost, best, raw)) {
+      expect(c.order.indexOf(1)).toBeLessThan(2);
+      expect(cost(c.order)).toBeLessThan(cost(o));
+      o = c.order;
+    }
+    expect(cost(o)).toBeCloseTo(best.cost);
+  });
+  it('does not trade a kept parcel or rival promise for a different missed one', () => {
+    const t = { audit: 'race', stops: [{ id: 0 }, { id: 1, rival: 1 }, { id: 2, rival: 1 }, { id: 3, after: 1 }, { id: 4, after: 3 }] } as Territory;
+    const original = [1, 4, 3, 2], cost = keepingPromises(t, original, () => 1);
+    expect(cost([2, 4, 3, 1])).toBe(Infinity);
+    expect(cost([1, 3, 4, 2])).toBe(1);
+    expect(cost([3, 1, 4, 2])).toBe(Infinity);
+  });
+  it('certifies the exact game bill for small routes, with the selected stops fixed', () => {
+    const r = start('review-proof'), t = generate({ seed: 'review-proof', act: 0, stops: 5, gold: 1, hoods: 2, conds: ['appointments'], growth: .04 }), m = matrix(t);
+    const order = t.stops.slice(1).map(s => s.id), kit = kitOf(r), raw = (o: number[]) => evaluate(t, m, kit, o, false).total, cost = keepingPromises(t, order, raw);
+    const best = reviewRoute(order, cost, new Rng('proof'));
+    expect(best.proven).toBe(true);
+    expect(best.order.slice().sort()).toEqual(order.slice().sort());
+    expect(best.cost).toBeCloseTo(Math.min(...perms(order).map(cost)), 8);
+    expect(best.cost).toBeCloseTo(raw(best.order), 8);
+  });
+  it('labels an exhaustive proof differently from a heuristic match or a near tie', () => {
+    const raw = (o: number[]) => o.reduce((s, id, i) => s + Math.abs(id - i - 1), 0);
+    const small = reviewRoute([7, 6, 5, 4, 3, 2, 1], raw, new Rng('small'));
+    const large = reviewRoute([8, 7, 6, 5, 4, 3, 2, 1], raw, new Rng('large'));
+    expect(small.proven).toBe(true);
+    expect(small.cost).toBe(0);
+    expect(large.proven).toBe(false);
+    expect(large.cost).toBeLessThanOrEqual(raw([8, 7, 6, 5, 4, 3, 2, 1]));
+    expect(reviewCopy(small, small.cost, '0 blocks').title).toContain('least-cost route');
+    expect(reviewCopy(small, small.cost + .01, '0 blocks').title).toBe('You came very close');
+    expect(reviewCopy(large, large.cost, '0 blocks').title).toContain('best route we found');
+    expect(reviewCopy(large, large.cost, '0 blocks').detail).toContain('there may be a better order');
+    expect(reviewCopy(large, large.cost + 1, '0 blocks').title).toBe('This is the best route we found');
+  });
   it('never tells the player to come late to a house that they reached on time', () => {
     let tried = 0;
     for (let k = 0; k < 40; k++) {
@@ -124,6 +174,7 @@ describe('looking back at a day', () => {
   const day = (limit: number, far: number) => (o: number[]) => { const walk = o.reduce((a, i) => a + (i === 3 ? far : 10), 0); return { lost: walk > limit ? 1 : 0, money: o.length + (o.includes(3) ? 5 : 0), leverage: o.includes(3) ? 1 : 0 }; };
   it('points out a $ house that would have fitted under the limit', () => { const d = betterDay(t, [1, 2], x => x, day(30, 5))!; expect(d.kind).toBe('add'); expect(d.houses).toEqual([3]); });
   it('says nothing against a $ house that did fit, or about one that did not', () => { expect(betterDay(t, [1, 2, 3], x => x, day(30, 5))).toBeNull(); expect(betterDay(t, [1, 2], x => x, day(30, 25))).toBeNull(); });
+  it('skips optional-house alternatives when no admissible order was found', () => { expect(betterDay(t, [1, 2], () => null, day(30, 5))).toBeNull(); expect(betterDay(t, [1, 2, 3], () => null, day(30, 25))).toBeNull(); });
   it('says when there was no room for one', () => { const d = betterDay(t, [1, 2, 3], x => x, day(30, 25))!; expect(d.kind).toBe('drop'); expect(d.houses).toEqual([3]); expect(d.then.lost).toBe(0); });
 });
 

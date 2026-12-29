@@ -6,17 +6,18 @@ export interface Kit { products: Held[]; vehicle: Vehicle; leverage: number; mon
 /** No leg can cost less than this share of its length. Zeno insists that arriving is never free. */
 export const ZENO = 0.1;
 export const LATE_FEE = 3, RIVAL_FEE = 2, PARCEL_FEE = 4;
-/** What a route adds for coming late, for carrying a parcel the wrong way around, and for losing a door to the rival. */
-export function lateFees(t: Territory, order: number[]): number {
-  let fee = 0; const at = new Map(order.map((id, i) => [id, i + 1]));
+/** Itemized timing penalties, with a stable key for each promise. */
+export function lateCharges(t: Territory, order: number[]): LegStep[] {
+  const fees: LegStep[] = [], at = new Map(order.map((id, i) => [id, i + 1]));
   for (const id of order) {
     const s = t.stops[id], k = at.get(id)!;
-    if (s.by !== undefined && k > s.by) fee += LATE_FEE;
-    if (s.after !== undefined && !t.stops[s.after].waived && !((at.get(s.after) ?? 1e9) < k)) fee += PARCEL_FEE;
-    if (t.audit === 'race' && s.rival !== undefined && k > s.rival) fee += RIVAL_FEE;
+    if (s.by !== undefined && k > s.by) fees.push({ src: 'late:' + id, delta: LATE_FEE });
+    if (s.after !== undefined && !t.stops[s.after].waived && !((at.get(s.after) ?? 1e9) < k)) fees.push({ src: 'parcel:' + id, delta: PARCEL_FEE });
+    if (t.audit === 'race' && s.rival !== undefined && k > s.rival) fees.push({ src: 'rival:' + id, delta: RIVAL_FEE });
   }
-  return fee;
+  return fees;
 }
+export const lateFees = (t: Territory, order: number[]) => lateCharges(t, order).reduce((sum, fee) => sum + fee.delta, 0);
 
 /** Resolves mirrors: each mirror stands in for the product to its right. */
 export function resolve(products: Held[]): { p: Product; h: Held; slot: number }[] {
@@ -74,14 +75,9 @@ export function evaluate(t: Territory, m: Matrix, kit: Kit, order: number[], det
     legs.push({ from: a, to: b, len, toll, ride, cost, steps });
   }
   // Fees for arriving late or out of order.
-  let late = 0; const at = new Map(order.map((id, i) => [id, i + 1]));
-  for (const id of order) {
-    const s = S[id], k = at.get(id)!;
-    const fee = (amt: number, src: string) => { late += amt; if (detail) { extra.push({ src: src + ':' + id, delta: amt }); } };
-    if (s.by !== undefined && k > s.by) fee(LATE_FEE, 'late');
-    if (s.after !== undefined && !S[s.after].waived && !((at.get(s.after) ?? 1e9) < k)) fee(PARCEL_FEE, 'parcel');
-    if (t.audit === 'race' && s.rival !== undefined && k > s.rival) fee(RIVAL_FEE, 'rival');
-  }
+  const fees = lateCharges(t, order);
+  let late = fees.reduce((sum, fee) => sum + fee.delta, 0);
+  if (detail) extra.push(...fees);
   total += late;
   const crossings: Pt[] = [];
   if (detail || has(kit, 'cross')) for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) {

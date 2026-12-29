@@ -1,7 +1,7 @@
 import { app, click } from '../app';
 import * as audio from '../audio';
 import { allowanceOf, graceOf, kitOf, nodeOf, PERSON, ringPhone, settle, skipsOf, useFavor, type Settlement } from '../core/run';
-import { earnings, evaluate, lateFees } from '../core/evaluate';
+import { earnings, evaluate, lateFees, type Kit } from '../core/evaluate';
 import { bestRoute, nearestDoor, search } from '../core/solver';
 import { Rng } from '../core/rng';
 import { matrix, type Matrix } from '../core/territory';
@@ -9,7 +9,7 @@ import type { Evaluation } from '../core/types';
 import { FAVOR, PRODUCT, VEHICLE } from '../data/products';
 import { AUDIT, caseRow, COND, describe, favorCard, topBar } from './bits';
 import { $, far, h, hideTip, img, local, measure, mi, plural, tip, toast, wait } from './dom';
-import { bestChange, betterDay, keepingPromises, type Outcome } from '../core/advice';
+import { bestChange, betterDay, keepingPromises, reviewCopy, reviewRoute, swapped, type Outcome, type ReviewRoute } from '../core/advice';
 import { BET, lines as beats } from '../data/opening';
 import { along, HOOD_COLORS, MapView, plen, preload } from './map';
 import { modal } from './settings';
@@ -195,18 +195,18 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
   function trail(P: { x: number; y: number }[], d: number) { const out = [P[0]]; for (let i = 1; i < P.length; i++) { const L = Math.hypot(P[i].x - P[i - 1].x, P[i].y - P[i - 1].y); if (d <= L) { const u = L ? d / L : 0; out.push({ x: P[i - 1].x + (P[i].x - P[i - 1].x) * u, y: P[i - 1].y + (P[i].y - P[i - 1].y) * u }); break; } out.push(P[i]); d -= L; } return out; }
   function refreshQuiet() { const w = run.walked; refresh(); mv.walked = w; }
   function stopHere(bar: HTMLElement) { bar.remove(); busy = false; paused = false; undo.length = 0; root.classList.remove('walking'); refresh(); mv.pawn && (mv.pawn.ride = null); }
-  /** The shortest order for these houses that is late nowhere that the player was on time. */
-  const shortest = (ids: number[]) => search(ids, keepingPromises(t, run.route, o => evaluate(t, m, kitOf(run), o, false).total), new Rng(t.seed + 'day' + ids.length), ids.length > 11 ? 3 : 5, ids).order;
   async function finish() {
     // The closed loop pulls tight.
     audio.sound.bind(); if (meta.opts.motion) await new Promise<void>(r => { const t0 = performance.now(); const f = (n: number) => { mv.bind = Math.min(1, (n - t0) / 900); if (mv.bind < 1 && root.isConnected) requestAnimationFrame(f); else r(); }; requestAnimationFrame(f); }); mv.bind = -1;
-    const kit = kitOf(run), best = shortest(run.route); const cost = Math.min(evaluate(t, m, kit, best, false).total, ev.total);
-    const s = settle(run, m, cost);
+    // Settlement changes the player's money, Leverage and some products. Review the kit they actually walked with.
+    const kit = structuredClone(kitOf(run)), cost = keepingPromises(t, run.route, o => evaluate(t, m, kit, o, false).total);
+    const best = reviewRoute(run.route, cost, new Rng(t.seed + 'day' + run.route.length));
+    const s = settle(run, m, best.cost);
     // The first day is for practice, and Marge has said that she will not write anything down.
-    if (firstMap && s.lost) { run.standing += s.lost; s.lost = 0; run.records[run.records.length - 1].lost = 0; run.phase = 'settle'; } document.querySelectorAll('.pop').forEach(p => p.remove()); app.save(); receipt(s, best, cost);
+    if (firstMap && s.lost) { run.standing += s.lost; s.lost = 0; run.records[run.records.length - 1].lost = 0; run.phase = 'settle'; } document.querySelectorAll('.pop').forEach(p => p.remove()); app.save(); receipt(s, best, kit);
   }
-  function receipt(s: Settlement, bestOrder: number[], best: number) {
-    top.replaceChildren(topBar(run)); const gap = ev.total - best - run.visitMiles, tight = gap < .06; if (tight && run.route.length >= 8) app.feat('par');
+  function receipt(s: Settlement, best: ReviewRoute, kit: Kit) {
+    top.replaceChildren(topBar(run)); const gap = evaluate(t, m, kit, run.route, false).total - best.cost, tight = gap < .06; if (tight && run.route.length >= 8) app.feat('par');
     audio.sound.stamp();
     const review = h('div', { class: 'review' });
     const panel = h('div', { class: 'receipt ' + (s.ok ? 'ok' : 'no') },
@@ -215,13 +215,14 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
       run.visitMiles ? h('p', { class: 'visits' }, `This includes ${far(run.visitMiles)} for the time that you spent visiting.`) : null, h('div', { class: 'cols' }, h('div', {}, s.money.map(x => h('div', { class: 'line' }, h('span', {}, x.src === 'audit' ? 'You passed the review' : describe(x.src, run)), h('span', {}, '+$' + x.delta)))), h('div', {}, s.leverage.map(x => h('div', { class: 'line' }, h('span', {}, describe(x.src, run)), h('span', {}, `+${x.delta} Leverage`))), s.lost ? h('div', { class: 'line bad' }, h('span', {}, 'You walked too far'), h('span', {}, `−${s.lost} Standing`)) : null, s.saved ? h('div', { class: 'line good' }, h('span', {}, 'Whole Life Policy pays out'), h('span', {}, 'No loss')) : null)),
       firstMap && !s.ok ? h('p', { class: 'visits' }, 'Today was for practice, so Marge does not write this down.') : null, review, h('button', { class: 'primary big', 'data-first': true, onclick: click(() => { mv.marks = []; onDone(s, ev); }) }, run.standing <= 0 ? 'Go and see Marge' : 'Go home'));
     report.replaceChildren(panel); bottom.querySelectorAll('.tray').forEach(x => x.classList.add('dim')); hint.textContent = ''; mv.pawn = null; mv.walked = 0; mv.doneIds.clear(); $('.primary', panel).focus(); if (s.ok) audio.sound.coin(); else audio.sound.bad();
-    lookBack(review, bestOrder, best, tight, s);
+    lookBack(review, best, kit, tight, s);
     void (async () => { if (s.lost && !app.seen('intro-standing')) { await wait(500); await card('ic_f-9', 'You lost some Standing', `You walked ${far(s.total - s.allowance)} more than the limit, so Marge had to cross out ${plural(s.lost, 'shoe')}. You have ${run.standing} left. You can get one back if you take a day off at the diner.`); } if (s.leverage.length) await firstLeverage(); app.save(); })();
   }
   /** Goes over the finished route with the player. Each step shows one change on the map and says why it is shorter. */
-  function lookBack(box: HTMLElement, bestOrder: number[], best: number, tight: boolean, s: Settlement) {
-    const kit = kitOf(run), promised = lateFees(t, run.route), cost = keepingPromises(t, run.route, o => evaluate(t, m, kit, o, false).total), nm = (i: number) => i ? t.stops[i].name : 'the Depot', names = (ids: number[]) => ids.map(nm).join(' and '), len = (a: number, b: number) => m.len[a][b];
-    const timed = t.stops.some(s => s.by || s.after !== undefined) || t.audit === 'race', kept = timed ? h('p', { class: 'kept' }, promised ? 'This counts the time that you lost by coming late.' : 'It keeps all of your appointments.') : null;
+  function lookBack(box: HTMLElement, result: ReviewRoute, kit: Kit, tight: boolean, s: Settlement) {
+    let bestOrder = result.order, best = result.cost;
+    const rawCost = (o: number[]) => evaluate(t, m, kit, o, false).total, promised = lateFees(t, run.route), cost = keepingPromises(t, run.route, rawCost), nm = (i: number) => i ? t.stops[i].name : 'the Depot', names = (ids: number[]) => ids.map(nm).join(' and '), len = (a: number, b: number) => m.len[a][b];
+    const timed = t.stops.some(s => s.by || s.after !== undefined) || t.audit === 'race', kept = timed ? h('p', { class: 'kept' }, promised ? 'It does not break any promises you kept.' : 'It keeps all of your appointments.') : null;
     let order = run.route.slice(), step = 0; const show = (o: number[]) => { order = o; mv.order = o; mv.ev = evaluate(t, m, kit, o); mv.marks = []; };
     const button = (label: string, f: () => void, cls = '') => h('button', { class: cls, onclick: click(f) }, label);
     const outcome = (o: number[]): Outcome => {
@@ -229,21 +230,30 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
       return { lost, money: sum(pay.money), leverage: sum(pay.leverage) };
     };
     // After the walk itself, the review looks at the choice of houses. Staying for a visit and going to a $ house are choices, so it says what they were worth.
-    const day = betterDay(t, tight ? run.route : bestOrder, shortest, outcome), went = run.route.filter(i => t.stops[i].kind === 'gold');
+    // Optional-house advice is a separate heuristic comparison, not an optimality certificate.
+    const alternate = (ids: number[]) => {
+      const found = search(ids, cost, new Rng(t.seed + 'day' + ids.length), ids.length > 11 ? 3 : 5, ids);
+      return Number.isFinite(found.cost) ? found.order : null;
+    };
+    const went = run.route.filter(i => t.stops[i].kind === 'gold');
     const choice = (): Node[] => {
+      const day = betterDay(t, tight ? run.route : bestOrder, alternate, outcome);
       if (day?.kind === 'add') { const extra = day.then.money - day.now.money, lev = day.then.leverage - day.now.leverage, gain = [extra > 0 ? `$${extra} more` : '', lev > 0 ? `${lev} more Leverage` : ''].filter(Boolean).join(' and ');
-        return [h('p', { class: 'kept' }, `There was also room for ${names(day.houses)}. You would have earned ${gain}, and you would still have been within your limit.`), button('Show me that day', () => { show(day.order); box.replaceChildren(h('h3', {}, 'This was the best day'), h('p', {}, `It goes to ${names(day.houses)} as well, and it comes to ${far(cost(day.order) + run.visitMiles)} of ${far(s.allowance)}.`)); })]; }
-      if (day?.kind === 'drop') return [h('p', { class: 'kept' }, `There was no room for ${names(day.houses)} today. Without ${day.houses.length > 1 ? 'them' : 'it'}, the best way ${day.then.lost ? 'costs less Standing' : 'stays within your limit'}.`)];
+        return [h('p', { class: 'kept' }, `There was also room for ${names(day.houses)}. You would have earned ${gain}, and you would still have been within your limit.`), button('Show me that day', () => { show(day.order); box.replaceChildren(h('h3', {}, 'Here is one way to fit them in'), h('p', {}, `It goes to ${names(day.houses)} as well, and it comes to ${far(cost(day.order) + run.visitMiles)} of ${far(s.allowance)}.`)); })]; }
+      if (day?.kind === 'drop') return [h('p', { class: 'kept' }, `Leaving out ${names(day.houses)} could have helped. We found a route without ${day.houses.length > 1 ? 'them' : 'it'} that ${day.then.lost ? 'costs less Standing' : 'stays within your limit'}.`)];
       if (!s.ok && run.visitMiles && s.total - run.visitMiles <= s.allowance) return [h('p', { class: 'kept' }, 'The time that you spent visiting took you over the limit. Some days that is worth it, and only you can say.')];
       if (s.ok && went.length) return [h('p', { class: 'kept' }, `You were right to go to ${names(went)}. You had room for it.`)];
       return [];
     };
-    if (tight) { box.replaceChildren(h('h3', {}, day?.kind === 'add' ? 'You found the shortest way' : 'You found the best way'), h('p', {}, s.ok ? `Nobody could visit those houses in less than ${far(best)}.` : `With what is in your sample case, nobody could visit those houses in less than ${far(best)}.`), ...choice()); return; }
+    const copy = () => reviewCopy({ order: bestOrder, cost: best, proven: result.proven }, rawCost(run.route), far(best));
+    if (tight) { const words = copy(); box.replaceChildren(h('h3', {}, words.title), h('p', {}, words.detail), ...choice()); return; }
     const saved = () => far(cost(order) - best);
-    const start = () => box.replaceChildren(h('h3', {}, 'There was a shorter way'), h('p', {}, `You could have gone to all of the same houses and walked ${saved()} less. Today is finished, so this is only to help you next time.`), ...(kept ? [kept] : []), button('Show me what to change', next, novice ? 'pulse' : ''));
-    const end = () => { mv.marks = []; box.replaceChildren(h('h3', {}, 'This is the shortest way'), h('p', {}, `It is ${far(best)} long, and it goes to every house that you chose. The map shows it now.`), ...choice()); };
+    const start = () => box.replaceChildren(h('h3', {}, 'There was a shorter way'), h('p', {}, `You could have gone to all of the same houses and saved ${saved()}. Today is finished, so this is only to help you next time.`), ...(kept ? [kept] : []), button('Show me what to change', next, novice ? 'pulse' : ''));
+    const end = () => { show(bestOrder); const words = copy(); box.replaceChildren(h('h3', {}, words.title), h('p', {}, words.detail), ...choice()); };
     function next() {
-      const c = step < 3 ? bestChange(order, cost, { order: bestOrder, cost: best }) : cost(order) - best > .06 ? { ...bestChange(order, cost, { order: bestOrder, cost: best })!, kind: 'whole' as const, order: bestOrder } : null; if (!c) { end(); return; } step++;
+      const c = step < 3 ? bestChange(order, cost, { order: bestOrder, cost: best }, rawCost)
+        : cost(order) - best >= .06 ? { kind: 'whole' as const, order: bestOrder, saves: cost(order) - best, door: 0, between: [0, 0] as [number, number], was: 0, now: 0, ...swapped(order, bestOrder) } : null;
+      if (!c) { end(); return; } step++;
       const was = cost(order), now = cost(c.order), crossed = evaluate(t, m, kit, order).crossings.length > evaluate(t, m, kit, c.order).crossings.length; let title: string, why: string[];
       const off = c.off.reduce((a, [p, q]) => a + len(p, q), 0), on = c.on.reduce((a, [p, q]) => a + len(p, q), 0);
       if (c.kind === 'move') { const [a, b] = c.between; title = `Visit ${nm(c.door)} between ${nm(a)} and ${nm(b)}.`; why = c.now >= 0 && c.was > c.now ? [`In your route, going to ${nm(c.door)} added ${far(c.was)}.`, `${c.now < .06 ? `On the way from ${nm(a)} to ${nm(b)}, it adds nothing at all.` : `On the way from ${nm(a)} to ${nm(b)}, it adds only ${far(c.now)}.`}`] : [`It fits better there. The route is ${far(was - now)} shorter.`]; }
@@ -251,7 +261,7 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
       else { title = 'Go around in this order.'; why = [c.order.length > 5 ? 'Follow the green line, and leave out the red one.' : c.order.map(nm).join(', then ') + '.', on < off - .5 ? `The red streets add up to ${far(off)}. The green ones add up to ${far(on)}.` : crossed ? 'The streets are about as long, but this way the route does not cross itself.' : 'The streets are about as long, but the things in your sample case save you more this way.']; }
       mv.marks = [...c.off.map(([a, b]) => ({ a, b, good: false, text: mi(len(a, b)) })), ...c.on.map(([a, b]) => ({ a, b, good: true, text: mi(len(a, b)) }))].filter(x => len(x.a, x.b) > .05);
       box.replaceChildren(h('h3', {}, title), ...why.map(w => h('p', {}, w)), h('p', { class: 'swap' }, h('s', {}, mi(was)), ' ', h('b', {}, far(now))),
-        button('Change it', () => { audio.sound.win(); show(c.order); if (cost(order) - best < .06) { end(); return; } box.replaceChildren(h('h3', {}, `Now it is ${far(cost(order))}`), h('p', {}, `There is still a way that is ${saved()} shorter.`), button('Show me the next change', next)); }, novice ? 'pulse' : ''));
+        button('Change it', () => { audio.sound.win(); show(c.order); if (now < best) { best = now; bestOrder = c.order; } if (cost(order) - best < .06) { end(); return; } box.replaceChildren(h('h3', {}, `Now it is ${far(cost(order))}`), h('p', {}, `There is still a way that is ${saved()} shorter.`), button('Show me the next change', next)); }, novice ? 'pulse' : ''));
       box.scrollIntoView({ block: 'nearest' });
     }
     start();
