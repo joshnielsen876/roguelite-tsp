@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marge's first scene, two at a time</title>
+<meta name="claude:search" content="A blind comparison of twelve versions of the opening scene of a story game, in which a new salesperson meets the woman who runs a motel office. The reader sees two versions side by side, picks the better one, and can mark single lines as fake, confusing, or good. A preference model chooses the next pair and shows what won at the end.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Yellowtail&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#0f1033;--night:#1b1748;--violet:#34298a;--teal:#0f6f7a;--mint:#8ff5e4;--coral:#f4524b;--gold:#ffb52e;--cream:#fff1d6;--paper:#fff8ea;--soft:#cfc7f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--ink) center 38%/cover;border-bottom:3px solid var(--ink)}
+header>div{background:linear-gradient(90deg,#0f1033f0,#0f103399 60%,#0f103322);padding:22px max(16px,calc(50vw - 604px))}
+h1{font:400 clamp(32px,5vw,46px)/1.1 Yellowtail,cursive;color:var(--gold);margin:0 0 6px}
+header p{margin:0;max-width:62ch}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--soft)}.dots i.on{background:var(--gold);border-color:var(--gold)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+article{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:8px;box-shadow:5px 5px 0 var(--ink);padding:18px 18px 20px}
+h2{font-size:22px;margin:0 0 10px;line-height:1.15}
+ol{list-style:none;margin:0;padding:0}
+.ln{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-left:6px solid transparent;border-radius:4px;padding:5px 8px 5px 10px;cursor:pointer}
+.ln:hover{background:#0f10330d}
+.ln b{display:block;font-size:14px;line-height:1.3;color:#5b1fa0}.ln.june b{color:#0b5f69}
+.ln.nar{font-style:italic;color:#4b4a68}
+.ln em{display:inline-block;font:600 13px/1 Jost,sans-serif;padding:4px 8px;border-radius:20px;margin-left:6px;color:#fff;vertical-align:2px}
+.m1{border-left-color:#c3271f;background:#f4524b22}.m1 em{background:#c3271f}
+.m2{border-left-color:#8a5a00;background:#ffb52e33}.m2 em{background:#8a5a00}
+.m3{border-left-color:#0f6f7a;background:#0f6f7a1c}.m3 em{background:#0f6f7a}
+button{font:600 17px Jost,sans-serif;cursor:pointer}
+.pick,.go{min-height:52px;padding:10px 20px;border:3px solid var(--ink);border-radius:8px;background:var(--gold);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.pick:hover,.go:hover{background:#ffc85e}.pick:active,.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+article .pick{width:100%;margin-top:16px}
+.alt{min-height:44px;padding:8px 16px;border:2px solid var(--soft);border-radius:8px;background:none;color:var(--cream)}
+.alt:hover{background:#ffffff14}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.foot{margin-top:22px;display:grid;gap:12px}
+textarea{width:100%;min-height:74px;font:16px/1.45 Jost,sans-serif;border:3px solid var(--ink);border-radius:8px;padding:10px;background:var(--paper);color:var(--ink)}
+label.ck{display:flex;gap:10px;align-items:center;min-height:44px}label.ck input{width:22px;height:22px;accent-color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+#save{color:var(--soft);font-size:15px;margin-left:auto}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.eff p{margin:14px 0 4px;font-weight:600}
+.bar{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px;align-items:center;font-size:15px;margin:3px 0}
+.bar span+span{position:relative;height:14px;background:#0f103318;border-radius:7px}
+.bar i{position:absolute;top:0;bottom:0;background:var(--teal);border-radius:7px}.bar i.neg{background:var(--coral)}
+[hidden]{display:none!important}
+@media(max-width:760px){.pair,.res{grid-template-columns:minmax(0,1fr)}article{padding:14px 10px}.bar{grid-template-columns:120px minmax(0,1fr)}#save{margin-left:0}}
+</style>
+</head>
+<body>
+<header style="background-image:url(__BG__)"><div><h1>Marge's first scene</h1>
+<p>It is the first minute of the game. June steps in from the rain and meets Marge. Read both versions and pick the one that you would rather play. Click any line to mark it as fake, confusing, or good.</p></div></header>
+<main>
+<div id="judge" hidden>
+ <div class="top"><strong id="n"></strong><span class="dots" id="dots" aria-hidden="true"></span><span id="save" role="status"></span></div>
+ <div class="pair"><article><h2>Left version</h2><ol id="L"></ol><button class="pick" id="pl">The left one is better</button></article>
+ <article><h2>Right version</h2><ol id="R"></ol><button class="pick" id="pr">The right one is better</button></article></div>
+ <div class="foot">
+  <label for="why">Why, if you can say (optional)</label><textarea id="why"></textarea>
+  <label class="ck"><input type="checkbox" id="bad">I would not want either one in the game</label>
+  <div class="row"><button class="alt" id="skip">I can't choose between these</button><button class="alt" id="undo">Go back one</button></div>
+ </div>
+</div>
+<div id="done" hidden>
+ <div class="row" style="margin-bottom:18px;align-items:center"><strong id="verdict" style="font-size:22px;flex:1 1 320px"></strong><button class="alt" id="undo2">Go back one</button><button class="go" id="copy">Copy my results</button></div>
+ <p>Claude can read your choices from this page. Tell Claude in the thread that you are finished.</p>
+ <div class="res"><article><h2 id="wt"></h2><ol id="win"></ol></article><article class="eff"><h2>What your choices favored</h2><p style="font-weight:400;margin:0">Bars to the right show options that you favored. Short bars mean that the evidence is weak.</p><div id="eff"></div></article></div>
+</div>
+</main>
+<script>
+{
+const D=__DATA__;
+const $=i=>document.getElementById(i),P=D.box.parameters,IT=D.items,OLD=D.old,N=IT.length,TOTAL=13,FIRST=6,KEY='d2d-scene1-r1';
+const LAB=['','Fake','Confusing','Good'];
+const byId=Object.fromEntries([...IT,OLD].map(x=>[x.id,x]));
+/* Preference model: one weight for each option, one for each writer, and one leftover score for each version. */
+const OFF=[];let dim=0;for(const p of P){OFF.push(dim);dim+=p.values.length}
+const WR=dim;dim+=2;const RES=dim;dim+=N;
+const X=IT.map((it,i)=>{const v=new Float64Array(dim);it.x.forEach((a,k)=>v[OFF[k]+a]=1);v[WR+(it.w?1:0)]=1;v[RES+i]=1;return v});
+const PRI=Array.from({length:dim},(_,k)=>k<WR?.6:k<RES?.3:.6);
+const ix=id=>IT.findIndex(t=>t.id===id);
+const chol=A=>{const n=dim,L=new Float64Array(n*n);for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let s=A[i*n+j];for(let k=0;k<j;k++)s-=L[i*n+k]*L[j*n+k];L[i*n+j]=i===j?Math.sqrt(Math.max(s,1e-12)):s/L[j*n+j]}return L};
+const back=(L,y)=>{const n=dim,x=new Float64Array(n);for(let i=n-1;i>=0;i--){let s=y[i];for(let k=i+1;k<n;k++)s-=L[k*n+i]*x[k];x[i]=s/L[i*n+i]}return x};
+const solve=(L,b)=>{const n=dim,y=new Float64Array(n);for(let i=0;i<n;i++){let s=b[i];for(let k=0;k<i;k++)s-=L[i*n+k]*y[k];y[i]=s/L[i*n+i]}return back(L,y)};
+const fit=()=>{const rows=S.ch.filter(c=>c.win&&c.l!==OLD.id&&c.r!==OLD.id).map(c=>{const w=X[ix(c.win)],l=X[ix(c.win===c.l?c.r:c.l)];return w.map((v,k)=>v-l[k])});
+ const w=new Float64Array(dim);let L;
+ for(let t=0;t<40;t++){const g=new Float64Array(dim),H=new Float64Array(dim*dim);
+  for(let k=0;k<dim;k++){g[k]=-w[k]/PRI[k];H[k*dim+k]=1/PRI[k]}
+  for(const d of rows){let z=0;for(let k=0;k<dim;k++)z+=d[k]*w[k];const p=1/(1+Math.exp(-z));for(let k=0;k<dim;k++)if(d[k]){g[k]+=d[k]*(1-p);for(let m=0;m<dim;m++)H[k*dim+m]+=d[k]*d[m]*p*(1-p)}}
+  L=chol(H);const s=solve(L,g);let mx=0;for(let k=0;k<dim;k++){w[k]+=s[k];mx=Math.max(mx,Math.abs(s[k]))}if(mx<1e-7)break}
+ return{w,L}};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+const draw=m=>{const z=back(m.L,Float64Array.from({length:dim},gauss));return m.w.map((v,k)=>v+z[k])};
+const u=(w,i)=>X[i].reduce((s,v,k)=>s+v*w[k],0);
+const order=w=>IT.map((_,i)=>i).sort((a,b)=>u(w,b)-u(w,a));
+
+let S={v:1,ch:[],cur:null,marks:{},at:0},db=null,doc=null,busy=false,again=false;
+const stamp=()=>{S.at=Date.now()};
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+async function push(){if(!doc)return;if(busy){again=true;return}busy=true;
+ try{await doc.set(JSON.parse(JSON.stringify(S)));$('save').textContent='Saved'}catch(e){$('save').textContent='Saved in this browser only'}
+ busy=false;if(again){again=false;push()}}
+let timer;const save=()=>{stamp();local();$('save').textContent=doc?'Saving':'Saved in this browser';clearTimeout(timer);timer=setTimeout(push,500)};
+
+function nextPair(){const n=S.ch.length;let a,b;
+ if(n<FIRST){[a,b]=D.first[n]}
+ else{const m=fit(),met=new Set(S.ch.map(c=>[c.l,c.r].sort().join()));
+  if(n===TOTAL-1){a=IT[order(m.w)[0]].id;b=OLD.id}
+  else{const i=order(draw(m))[0];let j=-1;for(let t=0;t<20&&j<0;t++)j=order(draw(m)).find(k=>k!==i&&!met.has([IT[i].id,IT[k].id].sort().join()))??-1;if(j<0)j=(i+1)%N;a=IT[i].id;b=IT[j].id}}
+ S.cur=Math.random()<.5?{l:a,r:b}:{l:b,r:a};S.cur.why='';S.cur.bad=false}
+
+function scene(el,id,live=true){el.replaceChildren(...byId[id].t.map((t,i)=>{const li=document.createElement('li'),b=document.createElement(live?'button':'div'),m=/^(MARGE|JUNE): (.*)$/.exec(t),k=id+i;
+ b.className='ln '+(m?m[1].toLowerCase():'nar');if(m){const n=document.createElement('b');n.textContent=m[1]==='JUNE'?'June':'Marge';b.append(n)}
+ b.append(m?m[2]:t.replace(/^\(|\)$/g,''));
+ const show=()=>{const v=S.marks[k]||0;b.classList.remove('m1','m2','m3');b.querySelector('em')?.remove();if(v){b.classList.add('m'+v);const e=document.createElement('em');e.textContent=LAB[v];b.append(e)}};
+ show();if(live)b.onclick=()=>{const v=((S.marks[k]||0)+1)%4;if(v)S.marks[k]=v;else delete S.marks[k];show();save()};
+ li.append(b);return li}))}
+
+function render(){const n=S.ch.length,end=n>=TOTAL;$('judge').hidden=end;$('done').hidden=!end;
+ if(end)return finish();
+ if(!S.cur){nextPair();local()}
+ $('n').textContent=`Pair ${n+1} of ${TOTAL}`;$('dots').innerHTML=Array.from({length:TOTAL},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('');
+ scene($('L'),S.cur.l);scene($('R'),S.cur.r);$('why').value=S.cur.why||'';$('bad').checked=!!S.cur.bad;$('undo').disabled=!n}
+function answer(win){const c=S.cur;S.ch.push({l:c.l,r:c.r,win:win&&c[win],why:$('why').value.trim(),bad:$('bad').checked,at:Date.now()});S.cur=null;if(S.ch.length<TOTAL)nextPair();save();render();scrollTo(0,0)}
+function undo(){const c=S.ch.pop();if(!c)return;S.cur={l:c.l,r:c.r,why:c.why,bad:c.bad};save();render();scrollTo(0,0)}
+function finish(){const m=fit(),o=order(m.w),best=IT[o[0]],last=S.ch[S.ch.length-1],name=best.id;
+ $('verdict').textContent=last.win===OLD.id?'The version that is in the game now beat the best new one.':last.win?'The best new version beat the one that is in the game now.':'You did not choose between the best new version and the one in the game now.';
+ $('wt').textContent='Your favorite, version '+name;scene($('win'),name,false);
+ $('eff').innerHTML=P.map((p,k)=>`<p>${p.name}</p>`+p.values.map((v,a)=>{const w=Math.max(-1,Math.min(1,m.w[OFF[k]+a]/1.2)),c=Math.abs(w)*50;return `<div class="bar"><span>${v.short}</span><span><i class="${w<0?'neg':''}" style="left:${w<0?50-c:50}%;width:${c}%"></i></span></div>`}).join('')).join('')}
+$('pl').onclick=()=>answer('l');$('pr').onclick=()=>answer('r');$('skip').onclick=()=>answer(null);$('undo').onclick=$('undo2').onclick=undo;
+$('why').oninput=()=>{S.cur.why=$('why').value;save()};$('bad').onchange=()=>{S.cur.bad=$('bad').checked;save()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copying was refused'}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1)S=o}catch(e){}
+render();
+(async()=>{try{db=window.claude&&await window.claude.use('db');if(!db)return;const d=db.doc('runs/scene1-round1'),snap=await d.get();
+ if(snap.exists){const o=JSON.parse(JSON.stringify(snap.data()));if(o.v===1&&o.at>S.at){S=o;local();render()}}
+ else if(snap.metadata&&snap.metadata.fromCache)return;
+ doc=d;if(S.at)push()}catch(e){}})();
+}
+</script>
+</body>
+</html>

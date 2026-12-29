@@ -1,0 +1,16 @@
+{
+"1": {"unexplained": [], "no_sense": [], "pointless": [], "clever": [], "quirk": [], "button": [], "same_voice": 1, "human": 5},
+"2": {"unexplained": [], "no_sense": [15], "pointless": [], "clever": [10, 29], "quirk": [], "button": [], "same_voice": 0, "human": 5},
+"3": {"unexplained": [], "no_sense": [], "pointless": [], "clever": [], "quirk": [], "button": [], "same_voice": 2, "human": 5},
+"4": {"unexplained": [], "no_sense": [16], "pointless": [], "clever": [], "quirk": [], "button": [], "same_voice": 1, "human": 5},
+"5": {"unexplained": [], "no_sense": [], "pointless": [], "clever": [], "quirk": [], "button": [], "same_voice": 2, "human": 4},
+"6": {"unexplained": [], "no_sense": [], "pointless": [], "clever": [], "quirk": [], "button": [], "same_voice": 1, "human": 5},
+"7": {"unexplained": [], "no_sense": [], "pointless": [], "clever": [7, 16, 30], "quirk": [], "button": [30], "same_voice": 1, "human": 4},
+"8": {"unexplained": [], "no_sense": [], "pointless": [], "clever": [], "quirk": [], "button": [], "same_voice": 2, "human": 4},
+"9": {"unexplained": [], "no_sense": [], "pointless": [], "clever": [], "quirk": [], "button": [], "same_voice": 1, "human": 5},
+"10": {"unexplained": [3, 4, 5, 6, 7], "no_sense": [2, 6], "pointless": [], "clever": [3, 5, 7], "quirk": [], "button": [7], "same_voice": 1, "human": 2},
+"11": {"unexplained": [], "no_sense": [14], "pointless": [], "clever": [], "quirk": [], "button": [], "same_voice": 1, "human": 5},
+"12": {"unexplained": [2, 17], "no_sense": [], "pointless": [14, 15], "clever": [], "quirk": [27, 29, 31], "button": [34], "same_voice": 0, "human": 5},
+"13": {"unexplained": [], "no_sense": [6, 13], "pointless": [], "clever": [11], "quirk": [], "button": [], "same_voice": 1, "human": 4},
+"14": {"unexplained": [], "no_sense": [], "pointless": [], "clever": [], "quirk": [], "button": [], "same_voice": 1, "human": 5}
+}

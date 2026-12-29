@@ -1,0 +1,30 @@
+{
+ "layer": "Scene 1: the new salesperson arrives and meets Marge",
+ "parameters": [
+  {"key":"explain","name":"How the player learns what this place is","values":[
+    {"short":"Told plainly","text":"Marge says early, in plain words, what the company does, what the job is, and why everyone sleeps at a motel."},
+    {"short":"Asked for","text":"June does not know what she has signed up for. She asks ordinary questions one at a time, and she gets straight answers."},
+    {"short":"Handed over","text":"June learns by being given real things (for example a room key, a sample case, a map, a form to sign). Each object is explained as it changes hands."}]},
+  {"key":"reason","name":"Why June came","values":[
+    {"short":"Needs work","text":"June needs money soon and answered a newspaper advertisement that said very little. She is hoping that the job is real."},
+    {"short":"Leaving something","text":"June has just left something specific (a job, a town, a person). She says what it was in a sentence or two, and it matters to what she wants tonight."},
+    {"short":"Followed someone","text":"Someone June knows and names clearly used to do this job, and told her a few things about it. June has expectations, and some of them are wrong."}]},
+  {"key":"driver","name":"Who pushes the scene along","values":[
+    {"short":"Marge wants something","text":"Marge needs one definite thing from June tonight, and the talk keeps coming back to it until it is settled."},
+    {"short":"June wants something","text":"June needs one definite thing from Marge tonight, and the talk keeps coming back to it until it is settled."},
+    {"short":"A problem in the room","text":"A practical problem is going on in the office when June walks in. The two of them deal with it together while they talk, and it is finished or given up on by the end."}]},
+  {"key":"rhythm","name":"The shape of the talk","values":[
+    {"short":"Quick and short","text":"Mostly very short lines, often under eight words. The two of them trade them quickly."},
+    {"short":"One person tells it","text":"One of them talks for several boxes in a row, twice in the scene, telling something from start to finish. The other mostly listens."},
+    {"short":"Even and ordinary","text":"Both speak in ordinary full sentences of medium length and take their time. Neither dominates."}]},
+  {"key":"tone","name":"The feeling between them","values":[
+    {"short":"Easy","text":"They like each other quickly. Nothing is at stake beyond being tired and new. The scene is calm and sincere, with no jokes built into it."},
+    {"short":"Funny","text":"The scene is a comedy. One clear misunderstanding or awkward situation starts near the top, gets worse, and gets cleared up. A player should laugh at least once."},
+    {"short":"Uneasy","text":"June is not sure that she should stay, or Marge is not sure that June will do. There is real friction, stated politely, and it is only partly settled by the end."}]},
+  {"key":"strange","name":"How strange the world seems","values":[
+    {"short":"Not at all","text":"Everything is ordinary. A player would take this for a realistic story."},
+    {"short":"One thing passes by","text":"One thing is slightly impossible. It is easy to picture, nobody comments on it, and the player can notice it or miss it."},
+    {"short":"One thing is asked about","text":"One thing is plainly impossible and easy to picture. June asks about it, and Marge gives a short honest answer that makes the player want to know more."}]}
+ ],
+ "writers": ["opus","sonnet"]
+}

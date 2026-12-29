@@ -1,0 +1,16 @@
+{
+  "1": {"unexplained": [19], "no_sense": [19, 21], "pointless": [], "clever": [31], "quirk": [], "button": [], "same_voice": 2, "human": 3},
+  "2": {"unexplained": [], "no_sense": [5, 15], "pointless": [], "clever": [10, 28, 29], "quirk": [], "button": [], "same_voice": 1, "human": 4},
+  "3": {"unexplained": [25], "no_sense": [25, 27], "pointless": [], "clever": [], "quirk": [], "button": [], "same_voice": 2, "human": 4},
+  "4": {"unexplained": [16], "no_sense": [16, 27], "pointless": [], "clever": [29], "quirk": [], "button": [], "same_voice": 2, "human": 3},
+  "5": {"unexplained": [], "no_sense": [10, 22], "pointless": [], "clever": [], "quirk": [], "button": [], "same_voice": 2, "human": 3},
+  "6": {"unexplained": [], "no_sense": [], "pointless": [], "clever": [26], "quirk": [], "button": [36], "same_voice": 2, "human": 4},
+  "7": {"unexplained": [3, 25], "no_sense": [3, 25, 27], "pointless": [], "clever": [7, 16, 19, 30], "quirk": [16], "button": [30], "same_voice": 1, "human": 3},
+  "8": {"unexplained": [27], "no_sense": [27], "pointless": [], "clever": [], "quirk": [], "button": [], "same_voice": 2, "human": 3},
+  "9": {"unexplained": [28], "no_sense": [17, 28], "pointless": [], "clever": [], "quirk": [], "button": [29], "same_voice": 2, "human": 3},
+  "10": {"unexplained": [3, 4, 5, 6, 7], "no_sense": [1, 6], "pointless": [], "clever": [3, 5, 7], "quirk": [], "button": [7], "same_voice": 1, "human": 1},
+  "11": {"unexplained": [], "no_sense": [], "pointless": [], "clever": [], "quirk": [], "button": [], "same_voice": 1, "human": 4},
+  "12": {"unexplained": [2, 9, 17, 30], "no_sense": [], "pointless": [14, 15, 16, 20], "clever": [30], "quirk": [16, 27, 31], "button": [], "same_voice": 0, "human": 5},
+  "13": {"unexplained": [26], "no_sense": [13, 26], "pointless": [], "clever": [11, 25, 35], "quirk": [], "button": [35], "same_voice": 1, "human": 4},
+  "14": {"unexplained": [16], "no_sense": [14, 16], "pointless": [], "clever": [], "quirk": [], "button": [33], "same_voice": 2, "human": 3}
+}

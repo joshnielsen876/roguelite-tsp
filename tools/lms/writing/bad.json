@@ -1,0 +1,15 @@
+{
+ "how": "Each feature is scored per scene and turned into a rate from 0 (absent) to 1 (as bad as the worst scene in the batch). A scene's badness is the average over groups, so that no single group can hide behind another.",
+ "features": [
+  {"key":"unexplained","group":"never introduced","by":"reader","text":"A person, place, object, or event is mentioned as if the player already knew it, and the scene never makes it clear."},
+  {"key":"missing_basics","group":"never introduced","by":"quiz","text":"A first-time player cannot answer a basic question after the scene: what the job is, what is sold, who Marge is, why June sleeps here, why June came, what happens tomorrow."},
+  {"key":"no_sense","group":"does not make sense","by":"reader","text":"A line does not follow from what came before, or a person says or does something that nobody would in that situation, or the player would have to stop and work out what was meant."},
+  {"key":"pointless","group":"does not make sense","by":"reader","text":"Small talk that shows nothing about the speaker, wants nothing, and leads nowhere. It could be deleted and nobody would notice."},
+  {"key":"clever","group":"sounds like a machine","by":"reader","text":"A line that is too well turned: a saying fit for a mug, a dry reversal, a tidy comeback, or a line that sums up the theme or the feeling."},
+  {"key":"quirk","group":"sounds like a machine","by":"reader","text":"A cute or folksy detail put in for charm: stock warm older lady, quaint object, broken appliance with a personality, oddly specific number."},
+  {"key":"button","group":"sounds like a machine","by":"reader","text":"The scene ends on a neat closing line."},
+  {"key":"same_voice","group":"sounds like a machine","by":"reader","text":"Marge and June sound like the same person. Judge this once for the scene."},
+  {"key":"patterns","group":"machine patterns that code can count","by":"code","text":"Not this but that; lists of three; paired sentences with the same shape; stock words; exact odd numbers; answers that repeat the question's words."},
+  {"key":"density","group":"too much at once","by":"code","text":"New named things (people, places, objects with a role) per hundred words, and words per box."}
+ ]
+}

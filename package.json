@@ -1,0 +1,47 @@
+{
+  "name": "door-to-door",
+  "productName": "Door to Door",
+  "version": "0.1.0",
+  "description": "A roguelite about the shortest way to every door.",
+  "author": "Josh Nielsen",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:page": "tsc --noEmit && vite build --mode page && node tools/pack-page.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "sim": "vite-node tools/sim.ts",
+    "desktop": "npm run build && electron .",
+    "package:win": "npm run build && electron-builder --win zip --x64",
+    "package:mac": "npm run build && electron-builder --mac zip",
+    "package:linux": "npm run build && electron-builder --linux AppImage"
+  },
+  "build": {
+    "appId": "com.doortodoor.game",
+    "files": [
+      "dist/**",
+      "desktop/**"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "signAndEditExecutable": false
+    }
+  },
+  "devDependencies": {
+    "@fontsource/jost": "^5.3.1",
+    "@fontsource/yellowtail": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-node": "^6.0.0",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

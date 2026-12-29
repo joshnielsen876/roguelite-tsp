@@ -1,0 +1,14 @@
+[
+{"id": "A", "x": [1, 2, 2, 0, 0, 2], "writer": "opus"},
+{"id": "B", "x": [2, 2, 2, 1, 2, 1], "writer": "sonnet"},
+{"id": "C", "x": [2, 0, 1, 1, 0, 1], "writer": "opus"},
+{"id": "D", "x": [0, 1, 0, 2, 0, 1], "writer": "opus"},
+{"id": "E", "x": [2, 1, 0, 0, 2, 0], "writer": "sonnet"},
+{"id": "F", "x": [0, 2, 1, 0, 1, 0], "writer": "opus"},
+{"id": "G", "x": [2, 2, 0, 2, 1, 2], "writer": "sonnet"},
+{"id": "H", "x": [0, 0, 0, 1, 2, 2], "writer": "opus"},
+{"id": "J", "x": [1, 0, 0, 0, 1, 1], "writer": "sonnet"},
+{"id": "K", "x": [0, 0, 2, 2, 0, 0], "writer": "sonnet"},
+{"id": "L", "x": [1, 1, 1, 2, 2, 2], "writer": "sonnet"},
+{"id": "M", "x": [1, 1, 2, 1, 1, 0], "writer": "opus"}
+]
