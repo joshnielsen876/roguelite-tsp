@@ -6,7 +6,7 @@ import { generate, matrix } from '../core/territory';
 import { VEHICLE } from '../data/products';
 import { FIRST_MAP, KNOCK, lines, MOTHER, OFFER, RIDE } from '../data/opening';
 import { far, h, img, measure, mi, wait } from './dom';
-import { HOOD_COLORS, MapView, preload } from './map';
+import { HOOD_COLORS, beside, MapView, preload } from './map';
 import { modal } from './settings';
 import { talk, words } from './scenes';
 import { litArt } from './time';
@@ -46,10 +46,11 @@ function firstMap(): Promise<number> {
   return new Promise(done => void (async () => {
     let route: number[] = [], tried = false;
     const u = () => parseFloat(getComputedStyle(document.documentElement).fontSize), tall = () => innerWidth <= 900 && innerHeight > innerWidth;
-    const mv = new MapView(() => ({ l: u(), t: u() * 2, r: tall() ? u() : u() * (innerWidth > 900 ? 21 : 17.5), b: tall() ? u() * 21 : u() * 2 })); mv.motion = app.meta.opts.motion;
+    const side = h('aside', { class: 'report lesson', 'aria-label': 'The map' });
+    const mv = new MapView(() => ({ l: u(), t: u() * 2, r: tall() ? u() : beside(side, u()), b: tall() ? u() * 21 : u() * 2 }), () => side); mv.motion = app.meta.opts.motion;
     await preload([...Array.from({ length: 12 }, (_, i) => `map_a-${i}`), ...Array.from({ length: 12 }, (_, i) => `map_b-${i}`)]);
     mv.set(t, m); mv.homeArt = 'map_a-0'; mv.homeSize = 1.5; mv.ghost = his; mv.ghostColor = '#ff5a4d'; mv.ghostBy = -4;
-    const side = h('aside', { class: 'report lesson', 'aria-label': 'The map' }); const root = h('main', { class: 'screen plan act0 first' }, mv.el, side); app.show(root); mv.start(); app.leave = () => mv.stop();
+    const root = h('main', { class: 'screen plan act0 first' }, mv.el, side); app.show(root); mv.start(); app.leave = () => mv.stop();
     const draw = () => {
       const ev = evaluate(t, m, KIT, route), full = !ev.missing.length, c = ev.total, won = full && c < goal - .01; if (full) tried = true;
       mv.ev = ev; mv.order = route; mv.redraw();

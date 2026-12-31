@@ -34,6 +34,8 @@ function blocks(t: Territory): Pt[][] {
   return out;
 }
 export interface Floater { x: number; y: number; text: string; color: string; t0: number; big?: boolean }
+/** The width to keep free on the right for a box that stands beside the map. */
+export const beside = (box: HTMLElement, gap: number) => box.isConnected ? innerWidth - box.getBoundingClientRect().left + gap : gap * 21;
 export class MapView {
   readonly el = document.createElement('canvas'); private g = this.el.getContext('2d')!; private base = document.createElement('canvas'); private sunny = document.createElement('canvas');
   /** 1 is full daylight, and 0 is dusk with the lamps lit. */
@@ -52,17 +54,19 @@ export class MapView {
   marks: { a: number; b: number; good: boolean; text: string }[] = [];
   floaters: Floater[] = []; bind = -1; showChords = false; doneIds = new Set<number>(); foldLine: { x: number; left: boolean } | null = null; motion = true; cursorPt: Pt | null = null;
   private raf = 0; private dirty = true; private stars: { x: number; y: number; r: number; p: number }[] = [];
-  constructor(private pad: () => { l: number; t: number; r: number; b: number }) { this.el.className = 'map'; this.el.setAttribute('role', 'img'); }
-  start() { const loop = (now: number) => { this.raf = requestAnimationFrame(loop); this.frame(now); }; this.resize(); this.raf = requestAnimationFrame(loop); addEventListener('resize', this.resize); }
-  stop() { cancelAnimationFrame(this.raf); removeEventListener('resize', this.resize); }
+  private watch = new ResizeObserver(() => { const now = JSON.stringify(this.pad()); if (now === this.fitted || !this.t) return; this.resize(); this.frame(performance.now()); }); private fitted = '';
+  /** `panel` is the box beside or under the map. The map is laid out again when that box needs more or less room, as it does with a new text size. */
+  constructor(private pad: () => { l: number; t: number; r: number; b: number }, private panel?: () => HTMLElement) { this.el.className = 'map'; this.el.setAttribute('role', 'img'); }
+  start() { const loop = (now: number) => { this.raf = requestAnimationFrame(loop); this.frame(now); }; this.resize(); this.raf = requestAnimationFrame(loop); addEventListener('resize', this.resize); if (this.panel) this.watch.observe(this.panel()); }
+  stop() { cancelAnimationFrame(this.raf); removeEventListener('resize', this.resize); this.watch.disconnect(); }
   resize = () => {
     this.dpr = Math.min(2, devicePixelRatio || 1); this.W = innerWidth; this.H = innerHeight; this.el.width = this.W * this.dpr; this.el.height = this.H * this.dpr; this.layout(); this.dirty = true;
   };
   layout() {
-    if (!this.t) return; const p = this.pad(), w = this.W - p.l - p.r, hh = this.H - p.t - p.b, N = this.t.nodes; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    if (!this.t) return; const p = this.pad(); this.fitted = JSON.stringify(p); const w = this.W - p.l - p.r, hh = this.H - p.t - p.b, N = this.t.nodes; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     for (const n of N) { x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); } x0 -= 1.3; x1 += 1.3; y0 -= 1.2; y1 += 1.1;
-    // A few doors on a big map: look closer at the part that matters.
-    const D = this.t.stops.map((_, i) => this.pos(i)); if (this.t.phone) D.push({ x: this.t.phone.x, y: this.t.phone.y }); const near = 2.6; x0 = Math.max(x0, Math.min(...D.map(q => q.x)) - near); x1 = Math.min(x1, Math.max(...D.map(q => q.x)) + near); y0 = Math.max(y0, Math.min(...D.map(q => q.y)) - near); y1 = Math.min(y1, Math.max(...D.map(q => q.y)) + near);
+    if (this.t.phone) { x0 = Math.min(x0, this.t.phone.x - 1.3); x1 = Math.max(x1, this.t.phone.x + 1.3); y0 = Math.min(y0, this.t.phone.y - 1.2); y1 = Math.max(y1, this.t.phone.y + 1.1); }
+    // Every street stays in the open space, because a route may use any of them.
     const s = Math.min(w / (x1 - x0), hh / (y1 - y0)); this.view = { s, x: p.l + (w - s * (x1 - x0)) / 2 - x0 * s, y: p.t + (hh - s * (y1 - y0)) / 2 - y0 * s };
   }
   set(t: Territory, m: Matrix) { this.t = t; this.m = m; this.layout(); this.dirty = true; const r = new Rng(t.seed + 'st'); this.stars = Array.from({ length: 170 }, () => ({ x: r.next(), y: r.next(), r: r.range(.5, 1.7), p: r.range(0, 6) })); this.el.setAttribute('aria-label', `Map of ${t.name} with ${t.stops.length - 1} houses`); }

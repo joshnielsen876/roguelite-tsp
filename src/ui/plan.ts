@@ -11,7 +11,7 @@ import { AUDIT, caseRow, COND, describe, favorCard, topBar } from './bits';
 import { $, far, h, hideTip, img, local, measure, mi, plural, tip, toast, wait } from './dom';
 import { bestChange, betterDay, keepingPromises, reviewCopy, reviewRoute, swapped, type Outcome, type ReviewRoute } from '../core/advice';
 import { BET, lines as beats } from '../data/opening';
-import { along, HOOD_COLORS, MapView, plen, preload } from './map';
+import { along, HOOD_COLORS, beside, MapView, plen, preload } from './map';
 import { modal } from './settings';
 import { card, doorScene, firstLeverage, phoneScene, talk } from './scenes';
 import { hourOfWalk } from './time';
@@ -28,7 +28,8 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
   // Dutch explains this one at supper, so it is not here until the player has sat down with him.
   const canNear = !!meta.flags['chat:dutch#0'];
   const undo: string[] = [], redo: string[] = []; const aids = { tidy: 2, opinion: 1 };
-  const mv = new MapView(() => { const u = parseFloat(getComputedStyle(document.documentElement).fontSize), tall = innerWidth <= 900 && innerHeight > innerWidth; return { l: u, t: u * 6.4, r: tall ? u : u * (innerWidth > 900 ? 21 : 17.5), b: u * (tall ? 25 : 9.2) }; }); mv.motion = meta.opts.motion; mv.crowRides = !!VEHICLE[run.vehicle].crow;
+  const report = h('aside', { class: 'report', 'aria-label': 'Today’s walk' });
+  const mv = new MapView(() => { const u = parseFloat(getComputedStyle(document.documentElement).fontSize), tall = innerWidth <= 900 && innerHeight > innerWidth; return { l: u, t: u * 6.4, r: tall ? u : beside(report, u), b: u * (tall ? 25 : 9.2) }; }, () => report); mv.motion = meta.opts.motion; mv.crowRides = !!VEHICLE[run.vehicle].crow;
   await preload([...Array.from({ length: 12 }, (_, i) => `map_a-${i}`), ...Array.from({ length: 12 }, (_, i) => `map_b-${i}`), ...Array.from({ length: 6 }, (_, i) => `pawns-${i}`), ...(RIDE_ART[run.vehicle] ? [RIDE_ART[run.vehicle]] : [])]);
   mv.set(t, m); if (run.walked) { app.time = hourOfWalk(run.walked, t.stops.length); mv.sun = Math.max(0, 1 - Math.max(0, run.walked / t.stops.length - .45) * 1.9); }
   const snap = () => JSON.stringify({ t: run.t, route: run.route, lev: run.leverage, drift: run.drift, fav: run.favors, wager: run.wager, used: run.used });
@@ -39,7 +40,7 @@ export async function planScreen(onDone: (s: Settlement, ev: Evaluation) => void
   const edit = (route: number[]) => { push(); run.route = route; refresh(); };
 
   /* ---- Panels ---- */
-  const top = h('div', { class: 'hud-top' }), report = h('aside', { class: 'report', 'aria-label': 'Today’s walk' }), bottom = h('div', { class: 'hud-bottom' }), hint = h('div', { class: 'hint', 'aria-live': 'polite' });
+  const top = h('div', { class: 'hud-top' }), bottom = h('div', { class: 'hud-bottom' }), hint = h('div', { class: 'hint', 'aria-live': 'polite' });
   const title = h('div', { class: 'terr' }, h('h1', {}, t.name), h('div', { class: 'conds' }));
   const root = h('main', { class: `screen plan act${run.act}${firstMap ? ' first' : ''}` }, mv.el, top, title, report, bottom, hint);
   app.show(root); mv.start(); audio.playTune('a' + run.act); audio.ambience(run.act < 3 ? 'birds' : null);
